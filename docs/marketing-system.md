@@ -115,8 +115,8 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
-| 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | Private `marketing-orchestration/hourly-recovery.md` |
-| 2026-11-29 | Codex | Claude Code’s weekly research now opens the prior brief at its questions and reuses sources already read in the same run. | [marketing-research](../skills/marketing-research/SKILL.md) |
+| 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | [skills#344](https://github.com/astrojams1/skills/pull/344), private `marketing-orchestration/hourly-recovery.md` |
+| 2026-11-29 | Codex | Claude Code’s weekly research now opens the prior brief at its questions and reuses sources already read in the same run. | [skills#344](https://github.com/astrojams1/skills/pull/344) |
 | 2026-11-27 | Codex | Clean Streets field updates now reuse the live channel check within each pass. This removes repeated Buffer lookups and keeps the budget for hourly X posts in line with the API calls the sender makes. | [skills#343](https://github.com/astrojams1/skills/pull/343) |
 | 2026-11-27 | Codex | Clean Streets counts recorded human answers through the Pacific review date when comparing outreach. Price questions count as positive responses. | [cleanstreets#829](https://github.com/astrojams1/cleanstreets/pull/829) |
 | 2026-11-26 | Claude | First research brief (week of 2026-11-23). From its findings: `app-marketing` 1.39.0 judges experiments on the judge date by the measured number, never by the maker's opinion of its own work; `youtube-growth` 1.14.1 notes that public views now add TV co-views, so Shorts are compared on engaged views | skills#338 |
