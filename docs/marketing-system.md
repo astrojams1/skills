@@ -116,7 +116,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
-| 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [Web access guide](web-access.md#find-a-page-on-a-known-site) |
+| 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [skills#347](https://github.com/astrojams1/skills/pull/347) |
 | 2026-11-29 | Codex | Added a shared guide for blocked pages, partial reads and submissions with unknown outcomes in Vegas Microworks, Money Coaching and Clean Streets. | [skills#346](https://github.com/astrojams1/skills/pull/346) |
 | 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | [skills#344](https://github.com/astrojams1/skills/pull/344), private `marketing-orchestration/hourly-recovery.md` |
 | 2026-11-29 | Codex | Claude Code’s weekly research now opens the prior brief at its questions and reuses sources already read in the same run. | [skills#344](https://github.com/astrojams1/skills/pull/344) |
