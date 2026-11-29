@@ -20,6 +20,22 @@ After an interrupted write, look up its effect before retrying. Save a completio
 If the task must wait for a remote job, use its status or event and honor its retry interval. A later status check can
 answer whether the job has finished even when two replies say “running”.
 
+## Before trying an idea again
+
+When a task chooses experiments or fixes, look up the closest attempts in its existing notes. Compare what each
+tried, why it was meant to work, and under what conditions. A new title, another tool or a detour through other
+steps can lead back to the same failed idea.
+
+If a fair test ruled it out under today's conditions, cite the verdict and pursue a different viable approach.
+Reopen the idea when a changed cause or new evidence could alter the result. Say what changed and what the next
+test would distinguish. An independent repeat can also answer a question about the earlier result. Name that
+question before repeating the work.
+
+If a trial lacked the needed data, recover the missing measurement. A temporary tool failure leaves the idea open.
+Use the service's retry interval and the task's existing retry limit or deadline. Keep required fresh checks and
+look up any uncertain write before sending it again. Record the tested idea, conditions, outcome and evidence where
+the next run already looks for decisions.
+
 ## Write the scheduled prompt
 
 Point Codex or Claude Code to the skill or the project's task instructions. Include the checkout, unattended mode,
@@ -38,7 +54,8 @@ it still needs to write. A failed list call leaves coverage unknown.
 
 Replay the same inputs before and after the edit. Include a quiet run and a change that needs action. If the job can
 fail partway, try a missing page or an interrupted write. Check the completed items, open work and required reports
-first. Compare input and output tokens per completed run when usage is available. Otherwise report what you counted,
+first. For a task that selects ideas, also replay a renamed failed idea, a changed cause and an inconclusive trial.
+Compare input and output tokens per completed run when usage is available. Otherwise report what you counted,
 such as tool calls and bytes returned. Use the existing run record for the comparison.
 
 Dupty and colleagues penalized repeated observations while training agents in two text environments. New observations

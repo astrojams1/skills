@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Skill writing
@@ -29,8 +29,8 @@ Copy [assets/template.md](assets/template.md). Keep this order and omit empty se
 Keep code in `scripts/`, templates and data in `assets/`, and detail for some runs in `references/`.
 Link to each reference where the run needs it. Keep `SKILL.md` under 500 lines.
 
-For a loop or a scheduled task, name the smallest read that can change the next action. Work through a fresh run,
-an unchanged result and missing evidence. See [Design for repeated work](references/repeated-work.md).
+For repeated work, name the smallest check that can change the next action. If a run picks ideas or fixes, have it
+consult earlier verdicts before choosing another attempt. See [Design for repeated work](references/repeated-work.md).
 
 ## Run rules
 
