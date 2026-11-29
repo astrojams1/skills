@@ -27,6 +27,7 @@ Repository rules and approval holds outrank this skill.
 ## A run
 
 1. **Discover.** Which read shows what needs work?
+   For web research, where is the canonical source and what does the read need to prove?
 2. **Decide.** What guides the choice? If a result repeats or is missing, what next? Link detail from `references/` here.
 3. **Act.** What should change? What must be true for a retry?
 4. **Verify.** Which result proves success? What stays open?

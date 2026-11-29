@@ -4,6 +4,16 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Apply Search for Agents
+
+- [x] Add publisher discovery, Markdown and source verification to the shared web reference.
+- [x] Carry the guidance into shared research skills and the templates for new skills and projects.
+- [x] Verify live discovery and fallback, refresh discovery copies and run the checks.
+
+Cloudflare's documentation advertised its public index and returned Markdown for canonical reads.
+Its search replies needed local filtering before use. A site without Markdown still returned HTML.
+Both discovery trees matched the source skills and all 24 local check groups passed.
+
 ### Recover a web task after a failed read or submission
 
 - [x] Link one fallback guide from the shared instructions and the template for new projects.

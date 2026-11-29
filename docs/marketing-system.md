@@ -105,7 +105,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites; `marketing/LEDGER.md` there |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
-| What to check when a page is blocked or a submission has no receipt | [Shared web access guide](web-access.md) and the business's rules for that channel |
+| How to search a known publisher, recover a blocked page, or verify a submission | [Shared web access guide](web-access.md) and the business's rules for that channel |
 | What the field learned this week | `skills/marketing-research/ledger/briefs/latest.md` |
 | Each run on the Mac, from either engine | `/Users/astro/Library/Application Support/AgentActivityLedger/events.jsonl` (recent lines only) |
 
@@ -116,6 +116,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [Web access guide](web-access.md#find-a-page-on-a-known-site) |
 | 2026-11-29 | Codex | Added a shared guide for blocked pages, partial reads and submissions with unknown outcomes in Vegas Microworks, Money Coaching and Clean Streets. | [skills#346](https://github.com/astrojams1/skills/pull/346) |
 | 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | [skills#344](https://github.com/astrojams1/skills/pull/344), private `marketing-orchestration/hourly-recovery.md` |
 | 2026-11-29 | Codex | Claude Code’s weekly research now opens the prior brief at its questions and reuses sources already read in the same run. | [skills#344](https://github.com/astrojams1/skills/pull/344) |

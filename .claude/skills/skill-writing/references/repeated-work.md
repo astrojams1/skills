@@ -36,6 +36,18 @@ Use the service's retry interval and the task's existing retry limit or deadline
 look up any uncertain write before sending it again. Record the tested idea, conditions, outcome and evidence where
 the next run already looks for decisions.
 
+## Choose the web read
+
+For a web research step, name its source and what each read must prove. Use the known URL for a specific page. For
+discovery on a known site, use an advertised search route when available. Treat its results as leads to canonical
+pages. Use a compact format such as publisher Markdown when it retains the evidence. Include a fallback for empty
+results, partial pages and blocked access. Point to the [web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md)
+from the skill step so an unattended runner can find it.
+
+Keep the verified URL, fact and date with the run's evidence. Show when to check again, such as when a factual
+claim needs current terms or a revised page. When comparing search approaches, measure the context sent to the
+model using the normal tool output. Raw HTTP bytes alone describe the response size.
+
 ## Write the scheduled prompt
 
 Point Codex or Claude Code to the skill or the project's task instructions. Include the checkout, unattended mode,

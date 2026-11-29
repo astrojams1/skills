@@ -8,7 +8,7 @@ description: >-
   ensures fresh clones get the submodule, and trains the target agent to read
   and apply skills from the mounted submodule path.
 metadata:
-  version: "1.2.1"
+  version: "1.2.2"
 ---
 
 # Skill orchestrator
@@ -199,3 +199,4 @@ git commit -m "chore: sync skills after upstream improvement"
 ## Changes
 
 - **1.2.1 (2026-11-29).** New projects get the shared web access guide in their `AGENTS.md`.
+- **1.2.2 (2026-11-29).** The project template also points web research to the guide.
