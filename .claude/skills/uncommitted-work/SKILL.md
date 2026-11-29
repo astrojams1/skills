@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.3.2"
+  version: "1.3.3"
 ---
 
 # Uncommitted work
@@ -38,15 +38,20 @@ set -e -o pipefail
 export PATH=/opt/homebrew/opt/node@22/bin:$PATH
 mkdir -p /Volumes/ssd/projects/uncommitted-work/run
 folder=$(mktemp -d /Volumes/ssd/projects/uncommitted-work/run/run.XXXXXXXX)
-git -C /Volumes/ssd/code/skills fetch -q origin
-git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"
-printf '%s\n' "$folder"
+repo=/Volumes/ssd/code/skills
+skill=skills/uncommitted-work
+git -C "$repo" fetch -q origin
+git -C "$repo" archive origin/main "$skill" | tar -x -C "$folder"
+printf 'Run in %s\n' "$folder/$skill"
+if cmp -s "$repo/$skill/SKILL.md" "$folder/$skill/SKILL.md"; then
+  echo 'Skill matches.'
+else
+  echo 'Read the exported SKILL.md.'
+fi
 ```
 
-Stop and report if a setup command fails.
-
-Read `<folder>/skills/uncommitted-work/SKILL.md` and follow "A run" there.
-Run its scripts from `<folder>/skills/uncommitted-work/`.
+Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run
 

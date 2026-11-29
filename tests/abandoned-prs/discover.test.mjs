@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, readFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -103,4 +103,53 @@ test('discovery searches every open PR, however long it has been quiet', () => {
   assert.equal(scope.windowDays, null);
   assert.equal(searchQuery('astrojams1', scope.windowDays, NOW), 'is:pr is:open archived:false user:astrojams1');
   assert.match(searchQuery('astrojams1', 30, NOW), /updated:>=2026-10-09$/);
+});
+
+test('the weekly work list preserves decisions and the private snapshot preserves every row', (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'abandoned-prs-weekly-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const old = new Date(Date.now() - 40 * 86400000).toISOString();
+  const fresh = new Date().toISOString();
+  const row = (number, fields = {}) => pr({
+    number, url: `https://github.com/astrojams1/app/pull/${number}`, createdAt: old,
+    commits: { nodes: [{ commit: { oid: 'abc', committedDate: old } }] }, ...fields,
+  });
+  const nodes = [
+    row(1), row(2), row(3, { isCrossRepository: true }), row(4, { title: 'On hold' }),
+    row(5), row(6, { createdAt: fresh }),
+    row(7, { repository: { nameWithOwner: 'other/read', viewerPermission: 'READ' } }),
+    row(8, { repository: { nameWithOwner: 'other/archived', isArchived: true } }),
+  ];
+  const saved = { decision: 'blocked', reason: 'upstream review', head: 'abc', recordedAt: fresh };
+  writeFileSync(join(dir, 'state'), JSON.stringify({ 'astrojams1/app#5': saved }));
+  writeFileSync(join(dir, 'scope'), JSON.stringify({ ...scope, maxWorkedPerRun: 1 }));
+  const page = (nodes, pageInfo) => JSON.stringify({ data: { search: { nodes, pageInfo } } });
+  writeFileSync(join(dir, 'page'), page(nodes, { hasNextPage: false }));
+  writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncat "$PR_PAGE"\n', { mode: 0o700 });
+  const env = { ...process.env, PATH: `${dir}:${process.env.PATH}`, PR_PAGE: join(dir, 'page') };
+  const run = (...args) => execFileSync(process.execPath, [
+    script, '--scope', join(dir, 'scope'), '--state', join(dir, 'state'), ...args,
+  ], { env, encoding: 'utf8', stdio: 'pipe' });
+  const snapshot = join(dir, 'snapshot.json');
+  const full = run();
+  const list = JSON.parse(run('--snapshot', snapshot));
+  assert.equal(readFileSync(snapshot, 'utf8'), full);
+  assert.equal(statSync(snapshot).mode & 0o777, 0o600);
+  assert.deepEqual(list, {
+    since: null, candidate: [nodes[0].url],
+    held: [{ url: nodes[3].url, title: 'On hold', labels: [], branch: 'fix/it' }],
+    unchanged: [{ url: nodes[4].url, decision: 'blocked', reason: 'upstream review' }],
+    foreign: [{ url: nodes[2].url, author: 'astrojams1' }], active: 1, excluded: 1, noAuthority: 1, deferred: 1,
+  });
+  assert.throws(() => run('--snapshot', snapshot), /Snapshot already exists/);
+  assert.equal(readFileSync(snapshot, 'utf8'), full);
+
+  writeFileSync(join(dir, 'page'), page([], { hasNextPage: false }));
+  const quiet = JSON.parse(run('--snapshot', join(dir, 'quiet.json')));
+  assert.deepEqual(quiet.candidate, []);
+  writeFileSync(join(dir, 'page'), page(nodes, { hasNextPage: true, endCursor: 'page-2' }));
+  writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncase "$*" in *after=page-2*) exit 1;; esac\ncat "$PR_PAGE"\n');
+  const partial = join(dir, 'partial.json');
+  assert.throws(() => run('--snapshot', partial));
+  assert.equal(existsSync(partial), false);
 });

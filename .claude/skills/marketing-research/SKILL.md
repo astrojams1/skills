@@ -1,8 +1,8 @@
 ---
 name: marketing-research
-description: The weekly research arm of every marketing skill. Each week it attends "the conference" on using AI agents to drive marketing - case studies, success stories, platform news, research papers and talks by credible people - grades what it reads, writes a dated brief, keeps a register of practices, and hands each business (the apps, Vegas Microworks, money coaching, Clean Streets, Pipsqueak) new ideas to try as provisional experiments. Then it reads back how they did. Use for "marketing research", "what's new in agent marketing", "best practices for AI marketing agents", "case studies", the weekly research brief, and the scheduled Monday run.
+description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -47,20 +47,25 @@ Set `WEEK` to the Monday of this week in Pacific time (`YYYY-MM-DD`). A rerun in
 brief; it never writes a second one.
 
 1. **Start.** `git checkout main && git pull --ff-only`, then branch `marketing-research/<WEEK>`. Read
-   [the marketing system map](../../docs/marketing-system.md) and its recent Changes, `ledger/briefs/latest.md`, [practices](ledger/practices.md), [sources](references/sources.md),
-   [the brief's shape](references/brief.md) and the last ten rows of [the ledger](ledger/LEDGER.md).
+   the system map and its recent Changes in `docs/marketing-system.md` at the repository root.
+   Read [practices](ledger/practices.md), [sources](references/sources.md), [the brief shape](references/brief.md)
+   and the last ten rows of [the ledger](ledger/LEDGER.md).
+   On a rerun, read the existing dated brief once and carry its findings forward.
 2. **Read results back.** For each business in [the businesses table](references/brief.md#the-businesses), read its
    ideas and experiments register on GitHub. Find every item tagged `research:` and copy its status and verdict into
    the practice's row in `practices.md`. Note each business's weakest number this week. It points the search.
    A register you cannot read goes in the report with the reason. It never stops the run.
-3. **Set the questions.** Start from last week's "Questions for next week". Add one for each business's weakest number,
-   and one for each kept or retired practice ("why did it work here?"). Add "what changed this week" for agents in
-   marketing, AI search, email and the platforms our businesses use.
-4. **Attend the conference.** Search for every question. Use extended search for news from the last 30 days and
-   for case studies with numbers. Open and read each source in full; never grade a search snippet. Follow every
-   claim to the first source that made it. Read at least 12 sources, with at least 4 case studies that give numbers,
-   from at least 4 of the source kinds in [sources](references/sources.md). Those are floors, not limits: keep going
-   while each new source still teaches something.
+3. **Set the questions.** In a new week, take the open questions from the last brief. From this skill's folder run
+   `sed -n '/^## Questions for next week[[:space:]]*$/,$p' ledger/briefs/latest.md`.
+   On a rerun, use the preceding dated brief for that read. If the excerpt is empty or lacks questions, check the
+   full brief. If no prior brief exists, start from the business registers. Read earlier sections when a question needs them.
+   Add a question for each business's weakest number and for each kept or retired practice. Ask what changed this week
+   for agents in marketing, AI search, email and the platforms our businesses use.
+4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
+   studies with numbers. Follow claims to their first source and read it in full before grading it.
+   When questions share a source already read this run, reuse the finding. Reopen it if the page changed or a claim
+   needs a fresh check. Read at least 12 distinct sources, including 4 case studies with numbers, across at least 4
+   [kinds of source](references/sources.md). Keep going while each new source still teaches something.
 5. **Grade.** Give each finding a grade from [sources](references/sources.md#grades): A, B or C. Write down who said
    it, when, what they did, what happened, and the link. A C finding can raise a question. It never becomes an idea
    for a business until an A or B source backs it.
@@ -75,8 +80,7 @@ brief; it never writes a second one.
    pick channels or check their work) is a skill change, not just a tactic. Make it in this run when the skill lives in
    this repository, such as `app-marketing`, `app-shorts` or `youtube-growth`, and list it in the brief. For a skill in
    another repository, write it in that business's handoff as a skill change for its next run.
-   Each skill change here also updates [the marketing system map](../../docs/marketing-system.md) and adds a line to
-   its Changes, in the same PR.
+   Update the system map and its Changes in the same PR as each skill change.
 9. **Ship.** Run `./bin/manage.sh link`. Then run `python3 tests/test_skills_spec.py`,
    `python3 tests/test_readability.py`, `python3 tests/test_discovery_copies.py` and
    `python3 tests/test_no_hidden_caps.py` and `python3 tests/test_marketing_map.py`. Commit, push, open a PR and merge it once they pass.
