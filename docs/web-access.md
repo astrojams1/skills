@@ -6,7 +6,7 @@ If you already have the source URL, open it. If you are looking for a page on a 
 
 Search hits are excerpts. When a response is long, filter it for relevant paths and headings before reading the matching sections. An index may return internal IDs. Resolve them to public URLs. Open the canonical page to check the claim and its date, then cite that page. When a site advertises a public Markdown version or the client can request one, try it for the canonical read. Verify the response type and the content you need. Use the returned HTML or ordinary browser view if Markdown is absent or omits the needed detail. [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
 
-Use the built-in read tools when they can reach the publisher route. A shell can use the following requests for Cloudflare's public documentation:
+Use the built-in read tools when they can reach the publisher route. If a tool already returns the relevant article text, reuse that output. A shell can use the following requests for Cloudflare's public documentation:
 
 ```sh
 curl -fsS --get 'https://developers.cloudflare.com/.well-known/search' \
