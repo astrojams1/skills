@@ -1,6 +1,6 @@
 # When a website blocks a task
 
-Identify the item and the action you need. A `403` means the server refused that request. Record the access failure and leave the idea you were testing open. [HTTP 403](https://www.rfc-editor.org/rfc/rfc9110.html#name-403-forbidden)
+Identify the item and the action you need. Follow the project's account and channel rules on every route. A `403` means the server refused that request. Record the access failure and leave the idea you were testing open. [HTTP 403](https://www.rfc-editor.org/rfc/rfc9110.html#name-403-forbidden)
 
 | What happened | What to do |
 | --- | --- |
