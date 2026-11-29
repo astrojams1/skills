@@ -4,6 +4,16 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Reduce repeat reads in skills and scheduled work
+
+- [x] Move the skill catalog out of session instructions and update the shared authoring template.
+- [x] Apply the pattern to existing Codex and Claude tasks and confirm their actual entry points.
+- [x] Replay changed, unchanged and incomplete cases, measure the text each path reads, and run the repository checks.
+
+The read-only PR scan kept every candidate in order. The prior research brief yielded all ten open questions. Checks covered
+upstream skill changes, partial scans and recovery markers. The hourly Codex prompt and the Claude research
+routine's source path were verified in their respective schedulers.
+
 ### Recover independent marketing work while a submission is unconfirmed
 
 - [x] Verify the failed native run and identify the repeated pending operation.

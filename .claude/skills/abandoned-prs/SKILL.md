@@ -2,7 +2,7 @@
 name: abandoned-prs
 description: Find abandoned GitHub pull requests in the owner's repositories, decide whether each should merge, close or wait, and see that through. Use for the weekly PR cleanup, or when asked to triage, clean up, finish or close stale, abandoned or forgotten PRs.
 metadata:
-  version: "1.3.2"
+  version: "1.4.0"
 ---
 
 # Abandoned PRs
@@ -39,15 +39,20 @@ set -e -o pipefail
 export PATH=/opt/homebrew/opt/node@22/bin:$PATH
 mkdir -p /Volumes/ssd/projects/abandoned-prs/run
 folder=$(mktemp -d /Volumes/ssd/projects/abandoned-prs/run/run.XXXXXXXX)
-git -C /Volumes/ssd/code/skills fetch -q origin
-git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"
-printf '%s\n' "$folder"
+repo=/Volumes/ssd/code/skills
+skill=skills/abandoned-prs
+git -C "$repo" fetch -q origin
+git -C "$repo" archive origin/main "$skill" | tar -x -C "$folder"
+printf 'Run in %s\n' "$folder/$skill"
+if cmp -s "$repo/$skill/SKILL.md" "$folder/$skill/SKILL.md"; then
+  echo 'Skill matches.'
+else
+  echo 'Read the exported SKILL.md.'
+fi
 ```
 
-Stop and report if a setup command fails.
-
-Read `<folder>/skills/abandoned-prs/SKILL.md` and follow "A run" there.
-Run its scripts from `<folder>/skills/abandoned-prs/`.
+Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run
 
@@ -55,7 +60,10 @@ Use Node 22 (`/opt/homebrew/opt/node@22/bin`). Stop and report if `/Volumes/ssd`
 not `astrojams1`. Read `/Users/astro/AGENTS.md`, and each repository's `AGENTS.md` before working in it. Record the run
 in the activity ledger (see [Records](#records)).
 
-1. **Discover.** Run `node scripts/discover.mjs`. It prints these buckets:
+1. **Discover.** From the weekly export, run `node scripts/discover.mjs --snapshot ../../open-prs.json`.
+   For a manual run, make a folder under `/Volumes/ssd/projects/abandoned-prs/run/` and pass its
+   `open-prs.json` path. The command prints the work list and saves the full rows. Look up extra fields in
+   that file by PR URL. If a page fails, recover it or report the scan as incomplete.
 
    | Bucket | Meaning | Do |
    |---|---|---|

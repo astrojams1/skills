@@ -26,10 +26,10 @@ Repository rules and approval holds outrank this skill.
 
 ## A run
 
-1. **Discover.** What to find, and how.
-2. **Decide.** How to choose. Point to `references/` for detail.
-3. **Act.** What to change.
-4. **Verify.** How to see it worked.
+1. **Discover.** Which read shows what needs work?
+2. **Decide.** What guides the choice? If a result repeats or is missing, what next? Link detail from `references/` here.
+3. **Act.** What should change? What must be true for a retry?
+4. **Verify.** Which result proves success? What stays open?
 5. **Report** (see [Report](#report)).
 
 ## Rules
