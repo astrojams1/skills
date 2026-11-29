@@ -104,6 +104,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites; `marketing/LEDGER.md` there |
+| How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
 | How to search a known publisher, recover a blocked page, or verify a submission | [Shared web access guide](web-access.md) and the business's rules for that channel |
 | What the field learned this week | `skills/marketing-research/ledger/briefs/latest.md` |
@@ -116,6 +117,8 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-29 | Codex | The Ouro and astrojams showcases advertise a search endpoint and a Markdown catalog drawn from their public app, guide and tool listings. | [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
+| 2026-11-29 | Codex | Vegas, Money Coaching, Clean Streets and Pipsqueak use publisher search to locate eligible public source pages and verify the needed facts on those pages. | [vegas-microworks#183](https://github.com/astrojams1/vegas-microworks/pull/183), [money-coaching#211](https://github.com/astrojams1/money-coaching/pull/211), [cleanstreets#834](https://github.com/astrojams1/cleanstreets/pull/834), [pipsqueak#87](https://github.com/astrojams1/pipsqueak/pull/87) |
 | 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [skills#347](https://github.com/astrojams1/skills/pull/347) |
 | 2026-11-29 | Codex | Added a shared guide for blocked pages, partial reads and submissions with unknown outcomes in Vegas Microworks, Money Coaching and Clean Streets. | [skills#346](https://github.com/astrojams1/skills/pull/346) |
 | 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | [skills#344](https://github.com/astrojams1/skills/pull/344), private `marketing-orchestration/hourly-recovery.md` |
