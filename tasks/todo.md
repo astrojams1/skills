@@ -4,6 +4,14 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Recover a web task after a failed read or submission
+
+- [x] Link one fallback guide from the shared instructions and the template for new projects.
+- [x] Check the guide against a public post, verify what both agents load and run the repository checks.
+
+Codex's prompt and Claude Code's memory list both included the repository instructions. The public embed test
+matched the post and author and detected the truncated text. Both copies of the project template carry the guide.
+
 ### Reduce repeat reads in skills and scheduled work
 
 - [x] Move the skill catalog out of session instructions and update the shared authoring template.
