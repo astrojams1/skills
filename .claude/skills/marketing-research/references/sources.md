@@ -3,6 +3,9 @@
 The conference never ends, and no list of speakers is complete. Use these as the first places to look each week.
 Add a source when it teaches something strong. Mark one weak when its claims keep failing to hold up.
 
+For a question about a known publisher, use its advertised search when available. Read the canonical source
+before grading a finding. Use broad search for new sources and across kinds of source. See the [web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md).
+
 ## Grades
 
 | Grade | What it is | What it can do |

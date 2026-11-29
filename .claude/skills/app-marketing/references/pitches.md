@@ -156,7 +156,8 @@ run's.
    gets an `auto` outcome and no answer; if the sync missed a common wording, add it to `autoKind` with a test. A
    route it names for pitches is a redirect: pitch there if it takes apps and was not already the address used.
 3. **Look for coverage.** Search the web for each pitched outlet and the app's name. A piece that covers the app is
-   an `outcome` with `kind: coverage` and its `url`.
+   an `outcome` with `kind: coverage` and its `url`. When the outlet advertises a site index, use it to find
+   candidates. Read the published piece to confirm the app and save its URL. [Web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md)
 4. **Learn.** `node $R/marketing.mjs learn --write`. A retired approach gets no more pitches. Write a different one.
 5. **Write.** **Paused while the sender is a personal Gmail (2026-11-16).** Google disabled the owner's personal
    Gmail that day while the three senders mailed about 280 cold emails a day from it, and Gmail's Program Policies

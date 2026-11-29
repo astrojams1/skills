@@ -6,7 +6,7 @@ This repository contains reusable AI agent skills that can be applied across pro
 
 Edit the source in `skills/<name>/`. Refresh the discovery copies for Codex and Claude Code with `./bin/manage.sh link`. See the [repository layout](docs/skill-catalog.md#repository-structure) to locate tools and supporting files.
 
-When a website refuses a request, shows a partial page or leaves a submission unconfirmed, follow the [web access guide](docs/web-access.md) before retrying.
+Use the [web access guide](docs/web-access.md) for targeted search on a known site, incomplete or blocked pages, and submissions without a clear receipt.
 
 ## Writing Good Skills
 
