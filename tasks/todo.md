@@ -13,6 +13,14 @@ Track current work items here. Use checkable items for progress tracking.
 The 07:00 inbox slot finished. The 09:20 Patreon lease crossed 10:00 and released at 10:24.
 Subsequent inbox leases worked through November 27. The group had no reservation for the current clock.
 
+### Check the Clean Streets field-updates hours
+
+- [x] Match both schedule rows to the registered days, hours and pass types.
+- [x] Update the marketing map and verify its references.
+
+Both registrations and the Codex catalog match the field-updates skill on all 21 weekly passes.
+The marketing map tests pass.
+
 ### Share a busy marketing group between overdue passes
 
 - [x] Reproduce the repeated Mac checkpoint and preserve the promised lease during handoff.
