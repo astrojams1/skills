@@ -16,11 +16,16 @@ on the Mac. A cloud session sees only the repositories it cloned, so it lists th
 | A product, site or app | That repository, through a PR | A skill |
 | Data, research or notes with no repository | `/Volumes/ssd/projects/<project>/` | The internal drive |
 
+## Work in a worktree
+
+Every repository here may have a scheduled run working in its main checkout (app-sites' was on a marketing run's
+branch on 2026-11-30). Make your change in a new worktree off `origin/main`, never in that checkout:
+`git -C /Volumes/ssd/code/<repo> worktree add ../<repo>-<topic> -b <topic> origin/main`. Remove it after the merge.
+
 ## Skills
 
-- **Skills repository** (`/Volumes/ssd/code/skills`, public, `astrojams1/skills`). Work in a worktree:
-  `git -C /Volumes/ssd/code/skills worktree add ../skills-<topic> -b <topic> origin/main`. The Mac's scheduled tasks
-  read the main checkout, so never switch its branch. Follow `skill-writing`, run `./bin/manage.sh link`, and run the
+- **Skills repository** (`/Volumes/ssd/code/skills`, public, `astrojams1/skills`). The Mac's scheduled tasks read
+  the main checkout, so never switch its branch. Follow `skill-writing`, run `./bin/manage.sh link`, and run the
   tests the repository's `AGENTS.md` lists. After the merge, fast-forward the main checkout:
   `git -C /Volumes/ssd/code/skills pull --ff-only`.
 - **Skills in other repositories.** Cleanstreets and Predictions keep theirs in `.claude/skills/`. Nametag, Plenty,
@@ -40,7 +45,12 @@ on the Mac. A cloud session sees only the repositories it cloned, so it lists th
 
 ## Scheduled runs
 
-- **Claude cloud routines.** List with `RemoteTrigger` `list`; read one with `get`; change its schedule, prompt or
+- **Claude cloud routines.** List with `RemoteTrigger` `list`. Its answer is large and saved to a file; print one
+  line per routine with `scripts/routines.py <that file>`. It shows only the first 20 routines, and a cursor does not
+  page it (2026-11-30). For the rest, use the "What runs, and when" table in the marketing map and the scheduled-task
+  table in the skills repository's `AGENTS.md`. The marketing routines' ids are on the Mac in
+  `/Volumes/ssd/projects/skills/marketing-orchestration/live-routines.json` (a saved copy; confirm with `get`). Read
+  one with `get`; change its schedule, prompt or
   enabled state with `update` and a `trigger_id` and `body`. A routine's prompt only points at its skill (skills
   repository `AGENTS.md`, "Skills Run by Routines"), so change the skill instead when you can. Check a run with
   `list_runs` and `get_run_log`. Gated marketing routines pin the gate helpers to one commit; follow the re-pin
