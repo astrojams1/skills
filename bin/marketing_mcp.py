@@ -4,7 +4,6 @@ import copy
 import datetime as dt
 import json
 from pathlib import Path
-import secrets
 import subprocess
 import sys
 import tempfile
@@ -35,16 +34,16 @@ def prepare(args):
         raise RuntimeError("Coordination branch has not been initialized")
     original = store.read(head)
     proposed = copy.deepcopy(original)
-    reply = gate.transition(proposed, args, gate.utcnow(), secrets.token_hex(24))
+    reply = gate.transition(proposed, args, gate.utcnow(), gate.claim_token(args))
     if proposed == original:
-        return reply
+        return gate.seal(args, reply)
     content = store.encode(head, proposed)
     receipt = {
         "repo": str(Path(args.repo).resolve()),
         "group": args.group,
         "blob": store.git("hash-object", "--stdin", data=content).stdout.strip(),
         "expires": lease_expiry(proposed, reply),
-        "reply": reply,
+        "reply": gate.seal(args, reply),
     }
     # Local-only receipt contains the capability. Neither the connector nor Git needs it.
     with tempfile.NamedTemporaryFile(prefix="marketing-mcp-", suffix=".json", mode="w",
