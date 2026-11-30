@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -59,7 +59,8 @@ brief; it never writes a second one.
    `sed -n '/^## Questions for next week[[:space:]]*$/,$p' ledger/briefs/latest.md`.
    On a rerun, use the preceding dated brief for that read. If the excerpt is empty or lacks questions, check the
    full brief. If no prior brief exists, start from the business registers. Read earlier sections when a question needs them.
-   Add a question for each business's weakest number and for each kept or retired practice. Ask what changed this week
+   Add a question for each business's weakest number and for each kept or retired practice. Add each `Open question:`
+   in the practices register's "Results back" column. Other skills, such as `article-intake`, leave them there. Ask what changed this week
    for agents in marketing, AI search, email and the platforms our businesses use.
 4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
    studies with numbers. Follow claims to their first source and read it in full before grading it.

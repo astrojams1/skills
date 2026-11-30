@@ -3,7 +3,7 @@ name: article-intake
 description: Judge an article, post or announcement the owner found and decide whether it should change our skills, AGENTS.md files, scheduled routines (Claude or Codex), repositories or projects, then make the changes that pass. Use when the owner shares a link or pastes web content and says "take a look", "I found this article", "see whether this works for us", "is this worth using", or "this seems useful/cheap".
 internal: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Article intake
@@ -61,9 +61,11 @@ Log a `start` event in the activity ledger (`/Volumes/ssd/projects/codex/docs/ac
 6. **Decide per candidate.** Give each one a verdict.
    - **Apply** when it clearly beats what we do now, fits with what we have, and costs nothing new or little.
    - **Trial** when the gain is unproven. Give it a measure, a bar and a verdict date where the owning run reads
-     them (James, 2026-11-13: a new tactic is kept only if it proves successful).
-   - **Note** a marketing practice worth watching. Add a row to the practices register, so the Monday research run
-     grades it and hands it on.
+     them (James, 2026-11-13: a new tactic is kept only if it proves successful). If nothing counts the measure
+     yet, build the count first; a trial no run can read is not a trial. For app-marketing, that place is an app
+     profile's `experiments` in app-sites, judged by `next` on its date.
+   - **Note** a marketing practice worth watching. Add a row to the practices register, with `Open question:` and
+     what to find out in its "Results back" column. The Monday research run asks it, grades it and hands it on.
    - **Skip** with the reason in one line.
 7. **Apply.** Make each change in its owning place, the way [where ideas land](references/where-ideas-land.md)
    says. Change the skill a routine points to, not the routine's prompt. Use `skill-writing` for any skill
@@ -105,6 +107,9 @@ Own any mistake you made and fixed.
 - **Name the product before judging it (2026-11-30).** Cloudflare's "Search for Agents" sounded like a cheap web
   search API for marketing. It indexes your own domain for visiting agents, and only on domains Cloudflare manages.
   Read the product's own docs first.
+- **A trial needs a count (2026-11-30).** Our agent search endpoint was live, but the visit counter drops tool
+  traffic as bots, so no run could tell whether agents used it. Check the measure is readable before you set a
+  verdict date.
 - **Look for our own copy first (2026-11-30).** Codex had built the same `/.well-known/search` endpoint on both app
   showcases the day before the owner shared the article (app-sites#333). Search merged PRs and the marketing map Changes
   before planning anything.

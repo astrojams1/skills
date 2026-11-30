@@ -647,6 +647,7 @@ test('visits: each source has a channel, each view a product, and totals leave a
   assert.deepEqual(channelOf('ref:google.co.uk'), { channel: 'search', tag: 'google.co.uk' });
   assert.deepEqual(channelOf('ref:reddit.com'), { channel: 'referral', tag: 'reddit.com' });
   assert.deepEqual(channelOf('direct'), { channel: 'direct', tag: 'direct' });
+  assert.deepEqual(channelOf('agent:claude'), { channel: 'agent', tag: 'claude' });
   const profiles = [profile({ id: 'hanzi-cards', site: 'ouro', siteSlug: 'hanzi-cards' }), profile({ id: 'lob', site: 'astrojams', siteSlug: 'lob', platform: 'web' })];
   assert.equal(productOf(profiles, 'ouro', 'hanzi-cards'), 'hanzi-cards');
   assert.equal(productOf(profiles, 'ouro', ''), 'ouro-site');
@@ -724,6 +725,19 @@ test('experiment pages are counted on their own, and a top-level one belongs to 
   assert.equal(rings.pageViews28, 3);
   const gone = profile({ id: 'uos', experiments: [{ id: 'recap', url: 'https://astrojams-apps.vercel.app/what-genre-is-that/', verdicts: [{ on: '2026-11-13', verdict: 'retire', evidence: 'removed' }] }] });
   assert.deepEqual(experimentPages([gone]), [], 'a retired experiment page is not counted');
+});
+
+test('the catalog search experiment counts answered agent queries from the daily rows, test loads out', () => {
+  const profiles = [profile({ id: 'nametag', site: 'ouro', experiments: [{ id: 'agent-search', url: 'https://ouro-apps.vercel.app/.well-known/search', judge: '2026-12-28' }] })];
+  const report = { today: '2026-11-20', rows: [
+    { day: '2026-11-19', site: 'ouro', section: '.well-known', source: 'agent:claude', n: 2 },
+    { day: '2026-11-12', site: 'ouro', section: '.well-known', source: 'agent:tool', n: 1 },
+    { day: '2026-11-19', site: 'ouro', section: '.well-known', source: 'utm:agent-test', n: 5 },
+    { day: '2026-11-19', site: 'astrojams', section: '.well-known', source: 'agent:claude', n: 7 },
+  ], paths: [] };
+  const [search] = experimentVisits(report, profiles);
+  assert.equal(search.depth, 2);
+  assert.deepEqual(search.visits, { d7: 2, d28: 3 });
 });
 
 test('only live products get work: next lists nothing for a prelaunch profile, and log refuses an item action for one', async () => {

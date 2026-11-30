@@ -105,6 +105,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites; `marketing/LEDGER.md` there |
+| Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
 | How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
 | How to search a known publisher, recover a blocked page, or verify a submission | [Shared web access guide](web-access.md) and the business's rules for that channel |
@@ -118,6 +119,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Claude | First `article-intake` run (Cloudflare Search for Agents): answered `/.well-known/search` queries on both showcases are counted as channel `agent`; trial `agent-search` on Nametag and Space Worms judged 2026-12-28; practice P-041; `marketing-research` 1.4.0 asks each `Open question:` in the practices register | [app-sites#334](https://github.com/astrojams1/app-sites/pull/334), skills `agent-search-trial` PR |
 | 2026-11-30 | Claude | New `article-intake` skill: an article the owner shares is checked against every skill, routine and automation, and applied, trialled, noted in the practices register, or skipped | skills `article-intake` PR |
 | 2026-11-30 | Codex | Added version 3 group turns, fixed the lease for repeated checkpoints and let a Mac pass yield at the next scheduled cloud pass during a provider outage. | [skills#351](https://github.com/astrojams1/skills/pull/351) |
 | 2026-11-30 | Claude | Research brief, week of 2026-11-30. From its findings: `youtube-growth` 1.15.0 marks a three-strike retirement "too few to tell" with pooled counts when under 18 downloads were expected; `app-marketing` 1.39.3 sums small counts before judging and has a model reviewer grade blind, never as a target. Handed to every business: blind grading, summed counts, Search Console's Generative AI report | [skills#349](https://github.com/astrojams1/skills/pull/349) |
