@@ -4,6 +4,15 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Review the November 27 app Shorts experiments
+
+- [x] Match the original experiment arms and the three public episodes to their saved provider readings.
+- [x] Record the verdicts and due dates in the experiment register, the tested guidelines and the marketing map.
+- [x] Verify the discovery copies, the episode rows and the required repository checks.
+
+Each November 27 episode appears once. Both discovery trees match the source. The repository checks passed,
+including the marketing map, App Shorts, YouTube growth and the screenshot fit.
+
 ### Protect current inbox turns while Clean Streets catches up
 
 - [x] Trace the November 30 clock times against the business group's Git history.
