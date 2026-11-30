@@ -119,6 +119,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Claude | The shared gate can give one exact occurrence to one engine at the owner's word (`assign`). The other engine cannot take it as fallback, backlog or recovery. Used once, for the Clean Streets 13:00 inbox occurrence that day; every other slot keeps shared coverage. | [skills#358](https://github.com/astrojams1/skills/pull/358) |
 | 2026-11-30 | Codex | Added a shared inbox calendar so a long Clean Streets pass or an old inbox slot can hand off at the next live inbox time. Claude and Codex each get a chance to take that exact slot. | [skills#357](https://github.com/astrojams1/skills/pull/357) |
 | 2026-11-30 | Codex | Corrected the Clean Streets routine index to include both afternoon X passes. The morning pass covers all field-update outlets. | [cleanstreets#848](https://github.com/astrojams1/cleanstreets/pull/848) |
 | 2026-11-30 | Codex | The Vegas Microworks sender enforces the November 27 decision to retire cold first emails and follow-ups for `their-checkup`. The machine outbox skips new drafts for that family. | [vegas-microworks#181](https://github.com/astrojams1/vegas-microworks/pull/181), [vegas-microworks#186](https://github.com/astrojams1/vegas-microworks/pull/186) |
