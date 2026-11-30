@@ -83,6 +83,82 @@ def held_effects(state):
     return held
 
 
+def at_local(day, clock, zone):
+    # A repeated minute counts once (the earlier occurrence). A skipped minute
+    # has no occurrence, like a wall-clock scheduler that never sees that time.
+    local = dt.datetime.combine(day, dt.time.fromisoformat(clock), zone)
+    utc = local.astimezone(UTC)
+    if utc.astimezone(zone).replace(tzinfo=None) != local.replace(tzinfo=None):
+        return None
+    return utc
+
+
+def applies(rule, day):
+    if "monthdays" in rule:
+        return day.day in rule["monthdays"]
+    return day.weekday() in rule["days"]
+
+
+def calendar_occurrence(policy, now, future):
+    """Find the adjacent actual wall-clock occurrence, skipping nonexistent DST minutes."""
+    zone = ZoneInfo(policy["timezone"])
+    activation = dt.datetime.fromisoformat(policy["from"].replace("Z", "+00:00"))
+    start = max(now, activation) if future else now
+    day = start.astimezone(zone).date()
+    first = activation.astimezone(zone).date()
+    step = dt.timedelta(days=1 if future else -1)
+    while day >= first:
+        matches = []
+        for rule in policy["schedule"]:
+            if applies(rule, day):
+                when = at_local(day, rule["at"], zone)
+                if when is not None and when >= activation and (when > now) == future:
+                    name = policy.get("job") or policy["id"]
+                    slot = day.isoformat() + "." + rule["at"].replace(":", "")
+                    matches.append((when, name + "/" + slot))
+        if matches:
+            return min(matches) if future else max(matches)
+        day += step
+    return None
+
+
+def calendar_turn(state, now):
+    policy = state.get("protected_calendar")
+    if not policy:
+        return None
+    previous = calendar_occurrence(policy, now, False)
+    if not previous:
+        return None
+    at, key = previous
+    retry = state.get("deferred", {}).get(key)
+    served = state.get("protected_attempts", {}).get(key, [])
+    engines = [engine for engine in ("claude", "codex") if engine not in served]
+    if (not engines or key in state["finished"] or
+            retry and dt.datetime.fromisoformat(retry["retry_at"]) > now):
+        return None
+    return {"key": key, "at": at.isoformat(), "native_until": (at + TURN_WINDOW).isoformat(),
+            "until": (at + 2 * TURN_WINDOW).isoformat(), "engines": engines}
+
+
+def load_calendar(args):
+    # Only the operator enrollment command needs the local private catalog.
+    # The two pinned files used by hosted workers evaluate the saved policy directly.
+    import marketing_due as due
+    from pathlib import Path
+    jobs = due.validate(json.loads(Path(args.catalog).read_text()))
+    matches = [j for j in jobs if (j["id"], j["group"]) == (args.job, args.group)
+               and Path(j["repo"]).resolve() == Path(args.repo).resolve()]
+    if len(matches) != 1:
+        raise ValueError("Protected job must be enrolled in this repository and group")
+    job = matches[0]
+    rules = []
+    for rule in job["schedule"]:
+        kind = "monthdays" if "monthdays" in rule else "days"
+        rules.append({"at": rule["at"], kind: sorted(set(rule[kind]))})
+    return {"job": job["id"], "timezone": job["timezone"], "from": due.instant(job["from"]).isoformat(),
+            "schedule": sorted(rules, key=lambda row: json.dumps(row, sort_keys=True))}
+
+
 def release_inactive(state, now):
     active = state["active"]
     if active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now:
@@ -112,11 +188,46 @@ def release_inactive(state, now):
 def transition(state, args, now, new_token):
     active = state["active"]
     op = args.operation
+    if op == "protect-calendar":
+        if state["version"] < 3:
+            return {"status": "upgrade-required", "version": state["version"]}
+        if state.get("protected_calendar") == args.policy:
+            return {"status": "ready", "version": state["version"], "protected_calendar": args.policy}
+        if active and active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now:
+            return {"status": "busy", "expires": active["expires"]}
+        state.update(version=4, protected_calendar=args.policy)
+        return {"status": "ready", "version": 4, "protected_calendar": args.policy}
+    if op == "reserve":
+        at = dt.datetime.fromisoformat(args.at)
+        if state["version"] < 3:
+            return {"status": "upgrade-required", "version": state["version"]}
+        if at <= now:
+            return {"status": "deadline-passed"}
+        key = args.job + "/" + args.slot
+        if key in state["finished"]:
+            return {"status": "done"}
+        old = state.get("reservation")
+        if old and now < dt.datetime.fromisoformat(old["at"]) + TURN_WINDOW and dt.datetime.fromisoformat(old["at"]) < at:
+            return {"status": "earlier-reservation", "reservation": old}
+        slots = old["slots"] if old and dt.datetime.fromisoformat(old["at"]) == at else []
+        state["reservation"] = {"at": at.isoformat(), "slots": sorted(set(slots) | {key})}
+        if active and active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now:
+            # Existing authority lasts through the expiry already granted. Limit
+            # future renewals without interrupting that worker or its effects.
+            cap = max(at, dt.datetime.fromisoformat(active["expires"]))
+            if not active.get("handoff_by") or dt.datetime.fromisoformat(active["handoff_by"]) > cap:
+                active["handoff_by"] = cap.isoformat()
+        return {"status": "reserved", "reservation": state["reservation"]}
     if op == "status":
+        next_slot = None
+        if state.get("protected_calendar"):
+            when, key = calendar_occurrence(state["protected_calendar"], now, True)
+            next_slot = {"at": when.isoformat(), "key": key}
         return {"status": "ok", "active": public(active), "finished": state["finished"],
                 "deferred": state.get("deferred", {}), "held": held_effects(state), "version": state["version"],
                 "waiting": state.get("waiting", []), "turn_until": state.get("turn_until"), "last_job": state.get("last_job"),
-                "reservation": state.get("reservation")}
+                "reservation": state.get("reservation"), "protected_calendar": state.get("protected_calendar"),
+                "protected_window": calendar_turn(state, now), "next_protected": next_slot}
     if op == "upgrade":
         target = args.to
         if state["version"] >= target:
@@ -188,13 +299,21 @@ def transition(state, args, now, new_token):
             waiting = state.get("waiting", [])
             reservation = state.get("reservation")
             reserved_now = False
+            turn = calendar_turn(state, now)
+            preferred = bool(turn and turn["key"] == key and args.engine in turn["engines"])
+            window = bool(turn and now < dt.datetime.fromisoformat(turn["until"]))
+            if window and not must_reconcile:
+                native = now < dt.datetime.fromisoformat(turn["native_until"])
+                if not preferred or native and args.engine != "claude":
+                    return {"status": "waiting", "next": turn["key"],
+                            "turn_until": turn["native_until"] if native else turn["until"]}
             if reservation:
                 clock = dt.datetime.fromisoformat(reservation["at"])
                 reserved_now = clock <= now < clock + TURN_WINDOW
-                if reserved_now and not must_reconcile and (key not in reservation["slots"] or args.engine != "claude"):
+                if reserved_now and not must_reconcile and not window and (key not in reservation["slots"] or args.engine != "claude"):
                     return {"status": "waiting", "next": reservation["slots"][0],
                             "turn_until": (clock + TURN_WINDOW).isoformat()}
-            if (not live and not reserved_now and not must_reconcile and waiting and key != waiting[0]
+            if (not live and not reserved_now and not must_reconcile and not preferred and waiting and key != waiting[0]
                     and dt.datetime.fromisoformat(state["turn_until"]) > now):
                 if regular:
                     return request_turn(state, args.job, args.slot, now)
@@ -241,6 +360,13 @@ def transition(state, args, now, new_token):
                 if boundary > now:
                     if not active.get("handoff_by") or dt.datetime.fromisoformat(active["handoff_by"]) > boundary:
                         active["handoff_by"] = boundary.isoformat()
+            if state.get("protected_calendar"):
+                if preferred:
+                    attempts = state.get("protected_attempts", {}).get(key, [])
+                    state["protected_attempts"] = {key: attempts + [args.engine]}
+                boundary, _ = calendar_occurrence(state["protected_calendar"], now, True)
+                if not active.get("handoff_by") or dt.datetime.fromisoformat(active["handoff_by"]) > boundary:
+                    active["handoff_by"] = boundary.isoformat()
             if waiting:
                 state["turn_until"] = (dt.datetime.fromisoformat(lease_expiry(active, now)) + TURN_WINDOW).isoformat()
         active.update(engine=args.engine, owner=digest(new_token), expires=lease_expiry(active, now),
@@ -321,7 +447,7 @@ class GitState:
         if self.git("cat-file", "-e", head, check=False).returncode:
             self.git("fetch", "--no-write-fetch-head", "--no-tags", "origin", self.ref)
         state = json.loads(self.git("show", head + ":state.json").stdout)
-        if state["version"] not in (1, 2, 3):
+        if state["version"] not in (1, 2, 3, 4):
             raise RuntimeError("Unsupported coordinator state")
         return state
 
@@ -410,11 +536,18 @@ def parse_args(argv=None):
     parser.add_argument("--group", required=True)
     ops = parser.add_subparsers(dest="operation", required=True)
     ops.add_parser("status")
+    protect = ops.add_parser("protect-calendar", help="Enroll one existing schedule for timely native and fallback starts")
+    protect.add_argument("--catalog", required=True)
+    protect.add_argument("--job", required=True)
     upgrade = ops.add_parser("upgrade", help="Advance the schema after verifying compatible helpers on both engines")
     upgrade.add_argument("--to", type=int, choices=(2, 3), default=2)
     waiter = ops.add_parser("wait", help="Request a scheduled turn without acquiring a lease")
     waiter.add_argument("--job", required=True)
     waiter.add_argument("--slot", required=True)
+    reserve = ops.add_parser("reserve", help="Install one upcoming native occurrence without claiming work")
+    reserve.add_argument("--at", required=True)
+    reserve.add_argument("--job", required=True)
+    reserve.add_argument("--slot", required=True)
     ops.add_parser("init", help="Create the group state branch before enrolling workers")
     parked = ops.add_parser("park", help="Preserve an idle supplemental checkpoint and release its group")
     parked.add_argument("--job", required=True)
@@ -441,6 +574,19 @@ def parse_args(argv=None):
         if name == "begin":
             cmd.add_argument("--scope", action="append", default=[], help="Stable business object; repeat for each affected object")
     args = parser.parse_args(argv)
+    if args.operation == "protect-calendar":
+        try:
+            args.policy = load_calendar(args)
+        except (KeyError, ValueError, TypeError, OSError) as exc:
+            parser.error("could not load the enrolled schedule: " + type(exc).__name__)
+    if args.operation == "reserve":
+        try:
+            when = dt.datetime.fromisoformat(args.at.replace("Z", "+00:00"))
+            if when.tzinfo is None or not re.fullmatch(r"\d{4}-\d{2}-\d{2}\.\d{4}", args.slot):
+                raise ValueError
+            args.at = when.astimezone(UTC).isoformat()
+        except ValueError:
+            parser.error("reserve needs an offset timestamp and an exact scheduled slot")
     if args.operation == "claim" and args.next_slot:
         if (not args.lease_until or args.job.startswith("supplement.")
                 or any(not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,170}/\d{4}-\d{2}-\d{2}\.\d{4}", slot)

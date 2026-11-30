@@ -4,6 +4,15 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Protect current inbox turns while Clean Streets catches up
+
+- [x] Trace the November 30 clock times against the business group's Git history.
+- [x] Preserve each existing lease, backlog receipt, uncertain action and exact current slot.
+- [x] Exercise native and Codex admission, provider absence, a mid-pass yield and old-client rejection in isolated fixtures.
+
+The 07:00 inbox slot finished. The 09:20 Patreon lease crossed 10:00 and released at 10:24.
+Subsequent inbox leases worked through November 27. The group had no reservation for the current clock.
+
 ### Share a busy marketing group between overdue passes
 
 - [x] Reproduce the repeated Mac checkpoint and preserve the promised lease during handoff.

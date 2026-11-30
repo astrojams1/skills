@@ -7,9 +7,11 @@ import re
 import subprocess
 import sys
 import tempfile
-from datetime import datetime, time, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from marketing_gate import applies, at_local, calendar_occurrence
 
 
 UTC = timezone.utc
@@ -86,22 +88,6 @@ def validate(catalog):
         if not isinstance(peers, list) or any(name not in eligible for name in peers):
             raise ValueError(f"yield_to requires another enrolled job in the same group for {job['id']}")
     return jobs
-
-
-def at_local(day, clock, zone):
-    # A repeated minute counts once (the earlier occurrence). A skipped minute
-    # has no occurrence, like a wall-clock scheduler that never sees that time.
-    local = datetime.combine(day, time.fromisoformat(clock), zone)
-    utc = local.astimezone(UTC)
-    if utc.astimezone(zone).replace(tzinfo=None) != local.replace(tzinfo=None):
-        return None
-    return utc
-
-
-def applies(rule, day):
-    if "monthdays" in rule:
-        return day.day in rule["monthdays"]
-    return day.weekday() in rule["days"]
 
 
 def occurrences(job, now):
@@ -191,18 +177,9 @@ def next_group_slots(jobs, now):
     """Earliest upcoming activated wall-clock occurrence in each shared group."""
     slots = {}
     for job in jobs:
-        zone = ZoneInfo(job["timezone"])
-        activation = instant(job["from"])
-        day = max(now, activation).astimezone(zone).date()
+        earliest, _ = calendar_occurrence(job, now, True)
         group = job["repo"], job["group"]
-        while True:
-            times = [at_local(day, rule["at"], zone) for rule in job["schedule"] if applies(rule, day)]
-            eligible = [when for when in times if when is not None and now < when and activation <= when]
-            if eligible:
-                earliest = min(eligible)
-                slots[group] = min(slots.get(group, earliest), earliest)
-                break
-            day += timedelta(days=1)
+        slots[group] = min(slots.get(group, earliest), earliest)
     return slots
 
 
@@ -285,7 +262,11 @@ def regular_candidates(members, state, now, issues, errors, issue_failures):
             item = pair[1] if pair else resume(job, slot)
             item["job"] = name
             retries.append((job, item))
-    for key in state.get("waiting", []):
+    known = list(state.get("waiting", []))
+    protected = state.get("protected_window")
+    if protected:
+        known.append(protected["key"])
+    for key in known:
         if key in candidates or key in state["finished"] or key in state.get("deferred", {}):
             continue
         name, slot = key.split("/", 1)
@@ -300,12 +281,16 @@ def order_candidates(fresh, retries, state, now):
         return fresh + retries
     waiting = state.get("waiting", [])
     previous = state.get("last_job")
+    protected = state.get("protected_window")
+    if protected and "codex" not in protected["engines"]:
+        protected = None
     def priority(pair):
         job, item = pair
         key = item["job"] + "/" + item["slot"]
         retry = state.get("deferred", {}).get(key, {})
         eligible = max(instant(item["scheduled_at"]), instant(retry["retry_at"])) if retry else instant(item["scheduled_at"])
-        return (waiting.index(key) if key in waiting else len(waiting), job["id"] == previous, eligible, key)
+        return (bool(protected and key != protected["key"]), waiting.index(key) if key in waiting else len(waiting),
+                job["id"] == previous, eligible, key)
     return sorted(fresh + retries, key=priority)
 
 
@@ -400,6 +385,16 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                 if extra != (item["pass"] == "surplus"):
                     raise ValueError("Inconsistent claim scope")
                 item["job"] = active["job"]
+                turn = state.get("protected_window")
+                if turn and turn["key"] == active["job"] + "/" + active["slot"] and not active.get("pending"):
+                    if "codex" in turn["engines"] and now >= instant(turn["native_until"]):
+                        result = take(owner, item, owner["prompt"])
+                        if result:
+                            return result
+                        continue
+                    if now < instant(turn["until"]):
+                        blocked.add(group)
+                        continue
                 competing = bool(fresh or retries or (extra and group in runway))
                 scoped = bool(active.get("pending_scopes")) and set(active["pending_scopes"]) == set(active.get("pending", {}))
                 if (active.get("pending") == {} or scoped) and competing:
@@ -423,17 +418,27 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                     if result:
                         return result
                     continue
+            protected = state.get("protected_window")
+            if (protected and now < instant(protected["until"])
+                    and (now < instant(protected["native_until"]) or "codex" not in protected["engines"])):
+                blocked.add(group)
+                continue
+            if protected and "codex" not in protected["engines"]:
+                protected = None
             reservation = state.get("reservation")
             if reservation and instant(reservation["at"]) <= now < instant(reservation["at"]) + RUNWAY:
                 blocked.add(group)
                 continue
             reserved = state.get("waiting", [])[:1] if state.get("turn_until") and instant(state["turn_until"]) > now else []
-            if native_window and not reserved:
+            if native_window and not reserved and not protected:
                 # A sibling backlog item or optional pass would take the same
                 # lock away from the native invocation during its startup.
                 blocked.add(group)
                 continue
             for member, item in order_candidates(fresh, retries, state, now):
+                if (native_window and not reserved and protected
+                        and item["job"] + "/" + item["slot"] != protected["key"]):
+                    continue
                 if not ready(member, item, now):
                     continue
                 prompt = SETTLE if item["job"].startswith(SUPPLEMENT_JOB) else member["prompt"]
