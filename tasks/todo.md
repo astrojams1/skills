@@ -4,6 +4,16 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Share a busy marketing group between overdue passes
+
+- [x] Reproduce the repeated Mac checkpoint and preserve the promised lease during handoff.
+- [x] Let both engines request turns, dispatch overdue siblings and retain pending effects.
+- [x] Exercise both Git transports, the worker and the queue against isolated fixtures. Update the system map.
+
+The Nov 27 Mac attempt produced 312 coordination commits over three days. In 298 of them the
+checkpoint was identical. A disposable queue reproduced the renewal and exercised a cloud
+handoff with an old Mac slot, a missed native turn, a due retry and an unresolved provider action.
+
 ### Apply Search for Agents
 
 - [x] Add publisher discovery, Markdown and source verification to the shared web reference.

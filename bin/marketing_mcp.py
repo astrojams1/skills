@@ -33,7 +33,7 @@ def prepare(args):
         "repo": str(Path(args.repo).resolve()),
         "group": args.group,
         "blob": store.git("hash-object", "--stdin", data=content).stdout.strip(),
-        "expires": proposed["active"]["expires"] if proposed["active"] else None,
+        "expires": proposed["active"]["expires"] if proposed["active"] and reply["status"] != "waiting" else None,
         "reply": reply,
     }
     # Local-only receipt contains the capability. Neither the connector nor Git needs it.

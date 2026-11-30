@@ -307,6 +307,10 @@ class Supervisor:
         try:
             free_lanes = max(0, target - taken)
             blocked = policy["included_exhausted"] or self.state["cooldowns"].get("*", 0) > time.time()
+            if not pause_file.exists():
+                groups = {job["group"] for job in jobs} if blocked or not free_lanes else occupied
+                for error in due.signal_occupied(jobs, groups, now):
+                    self.record("turn-lookup-failed", error.get("group"), error.get("job"))
             if blocked and not pause_file.exists():
                 self.release_idle_extras(jobs, occupied)
             if not free_lanes or not available or not jobs or pause_file.exists() or blocked:

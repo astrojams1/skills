@@ -16,6 +16,7 @@ from zoneinfo import ZoneInfo
 
 UTC = dt.timezone.utc
 LEASE = dt.timedelta(minutes=90)
+TURN_WINDOW = dt.timedelta(minutes=15)
 NAME = re.compile(r"[a-z0-9][a-z0-9._-]{0,170}\Z")
 
 
@@ -39,9 +40,30 @@ def public(active):
 
 def lease_expiry(active, now):
     expiry = now + LEASE
-    if active.get("lease_until"):
-        expiry = min(expiry, dt.datetime.fromisoformat(active["lease_until"]))
+    for key in ("lease_until", "handoff_by"):
+        if active.get(key):
+            expiry = min(expiry, dt.datetime.fromisoformat(active[key]))
     return expiry.isoformat()
+
+
+def request_turn(state, job, slot, now):
+    """Remember one outstanding turn per job. An absent worker gets a finite first chance."""
+    waiting = state.setdefault("waiting", [])
+    if not any(key.partition("/")[0] == job for key in waiting):
+        waiting.append(job + "/" + slot)
+    active = state["active"]
+    if active and active["expires"]:
+        active["handoff_by"] = active["expires"]
+        until = dt.datetime.fromisoformat(active["handoff_by"]) + TURN_WINDOW
+    else:
+        until = now + TURN_WINDOW
+    state.setdefault("turn_until", until.isoformat())
+    return {"status": "waiting", "next": waiting[0], "turn_until": state["turn_until"]}
+
+
+def release_turn(state, now):
+    if state.get("waiting"):
+        state["turn_until"] = (now + TURN_WINDOW).isoformat()
 
 
 def scoped_pending(record):
@@ -92,14 +114,19 @@ def transition(state, args, now, new_token):
     op = args.operation
     if op == "status":
         return {"status": "ok", "active": public(active), "finished": state["finished"],
-                "deferred": state.get("deferred", {}), "held": held_effects(state), "version": state["version"]}
+                "deferred": state.get("deferred", {}), "held": held_effects(state), "version": state["version"],
+                "waiting": state.get("waiting", []), "turn_until": state.get("turn_until"), "last_job": state.get("last_job"),
+                "reservation": state.get("reservation")}
     if op == "upgrade":
-        if state["version"] == 1 and active and active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now:
+        target = args.to
+        if state["version"] >= target:
+            return {"status": "ready", "version": state["version"]}
+        if active and active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now:
             return {"status": "busy", "expires": active["expires"]}
-        state["version"] = 2
-        return {"status": "ready", "version": 2}
+        state["version"] = target
+        return {"status": "ready", "version": target}
     if op == "isolate":
-        if state["version"] != 2:
+        if state["version"] < 2:
             return {"status": "upgrade-required", "version": state["version"]}
         key = args.job + "/" + args.slot
         held = held_effects(state)
@@ -130,18 +157,48 @@ def transition(state, args, now, new_token):
                 or (op == "park") != bool(surplus) and not (op == "defer" and scoped_pending(active))):
             return {"status": "not-parkable" if op == "park" else "not-deferrable"}
         return {"status": release_inactive(state, now)}
-    if op == "claim":
+    if op in ("claim", "wait"):
         key = args.job + "/" + args.slot
         if key in state["finished"]:
             return {"status": "done", "checkpoint": state["finished"][key]}
-        deadline = args.lease_until
-        if active and (active["job"], active["slot"]) == (args.job, args.slot) and not deadline:
+        deadline = getattr(args, "lease_until", None)
+        if deadline and not args.job.startswith("supplement.") and state["version"] < 3:
+            return {"status": "upgrade-required", "version": state["version"]}
+        if (active and args.job.startswith("supplement.") and
+                (active["job"], active["slot"]) == (args.job, args.slot) and not deadline):
             deadline = active.get("lease_until")
         if deadline and dt.datetime.fromisoformat(deadline) <= now:
             return {"status": "deadline-passed"}
         saved = state.get("deferred", {}).get(key)
         if saved and dt.datetime.fromisoformat(saved["retry_at"]) > now:
             return {"status": "deferred", "retry_at": saved["retry_at"]}
+        owns_slot = bool(active and (args.job, args.slot) == (active["job"], active["slot"]))
+        live = bool(active and active["expires"] and dt.datetime.fromisoformat(active["expires"]) > now)
+        regular = not args.job.startswith("supplement.")
+        if op == "wait":
+            if state["version"] < 3 or not regular or not live or owns_slot:
+                return {"status": "idle"}
+            return request_turn(state, args.job, args.slot, now)
+        if state["version"] >= 3:
+            if live and not owns_slot and regular:
+                return request_turn(state, args.job, args.slot, now)
+            # A pending request may still be in flight at the provider. Only its
+            # original slot can reconcile it, even during another job's turn.
+            must_reconcile = owns_slot and active["pending"] and not scoped_pending(active)
+            waiting = state.get("waiting", [])
+            reservation = state.get("reservation")
+            reserved_now = False
+            if reservation:
+                clock = dt.datetime.fromisoformat(reservation["at"])
+                reserved_now = clock <= now < clock + TURN_WINDOW
+                if reserved_now and not must_reconcile and (key not in reservation["slots"] or args.engine != "claude"):
+                    return {"status": "waiting", "next": reservation["slots"][0],
+                            "turn_until": (clock + TURN_WINDOW).isoformat()}
+            if (not live and not reserved_now and not must_reconcile and waiting and key != waiting[0]
+                    and dt.datetime.fromisoformat(state["turn_until"]) > now):
+                if regular:
+                    return request_turn(state, args.job, args.slot, now)
+                return {"status": "waiting", "next": waiting[0], "turn_until": state["turn_until"]}
         if active and (active["job"], active["slot"]) != (args.job, args.slot):
             # Only scheduled work can displace another slot. The same atomic
             # commit fences the old capability and retains its recovery record.
@@ -162,6 +219,30 @@ def transition(state, args, now, new_token):
             state["active"] = active
         if deadline:
             active["lease_until"] = deadline
+        elif regular:
+            active.pop("lease_until", None)
+        if state["version"] >= 3:
+            active.pop("handoff_by", None)
+            if reservation and (now >= clock + TURN_WINDOW or key in reservation["slots"]):
+                state.pop("reservation")
+            if args.next_slot and (not state.get("reservation") or dt.datetime.fromisoformat(deadline) <= clock):
+                state["reservation"] = {"at": deadline, "slots": sorted(set(args.next_slot))}
+            if regular:
+                state["last_job"] = args.job
+            waiting = state.get("waiting", [])
+            if key in waiting:
+                waiting.remove(key)
+            if waiting:
+                active["handoff_by"] = (now + LEASE).isoformat()
+            else:
+                state.pop("turn_until", None)
+            if state.get("reservation"):
+                boundary = dt.datetime.fromisoformat(state["reservation"]["at"])
+                if boundary > now:
+                    if not active.get("handoff_by") or dt.datetime.fromisoformat(active["handoff_by"]) > boundary:
+                        active["handoff_by"] = boundary.isoformat()
+            if waiting:
+                state["turn_until"] = (dt.datetime.fromisoformat(lease_expiry(active, now)) + TURN_WINDOW).isoformat()
         active.update(engine=args.engine, owner=digest(new_token), expires=lease_expiry(active, now),
                       attempt=active["attempt"] + 1)
         return {"status": "acquired", **public(active), "token": new_token, "held": held_effects(state)}
@@ -199,18 +280,22 @@ def transition(state, args, now, new_token):
             return {"status": "reconcile", "pending": active["pending"]}
         state["finished"][active["job"] + "/" + active["slot"]] = args.note
         state["active"] = None
+        release_turn(state, now)
         return {"status": "done"}
     elif op == "yield":
         active.update(checkpoint=args.note, expires=None, owner="")
+        release_turn(state, now)
         if scoped_pending(active):
             release_inactive(state, now)
             return {"status": "yielded", "deferred": True}
         return {"status": "yielded"}
     else:
+        if state["version"] >= 3 and active["checkpoint"] == args.note:
+            return {"status": "ok", "expires": active["expires"], "handoff_by": active.get("handoff_by")}
         active["checkpoint"] = args.note
         result = "ok"
     active["expires"] = lease_expiry(active, now)
-    return {"status": result, "expires": active["expires"]}
+    return {"status": result, "expires": active["expires"], "handoff_by": active.get("handoff_by")}
 
 
 class GitState:
@@ -236,7 +321,7 @@ class GitState:
         if self.git("cat-file", "-e", head, check=False).returncode:
             self.git("fetch", "--no-write-fetch-head", "--no-tags", "origin", self.ref)
         state = json.loads(self.git("show", head + ":state.json").stdout)
-        if state["version"] not in (1, 2):
+        if state["version"] not in (1, 2, 3):
             raise RuntimeError("Unsupported coordinator state")
         return state
 
@@ -325,7 +410,11 @@ def parse_args(argv=None):
     parser.add_argument("--group", required=True)
     ops = parser.add_subparsers(dest="operation", required=True)
     ops.add_parser("status")
-    ops.add_parser("upgrade", help="Select the scoped-hold schema after verifying compatible helpers on both engines")
+    upgrade = ops.add_parser("upgrade", help="Advance the schema after verifying compatible helpers on both engines")
+    upgrade.add_argument("--to", type=int, choices=(2, 3), default=2)
+    waiter = ops.add_parser("wait", help="Request a scheduled turn without acquiring a lease")
+    waiter.add_argument("--job", required=True)
+    waiter.add_argument("--slot", required=True)
     ops.add_parser("init", help="Create the group state branch before enrolling workers")
     parked = ops.add_parser("park", help="Preserve an idle supplemental checkpoint and release its group")
     parked.add_argument("--job", required=True)
@@ -341,7 +430,8 @@ def parse_args(argv=None):
     claim.add_argument("--job", required=True)
     claim.add_argument("--slot", required=True, help="Nominal YYYY-MM-DD.HHMM or stable event identifier")
     claim.add_argument("--engine", required=True, choices=["claude", "codex"])
-    claim.add_argument("--lease-until", help="Hard UTC-offset deadline for this supplemental ownership attempt")
+    claim.add_argument("--lease-until", help="Hard UTC-offset deadline for this ownership attempt")
+    claim.add_argument("--next-slot", action="append", default=[], help="Reserve the next sibling's exact JOB/SLOT")
     for name in ("checkpoint", "yield", "done", "begin", "resolve", "retry"):
         cmd = ops.add_parser(name)
         cmd.add_argument("--token", required=True)
@@ -351,9 +441,12 @@ def parse_args(argv=None):
         if name == "begin":
             cmd.add_argument("--scope", action="append", default=[], help="Stable business object; repeat for each affected object")
     args = parser.parse_args(argv)
+    if args.operation == "claim" and args.next_slot:
+        if (not args.lease_until or args.job.startswith("supplement.")
+                or any(not re.fullmatch(r"[a-z0-9][a-z0-9._-]{0,170}/\d{4}-\d{2}-\d{2}\.\d{4}", slot)
+                       or slot.partition("/")[0] == args.job for slot in args.next_slot)):
+            parser.error("--next-slot needs a sibling clock slot and a regular claim with --lease-until")
     if args.operation == "claim" and args.lease_until:
-        if not args.job.startswith("supplement."):
-            parser.error("--lease-until applies to supplemental claims only")
         try:
             deadline = dt.datetime.fromisoformat(args.lease_until.replace("Z", "+00:00"))
             if deadline.tzinfo is None:
