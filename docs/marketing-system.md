@@ -49,7 +49,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 |---|---|---|
 | `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:`, reads results back |
 | `article-intake` | `skills/article-intake/` | Judges an article the owner shares. A marketing idea becomes a business trial or a row in the research arm's practices register, and its changes update this map |
-| `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses (registry on the Mac) |
+| `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses. The Mac registry holds episode measurements. The [experiment register](../skills/app-shorts/ledger/experiments.md) records trial results and review dates. The [Shorts guidelines](../skills/app-shorts/references/guidelines.md) record which rules the trials support. |
 | `app-release`, `ouro-website`, `astrojams-website` | `skills/` | Store listings and the two app sites. Marketing prepares listing text; `app-release` submits |
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
@@ -120,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Codex | Consolidated the app Shorts experiment register. It now records the November review outcomes, the December 4 follow-ups and the evidence status of the tested guidelines. | [App Shorts experiment register](../skills/app-shorts/ledger/experiments.md#experiments-that-change-the-guidelines-set-2026-11-13) |
 | 2026-11-30 | Codex | Clean Streets growth checks Gmail’s label on each outgoing message ID and backfills missed labels from its ledger. | [cleanstreets#851](https://github.com/astrojams1/cleanstreets/pull/851) |
 | 2026-11-30 | Claude | Gate version 5 gives each job its own lane, so a long pass in one job never delays another. The newest occurrence supersedes idle older ones, and its checkpoint carries forward, so no backlog builds. An uncertain action holds only its object. Engine names are open (Claude, Codex, Gemini or any other), with a configurable primary and head start per job, which stays Claude for 15 minutes. The shared worker can drive any agent CLI. | [marketing-schedules.md](marketing-schedules.md) |
 | 2026-11-30 | Claude | The shared gate can give one exact occurrence to one engine at the owner's word (`assign`). The other engine cannot take it as fallback, backlog or recovery. Used once, for the Clean Streets 13:00 inbox occurrence that day; every other slot keeps shared coverage. | [skills#358](https://github.com/astrojams1/skills/pull/358) |
