@@ -11,7 +11,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-from marketing_gate import applies, at_local, calendar_occurrence
+from marketing_gate import applies, at_local, calendar_occurrence, lane_of
 
 
 UTC = timezone.utc
@@ -300,6 +300,8 @@ def order_candidates(fresh, retries, state, now):
 
 
 def signal_turn(members, state, now, call, issues, errors, issue_failures):
+    if state.get("version", 1) >= 5:
+        return  # Separate lanes: nothing to queue behind.
     active = state["active"]
     if state.get("version", 1) < 3 or not active or not active["expires"] or instant(active["expires"]) <= now:
         return
@@ -328,7 +330,61 @@ def signal_occupied(jobs, groups, now, call=gate, issues=opened_issues):
     return errors
 
 
-def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, pacing=None):
+MISSED_WINDOW = timedelta(hours=24)
+
+
+def missed(job, slots, finished):
+    """Occurrences since the job's last finished one, within a day; the newest one covers them."""
+    latest = instant(slots[-1]["scheduled_at"])
+    found = []
+    for item in reversed(slots[:-1]):
+        if job["id"] + "/" + item["slot"] in finished or latest - instant(item["scheduled_at"]) > MISSED_WINDOW:
+            break
+        found.append({"slot": item["slot"], "pass": item["pass"]})
+    return list(reversed(found))
+
+
+def lane_key(group, job, slot):
+    return group + "|" + lane_of(job, slot)
+
+
+def v5_candidates(members, state, now, engine, exclude, issues, errors, issue_failures):
+    leases, finished = state["leases"], state["finished"]
+    assigned, policy = state.get("assigned", {}), state.get("policy", {})
+    found = []
+    for job in members:
+        slots = occurrences(job, now)
+        items = []
+        if slots:
+            latest = dict(slots[-1], missed=missed(job, slots, finished))
+            items.append(latest)
+        if "reply_issues" in job:
+            try:
+                # A closed issue was handled; only open ones are outstanding work.
+                items.extend(item for item in issues(job) if item["issue_state"] == "open")
+            except (ValueError, OSError, subprocess.SubprocessError):
+                errors.append({"job": job["id"], "error": "GitHub issue lookup failed"})
+                issue_failures.add((job["repo"], job["group"]))
+        for item in items:
+            key = job["id"] + "/" + item["slot"]
+            owner = assigned.get(key)
+            lease = leases.get(lane_of(job["id"], item["slot"]))
+            same = bool(lease and lease["slot"] == item["slot"])
+            if (key in finished or owner and owner["engine"] != engine
+                    or lane_key(job["group"], job["id"], item["slot"]) in exclude
+                    or lease and lease.get("expires") and instant(lease["expires"]) > now
+                    or same and lease.get("retry_at") and instant(lease["retry_at"]) > now):
+                continue
+            rule = policy.get(job["id"])
+            if (rule and rule["primary"] != engine and not (same and lease.get("attempt"))
+                    and now < instant(item["scheduled_at"]) + timedelta(minutes=rule["grace_minutes"])):
+                continue
+            found.append((job, item))
+    return sorted(found, key=lambda pair: pair[1]["scheduled_at"])
+
+
+def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, pacing=None, engine=None):
+    engine = engine or ENGINE
     by_id = {job["id"]: job for job in jobs}
     order = [by_id[name] for name in rotation(list(by_id), cursor)]
     states, errors, blocked = {}, [], set()
@@ -346,6 +402,18 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
 
     def take(job, item, prompt):
         group = job["repo"], job["group"]
+        if states[group].get("version", 1) >= 5:
+            try:
+                result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", engine)
+                if result["status"] == "acquired":
+                    return {"status": "running", **item, "repo": job["repo"], "group": job["group"],
+                            "lane": lane_of(item["job"], item["slot"]), "version": 5,
+                            "timezone": job["timezone"], "gate": result, "prompt": prompt, "warnings": errors}
+                if result["status"] not in ("busy", "done", "superseded", "not-yet", "assigned", "deferred"):
+                    raise ValueError("Unexpected claim response")
+            except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+                errors.append({"group": job["group"], "error": "Coordinator claim failed"})
+            return None
         try:
             deadline = next_slots[group] if item["job"].startswith(SUPPLEMENT_JOB) else None
             if not deadline and states[group].get("version", 1) >= 3:
@@ -354,7 +422,7 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
             if deadline and not item["job"].startswith(SUPPLEMENT_JOB):
                 for target in regular_reservations(job, jobs, now):
                     lease.extend(["--next-slot", target])
-            result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", ENGINE, *lease)
+            result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", engine, *lease)
             if result["status"] == "acquired":
                 return {"status": "running", **item, "repo": job["repo"], "group": job["group"],
                         "timezone": job["timezone"], "gate": result, "prompt": prompt, "warnings": errors}
@@ -369,12 +437,21 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
 
     for group, members in groups.items():
         if group[1] in exclude:
-            continue
+            continue  # A legacy group allows one local worker at a time.
         job = members[0]
         try:
             state = states[group] = call(job, "status")
             if state["status"] != "ok":
                 raise ValueError("Unexpected status response")
+            if state.get("version", 1) >= 5:
+                found = v5_candidates(members, state, now, engine, exclude, issues, errors, issue_failures)
+                if found:
+                    blocked.add(group)  # Regular work first: no optional pass while it is due.
+                for member, item in found:
+                    result = take(member, item, member["prompt"])
+                    if result:
+                        return result
+                continue
             active = state["active"]
             if active and active["expires"] and instant(active["expires"]) > now:
                 signal_turn(members, state, now, call, issues, errors, issue_failures)
@@ -472,6 +549,22 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
             if not job.get("surplus_prompt") or group not in states or group in unavailable:
                 continue
             state = states[group]
+            if state.get("version", 1) >= 5:
+                lane = state["leases"].get(SUPPLEMENT_JOB + job["id"])
+                if (lane_key(job["group"], SUPPLEMENT_JOB + job["id"], "surplus") in exclude or nominal < instant(job["from"])
+                        or lane and lane.get("expires") and instant(lane["expires"]) > now
+                        or not surplus_available(state["finished"], epoch, timestamp)):
+                    continue
+                item = {"job": SUPPLEMENT_JOB + job["id"], "slot": f"surplus.{epoch}",
+                        "pass": "surplus", "scheduled_at": nominal.isoformat()}
+                result = take(job, item, job["surplus_prompt"])
+                if result:
+                    if result["gate"].get("carryover") or result["gate"].get("reconcile"):
+                        result["prompt"] = ("Read gate.carryover and gate.reconcile in this assignment and settle "
+                                            "that earlier supplemental work before selecting new work.\n\n"
+                                            + result["prompt"])
+                    return result
+                continue
             if state["active"] or nominal < instant(job["from"]):
                 continue
             if not surplus_available(state["finished"], epoch, timestamp):

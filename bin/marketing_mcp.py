@@ -16,6 +16,16 @@ def blob_id(store, head):
     return store.git("rev-parse", "--verify", head + ":state.json").stdout.strip()
 
 
+HOLDING = ("acquired", "ok", "started", "resolved", "cleared-for-retry")
+
+
+def lease_expiry(proposed, reply):
+    """The caller's own lease deadline, so a late commit cannot grant a lapsed lease."""
+    if proposed["version"] >= 5:
+        return reply.get("expires") if reply["status"] in HOLDING else None
+    return proposed["active"]["expires"] if proposed["active"] and reply["status"] != "waiting" else None
+
+
 def prepare(args):
     if args.operation == "init":
         raise RuntimeError("Initialize the coordination branch before enrolling the cloud routine")
@@ -33,7 +43,7 @@ def prepare(args):
         "repo": str(Path(args.repo).resolve()),
         "group": args.group,
         "blob": store.git("hash-object", "--stdin", data=content).stdout.strip(),
-        "expires": proposed["active"]["expires"] if proposed["active"] and reply["status"] != "waiting" else None,
+        "expires": lease_expiry(proposed, reply),
         "reply": reply,
     }
     # Local-only receipt contains the capability. Neither the connector nor Git needs it.

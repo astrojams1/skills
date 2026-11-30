@@ -1,7 +1,7 @@
 # The marketing system map
 
-One page that shows how all of our marketing fits together: every business, every skill, every scheduled run, both
-engines (Claude and Codex), and where each record lives. Read it before you change any part of marketing. Then
+One page that shows how all of our marketing fits together: every business, every skill, every scheduled run, every
+engine (Claude, Codex and any agent added later), and where each record lives. Read it before you change any part of marketing. Then
 change it in the same pull request as your change.
 
 The owner's words (James, 2026-11-26): the marketing system "is being evolved incredibly rapidly", so "anytime that we
@@ -55,8 +55,8 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
 | `reddit-posting` | `skills/reddit-posting/` | Owner-approved Reddit posts and replies |
 | ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Each business's ChatGPT profile; read on the first marketing run of each month |
-| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | One owner per business group. Waiting jobs can signal a handoff. The Mac pass can reserve the next cloud clock time. Both engines check each outward action. |
-| The Codex worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due and extra marketing work on Codex when Claude has not started it, paced by the weekly allowance |
+| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | Version 5: one lane per job, so independent jobs never wait for each other and two engines never hold the same job. The newest occurrence of a job supersedes an idle older one and inherits its checkpoint. Every engine registers each outward action. An uncertain action holds only its own object. Engines are plain names, and each job's primary engine and head start are stored in its group. |
+| The shared worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due marketing work on Codex by default, or on any agent CLI with `--engine NAME --agent-command`, when the primary has not started it. On Codex it also runs extra work paced by the weekly allowance. |
 
 ## What runs, and when
 
@@ -71,7 +71,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Vegas Microworks outreach (daily) | Claude cloud, then Codex | Weekdays 04:55, 12:55, 16:55; also on new issues | `vegas-microworks` / `vegas-microworks-outreach` | `docs/outreach.md`, "Each daily run" |
 | Money coaching lead gen (daily) | Claude cloud, then Codex | 04:40, 12:40, 16:40; also on new issues | `money-coaching` / `money-coaching-lead-gen` | `skills/lead-gen/SKILL.md` |
 | Clean Streets Patreon growth | Claude cloud, then Codex | Hourly 07:20 to 20:20 (09:20 full, 13:20 midday, 18:20 builds the next day's queue) | `cleanstreets` / `cs-patreon-growth` | `.claude/skills/README.md`, "A routine run" |
-| Clean Streets inbox processor | Claude cloud, then Codex | 07:00, 10:00, 13:00, 16:00. The group can reserve each current inbox occurrence across both engines while older passes keep their places. | `cleanstreets` / `cs-inbox-processor` | the same |
+| Clean Streets inbox processor | Claude cloud, then Codex | 07:00, 10:00, 13:00, 16:00. Runs in its own lane beside Patreon and field updates. A newer inbox time takes over from an older idle inbox run. | `cleanstreets` / `cs-inbox-processor` | the same |
 | Clean Streets field updates | Claude cloud, then Codex | Daily at 10:30 (full), 14:30 and 18:30 (X). Each pass starts with a Buffer channel check and reuses it for dry runs and submissions while it is current. | `cleanstreets` / `cs-field-updates` (Tuesday and Friday), `cs-field-updates-other` (all other days) | `.claude/skills/README.md` and `.claude/skills/field-updates/SKILL.md`, “A run” |
 | Clean Streets site refresh | Claude cloud, then Codex | 11:40 on the 1st and 15th | `cleanstreets` / `cs-site-refresh` | the same |
 | Clean Streets skill improver | See `.claude/skills/README.md` | Weekly | none | `.claude/skills/skill-improver/SKILL.md` |
@@ -80,7 +80,8 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
 | Marketing handoff recovery | Codex automation | Hourly | none | Checks the worker and all queues against the latest checkpoint. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. |
 
-"Then Codex" means Claude gets the first 15 minutes of each occurrence and Codex takes it if Claude has not
+"Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
+Codex or any other registered engine takes it if Claude has not
 ([marketing-schedules.md](marketing-schedules.md)). Other scheduled tasks are listed in this repository's `AGENTS.md`.
 
 ## How the parts feed each other
@@ -119,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Claude | Gate version 5 gives each job its own lane, so a long pass in one job never delays another. The newest occurrence supersedes idle older ones, and its checkpoint carries forward, so no backlog builds. An uncertain action holds only its object. Engine names are open (Claude, Codex, Gemini or any other), with a configurable primary and head start per job, which stays Claude for 15 minutes. The shared worker can drive any agent CLI. | [marketing-schedules.md](marketing-schedules.md) |
 | 2026-11-30 | Claude | The shared gate can give one exact occurrence to one engine at the owner's word (`assign`). The other engine cannot take it as fallback, backlog or recovery. Used once, for the Clean Streets 13:00 inbox occurrence that day; every other slot keeps shared coverage. | [skills#358](https://github.com/astrojams1/skills/pull/358) |
 | 2026-11-30 | Codex | Added a shared inbox calendar so a long Clean Streets pass or an old inbox slot can hand off at the next live inbox time. Claude and Codex each get a chance to take that exact slot. | [skills#357](https://github.com/astrojams1/skills/pull/357) |
 | 2026-11-30 | Codex | Corrected the Clean Streets routine index to include both afternoon X passes. The morning pass covers all field-update outlets. | [cleanstreets#848](https://github.com/astrojams1/cleanstreets/pull/848) |
