@@ -382,7 +382,9 @@ export const hnSubmitLink = (url, title) => `https://news.ycombinator.com/submit
 // cadence, so the pace of each app's Shorts has one owner.
 export function itemState(item, events, app, now = Date.now(), shorts) {
   const episodes = Array.isArray(shorts) ? shorts : shorts?.episodes;
-  if (item.channel === 'youtube-shorts' && shorts?.cadenceDays) item = { ...item, repeat_days: shorts.cadenceDays };
+  // Only the recurring `shorts` item takes the cadence. A one-off Shorts item (re-title one video, say) is done once
+  // its Short stands: on 2026-11-27 LOB's short-title-address, done 2026-11-14, had reopened with the 7-day cadence.
+  if (item.channel === 'youtube-shorts' && item.id === 'shorts' && shorts?.cadenceDays) item = { ...item, repeat_days: shorts.cadenceDays };
   const mine = events.filter(e => e.event === 'action' && e.app === app && e.item === item.id && e.status !== 'running');
   const last = mine[mine.length - 1];
   // A Short made under another item or run (an app-shorts run, a carried job) still rests the item for the cadence:
@@ -1670,8 +1672,10 @@ const SEARCH_ENGINE = /^(google|bing|duckduckgo|yahoo|ecosia|baidu|yandex|brave|
 export const TEST_SOURCE = 'utm:agent-test'; // agent test loads; never counted
 
 // channelOf names a source's channel and tag: cross-promotion (p:xp-…), pitch (p:<pitch id>), utm (utm_source),
-// search (a search engine's domain), referral (any other site's domain), direct.
+// search (a search engine's domain), referral (any other site's domain), agent (an answered /.well-known/search query,
+// tagged with the caller's family), direct.
 export function channelOf(source) {
+  if (source.startsWith('agent:')) return { channel: 'agent', tag: source.slice(6) };
   if (source.startsWith('p:xp-')) return { channel: 'cross-promo', tag: source.slice(2) };
   if (source.startsWith('p:')) return { channel: 'pitch', tag: source.slice(2) };
   if (source.startsWith('utm:')) return { channel: 'utm', tag: source.slice(4) };
@@ -1735,13 +1739,14 @@ export function experimentPages(profiles) {
 }
 // experimentVisits: each experiment page's 28-day count. A page with its own top-level section (/winter-sun/) is read
 // from the daily rows, test loads out, as visits for 7 and 28 days; a deeper page (/lob/rings/) only from the
-// counter's top paths, all sources, as 28-day page views.
+// counter's top paths, all sources, as 28-day page views. A protocol endpoint under /.well-known/ (the catalog search)
+// is alone in its section, so it is read from the daily rows like a top-level page.
 export function experimentVisits(report, profiles, excluded = []) {
   const from7 = plusDays(report.today, -6), from28 = plusDays(report.today, -27);
   const keyOf = r => [r.day, r.site, r.section ?? '', r.source].join('|');
   const minus = new Map(); for (const x of excluded) minus.set(keyOf(x), (minus.get(keyOf(x)) || 0) + x.n);
   return experimentPages(profiles).map(e => {
-    if (e.depth === 1) {
+    if (e.depth === 1 || e.section === '.well-known') {
       let d7 = 0, d28 = 0;
       for (const r of report.rows || []) {
         if (r.site !== e.site || r.section !== e.section || [TEST_SOURCE, 'internal'].includes(r.source) || r.day < from28 || r.day > report.today) continue;

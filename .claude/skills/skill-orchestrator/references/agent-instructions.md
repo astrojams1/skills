@@ -10,6 +10,8 @@ use `git mv CLAUDE.md AGENTS.md` if it is the only file.
 
 This project uses the `skills/` submodule from [astrojams1/skills](https://github.com/astrojams1/skills).
 
+For targeted search on a known site, an incomplete or blocked page, or a submission without a clear receipt, read `docs/web-access.md` in the skills checkout. [Online copy](https://github.com/astrojams1/skills/blob/main/docs/web-access.md)
+
 ### Session Start
 
 **Claude Code:** A `SessionStart` hook in `.claude/settings.json` starts and syncs the skills submodule before the first

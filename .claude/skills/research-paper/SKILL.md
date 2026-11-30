@@ -2,7 +2,7 @@
 name: research-paper
 description: Generate a submission-ready research paper (arXiv-style LaTeX + PDF) end to end from a code repository. Understand the project, infer the research question, mine results, search the literature, establish novelty, pick a defensible thesis, paper type, audience, venue, scope, math level and style, find and run missing experiments, outline, draft, review scientifically and editorially, and run submission checks, while keeping a self-improvement ledger of tokens and issues per stage. Use whenever the user wants a paper, preprint, arXiv submission, technical report, or "write up this repo/project as a paper", even if they only say "paper" or "publish this".
 metadata:
-  version: "0.3.0"
+  version: "0.3.1"
   ledger: ledger/LEDGER.md
 ---
 

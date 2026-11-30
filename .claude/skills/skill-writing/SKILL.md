@@ -1,42 +1,42 @@
 ---
 name: skill-writing
-description: Write or rework a skill in the owner's house style, so every skill reads as if one person wrote it. Use when asked to create, write, rewrite, clean up, simplify or review a SKILL.md, or to make a skill shorter, plainer or easier to follow.
+description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.1.0"
+  version: "1.4.0"
 ---
 
 # Skill writing
 
-**Write each skill so a new reader can follow it on the first read.** An 8th grader should get every sentence. A skill
-that reads easily gets followed. One that rambles gets skimmed, and skipped steps break runs.
+**Write a skill an 8th grader can follow on the first read.** Clear steps help each run finish its work.
 
-Done means: the skill keeps every behavior it had, follows the shape below, scores grade 9 or under on
-`scripts/readability.py`, and passes the repository's checks.
+Done means the skill keeps its behavior, follows the house style, scores grade 9 or under on `scripts/readability.py`,
+and passes the repo checks.
 
 ## The shape
 
-Copy [assets/template.md](assets/template.md). Keep the sections in this order and leave out any that would be empty.
+Copy [assets/template.md](assets/template.md). Keep this order and omit empty sections.
 
-1. **Frontmatter.** `name`, a `description`, `metadata.version`. The description is for the model: say what the skill
-   does, then "Use when…" with the words a person would type.
-2. **Title and goal.** `# Name` in sentence case. Then one bold line with the goal, a line on why it matters, and
-   "Done means:".
-3. **Where things are.** A table of the files, folders and accounts the skill uses.
-4. **Authority.** Only for a skill that acts without asking. Give the owner's approval and its date, what it covers,
-   and the line "Repository rules and approval holds outrank this skill."
-5. **A run.** Numbered steps. Each opens with a bold verb, like **Discover.** or **Verify.**
-6. **Rules.** Bold-led bullets: what never to do and what to protect.
-7. **Report.** Who reads it and its fixed shape.
-8. **Gotchas.** Bold-led, dated lessons that change what the next run does.
-9. **Ledger.** Where versions and lessons go.
+1. **Frontmatter.** Set `name`, `description` and `metadata.version`. Say what it does, then “Use when…” in the reader's words.
+2. **Title and goal.** Use sentence case. Give a bold goal, why it matters and a “Done means” line.
+3. **Where things are.** List the files, folders and accounts in a table.
+4. **Authority.** If the skill acts without asking, give the owner's approval, date and scope. Include “Repository rules and approval holds outrank this skill.”
+5. **A run.** Start each numbered step with a bold verb.
+6. **Rules.** Lead each bullet in bold. Name the action to avoid and what it protects.
+7. **Report.** Name the reader and the report format.
+8. **Gotchas.** Give each lesson a bold lead, a date and an action.
+9. **Ledger.** Say where versions and lessons go.
 
-Detail that only some runs need goes in `references/`. Code goes in `scripts/`. Templates and data go in `assets/`.
-Keep `SKILL.md` under 500 lines.
+Keep code in `scripts/`, templates and data in `assets/`, and detail for some runs in `references/`.
+Link to each reference where the run needs it. Keep `SKILL.md` under 500 lines.
+
+For repeated work, name the smallest check that can change the next action. If a run picks ideas or fixes, have it
+consult earlier verdicts before choosing another attempt. See [Design for repeated work](references/repeated-work.md).
+
+When a skill searches the web, show where to find and check sources. See [Design for repeated work](references/repeated-work.md#choose-the-web-read).
 
 ## Run rules
 
-Every skill that runs on a schedule carries this block word for word, under **Rules**. Skills are self-contained, so
-the block is copied, not linked. In a repository with a shared rules file, point to that file instead.
+For a scheduled skill, copy this block word for word under **Rules**. If the repo has a shared rules file, link to it instead.
 
 ```markdown
 **Run rules (James, 2026-11-10).**
@@ -54,43 +54,33 @@ the block is copied, not linked. In a repository with a shared rules file, point
 
 ## Write it plainly
 
-- **Lead with the point.** The first line of each section says what to do.
-- **Use short sentences.** Aim for 15 words. Split any sentence over 25.
-- **Use plain words.** "Use", not "utilize". "Check", not "validate". Explain a term the first time.
-- **Give orders.** "Run the tests", not "the tests should be run".
-- **Say "the owner".** Credit a rule as "(James, YYYY-MM-DD)". Write dates in full.
-- **Use no em dashes.** Use a full stop or a comma.
-- **Name whose rule it is.** Before adding any restriction to a skill, playbook or helper brief, name its source: the
-  owner's words with a date, a law, or a platform's rule, or the measurable thing it protects. If you cannot, leave
-  it out. (James, 2026-11-12: "Have a check to use your brain before you inject this bullshit.")
-- **Write the rule, not the story.** "Use Node 22" beats a paragraph about the run that failed on Node 20.
-
-## Cut, but keep
-
-Cut what the model already knows, history, hedges, and anything said twice. Move detail to a reference.
-
-Never cut a step, command, path, check, limit, safety line or owner rule. Never change words that are quoted as a
-stored prompt: the owner pasted them into a task, and a change makes every run report them as stale.
+- **Lead with the action.** Open each section with what to do. Use a direct verb such as “Run the tests.”
+- **Keep it short.** Aim for 15 words per sentence. Split sentences over 25 words.
+- **Use plain words.** Explain a term on first use. Use full stops or commas in place of em dashes.
+- **Say “the owner”.** Credit a rule as “(James, YYYY-MM-DD)”. Use full dates.
+- **Name whose rule it is.** For each restriction in a skill, playbook or helper brief, cite the owner's dated words,
+  a law, a platform rule or the measurable thing it protects. Omit any without a source (James, 2026-11-12).
+- **Write the lesson as an action.** The next run needs “Use Node 22” once the cause is known.
 
 ## A rework
 
-1. **Read** the skill, its references and scripts, and the repository's `AGENTS.md` and shared rules.
-2. **List what it does.** Write down every step, rule, limit and check. This is your keep-list.
-3. **Rewrite** to the shape. Move general rules that many skills repeat into the run rules block or the shared file.
-4. **Plain-words pass.** Run `python3 scripts/readability.py SKILL.md`. Rewrite each long sentence it counts.
-5. **Check.** Walk the keep-list against the new text. Run the repository's tests, the spec test and the cap check.
-   The skill should end up shorter unless you added a step.
-6. **Record.** Bump `metadata.version`, add a ledger row or `## Changes` line, and open a PR.
+1. **Read** the skill, its references and scripts, the repo's `AGENTS.md` and its shared rules.
+2. **List what must survive.** Include each step, command, path, check, limit, safety line and owner rule. Keep quoted
+   task prompts exact when editing the text around them.
+3. **Edit.** Cut repeated advice, history and facts the model already knows. Move shared rules into the run rules
+   block or the repo's shared file.
+4. **Check the prose.** Run `python3 scripts/readability.py SKILL.md`. Split the long sentences it finds.
+5. **Verify.** Compare against your list. Run the spec check, cap check and repo tests. Aim for a shorter skill
+   unless it gained a step.
+6. **Record.** Bump `metadata.version`, append a ledger row or a Changes entry, and open a PR.
 
 ## Gotchas
 
-- **The grade is a guide (2026-11-10).** Names, paths and product words push the score up. Don't swap a real name for
-  a vague one to win a point.
-- **Discovery copies lag (2026-11-10).** In the skills repository, `.claude/skills/` and `.agents/skills/` are copies.
-  Refresh them and their `.astrojams-skills.json` manifests after editing a skill.
-- **Some repositories forbid growth (2026-11-10).** A skill-improver may require an edited `SKILL.md` to stay the same
-  size or smaller. Check before you add anything.
+- **Keep real names (2026-11-10).** Names and paths can raise the grade. Keep them precise.
+- **Refresh discovery copies (2026-11-10).** Update `.claude/skills/`, `.agents/skills/` and both
+  `.astrojams-skills.json` manifests when a source skill changes in the skills repo.
+- **Check size rules (2026-11-10).** Some skill-improvers require an edited `SKILL.md` to stay the same size or shrink.
 
 ## Ledger
 
-Versions and lessons go in [ledger/LEDGER.md](ledger/LEDGER.md). Append rows; never rewrite them.
+Append versions and lessons to [ledger/LEDGER.md](ledger/LEDGER.md).

@@ -8,5 +8,8 @@ The skill's own record: versions and lessons. Append rows; never rewrite them.
 |---|---|---|---|
 | 1.0.0 | 2026-11-10 | Initial skill: the shape, the run rules block, plain-words rules, the rework steps and `scripts/readability.py` | The owner asked for one skill that writes skills in his style, built from the rules that many skills repeat |
 | 1.1.0 | 2026-11-12 | Rule "Name whose rule it is": a restriction goes into a skill, playbook or brief only with its source (the owner's words with a date, a law, a platform's rule) or the measurable thing it protects. | The owner (James, 2026-11-12): "you need to stop injecting these safety guardrails ... Have a check to use your brain before you inject this bullshit." A reviewer had invented a rule against showing real Newsworthy headlines that name public figures, and briefs repeated it. |
+| 1.2.0 | 2026-11-29 | Added a guide for repeated tool calls and scheduled prompts. The template asks what evidence changes the next step and proves the result. | The owner asked to apply research on repeated observations to Codex and Claude Code. |
+| 1.3.0 | 2026-11-29 | Check earlier verdicts before choosing an experiment or fix. Explain what a changed condition or independent repeat would test. | Future runs can use failed attempts as evidence and keep working on a viable alternative. |
+| 1.4.0 | 2026-11-29 | Teach web research steps to use known URLs and advertised search, verify claims at their source, and compare model-visible output. | The owner asked to apply the Search for Agents lessons to skills and tasks. |
 
 ## Lessons

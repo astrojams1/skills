@@ -13,6 +13,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.3.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. The run rules block replaces the skill's own copies of those rules, and the report names what is left open. Same structure as its pair skill | The owner asked that every skill read as one author wrote it, plainly |
 | 1.3.1 | 2026-11-10 | Move Node and export setup into the weekly entry point. | Keep the task prompt to a pointer. |
 | 1.3.2 | 2026-11-12 | The stored prompt reads the main checkout `/Volumes/ssd/code/skills`, not the side checkout. | The task file was updated to match word for word. |
+| 1.4.0 | 2026-11-29 | Show candidate links, report details and skip counts. Keep full rows in a private snapshot. Read the fetched skill again only when it changes. | A weekly run can act on the queue without loading every PR field or the same instructions twice. |
 
 ## Lessons
 

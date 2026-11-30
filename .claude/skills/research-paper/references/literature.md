@@ -14,6 +14,10 @@ that kills the claim: that is cheaper to find now than after submission.
    work. Every web hit must then be resolved through 1 or 2 before it enters `refs.bib`.
 4. Crossref: `https://api.crossref.org/works?query=<q>&rows=10` for DOIs of venue papers.
 
+When you already know the publisher or proceedings site, its public index can help you find the page.
+Use the [web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md) for discovery
+and reading. Resolve the DOI or arXiv ID before citing the work.
+
 Use the skill's scripts: `arxiv_search.py` (queries → compact hits + raw Atom saved), `arxiv_bib.py` (ids →
 correct BibTeX + abstracts). For full text, `curl -sS https://arxiv.org/html/<id>` is the reliable route
 (WebFetch rate-limits); for non-arXiv papers, Crossref (`api.crossref.org/works?query.bibliographic=`) gives
@@ -63,5 +67,5 @@ does, and one on its relation to ours (same/different/baseline/definition). Mark
 
 ## Reading depth
 
-Abstract-level for the long list. Read the full paper (WebFetch the arXiv abs page or HTML version) for the
-3-8 closest works and for any baseline you compare numbers against; quote their protocol in `04-novelty.md`.
+Abstract-level for the long list. Read the full HTML or PDF for the 3-8 closest works and for any baseline
+you compare numbers against. Quote their protocol in `04-novelty.md`.

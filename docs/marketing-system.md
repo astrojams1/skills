@@ -36,8 +36,8 @@ recipients and business numbers stay private: on the Mac in `/Volumes/ssd/projec
 |---|---|---|---|---|
 | Apps: every released app on the Ouro and personal teams | People who download small apps | `app-marketing` in this repository (`skills/app-marketing/SKILL.md`). State in `astrojams1/app-sites` `marketing/` | `marketing/apps/<id>.json` in app-sites | Pitch emails through `/api/pitches` on the astrojams site |
 | Vegas Microworks | Las Vegas small businesses | `astrojams1/vegas-microworks` `docs/outreach.md` (daily) and `docs/marketing.md` (weekly) | `docs/experiments.md` | The site's `/api/outreach`, from the personal Gmail, under its gate |
-| Money coaching | 18 to 29 year olds in Las Vegas | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md` | `content/growth/experiments.json` | The site's `/api/outreach`, from the personal Gmail: replies only (cold mail refused from a personal Gmail since 2026-11-16); contact forms, named-staff addresses and Shorts retired 2026-11-27 |
-| Clean Streets | Patrons, contracts and grants in San Francisco | `astrojams1/cleanstreets` `.claude/skills/` (`patreon-growth`, `inbox-processor`, `field-updates`, `site-refresh`, `skill-improver`; shared rules in `README.md`) | `idea:` and `experiment:` lines in `.claude/skills/patreon-growth/LEDGER.md` | The Clean Streets Gmail only |
+| Money coaching | 18 to 29 year olds in Las Vegas | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md` | `content/growth/experiments.json` | The site's `/api/outreach` answers incoming mail from the personal Gmail. New contact-form submissions, first emails to named staff and new Money Coaching Shorts were retired on 2026-11-27. |
+| Clean Streets | Patrons, contracts and grants in San Francisco | `astrojams1/cleanstreets` `.claude/skills/` (`patreon-growth`, `inbox-processor`, `field-updates`, `site-refresh`, `skill-improver`, with shared rules in `README.md`) | `idea:` and `experiment:` lines in `.claude/skills/patreon-growth/LEDGER.md`. `scripts/ledger.py arms --skill patreon-growth --on YYYY-MM-DD` counts recorded human replies through the Pacific review date. | The Clean Streets Gmail only |
 | Pipsqueak | School speech-language pathologists | `astrojams1/pipsqueak` `docs/go-to-market.md` | `marketing/gtm/experiments.json` | `website/api/outreach.js`, from the personal Gmail, until its own service exists |
 
 Every business judges each new tactic as a provisional experiment, kept only if it works (James, 2026-11-13). Mailbox
@@ -48,13 +48,14 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | Part | Where | What it does for marketing |
 |---|---|---|
 | `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:`, reads results back |
+| `article-intake` | `skills/article-intake/` | Judges an article the owner shares. A marketing idea becomes a business trial or a row in the research arm's practices register, and its changes update this map |
 | `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses (registry on the Mac) |
 | `app-release`, `ouro-website`, `astrojams-website` | `skills/` | Store listings and the two app sites. Marketing prepares listing text; `app-release` submits |
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
 | `reddit-posting` | `skills/reddit-posting/` | Owner-approved Reddit posts and replies |
 | ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Each business's ChatGPT profile; read on the first marketing run of each month |
-| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | One owner per business group at a time, across Claude and Codex; every outward action claimed once |
+| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | One owner per business group. Waiting jobs can signal a handoff. The Mac pass can reserve the next cloud clock time. Both engines check each outward action. |
 | The Codex worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due and extra marketing work on Codex when Claude has not started it, paced by the weekly allowance |
 
 ## What runs, and when
@@ -71,13 +72,13 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Money coaching lead gen (daily) | Claude cloud, then Codex | 04:40, 12:40, 16:40; also on new issues | `money-coaching` / `money-coaching-lead-gen` | `skills/lead-gen/SKILL.md` |
 | Clean Streets Patreon growth | Claude cloud, then Codex | Hourly 07:20 to 20:20 (09:20 full, 13:20 midday, 18:20 builds the next day's queue) | `cleanstreets` / `cs-patreon-growth` | `.claude/skills/README.md`, "A routine run" |
 | Clean Streets inbox processor | Claude cloud, then Codex | 07:00, 10:00, 13:00, 16:00 | `cleanstreets` / `cs-inbox-processor` | the same |
-| Clean Streets field updates | Claude cloud, then Codex | 10:30, 14:30, 18:30 daily (two routines split the week) | `cleanstreets` / `cs-field-updates`, `cs-field-updates-other` | the same |
+| Clean Streets field updates | Claude cloud, then Codex | 10:30, 14:30, 18:30 daily (two routines split the week). Each pass checks its configured Buffer X channel at startup and reuses the result for dry runs and submissions. | `cleanstreets` / `cs-field-updates`, `cs-field-updates-other` | the same |
 | Clean Streets site refresh | Claude cloud, then Codex | 11:40 on the 1st and 15th | `cleanstreets` / `cs-site-refresh` | the same |
 | Clean Streets skill improver | See `.claude/skills/README.md` | Weekly | none | `.claude/skills/skill-improver/SKILL.md` |
 | Pipsqueak go-to-market (daily) | Claude cloud, then Codex | 06:40 full, 12:40 midday, 16:40 late; also on new issues | `pipsqueak` / `pipsqueak-gtm` | `docs/go-to-market.md`, "Each daily run" |
-| Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run" |
+| Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | Codex automation | Hourly | none | Restarts the Codex worker; checks dead handoffs |
+| Marketing handoff recovery | Codex automation | Hourly | none | Checks the worker and all queues against the latest checkpoint. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. |
 
 "Then Codex" means Claude gets the first 15 minutes of each occurrence and Codex takes it if Claude has not
 ([marketing-schedules.md](marketing-schedules.md)). Other scheduled tasks are listed in this repository's `AGENTS.md`.
@@ -104,7 +105,10 @@ The map shows the structure. For what is happening today, read these. Commands r
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites; `marketing/LEDGER.md` there |
+| Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
+| How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
+| How to search a known publisher, recover a blocked page, or verify a submission | [Shared web access guide](web-access.md) and the business's rules for that channel |
 | What the field learned this week | `skills/marketing-research/ledger/briefs/latest.md` |
 | Each run on the Mac, from either engine | `/Users/astro/Library/Application Support/AgentActivityLedger/events.jsonl` (recent lines only) |
 
@@ -115,7 +119,20 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
-| 2026-11-27 | Claude | Money coaching lead gen retires three channels on their verdict date: contact forms (1 confirmed, 0 replies), named-staff work addresses (134 sent, 0 replies from a person) and Shorts (0 visitors). Its queue refuses new first forms and named first emails. The Mac's Shorts pass should mark product `money-coaching` retired in the `app-shorts` registry | money-coaching#208 |
+| 2026-11-30 | Codex | Reconciled the Money Coaching row with its sender rules and the November 27 channel decisions. The Mac Shorts pass owns the pending product update in the Shorts registry. | [skills#340](https://github.com/astrojams1/skills/pull/340) |
+| 2026-11-30 | Claude | First `article-intake` run (Cloudflare Search for Agents): answered `/.well-known/search` queries on both showcases are counted as channel `agent`; trial `agent-search` on Nametag and Space Worms judged 2026-12-28; practice P-041; `marketing-research` 1.4.0 asks each `Open question:` in the practices register | [app-sites#334](https://github.com/astrojams1/app-sites/pull/334), skills `agent-search-trial` PR |
+| 2026-11-30 | Claude | New `article-intake` skill: an article the owner shares is checked against every skill, routine and automation, and applied, trialled, noted in the practices register, or skipped | skills `article-intake` PR |
+| 2026-11-30 | Codex | Added version 3 group turns, fixed the lease for repeated checkpoints and let a Mac pass yield at the next scheduled cloud pass during a provider outage. | [skills#351](https://github.com/astrojams1/skills/pull/351) |
+| 2026-11-30 | Claude | Research brief, week of 2026-11-30. From its findings: `youtube-growth` 1.15.0 marks a three-strike retirement "too few to tell" with pooled counts when under 18 downloads were expected; `app-marketing` 1.39.3 sums small counts before judging and has a model reviewer grade blind, never as a target. Handed to every business: blind grading, summed counts, Search Console's Generative AI report | [skills#349](https://github.com/astrojams1/skills/pull/349) |
+| 2026-11-29 | Codex | The Ouro and astrojams showcases advertise a search endpoint and a Markdown catalog drawn from their public app, guide and tool listings. | [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
+| 2026-11-29 | Codex | Vegas, Money Coaching, Clean Streets and Pipsqueak use publisher search to locate eligible public source pages and verify the needed facts on those pages. | [vegas-microworks#183](https://github.com/astrojams1/vegas-microworks/pull/183), [money-coaching#211](https://github.com/astrojams1/money-coaching/pull/211), [cleanstreets#834](https://github.com/astrojams1/cleanstreets/pull/834), [pipsqueak#87](https://github.com/astrojams1/pipsqueak/pull/87) |
+| 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [skills#347](https://github.com/astrojams1/skills/pull/347) |
+| 2026-11-29 | Codex | Added a shared guide for blocked pages, partial reads and submissions with unknown outcomes in Vegas Microworks, Money Coaching and Clean Streets. | [skills#346](https://github.com/astrojams1/skills/pull/346) |
+| 2026-11-29 | Codex | The hourly handoff check reads the latest checkpoint and groups new worker outcomes. It rechecks every queue and uses a blocker’s evidence until its dependency changes or its retry is due. | [skills#344](https://github.com/astrojams1/skills/pull/344), private `marketing-orchestration/hourly-recovery.md` |
+| 2026-11-29 | Codex | Claude Code’s weekly research now opens the prior brief at its questions and reuses sources already read in the same run. | [skills#344](https://github.com/astrojams1/skills/pull/344) |
+| 2026-11-27 | Codex | Clean Streets field updates now reuse the live channel check within each pass. This removes repeated Buffer lookups and keeps the budget for hourly X posts in line with the API calls the sender makes. | [skills#343](https://github.com/astrojams1/skills/pull/343) |
+| 2026-11-27 | Codex | Clean Streets counts recorded human answers through the Pacific review date when comparing outreach. Price questions count as positive responses. | [cleanstreets#829](https://github.com/astrojams1/cleanstreets/pull/829) |
+| 2026-11-27 | Claude | Money Coaching retired contact forms, first emails to named staff, and new Shorts after reviewing the three experiments. | [money-coaching#208](https://github.com/astrojams1/money-coaching/pull/208) |
 | 2026-11-26 | Claude | First research brief (week of 2026-11-23). From its findings: `app-marketing` 1.39.0 judges experiments on the judge date by the measured number, never by the maker's opinion of its own work; `youtube-growth` 1.14.1 notes that public views now add TV co-views, so Shorts are compared on engaged views | skills#338 |
 | 2026-11-26 | Claude | This map added, with the rule that every marketing change updates it, `tests/test_marketing_map.py`, and pointers from every business's `AGENTS.md`, the shared `AGENTS.md` and the Codex worker protocol | skills#336, app-sites#328, vegas-microworks#178, money-coaching#204, cleanstreets#821, pipsqueak#83 |
 | 2026-11-26 | Claude | New weekly research arm `marketing-research` and its Monday routine; the Invent steps of apps, Vegas Microworks, money coaching, Clean Streets and Pipsqueak read its brief and take at least one idea from it | skills#335, vegas-microworks#177, money-coaching#203, cleanstreets#820, pipsqueak#82 |

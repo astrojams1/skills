@@ -8,7 +8,7 @@ description: >-
   ensures fresh clones get the submodule, and trains the target agent to read
   and apply skills from the mounted submodule path.
 metadata:
-  version: "1.2.0"
+  version: "1.2.2"
 ---
 
 # Skill orchestrator
@@ -195,3 +195,8 @@ git commit -m "chore: sync skills after upstream improvement"
   the latest upstream. Use `manage.sh sync` instead. It fetches and updates correctly.
 - **Consumer credentials usually can't push to the skills repo (2026-03-19).** A `git push` from inside the submodule
   will likely fail with 403. That is expected. Tell the user to push by hand from their own fork.
+
+## Changes
+
+- **1.2.1 (2026-11-29).** New projects get the shared web access guide in their `AGENTS.md`.
+- **1.2.2 (2026-11-29).** The project template also points web research to the guide.

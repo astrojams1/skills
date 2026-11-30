@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Lists open PRs in scope and sorts them into triage buckets. Read-only on GitHub.
 //   discover.mjs [--state FILE] [--scope FILE]            print the buckets as JSON
+//   discover.mjs --snapshot FILE         save the full rows in a new file and print the work list
 //   discover.mjs record OWNER/REPO#N --decision held|blocked --head SHA --reason TEXT [--state FILE]
 //   discover.mjs forget OWNER/REPO#N [--state FILE]       drop a saved decision
 import { execFileSync } from 'node:child_process';
@@ -146,6 +147,11 @@ function main(args) {
     return;
   }
   const scope = readJson(flag(args, '--scope', DEFAULT_SCOPE));
+  const snapshot = flag(args, '--snapshot');
+  if (args.includes('--snapshot') && (!snapshot || snapshot.startsWith('--'))) {
+    throw new Error('--snapshot needs a new file path');
+  }
+  if (snapshot && existsSync(snapshot)) throw new Error(`Snapshot already exists: ${snapshot}`);
   const now = Date.now();
   const since = scope.windowDays == null ? null : new Date(now - scope.windowDays * DAY).toISOString().slice(0, 10);
   const seen = new Map();
@@ -155,7 +161,23 @@ function main(args) {
   const cap = scope.maxWorkedPerRun ?? Infinity;
   const worked = buckets.candidate.slice(0, cap);
   const deferred = buckets.candidate.slice(cap);
-  console.log(JSON.stringify({ since, ...buckets, candidate: worked, deferred }, null, 2));
+  const full = JSON.stringify({ since, ...buckets, candidate: worked, deferred }, null, 2);
+  if (!snapshot) {
+    console.log(full);
+    return;
+  }
+  writeFileSync(snapshot, full + '\n', { flag: 'wx', mode: 0o600 });
+  console.log(JSON.stringify({
+    since,
+    candidate: worked.map(pr => pr.url),
+    held: buckets.held.map(({ url, title, labels, branch }) => ({ url, title, labels, branch })),
+    unchanged: buckets.unchanged.map(({ url, saved }) => ({ url, decision: saved.decision, reason: saved.reason })),
+    foreign: buckets.foreign.map(({ url, author }) => ({ url, author })),
+    active: buckets.active.length,
+    excluded: buckets.excluded.length,
+    noAuthority: buckets.noAuthority.length,
+    deferred: deferred.length,
+  }));
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main(process.argv.slice(2));

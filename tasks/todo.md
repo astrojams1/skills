@@ -4,6 +4,44 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### Share a busy marketing group between overdue passes
+
+- [x] Reproduce the repeated Mac checkpoint and preserve the promised lease during handoff.
+- [x] Let both engines request turns, dispatch overdue siblings and retain pending effects.
+- [x] Exercise both Git transports, the worker and the queue against isolated fixtures. Update the system map.
+
+The Nov 27 Mac attempt produced 312 coordination commits over three days. In 298 of them the
+checkpoint was identical. A disposable queue reproduced the renewal and exercised a cloud
+handoff with an old Mac slot, a missed native turn, a due retry and an unresolved provider action.
+
+### Apply Search for Agents
+
+- [x] Add publisher discovery, Markdown and source verification to the shared web reference.
+- [x] Carry the guidance into shared research skills and the templates for new skills and projects.
+- [x] Verify live discovery and fallback, refresh discovery copies and run the checks.
+
+Cloudflare's documentation advertised its public index and returned Markdown for canonical reads.
+Its search replies needed local filtering before use. A site without Markdown still returned HTML.
+Both discovery trees matched the source skills and all 24 local check groups passed.
+
+### Recover a web task after a failed read or submission
+
+- [x] Link one fallback guide from the shared instructions and the template for new projects.
+- [x] Check the guide against a public post, verify what both agents load and run the repository checks.
+
+Codex's prompt and Claude Code's memory list both included the repository instructions. The public embed test
+matched the post and author and detected the truncated text. Both copies of the project template carry the guide.
+
+### Reduce repeat reads in skills and scheduled work
+
+- [x] Move the skill catalog out of session instructions and update the shared authoring template.
+- [x] Apply the pattern to existing Codex and Claude tasks and confirm their actual entry points.
+- [x] Replay changed, unchanged and incomplete cases, measure the text each path reads, and run the repository checks.
+
+The read-only PR scan kept every candidate in order. The prior research brief yielded all ten open questions. Checks covered
+upstream skill changes, partial scans and recovery markers. The hourly Codex prompt and the Claude research
+routine's source path were verified in their respective schedulers.
+
 ### Recover independent marketing work while a submission is unconfirmed
 
 - [x] Verify the failed native run and identify the repeated pending operation.

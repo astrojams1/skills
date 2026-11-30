@@ -204,6 +204,41 @@ class Holds(unittest.TestCase):
             self.assertEqual(json.loads(rejected.stderr)["error"], "Unsupported coordinator state")
             self.assertEqual(store.head(), prior)
 
+    def test_pinned_v2_helper_rejects_fair_queue(self):
+        repo = Path(__file__).resolve().parents[1]
+        source = subprocess.run(["git", "-C", str(repo), "show", "305d27c7bc1665a1e397ad84832452cc31ffdb32:bin/marketing_gate.py"],
+                                capture_output=True)
+        if source.returncode:
+            self.skipTest("pinned v2 release unavailable in shallow checkout")
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            checkout, origin, legacy = [root / n for n in ("work", "origin", "marketing_gate.py")]
+            legacy.write_bytes(source.stdout)
+            old_mcp = root / "marketing_mcp.py"
+            old_mcp.write_bytes(subprocess.check_output(["git", "-C", str(repo), "show",
+                                                       "305d27c7bc1665a1e397ad84832452cc31ffdb32:bin/marketing_mcp.py"]))
+            subprocess.run(["git", "init", "-q", str(checkout)], check=True)
+            subprocess.run(["git", "init", "--bare", "-q", str(origin)], check=True)
+            subprocess.run(["git", "-C", str(checkout), "remote", "add", "origin", str(origin)], check=True)
+            store = gate.GitState(str(checkout), "fixture")
+            self.state["version"] = 2
+            self.assertTrue(store.publish("", self.state))
+            cmd = [sys.executable, str(legacy), "--repo", str(checkout), "--group", "fixture", "status"]
+            self.assertEqual(json.loads(subprocess.check_output(cmd))["version"], 2)
+            self.op("upgrade", "--to", "3")
+            head = store.head()
+            self.assertTrue(store.publish(head, self.state))
+            result = subprocess.run(cmd, capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"Unsupported coordinator state", result.stderr)
+            before = store.head()
+            mcp = subprocess.run([sys.executable, str(old_mcp), "prepare", "--repo", str(checkout), "--group", "fixture",
+                                  "claim", "--job", "cloud", "--slot", "monday", "--engine", "claude"], capture_output=True)
+            self.assertNotEqual(mcp.returncode, 0)
+            self.assertIn(b"Unsupported coordinator state", mcp.stderr)
+            self.assertNotIn(b"awaiting-commit", mcp.stdout)
+            self.assertEqual(store.head(), before)
+
 
 if __name__ == "__main__":
     unittest.main()
