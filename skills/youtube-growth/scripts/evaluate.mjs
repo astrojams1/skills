@@ -131,7 +131,7 @@ export function decommission(verdicts, registry, rule, { now = new Date() } = {}
     for (const v of [...list].sort((a, b) => a.publicAt.localeCompare(b.publicAt))) {
       const last = groups.at(-1);
       if (last && last.app === v.app && Date.parse(v.publicAt) - Date.parse(last.start) < rule.windowHours * 3600000) { last.episodes.push(v.episode); if (v.label === 'lifted') last.label = 'lifted'; }
-      else groups.push({ app: v.app, start: v.publicAt, label: v.label, episodes: [v.episode] });
+      else groups.push({ app: v.app, start: v.publicAt, label: v.label, episodes: [v.episode], downloads: v.window?.downloads, expected: v.expected });
     }
     return groups;
   };
@@ -139,7 +139,21 @@ export function decommission(verdicts, registry, rule, { now = new Date() } = {}
   const verdictOf = (groups, n, what) => {
     const lastN = groups.slice(-n);
     if (lastN.length < n || lastN.some(g => g.label !== 'no-effect')) return null;
-    return { why: `${what}: its last ${n} judged Shorts had no effect (${lastN.map(g => g.episodes.join('+')).join(', ')})`, strikes: lastN.map(g => g.episodes).flat(), at: now.toISOString() };
+    const why = `${what}: its last ${n} judged Shorts had no effect (${lastN.map(g => g.episodes.join('+')).join(', ')})`;
+    const out = { why, strikes: lastN.map(g => g.episodes).flat(), at: now.toISOString() };
+    // Say when the strikes cannot tell a dud from noise (marketing-research brief of 2026-11-30): with few downloads
+    // expected, a Short that doubled them would often still read no-effect three times. The retirement stands (the
+    // owner's rule); the note keeps the verdict honest and tells the next run what a return needs.
+    if (lastN.every(g => Number.isFinite(g.downloads) && Number.isFinite(g.expected))) {
+      const pooled = { downloads: lastN.reduce((s, g) => s + g.downloads, 0), expected: Math.round(lastN.reduce((s, g) => s + g.expected, 0) * 10) / 10 };
+      out.pooled = pooled;
+      out.tooFew = false;
+      if (Number.isFinite(rule.lowPowerExpected) && pooled.expected < rule.lowPowerExpected) {
+        out.tooFew = true;
+        out.why = `${why}; too few to tell: ${pooled.downloads} against ${pooled.expected} expected across the ${n} windows`;
+      }
+    }
+    return out;
   };
   const apps = [], formats = [], standing = {};
   for (const slug of [...new Set(judged.map(v => v.app))].sort()) {
