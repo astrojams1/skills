@@ -119,7 +119,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
-| 2026-11-30 | Codex | Corrected the Clean Streets routine index to include both afternoon X passes. The morning pass covers all field-update outlets. | [Clean Streets routine index](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/README.md#running-on-a-schedule-claude-code-routines) |
+| 2026-11-30 | Codex | Corrected the Clean Streets routine index to include both afternoon X passes. The morning pass covers all field-update outlets. | [cleanstreets#848](https://github.com/astrojams1/cleanstreets/pull/848) |
 | 2026-11-30 | Codex | The Vegas Microworks sender enforces the November 27 decision to retire cold first emails and follow-ups for `their-checkup`. The machine outbox skips new drafts for that family. | [vegas-microworks#181](https://github.com/astrojams1/vegas-microworks/pull/181), [vegas-microworks#186](https://github.com/astrojams1/vegas-microworks/pull/186) |
 | 2026-11-30 | Codex | Reconciled the Money Coaching row with its sender rules and the November 27 channel decisions. The Mac Shorts pass owns the pending product update in the Shorts registry. | [skills#340](https://github.com/astrojams1/skills/pull/340) |
 | 2026-11-30 | Claude | First `article-intake` run (Cloudflare Search for Agents): answered `/.well-known/search` queries on both showcases are counted as channel `agent`; trial `agent-search` on Nametag and Space Worms judged 2026-12-28; practice P-041; `marketing-research` 1.4.0 asks each `Open question:` in the practices register | [app-sites#334](https://github.com/astrojams1/app-sites/pull/334), skills `agent-search-trial` PR |
