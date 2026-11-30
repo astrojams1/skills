@@ -3,7 +3,7 @@ name: article-intake
 description: Judge an article, post or announcement the owner found and decide whether it should change our skills, AGENTS.md files, scheduled routines (Claude or Codex), repositories or projects, then make the changes that pass. Use when the owner shares a link or pastes web content and says "take a look", "I found this article", "see whether this works for us", "is this worth using", or "this seems useful/cheap".
 internal: true
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
 ---
 
 # Article intake
@@ -51,7 +51,7 @@ Log a `start` event in the activity ledger (`/Volumes/ssd/projects/codex/docs/ac
 2. **Check the log.** Search the reviews log for the URL and the product name. If we reviewed it before, start from
    that verdict and look only for what changed.
 3. **List where it could land.** Run `scripts/inventory.sh <two to four words from the idea>`. Run `RemoteTrigger`
-   `list` and read each enabled routine's name and prompt. Read the marketing map and its last two weeks of Changes
+   `list` and print each enabled routine's name and prompt with `scripts/routines.py <saved answer>`. Read the marketing map and its last two weeks of Changes
    if the idea touches marketing. Use [where ideas land](references/where-ideas-land.md) to pick candidates.
 4. **Find what we already have.** The "Already mentions" list shows earlier work. Also search merged PRs:
    `gh search prs --owner astrojams1 --merged "<words>" --limit 20`. If we already built it, compare the two. Never
