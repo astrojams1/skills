@@ -17,9 +17,11 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | week | run | sources read | case studies | ideas handed off | results read back | PR | left open |
 |---|---|---|---|---|---|---|---|
 | 2026-11-23 | 2026-11-26, cloud | 83 (8 in part) | 9 | 13 ideas (apps 3, Vegas Microworks 3, money coaching 3, Clean Streets 2, Pipsqueak 2), 1 store task, 3 cross-business skill changes handed off; 2 skill changes made here | none: first brief, no `research:` tags yet | skills#338 | nothing left open |
+| 2026-11-30 | 2026-11-30, cloud | 82 (13 in part) | 19 | 15 ideas (apps 3, Vegas Microworks 2, money coaching 2, Clean Streets 2, Pipsqueak 3, plus 3 cross-business skill changes handed off); 2 skill changes made here (youtube-growth 1.15.0, app-marketing 1.39.3) | Pipsqueak GTM-006 trying (P-021); no other `research:` tags yet | skills#349 | nothing left open |
 
 ## Lessons
 
 | date | lesson |
 |---|---|
 | 2026-11-26 | Four research agents in parallel (outreach, AI search, agents at work, channels) covered 83 sources in about ten minutes. Spot-check the numbers behind the top findings: Seer's "not cited" figure is 0.94% with its one large account and about 1.61% without it; only the source gave the second number. |
+| 2026-11-30 | Run a rule's own test before quoting a research agent's arithmetic about it. The agent modelled "no-effect" as a plain significance test; `evaluate.mjs` also demands 3 extra downloads, so the miss rates differ. The brief quotes rates computed from the code's own test. |
