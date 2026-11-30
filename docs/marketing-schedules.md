@@ -62,6 +62,14 @@ The first waiting occurrence has 15 minutes after release or expiry to claim. If
 
 For a regular job with a named calendar dependency, add `"yield_to": ["sibling-job"]` in the private catalog. Both entry points use `regular_deadline` and `regular_reservations` at claim time. They pass `--lease-until ISO --next-slot JOB/SLOT` using the next actual scheduled peer occurrence, including when resuming old work. The group reserves that native occurrence for its first 15 minutes, even after an early release. For example, a Mac pass starting Monday at 05:30 Pacific reserves Monday's 07:10 cloud pass. Jobs with no configured calendar peer can continue while the group has no waiting work.
 
+### Protecting the current occurrence of a time-sensitive job
+
+Version 4 lets a group put one scheduled job first at its own clock times. After verifying both engines' helpers, run `protect-calendar --catalog FILE --job JOB` on an idle, expired or yielded version 3 group. The gate stores the job's timezone, activation time and weekday or month-day rules from the private catalog. An actual change needs an idle or inactive lease. Repeating the same enrollment is read-only. Reapply it when the target's calendar changes. Other groups can stay on version 3.
+
+Every claim in the enrolled group receives a deadline at the target's next actual occurrence. This includes native and Codex work, supplemental work and old occurrences of the scheduled job itself. At its clock time, the exact current slot can claim ahead of earlier queued work. Claude gets the first 15 minutes. For the next 15 minutes either engine can start the slot. Afterward, other work can proceed even if the target has no worker. The latest eligible slot remains the first Codex candidate until it is served or the next occurrence arrives. An interrupted start keeps a turn for the other engine. Each engine gets one preferred attempt per occurrence, and ordinary checkpoint recovery remains available. An unresolved external action keeps its original reconciliation fence throughout.
+
+The status response identifies the enrolled schedule, the latest eligible protected slot, its two deadlines, the engines that still have a turn, and the next clock boundary. Older due occurrences retain their nominal identities and normal eligibility. For a single upcoming occurrence on version 3, `reserve --job JOB --slot SLOT --at ISO` sets the shared reservation without acquiring a lease. It keeps an existing worker's already-granted expiry and bounds its future renewals.
+
 ## An uncertain action on one business object
 
 A form timeout can leave the result unknown for days. Keep the provider action open until there is evidence of its outcome. If the provider confirms receipt of a submission, record that receipt and track moderation separately in the campaign ledger.
