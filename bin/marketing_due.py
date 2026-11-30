@@ -21,6 +21,7 @@ CLOCK = re.compile(r"(?:[01]\d|2[0-3]):[0-5]\d")
 SLOT = re.compile(r"\d{4}-\d{2}-\d{2}\.\d{4}")
 ISSUE = re.compile(r"issue\.([1-9]\d*)\.(\d+)")
 SUPPLEMENT_JOB = "supplement."
+ENGINE = "codex"
 SURPLUS = re.compile(r"surplus\.([0-9]{1,11})")
 RUNWAY = timedelta(minutes=15)
 NO_OPPORTUNITY_COOLDOWN = timedelta(hours=6)
@@ -250,10 +251,14 @@ def regular_candidates(members, state, now, issues, errors, issue_failures):
     active = state["active"]
     if active:
         candidates.pop(active["job"] + "/" + active["slot"], None)
+    # The owner gave these exact occurrences to the other engine.
+    elsewhere = {key for key, owner in state.get("assigned", {}).items() if owner["engine"] != ENGINE}
+    for key in elsewhere:
+        candidates.pop(key, None)
     retries = []
     for key, record in state.get("deferred", {}).items():
         pair = candidates.pop(key, None)
-        if key in state["finished"] or instant(record["retry_at"]) > now:
+        if key in state["finished"] or key in elsewhere or instant(record["retry_at"]) > now:
             continue
         name, slot = key.split("/", 1)
         job = next((member for member in members if member["id"] == name.removeprefix(SUPPLEMENT_JOB)), None)
@@ -267,7 +272,7 @@ def regular_candidates(members, state, now, issues, errors, issue_failures):
     if protected:
         known.append(protected["key"])
     for key in known:
-        if key in candidates or key in state["finished"] or key in state.get("deferred", {}):
+        if key in candidates or key in state["finished"] or key in state.get("deferred", {}) or key in elsewhere:
             continue
         name, slot = key.split("/", 1)
         job = next((member for member in members if member["id"] == name), None)
@@ -304,7 +309,7 @@ def signal_turn(members, state, now, call, issues, errors, issue_failures):
         name = item["job"]
         if name in registered or name.startswith(SUPPLEMENT_JOB):
             continue
-        call(member, "wait", "--job", name, "--slot", item["slot"])
+        call(member, "wait", "--job", name, "--slot", item["slot"], "--engine", ENGINE)
         registered.add(name)
 
 
@@ -349,13 +354,13 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
             if deadline and not item["job"].startswith(SUPPLEMENT_JOB):
                 for target in regular_reservations(job, jobs, now):
                     lease.extend(["--next-slot", target])
-            result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", "codex", *lease)
+            result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", ENGINE, *lease)
             if result["status"] == "acquired":
                 return {"status": "running", **item, "repo": job["repo"], "group": job["group"],
                         "timezone": job["timezone"], "gate": result, "prompt": prompt, "warnings": errors}
             if result["status"] in ("busy", "resume-first", "deadline-passed"):
                 blocked.add(group)
-            elif result["status"] not in ("done", "deferred", "waiting"):
+            elif result["status"] not in ("done", "deferred", "waiting", "assigned"):
                 raise ValueError("Unexpected claim response")
         except (KeyError, ValueError, OSError, subprocess.SubprocessError):
             blocked.add(group)

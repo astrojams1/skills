@@ -122,6 +122,14 @@ def calendar_occurrence(policy, now, future):
     return None
 
 
+def assigned_elsewhere(state, key, engine):
+    """An occurrence the owner gave to one engine is never fallback or backlog for the other."""
+    owner = state.get("assigned", {}).get(key)
+    if owner and owner["engine"] != engine:
+        return {"status": "assigned", "engine": owner["engine"], "key": key}
+    return None
+
+
 def calendar_turn(state, now):
     policy = state.get("protected_calendar")
     if not policy:
@@ -133,6 +141,9 @@ def calendar_turn(state, now):
     retry = state.get("deferred", {}).get(key)
     served = state.get("protected_attempts", {}).get(key, [])
     engines = [engine for engine in ("claude", "codex") if engine not in served]
+    assigned = state.get("assigned", {}).get(key)
+    if assigned:
+        engines = [engine for engine in engines if engine == assigned["engine"]]
     if (not engines or key in state["finished"] or
             retry and dt.datetime.fromisoformat(retry["retry_at"]) > now):
         return None
@@ -218,6 +229,22 @@ def transition(state, args, now, new_token):
             if not active.get("handoff_by") or dt.datetime.fromisoformat(active["handoff_by"]) > cap:
                 active["handoff_by"] = cap.isoformat()
         return {"status": "reserved", "reservation": state["reservation"]}
+    if op in ("assign", "unassign"):
+        if state["version"] < 3:
+            return {"status": "upgrade-required", "version": state["version"]}
+        key = args.job + "/" + args.slot
+        if key in state["finished"]:
+            return {"status": "done"}
+        assigned = state.setdefault("assigned", {})
+        if op == "unassign":
+            assigned.pop(key, None)
+            if not assigned:
+                state.pop("assigned")
+            return {"status": "unassigned", "key": key}
+        # Recording an assignment never interrupts a lease already granted.
+        assigned[key] = {"engine": args.engine, "note": args.note}
+        return {"status": "assigned", "key": key, **assigned[key],
+                "active": public(active)}
     if op == "status":
         next_slot = None
         if state.get("protected_calendar"):
@@ -227,6 +254,7 @@ def transition(state, args, now, new_token):
                 "deferred": state.get("deferred", {}), "held": held_effects(state), "version": state["version"],
                 "waiting": state.get("waiting", []), "turn_until": state.get("turn_until"), "last_job": state.get("last_job"),
                 "reservation": state.get("reservation"), "protected_calendar": state.get("protected_calendar"),
+                "assigned": state.get("assigned", {}),
                 "protected_window": calendar_turn(state, now), "next_protected": next_slot}
     if op == "upgrade":
         target = args.to
@@ -272,6 +300,9 @@ def transition(state, args, now, new_token):
         key = args.job + "/" + args.slot
         if key in state["finished"]:
             return {"status": "done", "checkpoint": state["finished"][key]}
+        elsewhere = assigned_elsewhere(state, key, args.engine)
+        if elsewhere:
+            return elsewhere
         deadline = getattr(args, "lease_until", None)
         if deadline and not args.job.startswith("supplement.") and state["version"] < 3:
             return {"status": "upgrade-required", "version": state["version"]}
@@ -404,7 +435,12 @@ def transition(state, args, now, new_token):
     elif op == "done":
         if active["pending"]:
             return {"status": "reconcile", "pending": active["pending"]}
-        state["finished"][active["job"] + "/" + active["slot"]] = args.note
+        key = active["job"] + "/" + active["slot"]
+        state["finished"][key] = args.note
+        if key in state.get("assigned", {}):
+            del state["assigned"][key]
+            if not state["assigned"]:
+                state.pop("assigned")
         state["active"] = None
         release_turn(state, now)
         return {"status": "done"}
@@ -544,6 +580,14 @@ def parse_args(argv=None):
     waiter = ops.add_parser("wait", help="Request a scheduled turn without acquiring a lease")
     waiter.add_argument("--job", required=True)
     waiter.add_argument("--slot", required=True)
+    waiter.add_argument("--engine", choices=["claude", "codex"], help="Caller; refuses an occurrence assigned to the other")
+    assign = ops.add_parser("assign", help="Give one exact occurrence to one engine at the owner's word")
+    unassign = ops.add_parser("unassign", help="Return an assigned occurrence to ordinary shared coverage")
+    for cmd in (assign, unassign):
+        cmd.add_argument("--job", required=True)
+        cmd.add_argument("--slot", required=True)
+    assign.add_argument("--engine", required=True, choices=["claude", "codex"])
+    assign.add_argument("--note", required=True, help="Whose decision and when, e.g. owner words and date")
     reserve = ops.add_parser("reserve", help="Install one upcoming native occurrence without claiming work")
     reserve.add_argument("--at", required=True)
     reserve.add_argument("--job", required=True)
