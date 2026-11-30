@@ -62,6 +62,20 @@ class ConnectorCommits(unittest.TestCase):
         with patch.object(gate, "utcnow", return_value=gate.utcnow() + dt.timedelta(days=1)):
             self.assertEqual(mcp.confirm(first["receipt"])["status"], "lost")
 
+    def test_contending_cloud_registers_turn_with_compare_and_swap(self):
+        prefix = ["--repo", str(self.repo), "--group", "app-marketing"]
+        gate.run(gate.parse_args(prefix + ["upgrade", "--to", "3"]))
+        gate.run(gate.parse_args(prefix + ["claim", "--job", "mac", "--slot", "old", "--engine", "claude"]))
+        proposal = mcp.prepare(gate.parse_args(prefix + ["claim", "--job", "cloud", "--slot", "today", "--engine", "claude"]))
+        self.addCleanup(Path(proposal["receipt"]).unlink, missing_ok=True)
+        self.assertEqual(proposal["status"], "awaiting-commit")
+        self.assertTrue(self.commit_exact(proposal["update"]))
+        with patch.object(gate, "utcnow", return_value=gate.utcnow() + gate.LEASE):
+            result = mcp.confirm(proposal["receipt"])
+        self.assertEqual(result["status"], "waiting")
+        self.assertNotIn("token", result)
+        self.assertEqual(self.store.read(self.store.head())["waiting"], ["cloud/today"])
+
 
 if __name__ == "__main__":
     unittest.main()

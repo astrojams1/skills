@@ -79,6 +79,12 @@ def validate(catalog):
                 if other["at"] == rule["at"] and (kind not in other or set(rule[kind]) & set(other[kind])):
                     raise ValueError(f"Ambiguous slot for {name}")
             previous.append(rule)
+    for job in jobs:
+        peers = job.get("yield_to", [])
+        eligible = {peer["id"] for peer in jobs if peer is not job
+                    and (peer["repo"], peer["group"]) == (job["repo"], job["group"])}
+        if not isinstance(peers, list) or any(name not in eligible for name in peers):
+            raise ValueError(f"yield_to requires another enrolled job in the same group for {job['id']}")
     return jobs
 
 
@@ -214,6 +220,25 @@ def surplus_available(finished, epoch, now):
     return True
 
 
+def regular_deadline(job, jobs, now):
+    peers = [peer for peer in jobs if peer["id"] in job.get("yield_to", [])]
+    if peers:
+        return next_group_slots(peers, now)[(job["repo"], job["group"])]
+    return None
+
+
+def regular_reservations(job, jobs, now):
+    peers = [peer for peer in jobs if peer["id"] in job.get("yield_to", [])]
+    deadline = regular_deadline(job, peers, now)
+    targets = []
+    for peer in peers:
+        group = peer["repo"], peer["group"]
+        if next_group_slots([peer], now)[group] == deadline:
+            local = deadline.astimezone(ZoneInfo(peer["timezone"]))
+            targets.append(peer["id"] + "/" + local.strftime("%Y-%m-%d.%H%M"))
+    return targets
+
+
 def parked_checkpoint(finished, assignment):
     # Only the newest slot can still need follow-up; an older parked result can already
     # have been settled by a later completed assignment.
@@ -260,7 +285,57 @@ def regular_candidates(members, state, now, issues, errors, issue_failures):
             item = pair[1] if pair else resume(job, slot)
             item["job"] = name
             retries.append((job, item))
+    for key in state.get("waiting", []):
+        if key in candidates or key in state["finished"] or key in state.get("deferred", {}):
+            continue
+        name, slot = key.split("/", 1)
+        job = next((member for member in members if member["id"] == name), None)
+        if job and (not active or (name, slot) != (active["job"], active["slot"])):
+            candidates[key] = job, resume(job, slot)
     return list(candidates.values()), retries
+
+
+def order_candidates(fresh, retries, state, now):
+    if state.get("version", 1) < 3:
+        return fresh + retries
+    waiting = state.get("waiting", [])
+    previous = state.get("last_job")
+    def priority(pair):
+        job, item = pair
+        key = item["job"] + "/" + item["slot"]
+        retry = state.get("deferred", {}).get(key, {})
+        eligible = max(instant(item["scheduled_at"]), instant(retry["retry_at"])) if retry else instant(item["scheduled_at"])
+        return (waiting.index(key) if key in waiting else len(waiting), job["id"] == previous, eligible, key)
+    return sorted(fresh + retries, key=priority)
+
+
+def signal_turn(members, state, now, call, issues, errors, issue_failures):
+    active = state["active"]
+    if state.get("version", 1) < 3 or not active or not active["expires"] or instant(active["expires"]) <= now:
+        return
+    fresh, retries = regular_candidates(members, state, now, issues, errors, issue_failures)
+    registered = {key.partition("/")[0] for key in state.get("waiting", [])}
+    for member, item in order_candidates(fresh, retries, state, now):
+        name = item["job"]
+        if name in registered or name.startswith(SUPPLEMENT_JOB):
+            continue
+        call(member, "wait", "--job", name, "--slot", item["slot"])
+        registered.add(name)
+
+
+def signal_occupied(jobs, groups, now, call=gate, issues=opened_issues):
+    """Report competition even when no local lane can acquire, including during a quota outage."""
+    errors, issue_failures = [], set()
+    for group in groups:
+        members = [job for job in jobs if job["group"] == group]
+        if not members:
+            continue
+        try:
+            state = call(members[0], "status")
+            signal_turn(members, state, now, call, issues, errors, issue_failures)
+        except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+            errors.append({"group": group, "error": "Coordinator turn lookup failed"})
+    return errors
 
 
 def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, pacing=None):
@@ -282,14 +357,20 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
     def take(job, item, prompt):
         group = job["repo"], job["group"]
         try:
-            lease = ["--lease-until", next_slots[group].isoformat()] if item["job"].startswith(SUPPLEMENT_JOB) else []
+            deadline = next_slots[group] if item["job"].startswith(SUPPLEMENT_JOB) else None
+            if not deadline and states[group].get("version", 1) >= 3:
+                deadline = regular_deadline(job, jobs, now)
+            lease = ["--lease-until", deadline.isoformat()] if deadline else []
+            if deadline and not item["job"].startswith(SUPPLEMENT_JOB):
+                for target in regular_reservations(job, jobs, now):
+                    lease.extend(["--next-slot", target])
             result = call(job, "claim", "--job", item["job"], "--slot", item["slot"], "--engine", "codex", *lease)
             if result["status"] == "acquired":
                 return {"status": "running", **item, "repo": job["repo"], "group": job["group"],
                         "timezone": job["timezone"], "gate": result, "prompt": prompt, "warnings": errors}
             if result["status"] in ("busy", "resume-first", "deadline-passed"):
                 blocked.add(group)
-            elif result["status"] not in ("done", "deferred"):
+            elif result["status"] not in ("done", "deferred", "waiting"):
                 raise ValueError("Unexpected claim response")
         except (KeyError, ValueError, OSError, subprocess.SubprocessError):
             blocked.add(group)
@@ -306,6 +387,7 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                 raise ValueError("Unexpected status response")
             active = state["active"]
             if active and active["expires"] and instant(active["expires"]) > now:
+                signal_turn(members, state, now, call, issues, errors, issue_failures)
                 continue
             fresh, retries = regular_candidates(members, state, now, issues, errors, issue_failures)
             native_window = any(not ready(member, item, now) for member, item in fresh)
@@ -341,12 +423,19 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                     if result:
                         return result
                     continue
-            if native_window:
+            reservation = state.get("reservation")
+            if reservation and instant(reservation["at"]) <= now < instant(reservation["at"]) + RUNWAY:
+                blocked.add(group)
+                continue
+            reserved = state.get("waiting", [])[:1] if state.get("turn_until") and instant(state["turn_until"]) > now else []
+            if native_window and not reserved:
                 # A sibling backlog item or optional pass would take the same
                 # lock away from the native invocation during its startup.
                 blocked.add(group)
                 continue
-            for member, item in fresh + retries:
+            for member, item in order_candidates(fresh, retries, state, now):
+                if not ready(member, item, now):
+                    continue
                 prompt = SETTLE if item["job"].startswith(SUPPLEMENT_JOB) else member["prompt"]
                 result = take(member, item, prompt)
                 if result:

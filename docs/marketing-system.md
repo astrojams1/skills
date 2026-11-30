@@ -54,7 +54,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
 | `reddit-posting` | `skills/reddit-posting/` | Owner-approved Reddit posts and replies |
 | ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Each business's ChatGPT profile; read on the first marketing run of each month |
-| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | One owner per business group at a time, across Claude and Codex; every outward action claimed once |
+| The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | One owner per business group. Waiting jobs can signal a handoff. The Mac pass can reserve the next cloud clock time. Both engines check each outward action. |
 | The Codex worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due and extra marketing work on Codex when Claude has not started it, paced by the weekly allowance |
 
 ## What runs, and when
@@ -117,6 +117,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Codex | Added version 3 group turns, fixed the lease for repeated checkpoints and let a Mac pass yield at the next scheduled cloud pass during a provider outage. | [skills#351](https://github.com/astrojams1/skills/pull/351) |
 | 2026-11-30 | Claude | Research brief, week of 2026-11-30. From its findings: `youtube-growth` 1.15.0 marks a three-strike retirement "too few to tell" with pooled counts when under 18 downloads were expected; `app-marketing` 1.39.3 sums small counts before judging and has a model reviewer grade blind, never as a target. Handed to every business: blind grading, summed counts, Search Console's Generative AI report | [skills#349](https://github.com/astrojams1/skills/pull/349) |
 | 2026-11-29 | Codex | The Ouro and astrojams showcases advertise a search endpoint and a Markdown catalog drawn from their public app, guide and tool listings. | [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | 2026-11-29 | Codex | Vegas, Money Coaching, Clean Streets and Pipsqueak use publisher search to locate eligible public source pages and verify the needed facts on those pages. | [vegas-microworks#183](https://github.com/astrojams1/vegas-microworks/pull/183), [money-coaching#211](https://github.com/astrojams1/money-coaching/pull/211), [cleanstreets#834](https://github.com/astrojams1/cleanstreets/pull/834), [pipsqueak#87](https://github.com/astrojams1/pipsqueak/pull/87) |
