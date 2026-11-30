@@ -197,6 +197,18 @@ def release_inactive(state, now):
 
 
 def transition(state, args, now, new_token):
+    if state["version"] >= 5:
+        return transition_v5(state, args, now, new_token)
+    op = args.operation
+    if op == "upgrade" and args.to >= 5:
+        return upgrade_v5(state, args, now)
+    if op == "configure":
+        return {"status": "upgrade-required", "version": state["version"]}
+    return transition_legacy(state, args, now, new_token)
+
+
+def transition_legacy(state, args, now, new_token):
+    """Versions 1-4: one owner per group. Kept unchanged until every group runs version 5."""
     active = state["active"]
     op = args.operation
     if op == "protect-calendar":
@@ -460,6 +472,325 @@ def transition(state, args, now, new_token):
     return {"status": result, "expires": active["expires"], "handoff_by": active.get("handoff_by")}
 
 
+# ---------------------------------------------------------------------------
+# Version 5: one lease per job, any number of engines.
+#
+# Every job in a group has its own lane. Independent jobs never wait for each
+# other; two workers can never hold the same job at once. Within a lane the
+# newest scheduled occurrence replaces an older idle one and inherits its
+# checkpoint, so missed runs never pile up as backlog. Outward actions are
+# fenced per business object across jobs, slots and engines. A job may name a
+# primary engine that gets a short first-access window for each occurrence;
+# after it any registered engine can take the work. Engines are plain names.
+# ---------------------------------------------------------------------------
+V5_LEASE = dt.timedelta(minutes=45)
+HANDOFF = dt.timedelta(minutes=15)
+CARRY = 3
+CLOCK_SLOT = re.compile(r"\d{4}-\d{2}-\d{2}\.\d{4}\Z")
+SURPLUS_SLOT = re.compile(r"surplus\.(\d{1,11})\Z")
+ISSUE_SLOT = re.compile(r"issue\.\d+\.(\d+)\Z")
+ENGINE = re.compile(r"[a-z][a-z0-9-]{0,31}\Z")
+LEGACY_KEYS = ("active", "deferred", "waiting", "turn_until", "last_job", "reservation",
+               "protected_calendar", "protected_attempts")
+
+
+def iso(value):
+    return dt.datetime.fromisoformat(value)
+
+
+def lane_of(job, slot):
+    """Each event is its own lane; each clock or surplus job is one lane."""
+    return job + "/" + slot if slot.startswith("issue.") else job
+
+
+def slot_order(slot):
+    match = SURPLUS_SLOT.fullmatch(slot)
+    if match:
+        return (1, int(match[1]), "")
+    return (0 if CLOCK_SLOT.fullmatch(slot) else 2, 0, slot)
+
+
+def newer(slot, than):
+    """Only clock and surplus occurrences of one job replace each other."""
+    a, b = slot_order(slot), slot_order(than)
+    return a[0] == b[0] and a[0] < 2 and a > b
+
+
+def slot_instant(slot, timezone):
+    if CLOCK_SLOT.fullmatch(slot):
+        local = dt.datetime.strptime(slot, "%Y-%m-%d.%H%M").replace(tzinfo=ZoneInfo(timezone))
+        return local.astimezone(UTC)
+    match = SURPLUS_SLOT.fullmatch(slot) or ISSUE_SLOT.fullmatch(slot)
+    return dt.datetime.fromtimestamp(int(match[1]), UTC) if match else None
+
+
+def live(lease, now):
+    return bool(lease and lease.get("expires") and iso(lease["expires"]) > now)
+
+
+def live_owners(state, now):
+    return {lease["owner"] for lease in state["leases"].values() if live(lease, now)}
+
+
+def v5_expiry(lease, now):
+    expiry = now + V5_LEASE
+    for key in ("lease_until", "handoff_by"):
+        if lease.get(key):
+            expiry = min(expiry, iso(lease[key]))
+    return expiry.isoformat()
+
+
+def v5_public(lease):
+    return {k: v for k, v in lease.items() if k != "owner"}
+
+
+def v5_held(state, now):
+    owners = live_owners(state, now)
+    return {effect: {"job": rec["job"], "slot": rec["slot"], "scopes": rec["scopes"], "note": rec["note"],
+                     "in_progress": bool(rec.get("owner")) and rec["owner"] in owners}
+            for effect, rec in state["effects"].items()}
+
+
+def job_reconcile(state, job, now):
+    """A job's own unresolved actions that its next owner must settle before acting again:
+    every action without a named object, and any action left by an earlier owner."""
+    owners = live_owners(state, now)
+    return sorted(effect for effect, rec in state["effects"].items()
+                  if rec["job"] == job.removeprefix("supplement.")
+                  and (not rec["scopes"] or rec.get("owner") not in owners))
+
+
+def bounded(text):
+    return text if len(text) <= 2048 else text[:2045] + "..."
+
+
+def supersede(state, lease, by_slot):
+    """Close an idle older occurrence and hand its notes to the newer one."""
+    key = lease["job"] + "/" + lease["slot"]
+    note = "superseded by " + by_slot + (": " + lease["checkpoint"] if lease.get("checkpoint") else "")
+    state["finished"][key] = bounded(note)
+    carry = list(lease.get("carryover", []))
+    if lease.get("checkpoint"):
+        carry.append({"slot": lease["slot"], "checkpoint": lease["checkpoint"]})
+    state.get("assigned", {}).pop(key, None)
+    return carry[-CARRY:]
+
+
+def tidy_assigned(state):
+    if "assigned" in state and not state["assigned"]:
+        del state["assigned"]
+
+
+def upgrade_v5(state, args, now):
+    active = state.get("active")
+    if active and active["expires"] and iso(active["expires"]) > now:
+        return {"status": "busy", "expires": active["expires"]}
+    leases, effects = {}, {}
+    records = [tuple(key.split("/", 1)) + (record,) for key, record in state.get("deferred", {}).items()]
+    if active:
+        records.append((active["job"], active["slot"], active))
+    for job, slot, record in records:
+        scoped = record.get("pending_scopes", {})
+        declared = record.get("begin_scopes", {})
+        for effect, note in record.get("pending", {}).items():
+            if effect in scoped:
+                scopes, note = [scoped[effect]["scope"]], scoped[effect].get("evidence", note)
+            else:
+                scopes = declared.get(effect, [])
+            effects[effect] = {"job": job.removeprefix("supplement."), "slot": slot,
+                               "scopes": sorted(set(scopes)), "note": note, "owner": ""}
+    for job, slot, record in sorted(records, key=lambda row: (lane_of(row[0], row[1]), slot_order(row[1]))):
+        lane = lane_of(job, slot)
+        carry = supersede(state, leases[lane], slot) if lane in leases else []
+        lease = {"job": job, "slot": slot, "engine": record.get("engine", ""), "owner": "", "expires": None,
+                 "checkpoint": record.get("checkpoint", ""), "attempt": record.get("attempt", 0)}
+        if carry:
+            lease["carryover"] = carry
+        if record.get("retry_at") and iso(record["retry_at"]) > now:
+            lease["retry_at"] = record["retry_at"]
+        leases[lane] = lease
+    for key in LEGACY_KEYS:
+        state.pop(key, None)
+    state.update(version=5, leases=leases, effects=effects)
+    policy = state.setdefault("policy", {})
+    for job in args.job:
+        policy[job] = {"primary": args.primary, "grace_minutes": args.grace_minutes, "timezone": args.timezone}
+    if not policy:
+        del state["policy"]
+    tidy_assigned(state)
+    return {"status": "ready", "version": 5, "leases": {k: v5_public(v) for k, v in leases.items()},
+            "held": v5_held(state, now), "policy": state.get("policy", {})}
+
+
+def transition_v5(state, args, now, new_token):
+    op = args.operation
+    state.setdefault("leases", {})
+    state.setdefault("effects", {})
+    if op == "status":
+        return {"status": "ok", "version": 5, "leases": {k: v5_public(v) for k, v in state["leases"].items()},
+                "held": v5_held(state, now), "finished": state["finished"],
+                "policy": state.get("policy", {}), "assigned": state.get("assigned", {})}
+    if op == "upgrade":
+        return {"status": "ready", "version": state["version"]}
+    if op in ("protect-calendar", "reserve", "isolate", "park", "defer"):
+        # Separate lanes and automatic object holds replace these version 3-4 tools.
+        return {"status": "not-needed", "version": 5}
+    if op == "wait":
+        return {"status": "idle"}
+    if op == "configure":
+        policy = state.setdefault("policy", {})
+        if args.primary == "none":
+            policy.pop(args.job, None)
+        else:
+            policy[args.job] = {"primary": args.primary, "grace_minutes": args.grace_minutes,
+                                "timezone": args.timezone}
+        if not policy:
+            del state["policy"]
+        return {"status": "configured", "job": args.job, "policy": state.get("policy", {}).get(args.job)}
+    if op in ("assign", "unassign"):
+        key = args.job + "/" + args.slot
+        if key in state["finished"]:
+            return {"status": "done"}
+        assigned = state.setdefault("assigned", {})
+        if op == "unassign":
+            assigned.pop(key, None)
+            tidy_assigned(state)
+            return {"status": "unassigned", "key": key}
+        # Recording an assignment never interrupts a lease already granted.
+        assigned[key] = {"engine": args.engine, "note": args.note}
+        return {"status": "assigned", "key": key, **assigned[key]}
+    if op == "claim":
+        return claim_v5(state, args, now, new_token)
+    lease = next((item for item in state["leases"].values()
+                  if item["owner"] and secrets.compare_digest(item["owner"], digest(args.token))), None)
+    if not live(lease, now):
+        return {"status": "lost"}
+    effects, owner = state["effects"], lease["owner"]
+    job = lease["job"].removeprefix("supplement.")
+    if op == "begin":
+        effect = args.effect
+        if effect in state["receipts"]:
+            return {"status": "already-resolved", "receipt": state["receipts"][effect]}
+        held = v5_held(state, now)
+        if effect in effects:
+            if effects[effect]["job"] == job:
+                return {"status": "reconcile", "pending": {effect: held[effect]}}
+            return {"status": "effect-held", "held": held}
+        # One open action per owner at a time, and a batch with unknown targets blocks its own job.
+        # An earlier owner's action on named objects only holds those objects.
+        unsettled = [e for e, rec in effects.items()
+                     if rec.get("owner") == owner or rec["job"] == job and not rec["scopes"]]
+        if unsettled:
+            return {"status": "reconcile", "pending": {e: held[e] for e in sorted(set(unsettled))}}
+        scopes = sorted(set(args.scope))
+        owners = live_owners(state, now)
+        if scopes:
+            if any(set(rec["scopes"]) & set(scopes) or not rec["scopes"] and rec.get("owner") in owners
+                   for rec in effects.values()):
+                return {"status": "effect-held", "held": held}
+        elif effects:
+            return {"status": "scope-required", "held": held}
+        effects[effect] = {"job": job, "slot": lease["slot"], "scopes": scopes, "note": args.note, "owner": owner}
+        result = "started"
+    elif op in ("resolve", "retry"):
+        effect = args.effect
+        if effect in state["receipts"]:
+            return {"status": "already-resolved", "receipt": state["receipts"][effect]}
+        rec = effects.get(effect)
+        if not rec or rec["job"] != job:
+            return {"status": "unknown-effect"}
+        if rec.get("owner") and rec["owner"] != owner and rec["owner"] in live_owners(state, now):
+            return {"status": "effect-held", "held": v5_held(state, now)}
+        if op == "resolve":
+            state["receipts"][effect] = args.note
+        del effects[effect]
+        result = "resolved" if op == "resolve" else "cleared-for-retry"
+    elif op == "done":
+        unsettled = sorted(set([e for e, rec in effects.items() if rec.get("owner") == owner]
+                               + [e for e, rec in effects.items() if rec["job"] == job and not rec["scopes"]]))
+        if unsettled:
+            held = v5_held(state, now)
+            return {"status": "reconcile", "pending": {e: held[e] for e in unsettled}}
+        key = lease["job"] + "/" + lease["slot"]
+        state["finished"][key] = args.note
+        del state["leases"][lane_of(lease["job"], lease["slot"])]
+        state.get("assigned", {}).pop(key, None)
+        tidy_assigned(state)
+        return {"status": "done", "held": v5_held(state, now)}
+    elif op == "yield":
+        for rec in effects.values():
+            if rec.get("owner") == owner:
+                rec["owner"] = ""
+        lease.update(checkpoint=args.note, expires=None, owner="")
+        lease.pop("handoff_by", None)
+        if args.retry_minutes:
+            lease["retry_at"] = (now + dt.timedelta(minutes=args.retry_minutes)).isoformat()
+        return {"status": "yielded", "retry_at": lease.get("retry_at")}
+    else:
+        if lease["checkpoint"] == args.note:
+            # Repeating a checkpoint is not progress and never extends the lease.
+            return {"status": "ok", "expires": lease["expires"], "handoff_by": lease.get("handoff_by")}
+        lease["checkpoint"] = args.note
+        result = "ok"
+    lease["expires"] = v5_expiry(lease, now)
+    return {"status": result, "expires": lease["expires"], "handoff_by": lease.get("handoff_by")}
+
+
+def claim_v5(state, args, now, new_token):
+    job, slot, engine = args.job, args.slot, args.engine
+    key, lane = job + "/" + slot, lane_of(job, slot)
+    if key in state["finished"]:
+        return {"status": "done", "checkpoint": state["finished"][key]}
+    owner = state.get("assigned", {}).get(key)
+    if owner and owner["engine"] != engine:
+        return {"status": "assigned", "engine": owner["engine"], "key": key}
+    deadline = getattr(args, "lease_until", None)
+    if deadline and iso(deadline) <= now:
+        return {"status": "deadline-passed"}
+    prefix = job + "/"
+    later = [k[len(prefix):] for k in state["finished"] if k.startswith(prefix) and newer(k[len(prefix):], slot)]
+    current = state["leases"].get(lane)
+    if current and newer(current["slot"], slot):
+        later.append(current["slot"])
+    if later:
+        return {"status": "superseded", "by": max(later, key=slot_order)}
+    resuming = bool(current and current["slot"] == slot)
+    policy = state.get("policy", {}).get(job)
+    if policy and engine != policy["primary"] and not (resuming and current.get("attempt")):
+        start = slot_instant(slot, policy["timezone"])
+        until = start + dt.timedelta(minutes=policy["grace_minutes"]) if start else None
+        if until and now < until:
+            return {"status": "not-yet", "primary": policy["primary"], "until": until.isoformat()}
+    if live(current, now):
+        if not resuming and not current.get("handoff_by"):
+            # A newer occurrence asks an older live run of the same job to hand
+            # over soon. The old owner keeps at most 15 more minutes.
+            current["handoff_by"] = min(iso(current["expires"]), now + HANDOFF).isoformat()
+            current["expires"] = current["handoff_by"]
+        return {"status": "busy", "engine": current["engine"], "slot": current["slot"],
+                "expires": current["expires"], "retry_at": current.get("handoff_by") or current["expires"]}
+    if resuming and current.get("retry_at") and iso(current["retry_at"]) > now:
+        return {"status": "deferred", "retry_at": current["retry_at"]}
+    if resuming:
+        lease = current
+        lease.pop("retry_at", None)
+        lease.pop("handoff_by", None)
+    else:
+        carry = supersede(state, current, slot) if current else []
+        lease = {"job": job, "slot": slot, "checkpoint": "", "attempt": 0}
+        if carry:
+            lease["carryover"] = carry
+        state["leases"][lane] = lease
+    if deadline:
+        lease["lease_until"] = deadline
+    else:
+        lease.pop("lease_until", None)
+    lease.update(engine=engine, owner=digest(new_token), attempt=lease["attempt"] + 1)
+    lease["expires"] = v5_expiry(lease, now)
+    return {"status": "acquired", **v5_public(lease), "token": new_token, "held": v5_held(state, now),
+            "reconcile": job_reconcile(state, job, now)}
+
+
 class GitState:
     def __init__(self, repo, group):
         self.repo = repo
@@ -483,7 +814,7 @@ class GitState:
         if self.git("cat-file", "-e", head, check=False).returncode:
             self.git("fetch", "--no-write-fetch-head", "--no-tags", "origin", self.ref)
         state = json.loads(self.git("show", head + ":state.json").stdout)
-        if state["version"] not in (1, 2, 3, 4):
+        if state["version"] not in (1, 2, 3, 4, 5):
             raise RuntimeError("Unsupported coordinator state")
         return state
 
@@ -576,17 +907,25 @@ def parse_args(argv=None):
     protect.add_argument("--catalog", required=True)
     protect.add_argument("--job", required=True)
     upgrade = ops.add_parser("upgrade", help="Advance the schema after verifying compatible helpers on both engines")
-    upgrade.add_argument("--to", type=int, choices=(2, 3), default=2)
+    upgrade.add_argument("--to", type=int, choices=(2, 3, 5), default=2)
+    for cmd in (upgrade,):
+        cmd.add_argument("--job", action="append", default=[], help="Version 5: give this job a primary engine")
+    configure = ops.add_parser("configure", help="Version 5: set or clear a job's primary engine and its head start")
+    configure.add_argument("--job", required=True)
+    for cmd in (upgrade, configure):
+        cmd.add_argument("--primary", default="claude", help="Engine with first access to each occurrence, or none")
+        cmd.add_argument("--grace-minutes", type=int, default=15)
+        cmd.add_argument("--timezone", default="America/Los_Angeles", help="Zone of the job's YYYY-MM-DD.HHMM slots")
     waiter = ops.add_parser("wait", help="Request a scheduled turn without acquiring a lease")
     waiter.add_argument("--job", required=True)
     waiter.add_argument("--slot", required=True)
-    waiter.add_argument("--engine", choices=["claude", "codex"], help="Caller; refuses an occurrence assigned to the other")
+    waiter.add_argument("--engine", help="Caller; refuses an occurrence assigned to another engine")
     assign = ops.add_parser("assign", help="Give one exact occurrence to one engine at the owner's word")
     unassign = ops.add_parser("unassign", help="Return an assigned occurrence to ordinary shared coverage")
     for cmd in (assign, unassign):
         cmd.add_argument("--job", required=True)
         cmd.add_argument("--slot", required=True)
-    assign.add_argument("--engine", required=True, choices=["claude", "codex"])
+    assign.add_argument("--engine", required=True)
     assign.add_argument("--note", required=True, help="Whose decision and when, e.g. owner words and date")
     reserve = ops.add_parser("reserve", help="Install one upcoming native occurrence without claiming work")
     reserve.add_argument("--at", required=True)
@@ -606,7 +945,7 @@ def parse_args(argv=None):
     claim = ops.add_parser("claim")
     claim.add_argument("--job", required=True)
     claim.add_argument("--slot", required=True, help="Nominal YYYY-MM-DD.HHMM or stable event identifier")
-    claim.add_argument("--engine", required=True, choices=["claude", "codex"])
+    claim.add_argument("--engine", required=True, help="Caller name, e.g. claude, codex or gemini")
     claim.add_argument("--lease-until", help="Hard UTC-offset deadline for this ownership attempt")
     claim.add_argument("--next-slot", action="append", default=[], help="Reserve the next sibling's exact JOB/SLOT")
     for name in ("checkpoint", "yield", "done", "begin", "resolve", "retry"):
@@ -615,6 +954,9 @@ def parse_args(argv=None):
         cmd.add_argument("--note", required=True, help="Bounded checkpoint or receipt; opaque references only")
         if name in ("begin", "resolve", "retry"):
             cmd.add_argument("--effect", required=True, help="Stable effect ID across engines, slots and retries")
+        if name == "yield":
+            cmd.add_argument("--retry-minutes", type=int, default=0,
+                             help="Version 5: keep this occurrence for its next engine until then")
         if name == "begin":
             cmd.add_argument("--scope", action="append", default=[], help="Stable business object; repeat for each affected object")
     args = parser.parse_args(argv)
@@ -646,8 +988,25 @@ def parse_args(argv=None):
         args.lease_until = deadline.astimezone(UTC).isoformat()
     if args.operation == "claim" and re.fullmatch(r"today\.\d{4}", args.slot):
         args.slot = utcnow().astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat() + args.slot[5:]
+    engine = getattr(args, "engine", None)
+    if engine is not None and not ENGINE.fullmatch(engine):
+        parser.error("invalid engine name")
+    if args.operation in ("upgrade", "configure"):
+        if args.primary != "none" and not ENGINE.fullmatch(args.primary):
+            parser.error("invalid primary engine")
+        if not 0 <= args.grace_minutes <= 240:
+            parser.error("--grace-minutes must be between 0 and 240")
+        try:
+            ZoneInfo(args.timezone)
+        except (KeyError, ValueError):
+            parser.error("unknown --timezone")
+        if args.operation == "upgrade" and args.job and args.primary == "none":
+            parser.error("upgrade --job needs a primary engine")
+    if getattr(args, "retry_minutes", 0) and not 0 < args.retry_minutes <= 7 * 24 * 60:
+        parser.error("--retry-minutes must be between 1 and 10080")
     for field in ("group", "job", "slot", "effect"):
-        if getattr(args, field, None) is not None and not NAME.fullmatch(getattr(args, field)):
+        value = getattr(args, field, None)
+        if any(not NAME.fullmatch(item) for item in (value if isinstance(value, list) else [value] if value else [])):
             parser.error("invalid " + field)
     scopes = [args.scope] if args.operation == "isolate" else getattr(args, "scope", [])
     if any(not NAME.fullmatch(scope) for scope in scopes):
