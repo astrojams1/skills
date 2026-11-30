@@ -72,7 +72,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Money coaching lead gen (daily) | Claude cloud, then Codex | 04:40, 12:40, 16:40; also on new issues | `money-coaching` / `money-coaching-lead-gen` | `skills/lead-gen/SKILL.md` |
 | Clean Streets Patreon growth | Claude cloud, then Codex | Hourly 07:20 to 20:20 (09:20 full, 13:20 midday, 18:20 builds the next day's queue) | `cleanstreets` / `cs-patreon-growth` | `.claude/skills/README.md`, "A routine run" |
 | Clean Streets inbox processor | Claude cloud, then Codex | 07:00, 10:00, 13:00, 16:00 | `cleanstreets` / `cs-inbox-processor` | the same |
-| Clean Streets field updates | Claude cloud, then Codex | 10:30, 14:30, 18:30 daily (two routines split the week). Each pass checks its configured Buffer X channel at startup and reuses the result for dry runs and submissions. | `cleanstreets` / `cs-field-updates`, `cs-field-updates-other` | the same |
+| Clean Streets field updates | Claude cloud, then Codex | Daily at 10:30 (full), 14:30 and 18:30 (X). Each pass starts with a Buffer channel check and reuses it for dry runs and submissions while it is current. | `cleanstreets` / `cs-field-updates` (Tuesday and Friday), `cs-field-updates-other` (all other days) | `.claude/skills/README.md` and `.claude/skills/field-updates/SKILL.md`, “A run” |
 | Clean Streets site refresh | Claude cloud, then Codex | 11:40 on the 1st and 15th | `cleanstreets` / `cs-site-refresh` | the same |
 | Clean Streets skill improver | See `.claude/skills/README.md` | Weekly | none | `.claude/skills/skill-improver/SKILL.md` |
 | Pipsqueak go-to-market (daily) | Claude cloud, then Codex | 06:40 full, 12:40 midday, 16:40 late; also on new issues | `pipsqueak` / `pipsqueak-gtm` | `docs/go-to-market.md`, "Each daily run" |
@@ -119,6 +119,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Codex | Corrected the Clean Streets routine index to include both afternoon X passes. The morning pass covers all field-update outlets. | [Clean Streets routine index](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/README.md#running-on-a-schedule-claude-code-routines) |
 | 2026-11-30 | Codex | The Vegas Microworks sender enforces the November 27 decision to retire cold first emails and follow-ups for `their-checkup`. The machine outbox skips new drafts for that family. | [vegas-microworks#181](https://github.com/astrojams1/vegas-microworks/pull/181), [vegas-microworks#186](https://github.com/astrojams1/vegas-microworks/pull/186) |
 | 2026-11-30 | Codex | Reconciled the Money Coaching row with its sender rules and the November 27 channel decisions. The Mac Shorts pass owns the pending product update in the Shorts registry. | [skills#340](https://github.com/astrojams1/skills/pull/340) |
 | 2026-11-30 | Claude | First `article-intake` run (Cloudflare Search for Agents): answered `/.well-known/search` queries on both showcases are counted as channel `agent`; trial `agent-search` on Nametag and Space Worms judged 2026-12-28; practice P-041; `marketing-research` 1.4.0 asks each `Open question:` in the practices register | [app-sites#334](https://github.com/astrojams1/app-sites/pull/334), skills `agent-search-trial` PR |
