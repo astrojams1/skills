@@ -470,5 +470,51 @@ class Dispatcher(unittest.TestCase):
         self.assertEqual(worker.finish(again, call=lambda job, *args: f.op(*args, token="x")), "completed")
 
 
+class TokenFile(unittest.TestCase):
+    """Nov 30 15:20: a run printed its claim through a redacting filter and lost the token."""
+
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.dir = Path(tmp.name)
+        remote, self.work = self.dir / "r.git", self.dir / "w"
+        subprocess.run(["git", "init", "--bare", "-q", str(remote)], check=True)
+        subprocess.run(["git", "clone", "-q", str(remote), str(self.work)], check=True, capture_output=True)
+        self.base = ["--repo", str(self.work), "--group", "g"]
+        gate.run(gate.parse_args(self.base + ["init"]))
+        gate.run(gate.parse_args(self.base + ["upgrade", "--to", "5"]))
+        self.token = self.dir / "private" / "token"
+        self.token.parent.mkdir()
+
+    def gate(self, *words):
+        return gate.run(gate.parse_args(self.base + list(words)))
+
+    def claim(self):
+        return self.gate("claim", "--job", "patreon", "--slot", "2026-11-30.1520", "--engine", "claude",
+                         "--token-file", str(self.token))
+
+    def test_token_never_printed_and_a_repeated_claim_returns_the_same_lease(self):
+        first = self.claim()
+        self.assertEqual(first["status"], "acquired")
+        self.assertNotIn("token", first)
+        self.assertEqual(oct(self.token.stat().st_mode & 0o777), "0o600")
+        again = self.claim()
+        self.assertEqual((again["status"], again["attempt"]), ("acquired", 1))
+        self.assertEqual(self.gate("claim", "--job", "patreon", "--slot", "2026-11-30.1520",
+                                   "--engine", "codex")["status"], "busy")
+        self.assertEqual(self.gate("checkpoint", "--token-file", str(self.token), "--note", "step 1")["status"], "ok")
+        self.assertEqual(self.gate("done", "--token-file", str(self.token), "--note", "receipt")["status"], "done")
+
+    def test_cloud_prepare_saves_the_token_and_omits_it_from_the_receipt(self):
+        args = gate.parse_args(self.base + ["claim", "--job", "patreon", "--slot", "2026-11-30.1520",
+                                            "--engine", "claude", "--token-file", str(self.token)])
+        proposal = mcp.prepare(args)
+        receipt = Path(proposal["receipt"])
+        self.addCleanup(receipt.unlink)
+        self.assertTrue(self.token.exists())
+        self.assertNotIn(self.token.read_text().strip(), receipt.read_text())
+        self.assertNotIn(self.token.read_text().strip(), json.dumps(proposal))
+
+
 if __name__ == "__main__":
     unittest.main()

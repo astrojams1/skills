@@ -11,6 +11,7 @@ import re
 import secrets
 import subprocess
 import sys
+import tempfile
 import time
 from zoneinfo import ZoneInfo
 
@@ -755,6 +756,10 @@ def claim_v5(state, args, now, new_token):
     if later:
         return {"status": "superseded", "by": max(later, key=slot_order)}
     resuming = bool(current and current["slot"] == slot)
+    if resuming and live(current, now) and secrets.compare_digest(current["owner"], digest(new_token)):
+        # Repeating a claim with the saved token file returns the lease it already holds.
+        return {"status": "acquired", **v5_public(current), "token": new_token, "held": v5_held(state, now),
+                "reconcile": job_reconcile(state, job, now)}
     policy = state.get("policy", {}).get(job)
     if policy and engine != policy["primary"] and not (resuming and current.get("attempt")):
         start = slot_instant(slot, policy["timezone"])
@@ -874,9 +879,42 @@ class GitState:
         raise RuntimeError("Git did not confirm the update; check write access to the coordination ref")
 
 
+def claim_token(args):
+    """A claim reuses its token file when one exists, so repeating the claim is safe."""
+    path = getattr(args, "token_file", None)
+    if args.operation == "claim" and path and os.path.exists(path):
+        saved = open(path).read().strip()
+        if re.fullmatch(r"[0-9a-f]{48}", saved):
+            return saved
+    return secrets.token_hex(24)
+
+
+def seal(args, reply):
+    """Write an acquired token to its private file and keep it out of the printed reply."""
+    path = getattr(args, "token_file", None)
+    if args.operation != "claim" or not path or reply.get("status") != "acquired":
+        return reply
+    folder = os.path.dirname(os.path.abspath(path))
+    fd, temp = tempfile.mkstemp(dir=folder, prefix=".token-")
+    try:
+        with os.fdopen(fd, "w") as handle:
+            handle.write(reply["token"] + "\n")
+            handle.flush()
+            os.fsync(handle.fileno())
+        os.chmod(temp, 0o600)
+        os.replace(temp, path)
+    finally:
+        if os.path.exists(temp):
+            os.unlink(temp)
+    reply = dict(reply)
+    reply.pop("token")
+    reply["token_file"] = os.path.abspath(path)
+    return reply
+
+
 def run(args):
     store = GitState(args.repo, args.group)
-    token = secrets.token_hex(24)
+    token = claim_token(args)
     for attempt in range(10):
         head = store.head()
         if args.operation == "init":
@@ -892,7 +930,7 @@ def run(args):
         state = copy.deepcopy(original)
         reply = transition(state, args, utcnow(), token)
         if state == original or store.publish(head, state):
-            return reply
+            return seal(args, reply)
         time.sleep(random.uniform(0.05, 0.35) * (attempt + 1))
     raise RuntimeError("Concurrent updates did not settle; retry later")
 
@@ -948,9 +986,12 @@ def parse_args(argv=None):
     claim.add_argument("--engine", required=True, help="Caller name, e.g. claude, codex or gemini")
     claim.add_argument("--lease-until", help="Hard UTC-offset deadline for this ownership attempt")
     claim.add_argument("--next-slot", action="append", default=[], help="Reserve the next sibling's exact JOB/SLOT")
+    claim.add_argument("--token-file", help="Private file that receives the token; repeating the claim with it is safe")
     for name in ("checkpoint", "yield", "done", "begin", "resolve", "retry"):
         cmd = ops.add_parser(name)
-        cmd.add_argument("--token", required=True)
+        source = cmd.add_mutually_exclusive_group(required=True)
+        source.add_argument("--token")
+        source.add_argument("--token-file", help="File written by claim --token-file")
         cmd.add_argument("--note", required=True, help="Bounded checkpoint or receipt; opaque references only")
         if name in ("begin", "resolve", "retry"):
             cmd.add_argument("--effect", required=True, help="Stable effect ID across engines, slots and retries")
@@ -960,6 +1001,11 @@ def parse_args(argv=None):
         if name == "begin":
             cmd.add_argument("--scope", action="append", default=[], help="Stable business object; repeat for each affected object")
     args = parser.parse_args(argv)
+    if getattr(args, "token_file", None) and args.operation != "claim":
+        try:
+            args.token = open(args.token_file).read().strip()
+        except OSError:
+            parser.error("cannot read --token-file")
     if args.operation == "protect-calendar":
         try:
             args.policy = load_calendar(args)

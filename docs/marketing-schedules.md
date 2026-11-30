@@ -23,13 +23,13 @@ The owner can also give one exact occurrence to one engine with `assign --job JO
 
 The slot is the scheduled local date and time in the job's timezone, such as `2026-11-30.1300`. An opened issue uses `issue.<number>.<created_at Unix seconds>`. Use the slot's pass even when work starts late.
 
-1. `claim --job JOB --slot SLOT --engine NAME`. Only `acquired` permits work. Keep its token private.
+1. `claim --job JOB --slot SLOT --engine NAME --token-file PRIVATE_PATH`. Only `acquired` permits work. The gate writes the token to that owner-only file and leaves it out of the reply. Pass `--token-file PRIVATE_PATH` instead of `--token` to every later command. Repeating the same claim with the same file is safe: it returns the lease you already hold. Without `--token-file` the reply carries the token, which must then be kept private and never filtered out unsaved.
    - `busy`: another engine is running this job. If `retry_at` is within your session, wait and claim once more then. Otherwise exit. A newer occurrence's claim asks an older live run of the same job to hand over within 15 minutes, and its lease ends then.
    - `not-yet`: the primary engine's head start runs until `until`.
    - `done`, `superseded` or `assigned`: exit without work.
    - `deferred`: the previous owner asked for a pause until `retry_at`.
 2. Read `checkpoint`, `carryover`, `reconcile` and `held` in the reply. Resume from the last verified result. Settle each action listed in `reconcile` first, by checking the provider and the business ledger.
-3. `checkpoint --token TOKEN --note REFERENCE` after real progress, at least every 20 minutes. A lease lasts 45 minutes from the last new checkpoint. Repeating the same note does not extend it. A crashed or silent owner loses the job after at most 45 minutes. Honor `handoff_by` when a reply includes it: save, then yield before it.
+3. `checkpoint --token-file PRIVATE_PATH --note REFERENCE` after real progress, at least every 20 minutes. A lease lasts 45 minutes from the last new checkpoint. Repeating the same note does not extend it. A crashed or silent owner loses the job after at most 45 minutes. Honor `handoff_by` when a reply includes it: save, then yield before it.
 4. Before each outward action: `begin --token TOKEN --effect KEY --scope OBJECT --note REFERENCE`. Repeat `--scope` for each object the action touches. KEY identifies the intended action across engines, retries and occurrences. Only `started` permits the action.
    - `already-resolved`: reuse the receipt.
    - `effect-held`: another job or engine has an open action on that object. Skip the object and continue with other work.
