@@ -80,6 +80,12 @@ How to judge (marketing-research brief of 2026-11-23, P-006 and P-007):
   judge of it: judges wrongly pass their own failed work more than 50% more often (Pombal et al., COLM 2026). Write
   the counts in `evidence`. When the counts are too small to show anything either way, say "too few to tell" in
   `evidence` beside the verdict.
+- **Sum small counts before judging** (brief of 2026-11-30, P-030). Add the counts across the experiment's windows
+  and compare the total with the summed expectation. At single-digit counts a real doubling often looks like nothing.
+- **A model reviewer grades blind.** It gets the rubric and the output, with no label saying who wrote it, and a
+  deterministic check (links, facts, word counts, rules) overrides it. Never tune copy to raise a model's score:
+  judges score their own labelled work higher (Chae et al. 2026), and optimizing against one cut true accuracy from
+  0.51 to 0.21 while its scores held (Abhinav et al. 2026).
 
 ## Keep the catalog alive
 

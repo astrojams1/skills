@@ -117,6 +117,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Claude | Research brief, week of 2026-11-30. From its findings: `youtube-growth` 1.15.0 marks a three-strike retirement "too few to tell" with pooled counts when under 18 downloads were expected; `app-marketing` 1.39.3 sums small counts before judging and has a model reviewer grade blind, never as a target. Handed to every business: blind grading, summed counts, Search Console's Generative AI report | [skills#349](https://github.com/astrojams1/skills/pull/349) |
 | 2026-11-29 | Codex | The Ouro and astrojams showcases advertise a search endpoint and a Markdown catalog drawn from their public app, guide and tool listings. | [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | 2026-11-29 | Codex | Vegas, Money Coaching, Clean Streets and Pipsqueak use publisher search to locate eligible public source pages and verify the needed facts on those pages. | [vegas-microworks#183](https://github.com/astrojams1/vegas-microworks/pull/183), [money-coaching#211](https://github.com/astrojams1/money-coaching/pull/211), [cleanstreets#834](https://github.com/astrojams1/cleanstreets/pull/834), [pipsqueak#87](https://github.com/astrojams1/pipsqueak/pull/87) |
 | 2026-11-29 | Codex | Weekly research and app coverage checks use publisher search when advertised and verify results on the canonical page. | [skills#347](https://github.com/astrojams1/skills/pull/347) |

@@ -230,6 +230,17 @@ test('an app whose last 3 judged Shorts are all no-effect is retired, with its r
   assert.ok(result.actions.some(a => a.kind === 'produce' && a.app === 'mixed'));
 });
 
+test('a retirement on few expected downloads says too few to tell, with the pooled counts', () => {
+  const result = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14), judgedShort('f3', 'flat', 'demo', 18)]));
+  const r = result.retired.apps[0];
+  assert.ok(Number.isFinite(r.pooled.downloads) && Number.isFinite(r.pooled.expected));
+  assert.equal(r.tooFew, r.pooled.expected < rules.decommission.lowPowerExpected);
+  const strict = decommission(result.downloads, dregistry([]), { ...rules.decommission, lowPowerExpected: 1e9, windowHours: 72 }, { now: DNOW });
+  assert.match(strict.apps[0].why, /too few to tell: \d+ against [\d.]+ expected across the 3 windows/);
+  const loose = decommission(result.downloads, dregistry([]), { ...rules.decommission, lowPowerExpected: 0, windowHours: 72 }, { now: DNOW });
+  assert.ok(!loose.apps[0].tooFew && !/too few/.test(loose.apps[0].why), 'enough expected downloads: no note');
+});
+
 test('two strikes, a lift in between, or Shorts sharing one window do not retire an app', () => {
   const two = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14)]));
   assert.deepEqual(two.retired.apps, []);

@@ -65,3 +65,12 @@ Append a row each time.
 | 2026-11-26 | Andon Labs (Project Vend, Andon Market) | Added | The closest public case of an agent running a business; few marketing numbers so far |
 | 2026-11-26 | Cold-email vendor benchmarks (Smartlead, Instantly, BuzzStream) | Added, B at best | Large datasets but correlational, and each sells the tool |
 | 2026-11-26 | asha.org, indiehackers.com, support.patreon.com, searchengineland.com | Unreadable | Blocked automated reads (403) on 2026-11-26; try a cached copy or another publisher |
+| 2026-11-30 | Salient PR outreach log (salientpr.com) | Added, B | An agency's own pitch log with replies per sequence step; updated quarterly, so note the version read |
+| 2026-11-30 | Kevin Indig's Growth Memo meta-analyses | Added, B | Pools 50+ AI-search studies with disclosures; check each underlying study before grading |
+| 2026-11-30 | TelemetryDeck OS version survey | Added, B | The only dated iOS adoption figure while Apple publishes none; indie-skewed sample |
+| 2026-11-30 | EdWeek Research Center surveys | Added, strong | Teacher samples, dates and significance stated |
+| 2026-11-30 | SDPC state participants page (sdpc.a4l.org) | Added | Which states have a student-privacy agreement |
+| 2026-11-30 | Search Console and Bing AI Performance help pages | Added | What each AI report counts, and its thresholds |
+| 2026-11-30 | ASOWorld case studies | Weak | Its "organic" case was driven by keyword installs bought from itself |
+| 2026-11-30 | Everything-PR pitch response "study" | Weak | Repeats Propel's Q1 2024 data as new and contradicts its own sample size |
+| 2026-11-30 | asha.org, support.patreon.com, papers.ssrn.com, businesswire.com | Unreadable | 403 to automated reads on 2026-11-30 (asha.org and Patreon for the second week); the web archive copy was refused too |
