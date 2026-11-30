@@ -1,0 +1,16 @@
+# article-intake — ledger
+
+The skill's own record. Append rows; never rewrite them. Each article review goes in the private reviews log at
+`/Volumes/ssd/projects/article-intake/reviews.md`.
+
+## Versions
+
+| version | date | change | why |
+|---|---|---|---|
+| 1.0.0 | 2026-11-30 | New skill: reads an article the owner shares, lists every place it could land (skills in every repository, AGENTS.md files, Claude cloud routines, Claude Desktop tasks, Codex automations, projects), checks what we already run, decides apply, trial, note or skip, and makes the changes that pass. `scripts/inventory.sh` lists the Mac's surfaces. | The owner, 2026-11-30: when he passes an article, "see if it's worth applying the idea anywhere, and if it is, to go ahead and apply it." First case: Cloudflare's Search for Agents. |
+
+## Lessons
+
+| date | lesson | action |
+|---|---|---|
+| 2026-11-30 | The first article was misread from its title as a search API we could call; Codex had already shipped our own version | Steps 1 and 4: name the product from its docs, and search merged PRs before planning |

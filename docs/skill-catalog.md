@@ -401,6 +401,15 @@ submodule can point a thin repo skill at this one.
 
 These skills use `internal: true` in their SKILL.md frontmatter. Consumer repositories skip them during `link`, `install`, `sync` and `check`. A standalone `link` still refreshes their discovery copies here.
 
+### Article Intake — Should This Change How We Run?
+
+**Skill:** `skills/article-intake/SKILL.md`
+
+When the owner shares an article or pastes web content, reads it, lists every place it could land (skills in every
+repository, AGENTS.md files, Claude routines and Desktop tasks, Codex automations, projects), checks what we already
+run, and applies, trials, notes or skips the idea. `scripts/inventory.sh` lists the Mac's surfaces. Installed for
+every session on the Mac through `~/.claude/skills/article-intake` and `~/.codex/skills/article-intake`.
+
 ### Mac RAM and Storage Maintenance
 
 **Skill:** `skills/mac-memory-maintenance/SKILL.md`

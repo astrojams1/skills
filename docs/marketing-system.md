@@ -48,6 +48,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | Part | Where | What it does for marketing |
 |---|---|---|
 | `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:`, reads results back |
+| `article-intake` | `skills/article-intake/` | Judges an article the owner shares. A marketing idea becomes a business trial or a row in the research arm's practices register, and its changes update this map |
 | `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses (registry on the Mac) |
 | `app-release`, `ouro-website`, `astrojams-website` | `skills/` | Store listings and the two app sites. Marketing prepares listing text; `app-release` submits |
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
@@ -117,6 +118,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-11-30 | Claude | New `article-intake` skill: an article the owner shares is checked against every skill, routine and automation, and applied, trialled, noted in the practices register, or skipped | skills `article-intake` PR |
 | 2026-11-30 | Codex | Added version 3 group turns, fixed the lease for repeated checkpoints and let a Mac pass yield at the next scheduled cloud pass during a provider outage. | [skills#351](https://github.com/astrojams1/skills/pull/351) |
 | 2026-11-30 | Claude | Research brief, week of 2026-11-30. From its findings: `youtube-growth` 1.15.0 marks a three-strike retirement "too few to tell" with pooled counts when under 18 downloads were expected; `app-marketing` 1.39.3 sums small counts before judging and has a model reviewer grade blind, never as a target. Handed to every business: blind grading, summed counts, Search Console's Generative AI report | [skills#349](https://github.com/astrojams1/skills/pull/349) |
 | 2026-11-29 | Codex | The Ouro and astrojams showcases advertise a search endpoint and a Markdown catalog drawn from their public app, guide and tool listings. | [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
