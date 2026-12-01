@@ -11,5 +11,6 @@ The skill's own record: versions and lessons. Append rows; never rewrite them.
 | 1.2.0 | 2026-11-29 | Added a guide for repeated tool calls and scheduled prompts. The template asks what evidence changes the next step and proves the result. | The owner asked to apply research on repeated observations to Codex and Claude Code. |
 | 1.3.0 | 2026-11-29 | Check earlier verdicts before choosing an experiment or fix. Explain what a changed condition or independent repeat would test. | Future runs can use failed attempts as evidence and keep working on a viable alternative. |
 | 1.4.0 | 2026-11-29 | Teach web research steps to use known URLs and advertised search, verify claims at their source, and compare model-visible output. | The owner asked to apply the Search for Agents lessons to skills and tasks. |
+| 1.5.0 | 2026-11-30 | After the run rules block: a signature is never an owner-only step; every repository's `AGENTS.md` carries the shared "Signatures and facts" block. | A Clean Streets run told the owner "the one thing waiting on you is the signed W-9" instead of sending an Autograph link (cleanstreets#855). |
 
 ## Lessons

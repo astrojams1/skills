@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Skill writing
@@ -51,6 +51,9 @@ For a scheduled skill, copy this block word for word under **Rules**. If the rep
 - **The prompt only points here.** If it says more, follow this file and quote the stale words in the report.
 - **Done means seen** in a page, tool or run.
 ```
+
+A signature is never an owner-only step. Every repository's `AGENTS.md` carries the shared "Signatures and facts"
+block (James, 2026-11-30). A skill that may need James's signature or a business fact points to it.
 
 ## Write it plainly
 
