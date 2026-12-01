@@ -1754,10 +1754,13 @@ export function experimentVisits(report, profiles, excluded = []) {
       }
       return { ...e, visits: { d7, d28 } };
     }
-    // The counter keeps /a/b and /a/b/ apart; both are the same page, so add them.
-    const bare = e.path.replace(/\/+$/, '');
-    const n = (report.paths || []).filter(x => x.site === e.site && x.path.replace(/\/+$/, '') === bare).reduce((s, x) => s + x.n, 0);
-    return { ...e, pageViews28: n, allSources: true };
+    // The counter stores the two spellings separately even when they serve one page.
+    const pagePath = e.path.replace(/\/+$/, '');
+    const samePage = (report.paths || []).filter(row =>
+      row.site === e.site && typeof row.path === 'string' && row.path.replace(/\/+$/, '') === pagePath
+    );
+    const pageViews28 = samePage.reduce((sum, row) => sum + row.n, 0);
+    return { ...e, pageViews28, allSources: true };
   });
 }
 
