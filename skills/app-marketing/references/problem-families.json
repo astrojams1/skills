@@ -646,6 +646,16 @@
       ],
       "cause": "Apple serves the public product page from a cache, so a promotional text change that App Store Connect already holds shows there some hours later",
       "fix": "none needed: App Store Connect's read-back proves the change. Log the item deferred (blocked_by outside) with a retry_after a few hours on, and read the public page again then; any later run that day can read it. Never file it under store-lookup-stale, which is the developer lookup the store sync reads"
+    },
+    {
+      "key": "submission-receipt-missing",
+      "title": "The provider gave no receipt for a submission",
+      "text": [
+        "submission receipt missing",
+        "IndexNow.{0,100}no HTTP (?:reply|response)"
+      ],
+      "cause": "A form or indexing request ended before the sender received proof of its outcome.",
+      "fix": "Check the original submission in the provider's records and the run ledger. Keep its gate scope open until there is a receipt. Use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
     }
   ],
   "expected": [

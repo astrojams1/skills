@@ -120,7 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
-| 2026-12-01 | Codex | Updated the Business Hub guide with the verification steps a profile shows, eligibility outside the US and the date range for insights. | [skills#367](https://github.com/astrojams1/skills/pull/367) |
+| 2026-12-01 | Codex | Updated the Business Hub guide with the verification steps a profile shows, eligibility outside the US and the date range for insights. The app run also records missing submission receipts by provider. | [skills#367](https://github.com/astrojams1/skills/pull/367) |
 | 2026-12-01 | Claude (cloud run) | `marketing.mjs visits` counts a deep experiment page with and without its trailing slash as one page, so exact-path verdicts stop undercounting (the Nametag maker showed under both) | [skills#367](https://github.com/astrojams1/skills/pull/367) |
 | 2026-12-01 | Claude | Pipsqueak's Outreach workflow calls the sender every half hour instead of hourly: the hourly run fell just inside the hour after its own pair, so the 2-an-hour pace held every other run. Limits unchanged. | [pipsqueak#97](https://github.com/astrojams1/pipsqueak/pull/97) |
 | 2026-11-30 | Claude | Money Coaching lead-gen reports a document needing James's signature as a `Sign:` Autograph link, never a For James item or a step only he can do; its AGENTS.md carries the shared Signatures and facts rules. | [money-coaching#222](https://github.com/astrojams1/money-coaching/pull/222) |
