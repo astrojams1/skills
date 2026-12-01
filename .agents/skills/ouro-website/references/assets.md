@@ -1,7 +1,7 @@
 # Icons, screenshots and optional lifestyle art
 
 Put images in `/Volumes/ssd/code/app-sites/sites/ouro/src/assets/apps/<slug>/`. Astro resizes and converts them at
-build time, so keep sources modest and real. Stage downloads and captures under `/Volumes/ssd/projects/ouro-apps/`
+build time, so keep sources modest and real. Stage downloads and captures under `/Volumes/ssd/projects/app-sites/ouro/`
 first.
 
 ## Icon: `icon.png`, 1024×1024 PNG
@@ -20,7 +20,7 @@ Use two to six, in the order that tells the story (the first is the hero and the
 
 1. The app repository's store assets (`store/assets/apple/iphone*/`, or a manifest the store data names). These match
    the listing exactly; marketing frames with headlines are fine.
-2. App Store Connect: `node <skill>/scripts/audit.mjs --pull <appStoreId> --out /Volumes/ssd/projects/ouro-apps/research/<slug>`.
+2. App Store Connect: `node <skill>/scripts/audit.mjs --pull <appStoreId> --out /Volumes/ssd/projects/app-sites/ouro/research/<slug>`.
 3. Live apps: the App Store's own screenshot URLs from Apple's lookup API (`screenshotUrls`, change the size segment
    to `1290x2796bb.png`).
 4. Simulator captures of the current build in the app's project home (for example `captures/`), following the

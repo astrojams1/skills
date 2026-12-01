@@ -19,7 +19,7 @@ recorded.
 | What | Where |
 |---|---|
 | Site repository | `/Volumes/ssd/code/app-sites` (GitHub `astrojams1/app-sites`, private). This site is `sites/ouro`; the astrojams site is `sites/astrojams`; both are built from `packages/showcase` |
-| Project home (research, captures, staging) | `/Volumes/ssd/projects/ouro-apps/` |
+| Project home (research, captures, staging) | `/Volumes/ssd/projects/app-sites/ouro/` |
 | Curated catalog | `sites/ouro/src/data/apps.json` (copy, theme, screenshots, FAQ, `excluded` records, and the site's `brand` and `copy`) |
 | App Store snapshot | `sites/ouro/src/data/store.json`, made by `npm run sync:store -w sites/ouro`. Never edit it by hand |
 | Images | `sites/ouro/src/assets/apps/<slug>/icon.png` and `screen-N.jpg` |

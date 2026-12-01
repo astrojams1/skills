@@ -65,8 +65,9 @@ makes Shorts after that, as its own run. Making Shorts took most of the 2026-11-
 everything else waited behind it. Now a slow or failed Short leaves the rest already shipped.
 
 0. **Setup.** Read `skills/app-marketing/SKILL.md` and follow "A run" with runner `mac`, from
-   `/Volumes/ssd/code/app-sites`, with `RUN_ID=mkt-mac-<UTC time>`. If that checkout is dirty, use a new worktree under
-   `/Volumes/ssd/projects/app-marketing/worktrees/`.
+   `/Volumes/ssd/code/app-sites`, with `RUN_ID=mkt-mac-<UTC time>`. If that checkout is dirty, use a new worktree at
+   `/Volumes/ssd/projects/app-sites/worktrees/$RUN_ID`, and remove it with `git worktree remove` at the end of the
+   pass once its branch is pushed.
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and `shorts.mjs due`. `pull`
    reads four Apple reports: downloads by day and source, the Detailed referrers, and impressions and page views.
    On the first pass of each month, also `marketing.mjs history --write`: every app's history by month, source type and

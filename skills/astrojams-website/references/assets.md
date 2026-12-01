@@ -2,7 +2,7 @@
 
 Put images in `/Volumes/ssd/code/app-sites/sites/astrojams/src/assets/apps/<slug>/`. Astro resizes and converts them
 at build time, so keep sources modest and real. Stage downloads and captures under
-`/Volumes/ssd/projects/astrojams-apps/research/<slug>/` first.
+`/Volumes/ssd/projects/app-sites/astrojams/research/<slug>/` first.
 
 ## Icon: `icon.png`, 1024×1024 PNG
 
@@ -23,7 +23,7 @@ Use two to six, in the order that tells the story (the first is the hero and the
    6.9-inch iPhone: Newsworthy `store/assets/apple/iphone-6.9/`, Space Worms `assets/store/screenshots/iphone-*.jpg`,
    Importron `store/assets/apple/iphone/`. These match the listing exactly; marketing frames with headlines are fine.
 2. App Store Connect: `node <skill>/scripts/audit.mjs --pull <appStoreId> --out
-   /Volumes/ssd/projects/astrojams-apps/research/<slug>`.
+   /Volumes/ssd/projects/app-sites/astrojams/research/<slug>`.
 3. Live apps: the App Store's own screenshot URLs from Apple's lookup API (`screenshotUrls`).
 4. The repository's own documentation captures of the current build at phone size (Data Center `docs/images/*phone*`).
 5. A capture of the current build. Take a simulator capture, following the owner's simulator storage rules. For a
