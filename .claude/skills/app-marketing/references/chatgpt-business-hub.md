@@ -7,7 +7,7 @@ answers customers' questions. James, 2026-11-10: every one of our businesses use
 This file covers all of them, not only the apps: Ouro, astrojams, Vegas Microworks and Clean Streets. Their own
 instructions link here.
 
-**Last checked against OpenAI's pages: 2026-11-10.** The feature is in beta and its rules will move. Re-read the
+**Last checked against OpenAI’s pages on 2026-12-01.** The feature is in beta and its rules will move. Re-read the
 sources below on the first run of each month. Also re-read them whenever a claim, verification or agent step behaves
 differently from this file. Then correct this file in the same run and change the date.
 
@@ -25,36 +25,30 @@ openai.com and help.openai.com refuse plain fetches (403). Read them in a browse
 
 ## How it works
 
-1. **Claim.** Signed in to ChatGPT, open Business Hub, search for the business and pick the listing. Verify by one of
-   the methods offered: a code to the business phone, a code to the business email, a DNS TXT record on the website's
-   domain, or a Shopify store. An eligible online business that has no listing may be offered "add it". A local store
-   or restaurant can only claim a listing that already exists, in the US. Claiming needs a website. OpenAI reviews the
-   claim and emails its decision.
-2. **Identity check with Persona.** Needed before anything can be published: profile changes, a product feed,
-   insights, an agent. It may ask for a government ID, business registration details and proof of authority. The
-   name, address and any registration or tax number must match official records. The blue check appears only after
-   this is approved. If Persona is used to create a new profile, approval publishes it at once.
-3. **Profile.** Website, description, product or service category, logo, cover photo, delivery policy, return policy.
-   OpenAI reviews each change, and it can take time to show. A published profile cannot be deleted or hidden.
-4. **Product feed (sellers of products).** A CSV in OpenAI's product feed format, uploaded or at a hosted URL, or a
-   Shopify feed.
-5. **Insights.** Totals for the past 28 days: mentions, website clicks and discovery topics. For an online business a
-   mention counts only when ChatGPT cites its website; the brand name alone does not. A blank number does not mean
-   zero. No prompts or conversations are shown.
-6. **Business Agent (optional).** Only for eligible ecommerce and online service businesses in the US with a website,
-   in an allowed industry. It answers from the product and policy information the business gives it and links to the
-   website; it cannot take orders or bookings. It is published separately, after a preview.
+1. **Claim.** The owner opens Business Hub, finds the matching listing and chooses an available verification method.
+   Options include a business phone, email, website DNS record or Shopify. Eligible online businesses can add a
+   profile if needed. Some existing local listings outside the US offer phone or domain verification.
+   Local stores generally need an existing listing. Check the claim decision on that listing.
+2. **Verify identity when prompted.** Check the feature the owner wants to use. It shows any Persona check it needs.
+   Persona may ask for government ID, business records and proof of authority. A blue check shows that a verified
+   representative manages the profile. When Persona approves a new profile created through this route, it goes live.
+3. **Profile.** OpenAI reviews changes to details such as the website, description, logo and return policy.
+   Published profiles stay visible. The owner can delete an unpublished draft.
+4. **Product feed.** Sellers can upload a CSV, provide its hosted URL or use their linked Shopify catalog.
+5. **Insights.** Record the date range shown with mentions, website clicks and discovery topics. Some profiles offer
+   both 7 and 28 days. Online mentions count references to the website. Local mentions count appearances of the
+   location. Treat blank values as unavailable. The figures are totals across customers.
+6. **Business Agent.** Eligible online services and ecommerce businesses with websites can set up an agent,
+   including outside the US where supported. The owner previews its answers, completes the checks shown and
+   publishes it. It answers questions and directs customers to the business website to act.
 
-**Adding the DNS record.** ChatGPT asks for a TXT record named `openai-business-claim.<website host>`, valid for 24
-hours. `cleanstreets.io`'s DNS is at Squarespace Domains (the former Google Domains account). It has no API, and its
-connector has no DNS tools, so the owner adds the record in the website. Squarespace's Name field takes only the part
-before the domain: enter `openai-business-claim.www`, not the full name, or the domain is added twice. Check it with
-`dig +short TXT openai-business-claim.www.cleanstreets.io` before pressing Verify. If ChatGPT looked first, wait
-five minutes: it remembers the earlier "no such record" answer for that long.
+**Adding the DNS record.** Copy the host and value shown in the current claim. Clean Streets used Squarespace
+Domains on 2026-11-10. Its Name field took `openai-business-claim.www` and added `cleanstreets.io`.
+Check the public record with `dig +short TXT openai-business-claim.www.cleanstreets.io` before
+choosing Verify domain. Use the deadline shown for the current attempt.
 
-Each brand is its own profile; there is no shared management across brands. The person who claimed it can add
-teammates, each with their own ChatGPT account. Claiming does not raise how often ChatGPT recommends the business.
-There is no API: everything is done in Business Hub.
+Each brand has its own profile. A profile admin can add teammates with their own ChatGPT accounts.
+The owner manages the profiles in Business Hub.
 
 ## Who does what
 
@@ -76,8 +70,8 @@ keeps the websites, `llms.txt` and schema.org data true, which is what ChatGPT c
 - Keep each website easy for ChatGPT to cite, since mentions are counted from website citations. `robots.txt` allows
   all crawlers and lists a sitemap. Pages carry schema.org data that matches the profile. The app sites keep
   `/llms.txt` current.
-- Insights need the owner's sign-in, so runs do not read them. When the owner pastes or shares them, record mentions,
-  website clicks and discovery topics in that business's metrics. Turn a discovery topic nobody has written for into a
+- Insights need the owner's sign-in, so runs do not read them. When the owner pastes or shares them, record the date range,
+  mentions, website clicks and discovery topics in that business's metrics. Turn a discovery topic nobody has written for into a
   guide or tool, under the usual content rules.
 - Keep this file's table and date current.
 

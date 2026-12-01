@@ -54,7 +54,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
 | `reddit-posting` | `skills/reddit-posting/` | Owner-approved Reddit posts and replies |
-| ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Each business's ChatGPT profile; read on the first marketing run of each month |
+| ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Profile claims, feature verification and the date range for insights. Check OpenAI’s guide on the first marketing run of each month |
 | The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | Version 5: one lane per job, so independent jobs never wait for each other and two engines never hold the same job. The newest occurrence of a job supersedes an idle older one and inherits its checkpoint. Every engine registers each outward action. An uncertain action holds only its own object. Engines are plain names, and each job's primary engine and head start are stored in its group. |
 | The shared worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due marketing work on Codex by default, or on any agent CLI with `--engine NAME --agent-command`, when the primary has not started it. On Codex it also runs extra work paced by the weekly allowance. |
 
@@ -105,7 +105,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | What changed lately, and who changed it | [Changes](#changes) below, then each repository's recent merged PRs |
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
-| How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites; `marketing/LEDGER.md` there |
+| How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites and `marketing/LEDGER.md` there. Deep experiment pages combine views with and without the trailing slash on the same site |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
 | How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
@@ -120,6 +120,8 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-01 | Codex | Updated the Business Hub guide with the verification steps a profile shows, eligibility outside the US and the date range for insights. The app run also records missing submission receipts by provider. | [skills#367](https://github.com/astrojams1/skills/pull/367) |
+| 2026-12-01 | Claude (cloud run) | `marketing.mjs visits` counts a deep experiment page with and without its trailing slash as one page, so exact-path verdicts stop undercounting (the Nametag maker showed under both) | [skills#367](https://github.com/astrojams1/skills/pull/367) |
 | 2026-12-01 | Claude | Pipsqueak's Outreach workflow calls the sender every half hour instead of hourly: the hourly run fell just inside the hour after its own pair, so the 2-an-hour pace held every other run. Limits unchanged. | [pipsqueak#97](https://github.com/astrojams1/pipsqueak/pull/97) |
 | 2026-11-30 | Claude | Money Coaching lead-gen reports a document needing James's signature as a `Sign:` Autograph link, never a For James item or a step only he can do; its AGENTS.md carries the shared Signatures and facts rules. | [money-coaching#222](https://github.com/astrojams1/money-coaching/pull/222) |
 | 2026-11-30 | Claude | Signatures reach James as an Autograph link, never a blocker, and facts a run digs up go into `docs/facts.md` (James, 2026-11-30). The "Signatures and facts" block is in this repository's and each business repository's `AGENTS.md`; Vegas Microworks bids needing a signed W-9 or form are now worked, not skipped; app-marketing's midday and reply passes push a `Sign:` line. | [cleanstreets#855](https://github.com/astrojams1/cleanstreets/pull/855), [vegas-microworks#189](https://github.com/astrojams1/vegas-microworks/pull/189), [pipsqueak#95](https://github.com/astrojams1/pipsqueak/pull/95), [app-sites#340](https://github.com/astrojams1/app-sites/pull/340), [#365](https://github.com/astrojams1/skills/pull/365) |

@@ -4,6 +4,15 @@ Track current work items here. Use checkable items for progress tracking.
 
 ## Current
 
+### December 1 app marketing measurements and Business Hub review
+
+- [x] Check that totals include both URL spellings for the same site.
+- [x] Check the Business Hub guide against OpenAI's December 1 setup instructions.
+- [x] Verify the discovery copies, run the repository checks for skills#367.
+
+Both URL spellings counted five visits on the test site. Both discovery copies matched the source.
+The app-marketing tests and repository checks passed.
+
 ### Review the November 27 app Shorts experiments
 
 - [x] Match the original experiment arms and the three public episodes to their saved provider readings.

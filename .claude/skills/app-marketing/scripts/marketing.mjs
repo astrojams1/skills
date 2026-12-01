@@ -1754,8 +1754,13 @@ export function experimentVisits(report, profiles, excluded = []) {
       }
       return { ...e, visits: { d7, d28 } };
     }
-    const hit = (report.paths || []).find(x => x.site === e.site && x.path === e.path);
-    return { ...e, pageViews28: hit ? hit.n : 0, allSources: true };
+    // The counter stores the two spellings separately even when they serve one page.
+    const pagePath = e.path.replace(/\/+$/, '');
+    const samePage = (report.paths || []).filter(row =>
+      row.site === e.site && typeof row.path === 'string' && row.path.replace(/\/+$/, '') === pagePath
+    );
+    const pageViews28 = samePage.reduce((sum, row) => sum + row.n, 0);
+    return { ...e, pageViews28, allSources: true };
   });
 }
 
