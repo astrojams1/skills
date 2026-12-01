@@ -1754,8 +1754,10 @@ export function experimentVisits(report, profiles, excluded = []) {
       }
       return { ...e, visits: { d7, d28 } };
     }
-    const hit = (report.paths || []).find(x => x.site === e.site && x.path === e.path);
-    return { ...e, pageViews28: hit ? hit.n : 0, allSources: true };
+    // The counter keeps /a/b and /a/b/ apart; both are the same page, so add them.
+    const bare = e.path.replace(/\/+$/, '');
+    const n = (report.paths || []).filter(x => x.site === e.site && x.path.replace(/\/+$/, '') === bare).reduce((s, x) => s + x.n, 0);
+    return { ...e, pageViews28: n, allSources: true };
   });
 }
 

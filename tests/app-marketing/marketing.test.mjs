@@ -719,10 +719,10 @@ test('experiment pages are counted on their own, and a top-level one belongs to 
     { day: '2026-11-19', site: 'astrojams', section: 'winter-sun', source: 'ref:google.com', n: 4 },
     { day: '2026-11-19', site: 'astrojams', section: 'winter-sun', source: 'utm:agent-test', n: 9 },
     { day: '2026-11-10', site: 'astrojams', section: 'winter-sun', source: 'direct', n: 2 },
-  ], paths: [{ site: 'astrojams', path: '/lob/rings/', n: 3 }] };
+  ], paths: [{ site: 'astrojams', path: '/lob/rings/', n: 3 }, { site: 'astrojams', path: '/lob/rings', n: 2 }, { site: 'ouro', path: '/lob/rings/', n: 7 }] };
   const [winter, rings] = experimentVisits(report, profiles, [{ day: '2026-11-10', site: 'astrojams', section: 'winter-sun', source: 'direct', n: 1 }]);
   assert.deepEqual(winter.visits, { d7: 4, d28: 5 });
-  assert.equal(rings.pageViews28, 3);
+  assert.equal(rings.pageViews28, 5, 'the page with and without its trailing slash is one page');
   const gone = profile({ id: 'uos', experiments: [{ id: 'recap', url: 'https://astrojams-apps.vercel.app/what-genre-is-that/', verdicts: [{ on: '2026-11-13', verdict: 'retire', evidence: 'removed' }] }] });
   assert.deepEqual(experimentPages([gone]), [], 'a retired experiment page is not counted');
 });
