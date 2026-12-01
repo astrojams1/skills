@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.39.4"
+  version: "1.39.5"
   ledger: ledger/LEDGER.md
 ---
 
@@ -366,7 +366,8 @@ Say plainly if the ledger could not be written.
 
 The full run sends its report as the day's push, as before. **A midday or reply pass** reports in three lines (what it
 answered, what it queued, what is still open) and sends a push only when it answered a yes or an interested reply,
-when money or an owner-only step (a wet signature, a payment by hand) came up, or when a step failed and is still open
+when money, an owner-only step (a payment by hand) or a document for James to sign came up (its Autograph `Sign:` line leads the
+push; `AGENTS.md`, "Signatures and facts"), or when a step failed and is still open
 at its end. A pass with nothing to report sends no push.
 
 **When a connector or tool does not load,** record what https://status.claude.com shows, do everything that does not

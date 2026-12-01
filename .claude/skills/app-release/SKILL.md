@@ -2,7 +2,7 @@
 name: app-release
 description: Build, upload, submit and release an Expo app to the Apple App Store and Google Play end to end from the owner's Mac, with local Xcode and Gradle builds, store API scripts, 1Password credentials and a persistent release ledger. Covers TestFlight, App Review and rejections, Play tracks and listings, Game Center and pricing. Use for any App Store, TestFlight, App Review, Google Play, Play Console, store listing, store screenshot, store icon or release request, when onboarding a new app to the stores, when resuming a release across sessions, when an app needs its Send Feedback control or another shared app standard, or when asked to change how app releases or this skill work.
 metadata:
-  version: "2.39.5"
+  version: "2.39.6"
 ---
 
 # App release
@@ -117,6 +117,9 @@ Repository rules and approval holds outrank this skill.
 - **Owner-only steps.** A sign-in or security challenge with no authorized session; legal, tax and banking facts or
   certifications; identity and device checks; recruiting testers. You may enter App Privacy and Data safety answers
   from verified evidence.
+- **A signature is not an owner step.** A document James must sign (a W-9 or a letter a partner asks for) goes to
+  him through Autograph, as the repository's `AGENTS.md` says in "Signatures and facts" (James, 2026-11-30).
+  Agreements and tax forms accepted inside App Store Connect or Play Console stay with the Account Holder.
 - **Ask once, precisely.** First finish all work that doesn't need the owner. Then ask only for the missing human
   action you showed, with where to do it and the readback that unblocks you. Record tool failures as agent or
   environment limits, apart from owner-only gates.
