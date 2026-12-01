@@ -32,6 +32,7 @@ what each side loses.
 | date | device | app | view | top | rail | stack | crop | method |
 |---|---|---|---|---|---|---|---|---|
 | 2026-10-21 | iPhone 16 Pro (1206×2622 screenshot) | YouTube for iOS | owner | 245 | 898, 1061 | 1534 | 54 | `fit-screenshot.py`, scale 1.238, match 0.997, one 40-character title line, no related video |
+| 2026-11-30 | Chrome iPhone SE emulation (375×667 viewport) | YouTube mobile web | signed-out viewer | Mute prompt at x 34–516, y 249–391 on first play. It shrinks to x 34–178 at the same height. | — | — | 0 | Matched the public [Füd oatmeal Short](https://www.youtube.com/shorts/eVYF1RFzs2Q) to its master with `fit-screenshot.py`, scale 0.3459 and match 0.9619. Place a first-play caption clear of the expanded button for this web viewport. |
 
 ## Runs
 
