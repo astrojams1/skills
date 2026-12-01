@@ -43,10 +43,11 @@
     "calendar_invites": "configure_per_deployment",
     "commitments": "owner_decision"
   },
-  "outreach_positioning_as_of": "2026-11-03",
+  "outreach_positioning_as_of": "2026-12-01",
   "outreach_positioning": [
-    "Parent-supported speech and language practice, shaped by clinician input",
-    "Companion between sessions; do not claim AI grades speech or replaces clinicians"
+    "A tool that helps SLPs manage their caseload and run home practice with their students' families",
+    "A grown-up scores every try; Pipsqueak never diagnoses or replaces an SLP",
+    "Never mention AI in any email: no AI, artificial intelligence, machine learning, generative, LLM, GPT or chatbot, and nothing on how the voice or pictures were made (James, 2026-12-01; astrojams1/pipsqueak AGENTS.md, \"Never mention AI in external copy\")"
   ],
   "active": false
 }
