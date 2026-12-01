@@ -41,7 +41,7 @@ Next: Preserve the known route and distinct control/authentication/team/vault ob
 
 Required specification suite exited 1; cause not yet inspected.
 
-- /Volumes/ssd/builds/app-release-session-continuity/spec.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/spec.log
 
 Next: Inspect actual validation failure, correct the cause and rerun the specification suite
 
@@ -51,8 +51,8 @@ Next: Inspect actual validation failure, correct the cause and rerun the specifi
 
 The specification checker treated a Markdown fragment in the entrypoint reference as part of the filename. Linked the existing accounts reference and named its section in text; the original suite now passes all142 checks.
 
-- /Volumes/ssd/builds/app-release-session-continuity/spec.log
-- /Volumes/ssd/builds/app-release-session-continuity/spec-after.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/spec.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/spec-after.log
 
 ### 4. verification.local-checks — done
 
@@ -60,14 +60,14 @@ The specification checker treated a Markdown fragment in the entrypoint referenc
 
 Guidance-only patch passes166 app-release tests,53 management checks,142 spec checks, identity,8 image-fit checks and skill validation; YouTube5 pass with1 existing ffmpeg-unavailable skip. Seven consumer configurations normalize without migration. These checks do not prove repaired live UI access or published privacy.
 
-- /Volumes/ssd/builds/app-release-session-continuity/release.log
-- /Volumes/ssd/builds/app-release-session-continuity/manage.log
-- /Volumes/ssd/builds/app-release-session-continuity/spec-after.log
-- /Volumes/ssd/builds/app-release-session-continuity/fit.log
-- /Volumes/ssd/builds/app-release-session-continuity/identity.log
-- /Volumes/ssd/builds/app-release-session-continuity/youtube.log
-- /Volumes/ssd/builds/app-release-session-continuity/skill.log
-- /Volumes/ssd/builds/app-release-session-continuity/consumer-compatibility.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/release.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/manage.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/spec-after.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/fit.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/identity.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/youtube.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/skill.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/consumer-compatibility.json
 
 ### 5. issue.session-continuity-guidance — waiting_verification
 
@@ -77,7 +77,7 @@ Implemented persistent known-route and separate control/authentication/team/vaul
 
 - skills/app-release/references/accounts.md
 - skills/app-release/references/privacy.md
-- /Volumes/ssd/builds/app-release-session-continuity/release.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/release.log
 
 Next: Owning release agent independently forward-tests the guidance using realistic isolated session evidence, reviews the patch and records the observed result before closure/publication; retain actual live session/privacy issues in the app ledger
 
@@ -87,7 +87,7 @@ Next: Owning release agent independently forward-tests the guidance using realis
 
 A validation-summary writer passed JSON boolean syntax as Python source and failed with NameError. The summary artifact was not created; completed suite logs remain available.
 
-- /Volumes/ssd/builds/app-release-session-continuity/summary-before.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/summary-before.json
 
 Next: Serialize with a JSON-native runtime, parse the actual written artifact and correct the activity evidence reference before delivery
 
@@ -97,8 +97,8 @@ Next: Serialize with a JSON-native runtime, parse the actual written artifact an
 
 Used the JSON-native Node runtime to write the validation summary and parsed the actual artifact back for structural equality. Corrected the premature activity reference; original test logs were unchanged.
 
-- /Volumes/ssd/builds/app-release-session-continuity/summary-before.json
-- /Volumes/ssd/builds/app-release-session-continuity/validation-summary.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/summary-before.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/validation-summary.json
 
 ### 8. issue.session-continuity-guidance — done
 
@@ -106,8 +106,8 @@ Used the JSON-native Node runtime to write the validation summary and parsed the
 
 The independent dry-run preserves the exact known PWA/profile, separates control/authentication/team/vault, requests no owner action without a new dependency and waits for published-privacy readback before submission retry. Root review approved the narrow diff; clarified that unprovable Fastlane session-only reuse makes that CLI route unavailable without normal-login execution. Required local checks pass. This verifies guidance behavior, not live UI-session recovery or App Privacy publication.
 
-- /Volumes/ssd/builds/app-release-session-continuity/forward-test.md
-- /Volumes/ssd/builds/app-release-session-continuity/validation-summary.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/forward-test.md
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/validation-summary.json
 - skills/app-release/references/accounts.md
 - skills/app-release/references/privacy.md
 
@@ -117,11 +117,11 @@ The independent dry-run preserves the exact known PWA/profile, separates control
 
 Guidance-only patch passes 166 app-release tests, 53 management checks, 142 spec checks, identity, 8 image-fit checks and skill validation; YouTube 5 pass with 1 existing ffmpeg-unavailable skip. Seven checkout configurations across five apps normalize without migration. These checks do not prove repaired live UI access or published privacy.
 
-- /Volumes/ssd/builds/app-release-session-continuity/release.log
-- /Volumes/ssd/builds/app-release-session-continuity/manage.log
-- /Volumes/ssd/builds/app-release-session-continuity/spec-after.log
-- /Volumes/ssd/builds/app-release-session-continuity/fit.log
-- /Volumes/ssd/builds/app-release-session-continuity/identity.log
-- /Volumes/ssd/builds/app-release-session-continuity/youtube.log
-- /Volumes/ssd/builds/app-release-session-continuity/skill.log
-- /Volumes/ssd/builds/app-release-session-continuity/consumer-compatibility.json
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/release.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/manage.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/spec-after.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/fit.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/identity.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/youtube.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/skill.log
+- /Volumes/ssd/projects/skills/builds/app-release-session-continuity/consumer-compatibility.json

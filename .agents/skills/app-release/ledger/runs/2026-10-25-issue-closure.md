@@ -23,7 +23,7 @@ Generated from `2026-10-25-issue-closure.json` by the app-release skill's `ledge
 
 Existing check verifies generated view only and passes with a failed issue; missing explicit closure check and mandatory failure reconciliation.
 
-- /Volumes/ssd/builds/app-release-issue-closure/closure-before-after.json
+- /Volumes/ssd/projects/skills/builds/app-release-issue-closure/closure-before-after.json
 
 Next: Add and test issue closure command plus log-and-fix completion rule
 
@@ -43,7 +43,7 @@ Next: Normalize trailing newline and rerun whitespace validation
 
 Normalized trailing newline; git diff --check now passes.
 
-- /Volumes/ssd/builds/app-release-issue-closure/whitespace-after.json
+- /Volumes/ssd/projects/skills/builds/app-release-issue-closure/whitespace-after.json
 
 ### 4. issue.completion-check — done
 
@@ -51,6 +51,6 @@ Normalized trailing newline; git diff --check now passes.
 
 Added issues completion check, prompt logging/reconciliation and verified closure rules. Open/uncertain issues and unsupported closures fail; all166 release tests and22 independent targeted tests pass.
 
-- /Volumes/ssd/builds/app-release-issue-closure/closure-before-after.json
-- /Volumes/ssd/builds/app-release-issue-closure/release.log
+- /Volumes/ssd/projects/skills/builds/app-release-issue-closure/closure-before-after.json
+- /Volumes/ssd/projects/skills/builds/app-release-issue-closure/release.log
 - tests/app-release/issue-closure.test.mjs

@@ -21,7 +21,7 @@ recorded.
 | What | Where |
 |---|---|
 | Site repository | `/Volumes/ssd/code/app-sites` (GitHub `astrojams1/app-sites`, private). This site is `sites/astrojams`; the Ouro site is `sites/ouro`; both are built from `packages/showcase` |
-| Project home (research, captures, staging) | `/Volumes/ssd/projects/astrojams-apps/` |
+| Project home (research, captures, staging) | `/Volumes/ssd/projects/app-sites/astrojams/` |
 | Curated catalog | `sites/astrojams/src/data/apps.json` (copy, theme, screenshots, FAQ, `excluded` records, and the site's `brand` and `copy`) |
 | App Store snapshot | `sites/astrojams/src/data/store.json`, made by `npm run sync:store -w sites/astrojams`. Never edit it by hand |
 | Images | `sites/astrojams/src/assets/apps/<slug>/icon.png` and `screen-N.jpg` |
@@ -120,7 +120,7 @@ Icon, screenshot and link-preview lessons are in [assets](references/assets.md),
   `com.spaceworms.app`, not `com.astrojams.*`. It is on the personal team, so it belongs on the site.
 - **Many folders are one app (2026-11-05).** Several app folders under `/Volumes/ssd/code` are worktrees of one app.
   The audit follows Git's common-directory metadata to a linked main checkout outside that root, such as Importron's
-  `/Users/astro/code/importron`. It reads store data there, so a stale worktree cannot mask a correction.
+  `/Volumes/ssd/code/importron`. It reads store data there, so a stale worktree cannot mask a correction.
 - **A set URL is not a product site (2026-11-05).** Newsworthy and Space Worms keep their own dedicated websites as
   their Marketing URL. Importron's old GitHub support URL is not one: its official marketing page is the astrojams page.
 - **The public lookup trails releases (2026-11-02)** by hours. A released app still "coming soon" needs only a later

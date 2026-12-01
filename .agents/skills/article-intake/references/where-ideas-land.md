@@ -20,7 +20,9 @@ on the Mac. A cloud session sees only the repositories it cloned, so it lists th
 
 Every repository here may have a scheduled run working in its main checkout (app-sites' was on a marketing run's
 branch on 2026-11-30). Make your change in a new worktree off `origin/main`, never in that checkout:
-`git -C /Volumes/ssd/code/<repo> worktree add ../<repo>-<topic> -b <topic> origin/main`. Remove it after the merge.
+`git -C /Volumes/ssd/code/<repo> worktree add /Volumes/ssd/projects/<repo>/worktrees/<topic> -b <topic> origin/main`.
+Never make a `code/<repo>-<topic>` checkout. After the merge, remove it with
+`git -C /Volumes/ssd/code/<repo> worktree remove /Volumes/ssd/projects/<repo>/worktrees/<topic>`.
 
 ## Skills
 

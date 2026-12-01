@@ -16,8 +16,8 @@
       "basis": "observed",
       "summary": "Added issues completion check, prompt logging/reconciliation and verified closure rules. Open/uncertain issues and unsupported closures fail; all166 release tests and22 independent targeted tests pass.",
       "evidence": [
-        "/Volumes/ssd/builds/app-release-issue-closure/closure-before-after.json",
-        "/Volumes/ssd/builds/app-release-issue-closure/release.log",
+        "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/closure-before-after.json",
+        "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/release.log",
         "tests/app-release/issue-closure.test.mjs"
       ],
       "next_action": "",
@@ -29,7 +29,7 @@
       "basis": "observed",
       "summary": "Normalized trailing newline; git diff --check now passes.",
       "evidence": [
-        "/Volumes/ssd/builds/app-release-issue-closure/whitespace-after.json"
+        "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/whitespace-after.json"
       ],
       "next_action": "",
       "updated_at": "2026-10-25T23:47:19+00:00"
@@ -46,7 +46,7 @@
         "basis": "observed",
         "summary": "Existing check verifies generated view only and passes with a failed issue; missing explicit closure check and mandatory failure reconciliation.",
         "evidence": [
-          "/Volumes/ssd/builds/app-release-issue-closure/closure-before-after.json"
+          "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/closure-before-after.json"
         ],
         "next_action": "Add and test issue closure command plus log-and-fix completion rule",
         "updated_at": "2026-10-25T23:47:19+00:00"
@@ -78,7 +78,7 @@
         "basis": "observed",
         "summary": "Normalized trailing newline; git diff --check now passes.",
         "evidence": [
-          "/Volumes/ssd/builds/app-release-issue-closure/whitespace-after.json"
+          "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/whitespace-after.json"
         ],
         "next_action": "",
         "updated_at": "2026-10-25T23:47:19+00:00"
@@ -94,8 +94,8 @@
         "basis": "observed",
         "summary": "Added issues completion check, prompt logging/reconciliation and verified closure rules. Open/uncertain issues and unsupported closures fail; all166 release tests and22 independent targeted tests pass.",
         "evidence": [
-          "/Volumes/ssd/builds/app-release-issue-closure/closure-before-after.json",
-          "/Volumes/ssd/builds/app-release-issue-closure/release.log",
+          "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/closure-before-after.json",
+          "/Volumes/ssd/projects/skills/builds/app-release-issue-closure/release.log",
           "tests/app-release/issue-closure.test.mjs"
         ],
         "next_action": "",

@@ -3,11 +3,11 @@
   "source": "astrojams1/skills",
   "skills": {
     "abandoned-prs": "ed47bae3c77ca714cabfbabc0cc6e6c13c2f0b86d4c49dff6814e235272f1e71",
-    "app-marketing": "57c56fd928a09ce3cdaed2450c41f9e9deb632ad0d5d2094b2f3cc6d004ec5f9",
-    "app-release": "1f3c583fe4937cf0abd12818b5ee7142a493afb4537bfa0040fb5c6b2f9ed7f1",
+    "app-marketing": "f16c44bfb06e28f8280d8b4a762a3a2910443013f1d3daa1719acc388aabaaae",
+    "app-release": "4f864d5129482abb7a9482f313dabd545302b1e9716ede2e18905d1788df5ab9",
     "app-shorts": "85b8b406357cf721025fe6e813b40921483955635518de0cecae19ecdda2bd1a",
-    "article-intake": "713885e48c8edc87cf276bfe82ff2d22a3d244d4d4b62bba9d35e6d981ea6626",
-    "astrojams-website": "0524275b3b5cc6b8e728447199db1b6f6bd5a35a2ef752d2f8ca57f49bef6d0f",
+    "article-intake": "40beece0ee9b029d2267c97c30c05ab2d2e3166948478fd08f466a052458c522",
+    "astrojams-website": "a97291d59dd7508a5355f509309cff73de58dd071e8594c8f2da155c2ad5792f",
     "call-triage": "2760982c4a1ca1146a507e55c56677245aea82d4fab118b4286ac46780c92ecb",
     "careful": "ffac84c4744b98e20990bb812b21cea0f15fa83b8031b434ff46ba86a8962a82",
     "design-system": "c632d7b39b13ba866d76f2713bbbc946f713351c877256934db328d6e6823728",
@@ -17,7 +17,7 @@
     "health-check-review": "8b81d9990615b9ff3eff3f650feaef5f31389d0a10272de57946d6662dcb0660",
     "mac-memory-maintenance": "508ca3934dec2297694608c075c88cab5a6132051d0e9c26a993fef674fafac4",
     "marketing-research": "eef0f195647032829f779be5f18f29c47c7615f0370a588b2c406ecec65f0580",
-    "ouro-website": "03effd8ef222a39de18f1dabb83f90e32b70778fc5e9ede2b1a350bdde7fa0d1",
+    "ouro-website": "8da12a75b4b0df4e9c0088af8cd76f5af94943680bc4edcd9ac791d45ae65695",
     "reddit-posting": "e85ad16c4fe0efeefd62fb74dd78f52f0c49ff6a16dc567fb45b60db1a4fc9f9",
     "research-paper": "6e3ffc764c162ca7cb22cdfd2e505e1b3aa94c720de1451c58a48f1f70e6763f",
     "simplify": "03eb50615cda1b22ef007217d7c70659536c9eedfa4acf592b8821a5a242c0b1",
@@ -25,10 +25,10 @@
     "skill-orchestrator": "654c067441e4e3c2765b3def15f15e7f9303e9dc8ac3c92d69d55b3beb04accf",
     "skill-writing": "c8b191cdfad0ad49f6f5e346e89871c5ff2cbade3d40db06964a64c76b7537e0",
     "uncommitted-work": "114959ef3e489a7d0e0c39a3cdf14de58c734b7cc11b8dc447515c3674b21d97",
-    "vegas-microworks-marketing": "f2846fba0f667ef1326d09efaf66c951df81c01c387dd77e0ab54d58cec30f65",
+    "vegas-microworks-marketing": "3e60145989ca81d4ab1ed25550254726a1d9e8d6fb6b4ac58e1d8f012c1b553b",
     "warm-lead-followup": "6c3c5ecc08e12cc0be0dff0f280255f57754553b45801dd61f989d29a4e70168",
     "workflow-orchestration": "8beaef758265416ab6296ef076f21023fbfdcaabe7023134e42dd7d11f616aa5",
     "youtube-growth": "0b2379bea19f8f59ff018b00c6d0d7e6f8b749c85fe298a6baad86cd7c5cae1f",
-    "youtube-shorts": "06f1891a18660720493f2d9c5b7de1559e8d65304a969b4bbd74070be7ad8178"
+    "youtube-shorts": "454d30ee1edb05718ad90543111f46b5cb1f0a5ac93060ee74a63cccdaf38769"
   }
 }

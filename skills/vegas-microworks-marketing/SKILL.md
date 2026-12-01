@@ -63,6 +63,8 @@ Repository rules and approval holds outrank this skill.
    Stop and report if a setup command fails.
 3. **Run the playbook.** Read `AGENTS.md` and `docs/marketing.md` in the new worktree. Follow "Each weekly run"
    and its "Never" list. Use the new folder from step 2 as the playbook's `<run>`. Verify and log the outcome.
+   Then push anything worth keeping and remove the worktree:
+   `git -C /Volumes/ssd/code/vegas-microworks worktree remove "$folder/vegas-microworks"`.
 4. **When the app-marketing Mac pass carries this run** (`app-marketing/references/mac-pass.md`), start no Short
    makers of your own: list each due Short (its brief and folder) in your report, and the pass's Shorts stage makes
    them one at a time. At most three subagents are alive on the Mac at once (James, 2026-11-12: six at once
