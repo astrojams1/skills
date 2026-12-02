@@ -25,7 +25,9 @@ export const EVENT_MAX_PROMOTION = 14 * DAY;
 export const EDITABLE_EVENT_STATES = ['DRAFT', 'READY_FOR_REVIEW', 'REJECTED'];
 export const SUBMITTED_EVENT_STATES = ['WAITING_FOR_REVIEW', 'IN_REVIEW', 'ACCEPTED', 'APPROVED', 'PUBLISHED'];
 // A price in event text is rejected by App Review, so currency amounts are refused before upload.
-const PRICE = /[$€£¥₹]\s?\d|\d\s?(?:USD|EUR|GBP|dollars?)\b|\bfree\s+trial\b/i;
+// App Review counts "free" and discounts as a price reference in event text (Guideline 2.3.7, Nametag's Holiday
+// Gathering Tags, rejected 2026-12-01: "references to free or discounted services are considered a price reference").
+const PRICE = /[$€£¥₹]\s?\d|\d\s?(?:USD|EUR|GBP|dollars?)\b|\bfree\b|\bdiscount(?:s|ed)?\b|\d+\s?%\s?off\b|\bon sale\b|\bhalf[- ]price\b|\bprices?\b/i;
 
 // compareVersions orders dotted version strings numerically.
 export function compareVersions(a, b) {

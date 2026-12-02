@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and retired when they do not lift downloads. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.16.0"
+  version: "2.17.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -17,6 +17,25 @@ a Short that passes the rule gate and review goes public at once, so its effect 
 or format whose Shorts do not lift downloads is retired from Short-making ("Retire what does not work" below).
 
 The craft is in `youtube-shorts`. The follow-up is in `youtube-growth`.
+
+## The job is to sell
+
+**A Short exists to get the app downloaded.** Every decision answers one question: does this make someone who
+needs the app want it? (James, 2026-12-02: "you have forgotten your goal here, which is to drive downloads of the
+app.") Rule checks, contrast ratios and loudness keep a Short from failing; they never make it sell.
+
+- **Start from the pitch, in plain words,** before any look or footage: who it is for, the problem they have, what
+  the app gives them, and why they would want it today. If the pitch is weak, no cut saves it.
+- **Every word on screen and in the description sells or explains.** Benefits and outcomes in the buyer's words
+  ("Pip leads the speech practice; you just sit alongside"), never mechanics ("Tap Hear it again").
+- **No disclaimers or disclosures in marketing.** Not on screen, in the title, the description, the comment or a
+  caption: not "computer-generated", "AI voice", "not medical advice", "not a diagnosis", "staged". A disclosure
+  a product owes its users (a voice provider's terms, Apple's rules) lives in the product, where the user meets it.
+  It never moves into an ad. James, 2026-12-02: "People don't care that the voice is computer generated ... it is
+  not going to help us sell." The only exception is YouTube's own rule, met with YouTube's own upload setting.
+- **Say the app's name the way people say it.** The ending names the app ("Search 'Pipsqueak' on the App
+  Store"), never the developer ("Pipsqueak Ouro") or words added to game the search rank. James, 2026-12-02: "The
+  app's name is Pipsqueak."
 
 ## Where things are
 
@@ -65,7 +84,7 @@ Repository rules and approval holds outrank this skill.
 2. **Start from what worked, then a blank page.** Read `references/guidelines.md` first: it is the checklist the cut
    is held to, and the experiments in `ledger/experiments.md` say which arm this Short is in. Watch the channel's best Shorts first (`references/creative.md`,
    "Start from what already worked"). Read the app's listing and website, then write the episode's creative plan
-   (`references/creative.md`) before touching footage: the one-line idea, the experiment it tests and how we will
+   (`references/creative.md`) before touching footage: the pitch (who, their problem, what they get, why today), the one-line idea, the experiment it tests and how we will
    know, the look, the sound, the type, the structure, and how the ending shows the search phrase. Read `experiments.md` in this skill's `ledger/` and change at
    least three of those dimensions from every earlier Short on the channel. Reusing a layout, a caption style, a
    music bed or an ending is not allowed; a format the numbers marked `double-down` keeps its idea, not its look.
@@ -113,7 +132,9 @@ Repository rules and approval holds outrank this skill.
 - **Only an app on sale gets Shorts.** Shorts exist to win downloads, and no one can download an app that is not on
   sale. Make and publish a Short only when the app's marketing profile stage is `live`. `app-marketing` sets that
   stage when Apple's lookup finds the app. An app with a live pre-order page a viewer can act on counts too: its
-  profile's `preorder` holds that page's link. An app with no profile is not confirmed, so it gets none. The owner
+  profile's `preorder` holds that page's link. An app marketed outside `app-marketing` (Pipsqueak) has no profile:
+  its registry entry carries `stage: "live"` once Apple's lookup finds it. Any other app with no profile is not
+  confirmed, so it gets none. The owner
   asked (James, 2026-11-12): "why have we been creating giraffe stretch youtube shorts if the app is not even
   released in the app store yet?"
 - **Hold a Short made for an app not on sale.** It stays on YouTube, private, with no publish time, as `held`. When
@@ -140,10 +161,13 @@ Repository rules and approval holds outrank this skill.
   2026-11-12: "what is this? its a national news story"). A reviewer note asking to hide a real headline is not a fault.
 - **Every Short says how to find the app.** Links in Shorts do not click, so the last beat says it on screen,
   readable, and so does the description's first line. When the App Store's search finds the app with its verified
-  phrase, the Short ends on that phrase: "Search 'Importron health' on the App Store." When no phrase finds it yet,
+  phrase, the Short ends on that phrase: "Search 'Importron' on the App Store." When no phrase finds it yet,
   the end card gives the exact store name and says it is on the App Store: "Hanzi Cards: Learn Mandarin, on the App
   Store." `shorts.mjs phrase <app>` gives the one to use (`ending`, `endCard`), and the profile's `searchPhrase`
   holds it (a `rank`, or `null` for the store name). `app-marketing`'s daily phrase check owns finding a phrase.
+  The phrase is the app's name as people say it, or its full store name: only words from the store name, shortest
+  first. Never the developer or team name, never words added to win the rank ("Pipsqueak Ouro", James, 2026-12-02:
+  "a really weird way to frame this"). `phrase` refuses any other wording.
   A web product (profile `platform: "web"`) is never on the App Store: it ends on its own address, "Open
   lob-game.vercel.app in your browser.", and `phrase` returns that (`ending: "address"`). Never end one on an
   unverified search phrase: the first LOB Short ended on "Search 'LOB artillery game'", which web search answers with

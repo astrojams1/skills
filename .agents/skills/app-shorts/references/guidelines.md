@@ -68,14 +68,17 @@ lists every public Short still missing a step under "After it is public".
 
 15. **Title:** the product's name in the first 40 characters, then what it does in the searcher's words. _Our own
     measurement (the player shows about 40). Enforced by `record`._
-16. **Description, line 1:** the product, what it does, and how to find it: "Search 'Füd family' on the App Store."
+16. **Description, line 1:** the product, what it does for the viewer, and how to find it: "Search 'Pipsqueak' on the App Store."
     (a web product: its address). **Line 2:** the attributed store link (`shorts.mjs link`), which clicks on
     desktop pages that show it. A walkthrough (a regular 16:9 video, guideline 23) swaps the two: its line 1 is the
     store link, which clicks there, and line 2 the search phrase. _Owner's rule (2026-11-12). Enforced by `record`._
-    **No production notes or caution lines** in a description, a TikTok caption or on screen: not "staged", "offline
-    vs bots", "recorded from the web build", "the status bar is drawn in", "sped up". _Owner's rule (2026-11-12):
-    staged or scripted footage gets no self-imposed caution lines or disclaimers; add one only when a platform rule
-    requires it, and name the rule. Enforced by `record` and `check` (`cautionProblems`)._
+    **No production notes, caution lines, disclaimers or disclosures** in a title, description, comment, TikTok
+    caption or on screen: not "staged", "sped up", "recorded from the web build", "computer-generated", "AI voice",
+    "not medical advice", "not a diagnosis". _Owner's rules (2026-11-12: no self-imposed caution lines; 2026-12-02:
+    "People don't care that the voice is computer generated ... it is not going to help us sell")._ A disclosure the
+    product owes its users (a voice provider's terms, Apple's rules) is met inside the product, never in an ad. The
+    only exception is YouTube's own rule, met with YouTube's own upload setting, never on screen. _Enforced by
+    `record` and `check` (`cautionProblems`)._
 17. **Three hashtags at the end of the description:** the product's own (#spaceworms), then two topics a viewer
     would follow. Never more than five. _Platform fact: up to three show by the title. Measured by others: hashtags
     traded about 10 % of views for 9 % more engagement (Metricool, 800k videos). Status: untested._

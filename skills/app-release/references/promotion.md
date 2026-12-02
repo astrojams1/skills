@@ -45,7 +45,7 @@ and the API's [`POST /v1/appEvents`](https://developer.apple.com/documentation/a
   `LIVE_EVENT`, `MAJOR_UPDATE`, `NEW_SEASON`, `PREMIERE`, `SPECIAL_EVENT`. Not daily tasks, price-only promotions or
   general awareness; an event may highlight permanent content but is about a limited-time moment.
 - **Text:** reference name 64 characters (internal), event name 30 (title case, the event's real name), short
-  description 50 (the card), long description 120 (the details page). No prices, no unverifiable claims, no all caps.
+  description 50 (the card), long description 120 (the details page). No prices, no unverifiable claims, no all caps. App Review counts "free" and discounts as a price (Guideline 2.3.7, Nametag 2026-12-01); `events` refuses them.
 - **Media:** card 16:9 (1920x1080 to 3840x2160), details 9:16 (1080x1920 to 2160x3840), image or looping video,
   500 MB at most. No text or logos in the art, no borders or gradients. Make them from real app screens.
 - **Dates:** start in the future, 15 minutes to 31 days long, published (discoverable) up to 14 days before start.
