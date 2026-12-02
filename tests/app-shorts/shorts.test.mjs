@@ -182,25 +182,41 @@ test('the store search rank is where the app id first appears', () => {
   assert.equal(searchRank(html, '3333333'), null);
 });
 
-test('phrase prefers the profile, then the first candidate the store ranks first', async () => {
+test('phrase prefers the profile, then the shortest name the store ranks first, and only ever the app\'s own name', async () => {
   const registry = emptyRegistry();
-  registry.apps.importron = { name: 'Importron', ascAppId: '6826002393' };
+  registry.apps.pip = { name: 'Pipsqueak', ascAppId: '6829277120' };
   registry.apps.giraffe = { name: 'Giraffe Stretch Test 1', ascAppId: '1' };
+  const ranks = { 'Pipsqueak': ['6829277120', '9'], 'Pipsqueak Ouro': ['6829277120'], 'Pipsqueak: Speech Practice': ['9', '8', '6829277120'] };
   const fetcher = async url => {
-    if (url.includes('lookup')) return { ok: true, json: async () => ({ results: [{ trackName: 'Importron' }] }) };
-    const term = decodeURIComponent(new URL(url).searchParams.get('term'));
-    return { ok: true, text: async () => (term === 'Importron health' ? '/id6826002393 /id9999999' : '/id9999999 /id8888888 /id6826002393') };
+    if (url.includes('lookup')) return { ok: true, json: async () => ({ results: [{ trackName: 'Pipsqueak: Speech Practice' }] }) };
+    const term = new URL(url).searchParams.get('term');
+    return { ok: true, json: async () => ({ results: (ranks[term] ?? ['9']).map(trackId => ({ trackId })) }) };
   };
-  const fromProfile = await phrase(registry, 'importron', { profiles: [{ id: 'importron', stage: 'live', searchPhrase: 'Importron health' }], fetcher });
-  assert.deepEqual([fromProfile.phrase, fromProfile.rank, fromProfile.source], ['Importron health', 1, 'profile']);
-  const checked = await phrase(registry, 'importron', { profiles: [], fetcher });
-  assert.deepEqual([checked.phrase, checked.rank], ['Importron', 3], 'no candidate ranks first, so the best-ranked one');
-  const tried = await phrase(registry, 'importron', { profiles: [], tries: ['Importron health'], fetcher });
-  assert.equal(tried.phrase, 'Importron health');
+  const fromProfile = await phrase(registry, 'pip', { profiles: [{ id: 'pip', stage: 'live', searchPhrase: 'Pipsqueak' }], fetcher });
+  assert.deepEqual([fromProfile.phrase, fromProfile.rank, fromProfile.source, fromProfile.endCard], ['Pipsqueak', 1, 'profile', "Search 'Pipsqueak' on the App Store."]);
+  const checked = await phrase(registry, 'pip', { profiles: [], fetcher });
+  assert.deepEqual([checked.phrase, checked.rank], ['Pipsqueak', 1], 'the name before the colon is tried first');
+  const gamed = await phrase(registry, 'pip', { profiles: [{ id: 'pip', stage: 'live', searchPhrase: 'Pipsqueak Ouro' }], tries: ['Pipsqueak Ouro'], fetcher });
+  assert.equal(gamed.phrase, 'Pipsqueak', 'the developer name is never a phrase, even ranked first');
+  assert.ok(!gamed.checked.some(c => c.phrase === 'Pipsqueak Ouro'));
+  ranks.Pipsqueak = ['9', '6829277120'];
+  const none = await phrase(registry, 'pip', { profiles: [], fetcher });
+  assert.deepEqual([none.phrase, none.ending, none.endCard], ['Pipsqueak: Speech Practice', 'name', 'Pipsqueak: Speech Practice, on the App Store.'], 'no name ranks first: the full store name');
   const soon = await phrase(registry, 'giraffe', { profiles: [{ id: 'g', shortsSlug: 'giraffe', name: 'Giraffe Stretch', stage: 'prelaunch' }], fetcher });
   assert.deepEqual([soon.phrase, soon.source], [null, 'not on sale: no Short until it is'], 'no "coming soon" phrase');
   const web = await phrase({ apps: { lob: { name: 'LOB' } }, episodes: [] }, 'lob', { profiles: [{ id: 'lob', stage: 'live', platform: 'web', webUrl: 'https://lob-game.vercel.app' }], fetcher });
   assert.deepEqual([web.phrase, web.ending, web.endCard], ['lob-game.vercel.app', 'address', 'Open lob-game.vercel.app in your browser.'], 'a web product ends on its address, never the App Store');
+});
+
+test('no disclaimer or disclosure reaches a Short\'s words', () => {
+  assert.match(cautionProblems('p', "Pip's voice is computer-generated.")[0], /computer-generated/);
+  assert.match(cautionProblems('p', 'Not a diagnosis or therapy.', 'title')[0], /title/);
+  assert.match(cautionProblems('i', 'Not medical advice.')[0], /not medical advice/i);
+  assert.deepEqual(cautionProblems('p', 'Speech practice your child will ask for. Search Pipsqueak on the App Store.'), []);
+  const ep = { id: 'p', app: 'pip', status: 'scheduled', title: 'Pipsqueak: speech practice at home', searchPhrase: 'Pipsqueak Ouro', description: "Search 'Pipsqueak Ouro' on the App Store.", captions: [{ text: "Pip's voice is computer-generated." }] };
+  const problems = findability(ep, { app: { name: 'Pipsqueak', ascAppId: '6829277120', team: 'T' }, profile: { id: 'pip', name: 'Pipsqueak: Speech Practice', stage: 'live' } });
+  assert.ok(problems.some(p => /not the app's name/.test(p)), 'the developer name is not the app name');
+  assert.ok(problems.some(p => /on-screen captions/.test(p)));
 });
 
 test('rules gathers this skill\'s rules, the app\'s own, and the owner\'s verdicts, and names what is missing', () => {
@@ -237,8 +253,8 @@ test('a made Short\'s title names the app within the 40 characters the player sh
   assert.equal(titleNamesApp('Data Center: AI Frontier, 9 protesters arrive', 'Data Center: AI Frontier'), true);
   assert.equal(titleNamesApp('Space Worms: 1 tiny worm vs 3 giants', ['Space Worms: Swarm', 'Space Worms']), true, 'the verified search phrase names the app too');
   assert.equal(titleNamesApp('Space Worms: 1 tiny worm vs 3 giants', 'Space Worms: Swarm'), false);
-  const profile = { name: 'Importron', stage: 'live', searchPhrase: { phrase: 'Importron health' } };
-  const base = { id: 'i', app: 'importron', status: 'scheduled', searchPhrase: 'Importron health', description: "Importron. Search 'Importron health' on the App Store." };
+  const profile = { name: 'Importron', stage: 'live', searchPhrase: { phrase: 'Importron' } };
+  const base = { id: 'i', app: 'importron', status: 'scheduled', searchPhrase: 'Importron', description: "Importron. Search 'Importron' on the App Store." };
   assert.match(findable({ ...base, title: 'Function Health lab results in Apple Health | Importron' }, { profile }), /first 40 characters/);
   assert.equal(findable({ ...base, title: 'Importron: Function Health labs in Apple Health' }, { profile }), null);
   assert.equal(findable({ ...base, legacy: true, status: 'live', title: 'No app name in this title at all, not one' }, { profile }), null);
@@ -249,25 +265,25 @@ test('phrase waits out a rate limit and records a refused query instead of stopp
   registry.apps = { dc: { name: 'Data Center', ascAppId: '6827325155' } };
   let calls = 0;
   const fetcher = async url => {
-    if (url.includes('itunes.apple.com')) return { ok: true, json: async () => ({ results: [{ trackName: 'Data Center: AI Frontier' }] }) };
+    if (url.includes('lookup')) return { ok: true, json: async () => ({ results: [{ trackName: 'Data Center: AI Frontier' }] }) };
     calls += 1;
-    if (url.includes('term=Data%20Center%3A%20AI%20Frontier')) return calls < 2 ? { ok: false, status: 429 } : { ok: true, text: async () => '<a href="/us/app/x/id6827325155">' };
+    if (url.includes('itunes.apple.com/search?term=Data%20Center%3A%20AI%20Frontier')) return calls < 4 ? { ok: false, status: 429 } : { ok: true, json: async () => ({ results: [{ trackId: 6827325155 }] }) };
     return { ok: false, status: 429 };
   };
   const got = await phrase(registry, 'dc', { fetcher, waits: [0], sleep: async () => {} });
   assert.equal(got.phrase, 'Data Center: AI Frontier');
   assert.equal(got.rank, 1);
-  const none = await phrase(registry, 'dc', { fetcher: async url => url.includes('itunes') ? { ok: true, json: async () => ({ results: [] }) } : { ok: false, status: 429 }, waits: [0], sleep: async () => {} });
+  const none = await phrase(registry, 'dc', { fetcher: async url => url.includes('lookup') ? { ok: true, json: async () => ({ results: [] }) } : { ok: false, status: 429 }, waits: [0], sleep: async () => {} });
   assert.equal(none.rank, null);
   assert.match(none.checked[0].error, /429/);
 });
 
 test('a Short ends on the profile phrase: a search line when the store finds the app, else the store name on the App Store', () => {
-  const found = { id: 'i', name: 'Importron', stage: 'live', searchPhrase: { phrase: 'Importron health', rank: 1, checked: '2026-11-12' } };
+  const found = { id: 'i', name: 'Importron', stage: 'live', searchPhrase: { phrase: 'Importron', rank: 1, checked: '2026-11-12' } };
   const missing = { id: 'd', name: 'Data Center: AI Frontier', stage: 'live', searchPhrase: { phrase: 'Data Center: AI Frontier', rank: null, checked: '2026-11-12' } };
   const ep = extra => ({ id: 'e', app: 'i', status: 'scheduled', title: 'Importron: labs in Apple Health', ...extra });
-  assert.equal(findable(ep({ searchPhrase: 'Importron health', description: "Search 'Importron health' on the App Store." }), { profile: found }), null);
-  assert.match(findable(ep({ searchPhrase: 'Importron', description: 'Importron on the App Store.' }), { profile: found }), /profile's phrase is "Importron health"/);
+  assert.equal(findable(ep({ searchPhrase: 'Importron', description: "Search 'Importron' on the App Store." }), { profile: found }), null);
+  assert.match(findable(ep({ searchPhrase: 'Importron health', description: "Search 'Importron health' on the App Store." }), { profile: found }), /not the app's name/);
   const dc = extra => ({ id: 'd1', app: 'd', status: 'scheduled', title: 'Data Center: AI Frontier | 9 protesters', searchPhrase: 'Data Center: AI Frontier', ...extra });
   assert.equal(findable(dc({ description: 'Data Center: AI Frontier, on the App Store.' }), { profile: missing }), null);
   assert.match(findable(dc({ description: 'Data Center: AI Frontier is a game.' }), { profile: missing }), /is on the App Store/);

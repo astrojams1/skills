@@ -31,9 +31,17 @@ Shorts as the reference: "is this at least as good as these?"
 
 ## The creative plan
 
-Write it in the episode folder (`plan.md`) before recording. Short and specific:
+Write it in the episode folder (`plan.md`) before recording, in plain marketing language a non-engineer could
+read. Measurements, frame times and QA notes go in `qa/`, never in the plan. Short and specific:
 
-- **The idea in one line.** Something a person would describe to a friend: "a robot eats a crumpled lab report and
+- **The pitch, first.** Four lines before anything else: who this Short is for (the buyer, not "a viewer"), the
+  problem they feel, what the app gives them (an outcome, not a button), and why they would download it today. Then
+  the one sentence the Short leaves in their head. Read the app's listing, site and positioning for these; never
+  invent a benefit the app lacks. Example: "Parents of a child working on speech sounds. Practice between therapy
+  visits is a fight, and they are not sure how to model a sound. In Pipsqueak, Pip leads short sessions the child
+  follows without reading, with a star for every try, and the parent hears the change. Leave them with: speech
+  practice my kid will actually do."
+- **The idea in one line,** built to land the pitch. Something a person would describe to a friend: "a robot eats a crumpled lab report and
   prints Apple Health charts", not "before → after of import".
 - **What the app is, by second 3.** The exact words or picture that tell a stranger what the app does and what it
   works with (Function Health, Apple Health, the App Store game genre). If the idea cannot carry that, change the
@@ -56,23 +64,26 @@ Write it in the episode folder (`plan.md`) before recording. Short and specific:
 
 ## The bar
 
-Score every round 1 to 10 on each line, and write the scores in the plan. The scores show what to fix next; they
+Score every round 1 to 10 on each line, and write the scores in `qa/scores.md`. The scores show what to fix next; they
 are not a pass mark (see "The reviewer panel").
 
-1. **Stops the scroll.** The first frame is already interesting, before any words are read.
-2. **Says what it is.** By 3 seconds a stranger knows what the app does and what it works with.
-3. **Original.** It does not look or sound like any earlier Short on the channel, or like a template.
-4. **Legible.** Every word is readable on a phone at a glance: `legibility.swift` passes at 4.5:1, nothing sits
+1. **Sells.** A buyer who watched it could say what the app does for them and wants it. Nothing on screen or in
+   the description works against that: no disclaimer, disclosure, production note, internal jargon or awkward
+   phrasing ("Pipsqueak Ouro"). Score this first; a Short that does not sell is not done, however well made.
+2. **Stops the scroll.** The first frame is already interesting, before any words are read.
+3. **Says what it is.** By 3 seconds a stranger knows what the app does and what it works with.
+4. **Original.** It does not look or sound like any earlier Short on the channel, or like a template.
+5. **Legible.** Every word is readable on a phone at a glance: `legibility.swift` passes at 4.5:1, nothing sits
    under YouTube's controls, no line is on screen too briefly to read.
-5. **Sounds good.** Real instruments or real sound, mixed well, about -14 LUFS, the voice clear if there is one.
-6. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
-7. **Honest about the product.** It shows what the product can do; staging and editing are fine.
-8. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
-9. **Obviously an iPhone app, and obviously easy.** A real iPhone is on screen, large, the way Apple shows apps,
+6. **Sounds good.** Real instruments or real sound, mixed well, about -14 LUFS, the voice clear if there is one.
+7. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
+8. **Honest about the product.** It shows what the product can do; staging and editing are fine.
+9. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
+10. **Obviously an iPhone app, and obviously easy.** A real iPhone is on screen, large, the way Apple shows apps,
    not a flat rectangle of UI or a cartoon. The app's part is the shortest real path to the result, with the
    cleanest screens; never linger on dense lists, forms or settings. If it looks complicated, it is wrong, however
    true it is.
-10. **Findable.** A viewer who wants the app knows what to type: the search phrase is on screen in the last beat,
+11. **Findable.** A viewer who wants the app knows what to type: the search phrase is on screen in the last beat,
    readable for 1.5 s or more, and on the description's first line (`posting.md`, "Find the app").
 
 **Owner verdicts to design against (2026-11-12).** The full list is `../ledger/verdicts.md`; every reviewer gets it. On the Importron robot cut (pixel-art mascot, robot voice,
@@ -136,13 +147,15 @@ fresh every time. That output holds this skill's rules, the app's or business's 
 profile's `rules`; for Vegas Microworks its marketing skill's Rules and its playbook's Never list), and the owner's
 verdicts on past Shorts. If `rules` reports a missing source, fix it before the panel runs. Each has one lens:
 
-1. **The viewer.** Someone the app is for (a Function Health member, a parent, a casual mobile gamer), scrolling
+1. **The buyer.** Someone the app is for (a Function Health member, a parent, a casual mobile gamer), scrolling
    Shorts on a phone. Would they stop? By 3 seconds, do they know what this is and that it is an iPhone app? Does it
-   look easy? Would they look it up?
+   look easy? In their own words: what would this app do for them, and would they download it now? Anything that
+   made them want it less (a disclaimer, a weird name, a mechanic they do not care about) is named.
 2. **The editor.** A short-form creative director: hook, pacing, type, colour, motion, sound design, originality.
    Is anything corny, templated or amateur?
-3. **The skeptic.** Truth, clarity and brand: is every claim real, is the app on sale today (a "coming soon" Short
-   fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything ugly or busy, anything that repeats an owner verdict? The
+3. **The skeptic.** Truth, clarity, brand and selling: is every claim real, is the app on sale today (a "coming soon" Short
+   fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything ugly or busy, any disclaimer, disclosure or caution line (a fault in itself: guideline 16), any word that does
+   not help sell, anything that repeats an owner verdict? The
    skeptic checks every rule in the pack, one by one, and names each breach with the rule's words. Only a written
    rule is a breach: a real headline the app shows, even one naming a public figure, is never one.
 
@@ -151,7 +164,7 @@ breaks a written rule or repeats a recorded verdict fails as a **rule breach**: 
 note, and it is fixed before posting in any round. Their feedback
 drives the next round; it is not a pass mark. The owner's rule (2026-11-12): "each round the reviewers provide
 feedback. max 3 rounds." Run at most three rounds. After the third, fix every concrete fault the last panel named
-(a rule breach, a pricing line, a glitch or blank frame, unreadable words, an untrue claim, not saying what the app
+(a rule breach, a disclaimer or disclosure, an ending that is not the app's name, a pricing line, a glitch or blank frame, unreadable words, an untrue claim, not saying what the app
 is, no search phrase, not obviously an iPhone app) without another round, then post. Taste notes ("feels like a template") guide the next
 Short, not this one. Why: after 13 attempts with no pass, the panel ranked the owner's own verdicts in reverse
 (`../ledger/experiments.md`); it finds faults well and cannot judge taste, so the audience's numbers decide.
