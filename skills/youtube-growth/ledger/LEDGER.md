@@ -25,6 +25,7 @@ app-shorts registry; each run goes in the owner's activity ledger.
 | 1.14.0 | 2026-11-19 | `yt-api.mjs localize --episode ID --file F --confirm` adds translated titles and descriptions (`videos.localizations`), merged over any already there and read back; each title names the app in its first 40 characters and each description's first line gives the search phrase, as for the default text. The registry records `localizations` and `localizedAt`. | Most first-time downloads of Hanzi Cards (16 of 17) and Data Center (6 of 8) come from outside the US (learn's countries line, 2026-11-18), and every Short was English only. |
 | 1.14.1 | 2026-11-26 | "Compare Shorts with the channel, on engaged views" notes that public views now add a TV co-view estimate, which engaged views leave out | marketing-research brief 2026-11-23 (P-023): YouTube Help, answer 12220281, grade A |
 | 1.15.0 | 2026-11-30 | `evaluate.mjs` `decommission`: a retirement carries `pooled` (downloads against expected, summed over the three windows) and `tooFew`; under `decommission.lowPowerExpected` (18) its reason says "too few to tell". The decision is unchanged (the owner's rule). One test added | marketing-research brief 2026-11-30 (P-030): at 1 expected download per window a Short that doubles downloads reads no-effect 3 times running with probability 0.638 |
+| 1.15.1 | 2026-12-02 | Pass `--profiles DIR` to check a video against the maker’s app-sites worktree. | A new app reached the worktree before the main checkout. |
 
 ## Experiments
 

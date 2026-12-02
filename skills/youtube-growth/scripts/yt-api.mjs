@@ -17,7 +17,7 @@
 //   node yt-api.mjs reply --parent ID --text T [--confirm]   reply to a top-level comment; refuses a thread already answered
 //   node yt-api.mjs comment --episode ID --text T [--confirm]   the channel's first comment on a Short (no links), recorded
 //                                               in the registry as `comment`; pin it on the Short's page, then shorts.mjs mark
-//   node yt-api.mjs upload --episode ID [--confirm]   upload a registry episode, always public at once (never scheduled);
+//   node yt-api.mjs upload --episode ID [--profiles DIR] [--confirm]   upload a registry episode, always public at once (never scheduled);
 //                                               refuses one for an app not on sale, with no search phrase on its
 //                                               description's first line, or without a rules checklist that passes
 //                                               every written rule (shorts.mjs rules <app> --checklist)
@@ -443,6 +443,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const args = process.argv.slice(2);
   const option = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ? args.splice(i, 2)[1] : fallback; };
   const registryPath = option('--registry', '/Volumes/ssd/projects/app-shorts/registry.json');
+  const profileDir = option('--profiles', undefined);
   const videos = option('--videos', null), video = option('--video', null), tokenFile = option('--token-file', null);
   const [command] = args;
   try {
@@ -477,7 +478,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const episode = registry.episodes.find(e => e.id === id);
       if (!episode) throw new Error(`No episode "${id}" in the registry`);
       if (episode.videoId) throw new Error(`${id} is already on YouTube (${episode.videoId})`);
-      const profiles = loadProfiles();
+      const profiles = loadProfiles(profileDir);
       const refused = findable({ ...episode, status: 'scheduled' }, { profile: profileFor(profiles, episode.app), app: registry.apps?.[episode.app] });
       if (refused) throw new Error(refused);
       const unmet = checklistProblems(episode, rules(episode.app, { profiles }).text);
@@ -526,9 +527,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const episode = registry.episodes.find(e => e.id === id);
       if (!episode?.videoId) throw new Error(`No episode "${id}" on YouTube in the registry`);
       if (episode.status !== 'scheduled') throw new Error(`${id} is ${episode.status}; only a scheduled Short is made public here (a held one waits for its app or rule)`);
-      const refused = findable({ ...episode, legacy: false }, { profile: profileFor(loadProfiles(), episode.app), app: registry.apps?.[episode.app] });
+      const profiles = loadProfiles(profileDir);
+      const refused = findable({ ...episode, legacy: false }, { profile: profileFor(profiles, episode.app), app: registry.apps?.[episode.app] });
       if (refused) throw new Error(refused);
-      const unmet = checklistProblems({ ...episode, legacy: false }, rules(episode.app, { profiles: loadProfiles() }).text);
+      const unmet = checklistProblems({ ...episode, legacy: false }, rules(episode.app, { profiles: profiles }).text);
       if (unmet.length) throw new Error(unmet.join('\n'));
       if (!confirm) { console.log(JSON.stringify({ dryRun: true, episode: id, videoId: episode.videoId, publishAt: episode.publishAt ?? null, becomes: 'public now' })); process.exit(0); }
       const result = await publishNow(await accessToken(), episode.videoId);
@@ -553,7 +555,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
         // A new description on a Short whose title is kept (an older Short's title predates the 40-character rule) is
         // checked for the phrase only; a new title must name the app.
         const problems = findability({ ...episode, description: description ?? episode.description, title: title ?? episode.title, searchPhrase: searchPhrase ?? episode.searchPhrase,
-          status: 'scheduled', legacy: false }, { profile: profileFor(loadProfiles(), episode.app), app: registry.apps?.[episode.app] })
+          status: 'scheduled', legacy: false }, { profile: profileFor(loadProfiles(profileDir), episode.app), app: registry.apps?.[episode.app] })
           .filter(p => title || !/the title must name/.test(p));
         if (problems.length) throw new Error(problems[0]);
       }
@@ -580,7 +582,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       if (!episode?.videoId) throw new Error(`No episode "${id}" on YouTube in the registry`);
       const entries = JSON.parse(readFileSync(file, 'utf8'));
       // The brand is the part of the App Store name before any colon ("Hanzi Cards"), which stays as it is in every language.
-      const brand = String(registry.apps?.[episode.app]?.name ?? profileFor(loadProfiles(), episode.app)?.name ?? '').split(':')[0].trim() || null;
+      const brand = String(registry.apps?.[episode.app]?.name ?? profileFor(loadProfiles(profileDir), episode.app)?.name ?? '').split(':')[0].trim() || null;
       const problems = localizationProblems(entries, { appName: brand, searchPhrase: episode.searchPhrase });
       if (problems.length) throw new Error(problems.join('; '));
       if (!confirm) { console.log(JSON.stringify({ dryRun: true, episode: id, videoId: episode.videoId, languages: Object.keys(entries) })); process.exit(0); }
