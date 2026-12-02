@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and retired when they do not lift downloads. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.18.0"
+  version: "2.18.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -73,6 +73,7 @@ Repository rules and approval holds outrank this skill.
 ## A run
 
 `S` is this skill's `scripts/` (in an app repository, `skills/skills/app-shorts/scripts`). Node 22, no dependencies.
+For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address from the app-sites profile, even before its first series.
 
 1. **Read the state.** `node $S/shorts.mjs sync` (new apps from `app-release.config.json` files), then `status`,
    `due` and `check`. Hold every Short `due` lists under `hold` (`yt-api.mjs unschedule --hold --confirm`). Make

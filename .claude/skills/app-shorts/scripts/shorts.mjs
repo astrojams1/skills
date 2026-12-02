@@ -251,6 +251,47 @@ export function checklistProblems(episode, text, { read = p => JSON.parse(readFi
   return out;
 }
 
+// The two review gates (references/creative.md, "The script gate" and "The reviewer panel"). Before any footage, fresh
+// judges score the script's story and count its disclaimers; after the cut, a fresh designer judges the picture. James,
+// 2026-12-02: "the story should be judged as excellent ... and the number of disclaimers should be basically 0", and
+// "none of my shorts" may use a serif font. A Short not yet on YouTube needs both files, passing, before record or upload.
+export const STORY_CRITERIA = ['hook', 'problem', 'benefit', 'desire', 'clarity', 'believability', 'ending'];
+export const DESIGN_CRITERIA = ['typography', 'composition', 'colour', 'motion', 'polish', 'iphone'];
+export const STORY_MIN = 8, STORY_MEAN = 9, DESIGN_MIN = 8;
+// Serif and slab families on the Mac and common OFL fonts. "Sans Serif" names are sans.
+export const SERIF = /\b(serif|times|georgia|garamond|baskerville|palatino|didot|bodoni|iowan|charter|cochin|hoefler|caslon|new york|merriweather|playfair|lora|cormorant|crimson|slab|rockwell|courier|typewriter|bookman|cambria|century schoolbook|constantia|minion|mrs eaves|sabon|athelas|clarendon|superclarendon|charis|literata|fraunces|spectral|domine|bitter|zilla|arvo)\b/i;
+export const isSerif = font => SERIF.test(String(font ?? '').replace(/sans[- ]?serif/gi, ''));
+export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p, 'utf8')), exists = existsSync } = {}) {
+  if (episode.legacy || episode.videoId) return [];
+  const out = [], id = episode.id;
+  const load = (field, how) => {
+    const file = episode[field];
+    if (!file) { out.push(`${id} has no ${field}: ${how}`); return null; }
+    if (!exists(file)) { out.push(`${id}: its ${field} ${file} is missing`); return null; }
+    return read(file).final ?? null;
+  };
+  const scored = (scores, names) => names.map(n => [n, Number(scores?.[n])]);
+  const story = load('scriptReview', 'judge the script before any footage (references/creative.md, "The script gate") and point scriptReview at the result');
+  if (story) {
+    const scores = scored(story.story?.scores, STORY_CRITERIA), nums = scores.map(([, v]) => v);
+    const low = scores.filter(([, v]) => !(v >= STORY_MIN)).map(([n, v]) => `${n} ${Number.isFinite(v) ? v : 'unscored'}`);
+    const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+    if (story.story?.verdict !== 'excellent' || low.length || !(mean >= STORY_MEAN)) out.push(`${id}: the story judge did not find the script excellent (verdict ${story.story?.verdict ?? 'none'}, mean ${Number.isFinite(mean) ? mean.toFixed(1) : 'none'} of ${STORY_MEAN} needed${low.length ? `, below ${STORY_MIN}: ${low.join(', ')}` : ''}). Rewrite it and judge again with fresh judges`);
+    const found = story.disclaimers?.found ?? [];
+    if (story.disclaimers?.count !== 0 || found.length) out.push(`${id}: the script carries ${story.disclaimers?.count ?? 'uncounted'} disclaimers, disclosures or caution lines (${found.join('; ') || 'not listed'}); the count must be 0`);
+  }
+  const design = load('designReview', 'have a fresh designer judge the cut (references/creative.md, "The reviewer panel") and point designReview at the result');
+  if (design) {
+    const low = scored(design.scores, DESIGN_CRITERIA).filter(([, v]) => !(v >= DESIGN_MIN)).map(([n, v]) => `${n} ${Number.isFinite(v) ? v : 'unscored'}`);
+    if (design.verdict !== 'pass' || low.length) out.push(`${id}: the designer did not pass the cut (verdict ${design.verdict ?? 'none'}${low.length ? `, below ${DESIGN_MIN}: ${low.join(', ')}` : ''})`);
+    const fonts = [design.fonts ?? []].flat();
+    if (!fonts.length) out.push(`${id}: the design review lists no fonts; name every typeface in the cut and on the cover`);
+    const serif = fonts.filter(isSerif);
+    if (serif.length || design.serif !== false) out.push(`${id} uses a serif font (${serif.join(', ') || 'the designer saw serif type'}); every word on screen and on the cover is a simple sans-serif (James, 2026-12-02)`);
+  }
+  return out;
+}
+
 // Music beds are claimed when the episode is started, so Shorts made in parallel never share one. A bed is taken
 // while a Short using it went public, or was claimed, within this many days.
 export const MUSIC_DAYS = 14;
@@ -471,9 +512,9 @@ export const webEndCard = host => `Open ${host} in your browser.`;
 // before a colon, the profile's phrase, --try, the store name, the registry and profile names. Only words from the
 // app's own name count (phraseFromName): never the developer or added words, whatever they rank.
 export async function phrase(registry, slug, { profiles = [], tries = [], fetcher = fetch, waits, sleep } = {}) {
-  const app = registry.apps[slug];
-  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const profile = profileFor(profiles, slug);
+  const app = registry.apps[slug] ?? (profile?.platform === 'web' && profile.webUrl ? profile : null);
+  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const fromProfile = typeof profile?.searchPhrase === 'string' ? profile.searchPhrase : profile?.searchPhrase?.phrase;
   const name = (profile?.name ?? app.name ?? '').trim();
   if (profile && !onSale(app, profile)) return { app: slug, phrase: null, rank: null, source: 'not on sale: no Short until it is', checked: [] };
@@ -596,7 +637,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const unlock = writes ? lock(path) : () => {};
   const registry = load(path);
   const print = value => console.log(JSON.stringify(value, null, 2));
-  const checkRules = episode => checklistProblems(episode, rules(episode.app, { profiles }).text);
+  const checkRules = episode => [...checklistProblems(episode, rules(episode.app, { profiles }).text), ...reviewProblems(episode)];
   try {
   switch (command) {
     case 'roster': print(roster(code)); break;

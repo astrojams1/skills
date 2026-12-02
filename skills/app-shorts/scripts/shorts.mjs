@@ -512,9 +512,9 @@ export const webEndCard = host => `Open ${host} in your browser.`;
 // before a colon, the profile's phrase, --try, the store name, the registry and profile names. Only words from the
 // app's own name count (phraseFromName): never the developer or added words, whatever they rank.
 export async function phrase(registry, slug, { profiles = [], tries = [], fetcher = fetch, waits, sleep } = {}) {
-  const app = registry.apps[slug];
-  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const profile = profileFor(profiles, slug);
+  const app = registry.apps[slug] ?? (profile?.platform === 'web' && profile.webUrl ? profile : null);
+  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const fromProfile = typeof profile?.searchPhrase === 'string' ? profile.searchPhrase : profile?.searchPhrase?.phrase;
   const name = (profile?.name ?? app.name ?? '').trim();
   if (profile && !onSale(app, profile)) return { app: slug, phrase: null, rank: null, source: 'not on sale: no Short until it is', checked: [] };

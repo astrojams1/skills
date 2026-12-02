@@ -4,7 +4,11 @@
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { evaluate, quantile, cutoffs, RULES, downloadDays, downloadVerdict, downloadsBySlug, readMetrics, siteDays, siteVerdict, decommission } from '../../skills/youtube-growth/scripts/evaluate.mjs';
 import { analyticsQuery, rowsToSnapshots, uploadRequest, unansweredThreads, replyRequest, unscheduleStatus, updatedStatus, updatedSnippet, heldOrPulled, publishNowStatus, publishedNow, commentRequest, sameTags, sarProblem, localizationProblems, localizedVideo, coverAfterProcessing } from '../../skills/youtube-growth/scripts/yt-api.mjs';
 
@@ -374,4 +378,22 @@ test('upload says the cover must be set again when processing does not finish or
   assert.deepEqual([failed.set, failed.uploadStatus, sets], [false, 'failed', 0]);
   const flaky = await coverAfterProcessing({ status: async () => { throw new Error('network'); }, setCover: async () => ({ ok: true }), wait: async () => {}, tries: 2 });
   assert.equal(flaky.set, false, 'a failed read never throws: the video is already public');
+});
+
+test('upload reads the selected worktree profile before any upload or credential read', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'yt-worktree-profile-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const profiles = join(dir, 'profiles');
+  mkdirSync(profiles);
+  const app = 'worktree-fixture';
+  const profile = { id: app, name: 'Fixture Gold', stage: 'live', searchPhrase: { phrase: 'Fixture Gold', rank: 1 } };
+  writeFileSync(join(profiles, app + '.json'), JSON.stringify(profile));
+  const episode = { id: 'worktree-episode', app, status: 'rendered', title: 'Fixture Gold opens', searchPhrase: 'Fixture',
+    description: 'Fixture on the App Store.' };
+  const registry = join(dir, 'registry.json');
+  writeFileSync(registry, JSON.stringify({ apps: { [app]: { name: 'Fixture Gold', team: 'test' } }, episodes: [episode] }));
+  const cli = fileURLToPath(new URL('../../skills/youtube-growth/scripts/yt-api.mjs', import.meta.url));
+  const result = spawnSync(process.execPath, [cli, 'upload', '--episode', episode.id, '--profiles', profiles, '--registry', registry], { encoding: 'utf8' });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /Fixture Gold/);
 });

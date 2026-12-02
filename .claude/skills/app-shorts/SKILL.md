@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and retired when they do not lift downloads. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.17.0"
+  version: "2.18.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -73,6 +73,7 @@ Repository rules and approval holds outrank this skill.
 ## A run
 
 `S` is this skill's `scripts/` (in an app repository, `skills/skills/app-shorts/scripts`). Node 22, no dependencies.
+For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address from the app-sites profile, even before its first series.
 
 1. **Read the state.** `node $S/shorts.mjs sync` (new apps from `app-release.config.json` files), then `status`,
    `due` and `check`. Hold every Short `due` lists under `hold` (`yt-api.mjs unschedule --hold --confirm`). Make
@@ -90,14 +91,17 @@ Repository rules and approval holds outrank this skill.
    music bed or an ending is not allowed; a format the numbers marked `double-down` keeps its idea, not its look.
    Claim the music beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`. It refuses a bed
    used by a Short that is public or goes public within 14 days, so makers working in parallel never share one.
-3. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
+3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
+   must find the script excellent and a fresh disclaimer counter must find none. Rewrite until both pass; after
+   three rounds, change the idea. Point `scriptReview` at the result.
+4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
    fastest. Use synthetic data.
-4. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
+5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
    Remotion or HTML/canvas scene rendered frame by frame, motion type, split screens, real-world props
    photographed or generated as stills, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An
    E7 arm Short (`ledger/experiments.md`) is built in Blender. The tool follows the idea. Score the sound from scratch for this Short
    (`references/creative.md`, "Sound"). `soundtrack.mjs` is for sound effects only, never the music.
-5. **Watch it, then fix it, at least twice.** Each round:
+6. **Watch it, then fix it, at least twice.** Each round:
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
      failure in the design, not by lowering the bar.
@@ -108,14 +112,14 @@ Repository rules and approval holds outrank this skill.
      It also links the file to the episode (`rulesChecklist`). Mark every rule `pass`, `n/a` or `fail`, each with
      the frame (in seconds) or caption that shows it. A failed rule is fixed, and marked again, before the taste
      review starts.
-   - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the viewer,
-     the editor, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
+   - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the buyer,
+     the designer, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
    At most three rounds, each driven by the panel's feedback. Then fix every concrete fault it named and post. A
    breach of a written rule is a concrete fault, never a taste note. The owner does not review cuts, and the panel
    is not a pass mark.
-6. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
+7. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
    not made for kids.
-7. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`
+8. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`
    never schedules), as many a day as are ready. Never give it a future time or wait for a slot or an hour.
    `record` the episode with `videoId`, `status`, `searchPhrase` and `postedAt` immediately, and add its row to
    `ledger/experiments.md`. `record` refuses a made episode whose phrase is not the profile's, or whose
@@ -123,9 +127,9 @@ Repository rules and approval holds outrank this skill.
    whose rules checklist has a rule failed, unmarked or missing. `yt-api.mjs upload` refuses the same checklist.
    The same hour, do guidelines 22 and 23: the channel's first comment (`yt-api.mjs comment`), pinned, and the
    Related video, each recorded (`shorts.mjs mark`). `due` lists every public Short still missing one (`followUp`).
-8. **Hand over to `youtube-growth`.** It reads views at 3, 7 and 28 days and downloads in the 72 hours after a Short
+9. **Hand over to `youtube-growth`.** It reads views at 3, 7 and 28 days and downloads in the 72 hours after a Short
    goes public, and decides what the next episode changes.
-9. **Log** to the app repository's run notes, the activity ledger, and this ledger for anything reusable.
+10. **Log** to the app repository's run notes, the activity ledger, and this ledger for anything reusable.
 
 ## Rules
 

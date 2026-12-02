@@ -208,6 +208,16 @@ test('phrase prefers the profile, then the shortest name the store ranks first, 
   assert.deepEqual([web.phrase, web.ending, web.endCard], ['lob-game.vercel.app', 'address', 'Open lob-game.vercel.app in your browser.'], 'a web product ends on its address, never the App Store');
 });
 
+test('the daily address check works before a web product has a Shorts series', async () => {
+  const registry = { apps: {}, episodes: [] };
+  const profiles = [{ id: 'room-planner', name: 'Room Planner', stage: 'live', platform: 'web', webUrl: 'https://room-planner.example/' }];
+  const result = await phrase(registry, 'room-planner', { profiles });
+  assert.equal(result.phrase, 'room-planner.example');
+  assert.equal(result.ending, 'address');
+  assert.deepEqual(registry.apps, {});
+  await assert.rejects(phrase(registry, 'unknown', { profiles }), /No app/);
+});
+
 test('an app marketed outside app-marketing is on sale by its registry stage', () => {
   assert.equal(onSale({ name: 'Pipsqueak', ascAppId: '6829277120', team: 'T' }, null), false);
   assert.equal(onSale({ name: 'Pipsqueak', ascAppId: '6829277120', team: 'T', stage: 'live' }, null), true);

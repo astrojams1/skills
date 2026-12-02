@@ -15,6 +15,11 @@ lists every public Short still missing a step under "After it is public".
 
 ### Before recording
 
+0. **The script passes the script gate before any footage:** the story judge calls it excellent (every score 8 or
+   more, mean 9 or more) and the disclaimer count is 0 (`creative.md`, "The script gate"). The cut then passes the
+   designer (`creative.md`, "The reviewer panel"). _Owner's rule (James, 2026-12-02). Enforced by `record` and
+   `upload` (`reviewProblems`)._
+
 1. **Only a product that is live gets a Short.** Its marketing profile stage is `live`, or it has a live pre-order page.
    _Owner's rule (James, 2026-11-12). Enforced by `record`, `upload` and `publish`._
 2. **One idea a stranger could retell in a sentence,** started from what worked: the October Newsworthy Shorts and the
@@ -51,8 +56,8 @@ lists every public Short still missing a step under "After it is public".
     _Common practice; the owner (2026-11-13): pro Shorts use "just simple subtitle captions"; our best Shorts carry
     almost none. Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._
-11. **Captions are plain:** one short line, the same place and style throughout, inside the safe box, every word at
-    4.5:1 contrast. No paragraphs, step pills, receipts or slides of text. _Owner (2026-11-13); contrast is the
+11. **Captions are plain:** one short line in a simple sans-serif, the same place and style throughout, inside the
+    safe box, every word at 4.5:1 contrast. No serif font anywhere in a Short or its cover (owner, 2026-12-02). No paragraphs, step pills, receipts or slides of text. _Owner (2026-11-13); contrast is the
     owner's rule (2026-11-11). Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._
 12. **Hold each line at least 1 second** (about 0.3 s a word). _Common practice._
