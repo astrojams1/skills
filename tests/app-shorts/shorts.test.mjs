@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { retiredFromShorts, roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems } from '../../skills/app-shorts/scripts/shorts.mjs';
+import { retiredFromShorts, roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems, reviewProblems, isSerif } from '../../skills/app-shorts/scripts/shorts.mjs';
 
 test('roster reads app-release configs and prefers a main checkout over its worktrees', () => {
   const code = mkdtempSync(join(tmpdir(), 'shorts-code-'));
@@ -464,4 +464,27 @@ test('a production note or caution line in a description or TikTok caption is fl
   assert.deepEqual(cautionProblems('a', 'An offline strategy game for iPhone. Search "Data Center: AI Frontier" on the App Store.'), []);
   assert.deepEqual(cautionProblems('a', 'A size 107 worm in last place takes out the size 3,449 leader and eats its light to #1.'), []);
   assert.deepEqual(cautionProblems('a', undefined), []);
+});
+
+test('a new Short needs an excellent, disclaimer-free script and a passing sans-serif design review', () => {
+  const files = {
+    '/s.json': { final: { story: { verdict: 'excellent', scores: { hook: 9, problem: 9, benefit: 10, desire: 9, clarity: 9, believability: 9, ending: 9 } }, disclaimers: { count: 0, found: [] } } },
+    '/weak.json': { final: { story: { verdict: 'good', scores: { hook: 9, problem: 6, benefit: 7, desire: 7, clarity: 9, believability: 9, ending: 9 } }, disclaimers: { count: 1, found: ["Pip's voice is computer-generated"] } } },
+    '/d.json': { final: { verdict: 'pass', serif: false, fonts: ['SF Pro Display Bold'], scores: { typography: 9, composition: 8, colour: 9, motion: 8, polish: 9, iphone: 9 } } },
+    '/serif.json': { final: { verdict: 'pass', serif: false, fonts: ['Iowan Old Style'], scores: { typography: 9, composition: 8, colour: 9, motion: 8, polish: 9, iphone: 9 } } },
+  };
+  const io = { read: p => files[p], exists: p => p in files };
+  const ep = extra => ({ id: 'e', app: 'a', status: 'rendered', ...extra });
+  assert.deepEqual(reviewProblems(ep({ scriptReview: '/s.json', designReview: '/d.json' }), io), []);
+  assert.equal(reviewProblems(ep({}), io).length, 2, 'both reviews are required');
+  const weak = reviewProblems(ep({ scriptReview: '/weak.json', designReview: '/d.json' }), io).join('\n');
+  assert.match(weak, /not find the script excellent/);
+  assert.match(weak, /problem 6/);
+  assert.match(weak, /must be 0/);
+  assert.match(reviewProblems(ep({ scriptReview: '/s.json', designReview: '/serif.json' }), io).join('\n'), /serif font \(Iowan Old Style\)/);
+  assert.deepEqual(reviewProblems(ep({ videoId: 'x' }), io), [], 'a Short already on YouTube is not re-gated');
+  assert.equal(isSerif('Helvetica Neue'), false);
+  assert.equal(isSerif('Microsoft Sans Serif'), false);
+  assert.equal(isSerif('PT Serif'), true);
+  assert.equal(isSerif('New York Small'), true);
 });
