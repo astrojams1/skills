@@ -435,9 +435,9 @@ export const webEndCard = host => `Open ${host} in your browser.`;
 // first candidate the store ranks first, else the best-ranked one. Candidates: --try, the store name, its part
 // before a colon, the store name without punctuation, the registry and profile names.
 export async function phrase(registry, slug, { profiles = [], tries = [], fetcher = fetch, waits, sleep } = {}) {
-  const app = registry.apps[slug];
-  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const profile = profileFor(profiles, slug);
+  const app = registry.apps[slug] ?? (profile?.platform === 'web' && profile.webUrl ? profile : null);
+  if (!app) throw new Error(`No app "${slug}" in the registry`);
   const fromProfile = typeof profile?.searchPhrase === 'string' ? profile.searchPhrase : profile?.searchPhrase?.phrase;
   const name = (profile?.name ?? app.name ?? '').trim();
   if (profile && !onSale(app, profile)) return { app: slug, phrase: null, rank: null, source: 'not on sale: no Short until it is', checked: [] };

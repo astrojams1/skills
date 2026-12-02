@@ -47,9 +47,9 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 
 | Part | Where | What it does for marketing |
 |---|---|---|
-| `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:`, reads results back |
+| `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:`, reads results back Both local skill copies carry the [practice register](../skills/marketing-research/ledger/practices.md). |
 | `article-intake` | `skills/article-intake/` | Judges an article the owner shares. A marketing idea becomes a business trial or a row in the research arm's practices register, and its changes update this map |
-| `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses. Uploads from an app-sites worktree read its app profiles with `--profiles DIR`. The Mac registry holds episode measurements. The [experiment register](../skills/app-shorts/ledger/experiments.md) records trial results and review dates. The [Shorts guidelines](../skills/app-shorts/references/guidelines.md) record which rules the trials support. |
+| `app-shorts`, `youtube-shorts`, `youtube-growth` | `skills/` | Make, frame, post and judge YouTube Shorts for apps and businesses. Uploads from an app-sites worktree read its app profiles with `--profiles DIR`. The address check also covers web products before their first series. The Mac registry holds episode measurements. The [experiment register](../skills/app-shorts/ledger/experiments.md) records trial results and review dates. The [Shorts guidelines](../skills/app-shorts/references/guidelines.md) record which rules the trials support. |
 | `app-release`, `ouro-website`, `astrojams-website` | `skills/` | Store listings and the two app sites. Marketing prepares listing text; `app-release` submits |
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
@@ -120,6 +120,9 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-02 | Codex | Registered five new Shorts trials for December 9. The Vegas quote tool also has a December 16 decision on completed comparisons and inquiries. | [Shorts experiment register](../skills/app-shorts/ledger/experiments.md#the-mac-pass-of-2026-12-02) |
+| 2026-12-02 | Codex | Restored the published P-042 row to both local copies of the marketing research register. | [Practice register](../skills/marketing-research/ledger/practices.md) |
+| 2026-12-02 | Codex | The Mac pass can check the address of a live web product before it has a Shorts series. Room Planner’s address returned HTTP 200. | [App Shorts](../skills/app-shorts/SKILL.md) |
 | 2026-12-02 | Codex | Added Pipsqueak’s parent campaign to the business map. Its App Store profile and Shorts run with the other apps. The school campaign keeps its own sender and register. | [Pipsqueak launch profile](https://github.com/astrojams1/app-sites/pull/350) |
 | 2026-12-02 | Codex | YouTube uploads can use the same app profile and search phrase the maker checked in a worktree. | [YouTube growth](../skills/youtube-growth/SKILL.md) |
 | 2026-12-02 | Codex | Vegas combines visits to both forms of a page address when measuring weekly traffic and judging experiments. Events retain their own paths and each experiment’s QA exclusion. | [Vegas weekly playbook](https://github.com/astrojams1/vegas-microworks/blob/main/docs/marketing.md) |
