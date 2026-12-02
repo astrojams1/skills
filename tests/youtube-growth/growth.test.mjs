@@ -386,12 +386,12 @@ test('upload reads the selected worktree profile before any upload or credential
   const profiles = join(dir, 'profiles');
   mkdirSync(profiles);
   const app = 'worktree-fixture';
-  const profile = { id: app, name: 'Fixture', stage: 'live', searchPhrase: { phrase: 'Fixture Gold', rank: 1 } };
+  const profile = { id: app, name: 'Fixture Gold', stage: 'live', searchPhrase: { phrase: 'Fixture Gold', rank: 1 } };
   writeFileSync(join(profiles, app + '.json'), JSON.stringify(profile));
-  const episode = { id: 'worktree-episode', app, status: 'rendered', title: 'Fixture opens', searchPhrase: 'Fixture Old',
-    description: 'Fixture Old on the App Store.' };
+  const episode = { id: 'worktree-episode', app, status: 'rendered', title: 'Fixture Gold opens', searchPhrase: 'Fixture',
+    description: 'Fixture on the App Store.' };
   const registry = join(dir, 'registry.json');
-  writeFileSync(registry, JSON.stringify({ apps: { [app]: { name: 'Fixture', team: 'test' } }, episodes: [episode] }));
+  writeFileSync(registry, JSON.stringify({ apps: { [app]: { name: 'Fixture Gold', team: 'test' } }, episodes: [episode] }));
   const cli = fileURLToPath(new URL('../../skills/youtube-growth/scripts/yt-api.mjs', import.meta.url));
   const result = spawnSync(process.execPath, [cli, 'upload', '--episode', episode.id, '--profiles', profiles, '--registry', registry], { encoding: 'utf8' });
   assert.equal(result.status, 1);

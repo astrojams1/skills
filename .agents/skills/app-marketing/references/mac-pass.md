@@ -98,7 +98,7 @@ everything else waited behind it. Now a slow or failed Short leaves the rest alr
    it goes public: on sale, a title that names the app within its first 40 characters, the profile's phrase on the
    description's first line, a rules checklist that passes today's rules, and no word its business's rules forbid. A
    Short with no profile (Vegas Microworks) is checked against its business's rules and name. Fix one that fails:
-   make or top up its checklist (`app-shorts`, A run, step 5), re-title it with `yt-api.mjs update --title`, or
+   make or top up its checklist (`app-shorts`, A run, step 6), re-title it with `yt-api.mjs update --title`, or
    re-render and replace the upload, or hold it (`yt-api.mjs unschedule --hold`) until it is fixed. Make every Short
    that passes public now (`yt-api.mjs publish --episode ID --confirm`): Shorts are never scheduled, and `check`
    fails one scheduled more than an hour ahead (James, 2026-11-12). Never let one go public unchecked.
@@ -147,7 +147,7 @@ everything else waited behind it. Now a slow or failed Short leaves the rest alr
      time (`shorts.mjs claim`), so two Shorts never share a loop.
    - **Rules first, then review.** Each Short's rules checklist passes before the reviewer panel starts. An
      independent reviewer subagent checks the hook and payoff frames and each caption against the take
-     (`app-shorts`, A run, step 5).
+     (`app-shorts`, A run, step 6).
    - **Upload and record.** Upload with `yt-api.mjs upload --confirm` and record the episode at once. Name the episode
      id in the item's `ok` action, so `next` can tell when that Short is pulled.
    - **Record without the Simulator tool when it refuses.** The iOS Simulator tool refuses scheduled sessions. Before

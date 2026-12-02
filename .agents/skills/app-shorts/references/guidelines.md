@@ -15,6 +15,11 @@ lists every public Short still missing a step under "After it is public".
 
 ### Before recording
 
+0. **The script passes the script gate before any footage:** the story judge calls it excellent (every score 8 or
+   more, mean 9 or more) and the disclaimer count is 0 (`creative.md`, "The script gate"). The cut then passes the
+   designer (`creative.md`, "The reviewer panel"). _Owner's rule (James, 2026-12-02). Enforced by `record` and
+   `upload` (`reviewProblems`)._
+
 1. **Only a product that is live gets a Short.** Its marketing profile stage is `live`, or it has a live pre-order page.
    _Owner's rule (James, 2026-11-12). Enforced by `record`, `upload` and `publish`._
 2. **One idea a stranger could retell in a sentence,** started from what worked: the October Newsworthy Shorts and the
@@ -51,8 +56,8 @@ lists every public Short still missing a step under "After it is public".
     _Common practice; the owner (2026-11-13): pro Shorts use "just simple subtitle captions"; our best Shorts carry
     almost none. Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._
-11. **Captions are plain:** one short line, the same place and style throughout, inside the safe box, every word at
-    4.5:1 contrast. No paragraphs, step pills, receipts or slides of text. _Owner (2026-11-13); contrast is the
+11. **Captions are plain:** one short line in a simple sans-serif, the same place and style throughout, inside the
+    safe box, every word at 4.5:1 contrast. No serif font anywhere in a Short or its cover (owner, 2026-12-02). No paragraphs, step pills, receipts or slides of text. _Owner (2026-11-13); contrast is the
     owner's rule (2026-11-11). Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._
 12. **Hold each line at least 1 second** (about 0.3 s a word). _Common practice._
@@ -68,14 +73,17 @@ lists every public Short still missing a step under "After it is public".
 
 15. **Title:** the product's name in the first 40 characters, then what it does in the searcher's words. _Our own
     measurement (the player shows about 40). Enforced by `record`._
-16. **Description, line 1:** the product, what it does, and how to find it: "Search 'Füd family' on the App Store."
+16. **Description, line 1:** the product, what it does for the viewer, and how to find it: "Search 'Pipsqueak' on the App Store."
     (a web product: its address). **Line 2:** the attributed store link (`shorts.mjs link`), which clicks on
     desktop pages that show it. A walkthrough (a regular 16:9 video, guideline 23) swaps the two: its line 1 is the
     store link, which clicks there, and line 2 the search phrase. _Owner's rule (2026-11-12). Enforced by `record`._
-    **No production notes or caution lines** in a description, a TikTok caption or on screen: not "staged", "offline
-    vs bots", "recorded from the web build", "the status bar is drawn in", "sped up". _Owner's rule (2026-11-12):
-    staged or scripted footage gets no self-imposed caution lines or disclaimers; add one only when a platform rule
-    requires it, and name the rule. Enforced by `record` and `check` (`cautionProblems`)._
+    **No production notes, caution lines, disclaimers or disclosures** in a title, description, comment, TikTok
+    caption or on screen: not "staged", "sped up", "recorded from the web build", "computer-generated", "AI voice",
+    "not medical advice", "not a diagnosis". _Owner's rules (2026-11-12: no self-imposed caution lines; 2026-12-02:
+    "People don't care that the voice is computer generated ... it is not going to help us sell")._ A disclosure the
+    product owes its users (a voice provider's terms, Apple's rules) is met inside the product, never in an ad. The
+    only exception is YouTube's own rule, met with YouTube's own upload setting, never on screen. _Enforced by
+    `record` and `check` (`cautionProblems`)._
 17. **Three hashtags at the end of the description:** the product's own (#spaceworms), then two topics a viewer
     would follow. Never more than five. _Platform fact: up to three show by the title. Measured by others: hashtags
     traded about 10 % of views for 9 % more engagement (Metricool, 800k videos). Status: untested._

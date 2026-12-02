@@ -37,7 +37,7 @@ test('Apple text limits, badge, dates and media are checked', () => {
     start: '2026-12-14T00:00:00-08:00',
     end: '2027-01-20T00:00:00-08:00',
     publish: '2026-11-01T00:00:00-08:00',
-    text: { name: 'A name that is far longer than thirty', shortDescription: 'Now only $0.99 for the holidays', longDescription: 'FREE' },
+    text: { name: 'A name that is far longer than thirty', shortDescription: 'Now only $0.99 for the holidays', longDescription: 'SNOW DAY' },
     media: { card: 'card.gif' },
   }));
   const joined = problems.join('\n');
@@ -132,4 +132,17 @@ test('versions compare numerically and image names follow their content', () => 
   assert.equal(compareVersions('1.2', '1.2.0'), 0);
   assert.notEqual(eventImageName('a/card.png', Buffer.from('one')), eventImageName('a/card.png', Buffer.from('two')));
   assert.match(eventImageName('a/card.png', Buffer.from('one')), /^[0-9a-f]{12}-card\.png$/);
+});
+
+test('event text that calls something free or discounted is a price reference (App Review 2.3.7, 2026-12-01)', () => {
+  const withText = (shortDescription, longDescription) => entry({ text: { name: 'Holiday Gathering Tags', shortDescription, longDescription } });
+  for (const [short, long] of [['Free name tags for holiday get-togethers', 'Eight designs for family gatherings.'],
+    ['Name tags for holiday get-togethers', 'Until January 3, eight free designs for family gatherings.'],
+    ['Name tags, 50% off this week', 'Eight designs for family gatherings.'],
+    ['Name tags for holiday get-togethers', 'Discounted designs for family gatherings.']]) {
+    assert.ok(eventProblems(withText(short, long)).some(problem => problem.includes('names a price')), short + ' / ' + long);
+  }
+  assert.ok(!eventProblems(withText('Name tags for holiday get-togethers', 'Until January 3, the design library opens on eight designs for family gatherings.'))
+    .some(problem => problem.includes('names a price')));
+  assert.ok(!eventProblems(withText('Freeze the snow and play', 'A freestyle winter arena.')).some(problem => problem.includes('names a price')));
 });

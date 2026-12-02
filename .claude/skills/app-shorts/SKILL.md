@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and retired when they do not lift downloads. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.16.1"
+  version: "2.18.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -17,6 +17,25 @@ a Short that passes the rule gate and review goes public at once, so its effect 
 or format whose Shorts do not lift downloads is retired from Short-making ("Retire what does not work" below).
 
 The craft is in `youtube-shorts`. The follow-up is in `youtube-growth`.
+
+## The job is to sell
+
+**A Short exists to get the app downloaded.** Every decision answers one question: does this make someone who
+needs the app want it? (James, 2026-12-02: "you have forgotten your goal here, which is to drive downloads of the
+app.") Rule checks, contrast ratios and loudness keep a Short from failing; they never make it sell.
+
+- **Start from the pitch, in plain words,** before any look or footage: who it is for, the problem they have, what
+  the app gives them, and why they would want it today. If the pitch is weak, no cut saves it.
+- **Every word on screen and in the description sells or explains.** Benefits and outcomes in the buyer's words
+  ("Pip leads the speech practice; you just sit alongside"), never mechanics ("Tap Hear it again").
+- **No disclaimers or disclosures in marketing.** Not on screen, in the title, the description, the comment or a
+  caption: not "computer-generated", "AI voice", "not medical advice", "not a diagnosis", "staged". A disclosure
+  a product owes its users (a voice provider's terms, Apple's rules) lives in the product, where the user meets it.
+  It never moves into an ad. James, 2026-12-02: "People don't care that the voice is computer generated ... it is
+  not going to help us sell." The only exception is YouTube's own rule, met with YouTube's own upload setting.
+- **Say the app's name the way people say it.** The ending names the app ("Search 'Pipsqueak' on the App
+  Store"), never the developer ("Pipsqueak Ouro") or words added to game the search rank. James, 2026-12-02: "The
+  app's name is Pipsqueak."
 
 ## Where things are
 
@@ -66,20 +85,23 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
 2. **Start from what worked, then a blank page.** Read `references/guidelines.md` first: it is the checklist the cut
    is held to, and the experiments in `ledger/experiments.md` say which arm this Short is in. Watch the channel's best Shorts first (`references/creative.md`,
    "Start from what already worked"). Read the app's listing and website, then write the episode's creative plan
-   (`references/creative.md`) before touching footage: the one-line idea, the experiment it tests and how we will
+   (`references/creative.md`) before touching footage: the pitch (who, their problem, what they get, why today), the one-line idea, the experiment it tests and how we will
    know, the look, the sound, the type, the structure, and how the ending shows the search phrase. Read `experiments.md` in this skill's `ledger/` and change at
    least three of those dimensions from every earlier Short on the channel. Reusing a layout, a caption style, a
    music bed or an ending is not allowed; a format the numbers marked `double-down` keeps its idea, not its look.
    Claim the music beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`. It refuses a bed
    used by a Short that is public or goes public within 14 days, so makers working in parallel never share one.
-3. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
+3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
+   must find the script excellent and a fresh disclaimer counter must find none. Rewrite until both pass; after
+   three rounds, change the idea. Point `scriptReview` at the result.
+4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
    fastest. Use synthetic data.
-4. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
+5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
    Remotion or HTML/canvas scene rendered frame by frame, motion type, split screens, real-world props
    photographed or generated as stills, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An
    E7 arm Short (`ledger/experiments.md`) is built in Blender. The tool follows the idea. Score the sound from scratch for this Short
    (`references/creative.md`, "Sound"). `soundtrack.mjs` is for sound effects only, never the music.
-5. **Watch it, then fix it, at least twice.** Each round:
+6. **Watch it, then fix it, at least twice.** Each round:
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
      failure in the design, not by lowering the bar.
@@ -90,14 +112,14 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
      It also links the file to the episode (`rulesChecklist`). Mark every rule `pass`, `n/a` or `fail`, each with
      the frame (in seconds) or caption that shows it. A failed rule is fixed, and marked again, before the taste
      review starts.
-   - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the viewer,
-     the editor, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
+   - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the buyer,
+     the designer, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
    At most three rounds, each driven by the panel's feedback. Then fix every concrete fault it named and post. A
    breach of a written rule is a concrete fault, never a taste note. The owner does not review cuts, and the panel
    is not a pass mark.
-6. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
+7. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
    not made for kids.
-7. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`
+8. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`
    never schedules), as many a day as are ready. Never give it a future time or wait for a slot or an hour.
    `record` the episode with `videoId`, `status`, `searchPhrase` and `postedAt` immediately, and add its row to
    `ledger/experiments.md`. `record` refuses a made episode whose phrase is not the profile's, or whose
@@ -105,16 +127,18 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
    whose rules checklist has a rule failed, unmarked or missing. `yt-api.mjs upload` refuses the same checklist.
    The same hour, do guidelines 22 and 23: the channel's first comment (`yt-api.mjs comment`), pinned, and the
    Related video, each recorded (`shorts.mjs mark`). `due` lists every public Short still missing one (`followUp`).
-8. **Hand over to `youtube-growth`.** It reads views at 3, 7 and 28 days and downloads in the 72 hours after a Short
+9. **Hand over to `youtube-growth`.** It reads views at 3, 7 and 28 days and downloads in the 72 hours after a Short
    goes public, and decides what the next episode changes.
-9. **Log** to the app repository's run notes, the activity ledger, and this ledger for anything reusable.
+10. **Log** to the app repository's run notes, the activity ledger, and this ledger for anything reusable.
 
 ## Rules
 
 - **Only an app on sale gets Shorts.** Shorts exist to win downloads, and no one can download an app that is not on
   sale. Make and publish a Short only when the app's marketing profile stage is `live`. `app-marketing` sets that
   stage when Apple's lookup finds the app. An app with a live pre-order page a viewer can act on counts too: its
-  profile's `preorder` holds that page's link. An app with no profile is not confirmed, so it gets none. The owner
+  profile's `preorder` holds that page's link. An app marketed outside `app-marketing` (Pipsqueak) has no profile:
+  its registry entry carries `stage: "live"` once Apple's lookup finds it. Any other app with no profile is not
+  confirmed, so it gets none. The owner
   asked (James, 2026-11-12): "why have we been creating giraffe stretch youtube shorts if the app is not even
   released in the app store yet?"
 - **Hold a Short made for an app not on sale.** It stays on YouTube, private, with no publish time, as `held`. When
@@ -141,10 +165,13 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
   2026-11-12: "what is this? its a national news story"). A reviewer note asking to hide a real headline is not a fault.
 - **Every Short says how to find the app.** Links in Shorts do not click, so the last beat says it on screen,
   readable, and so does the description's first line. When the App Store's search finds the app with its verified
-  phrase, the Short ends on that phrase: "Search 'Importron health' on the App Store." When no phrase finds it yet,
+  phrase, the Short ends on that phrase: "Search 'Importron' on the App Store." When no phrase finds it yet,
   the end card gives the exact store name and says it is on the App Store: "Hanzi Cards: Learn Mandarin, on the App
   Store." `shorts.mjs phrase <app>` gives the one to use (`ending`, `endCard`), and the profile's `searchPhrase`
   holds it (a `rank`, or `null` for the store name). `app-marketing`'s daily phrase check owns finding a phrase.
+  The phrase is the app's name as people say it, or its full store name: only words from the store name, shortest
+  first. Never the developer or team name, never words added to win the rank ("Pipsqueak Ouro", James, 2026-12-02:
+  "a really weird way to frame this"). `phrase` refuses any other wording.
   A web product (profile `platform: "web"`) is never on the App Store: it ends on its own address, "Open
   lob-game.vercel.app in your browser.", and `phrase` returns that (`ending: "address"`). Never end one on an
   unverified search phrase: the first LOB Short ended on "Search 'LOB artillery game'", which web search answers with

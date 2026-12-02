@@ -656,6 +656,15 @@
       ],
       "cause": "A form or indexing request ended before the sender received proof of its outcome.",
       "fix": "Check the original submission in the provider's records and the run ledger. Keep its gate scope open until there is a receipt. Use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
+    },
+    {
+      "key": "github-actions-check-missing",
+      "title": "GitHub Actions did not start a pull request check during an outage",
+      "text": [
+        "GitHub Actions did not start the required check"
+      ],
+      "cause": "GitHub reported that its Actions service and webhooks could delay or miss workflow starts. The required check had no run for the pull request head.",
+      "fix": "Keep the pull request and head commit. Run the same checks locally and check GitHub status. Once service returns, verify the required checks for that commit and merge when they pass."
     }
   ],
   "expected": [

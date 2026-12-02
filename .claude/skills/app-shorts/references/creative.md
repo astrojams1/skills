@@ -31,9 +31,17 @@ Shorts as the reference: "is this at least as good as these?"
 
 ## The creative plan
 
-Write it in the episode folder (`plan.md`) before recording. Short and specific:
+Write it in the episode folder (`plan.md`) before recording, in plain marketing language a non-engineer could
+read. Measurements, frame times and QA notes go in `qa/`, never in the plan. Short and specific:
 
-- **The idea in one line.** Something a person would describe to a friend: "a robot eats a crumpled lab report and
+- **The pitch, first.** Four lines before anything else: who this Short is for (the buyer, not "a viewer"), the
+  problem they feel, what the app gives them (an outcome, not a button), and why they would download it today. Then
+  the one sentence the Short leaves in their head. Read the app's listing, site and positioning for these; never
+  invent a benefit the app lacks. Example: "Parents of a child working on speech sounds. Practice between therapy
+  visits is a fight, and they are not sure how to model a sound. In Pipsqueak, Pip leads short sessions the child
+  follows without reading, with a star for every try, and the parent hears the change. Leave them with: speech
+  practice my kid will actually do."
+- **The idea in one line,** built to land the pitch. Something a person would describe to a friend: "a robot eats a crumpled lab report and
   prints Apple Health charts", not "before → after of import".
 - **What the app is, by second 3.** The exact words or picture that tell a stranger what the app does and what it
   works with (Function Health, Apple Health, the App Store game genre). If the idea cannot carry that, change the
@@ -54,25 +62,58 @@ Write it in the episode folder (`plan.md`) before recording. Short and specific:
 | Structure | hook → payoff, countdown, loop, escalation, reveal at the end, two halves, cold open |
 | Length | 7 to 15 s by default (`guidelines.md` 3); a 6 s loop; longer only when the story needs it |
 
+## The script gate (before any footage)
+
+A well-made Short of a weak story still fails, and we cannot judge our own story. The Rhythm Short "Tap to pause the
+drums" (i_X3jrQqGxc) built itself on the beat going silent and coming back: true of the app, and no reason for anyone
+to download it. James, 2026-12-02: "is that actually a compelling angle to a would-be user? I don't think it is ...
+the story should be judged as excellent on some criteria, and the number of disclaimers should be basically 0."
+
+1. **Write the script** in `script.md`: the pitch (above), then every beat in order, with the time, what is on
+   screen, every word shown or spoken, and the sound; then the title, the description and the pinned comment.
+2. **Two fresh judges read it,** one after another (the Mac's helper count), with no plan, scores or earlier answers:
+   - **The story judge** is a direct-response creative director who has never heard of the app. Give it the
+     script and the app's App Store listing text, nothing else. It scores 1 to 10, each with one line of why:
+     **hook** (the first 2 seconds give the buyer a reason to keep watching), **problem** (a want or pain the
+     buyer already feels, in their words), **benefit** (what the app does for them, shown, not a mechanic or a
+     feature tour), **desire** (a buyer would want it after watching), **clarity** (one idea a stranger could
+     retell), **believability** (true to the listing, no overpromise), **ending** (the app's name, said the way
+     people say it, with a reason to search now). It names any beat that sells a mechanic the buyer does not care
+     about ("the beat goes silent and comes back") and gives a verdict: `excellent`, `good` or `weak`.
+   - **The disclaimer counter** lists, verbatim, every disclaimer, disclosure, caution line, hedge, production note
+     or legal line in the script, the title, the description and the comment ("computer-generated", "not medical
+     advice", "results may vary", "staged", "demo data"), and gives the count.
+3. **Pass:** the verdict is `excellent`, every story score is 8 or more with a mean of 9 or more, and the disclaimer
+   count is 0. Save both answers, round by round, in `qa/script-review.json`, with the last round as `final`:
+   `{ "story": { "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
+   "disclaimers": { "count", "found": [] } }`, and point the episode's `scriptReview` at it. `record` and
+   `yt-api.mjs upload` refuse a new Short without a passing one.
+4. **Not yet:** rewrite from the judges' notes and judge again with fresh judges. After three rounds without a pass,
+   the idea is weak: start a new pitch or angle, not a polish. If a second idea also fails three rounds, make no
+   Short for that app this run and log why in `../ledger/experiments.md`. Never film a script that has not passed.
+
 ## The bar
 
-Score every round 1 to 10 on each line, and write the scores in the plan. The scores show what to fix next; they
+Score every round 1 to 10 on each line, and write the scores in `qa/scores.md`. The scores show what to fix next; they
 are not a pass mark (see "The reviewer panel").
 
-1. **Stops the scroll.** The first frame is already interesting, before any words are read.
-2. **Says what it is.** By 3 seconds a stranger knows what the app does and what it works with.
-3. **Original.** It does not look or sound like any earlier Short on the channel, or like a template.
-4. **Legible.** Every word is readable on a phone at a glance: `legibility.swift` passes at 4.5:1, nothing sits
+1. **Sells.** A buyer who watched it could say what the app does for them and wants it. Nothing on screen or in
+   the description works against that: no disclaimer, disclosure, production note, internal jargon or awkward
+   phrasing ("Pipsqueak Ouro"). Score this first; a Short that does not sell is not done, however well made.
+2. **Stops the scroll.** The first frame is already interesting, before any words are read.
+3. **Says what it is.** By 3 seconds a stranger knows what the app does and what it works with.
+4. **Original.** It does not look or sound like any earlier Short on the channel, or like a template.
+5. **Legible.** Every word is readable on a phone at a glance: `legibility.swift` passes at 4.5:1, nothing sits
    under YouTube's controls, no line is on screen too briefly to read.
-5. **Sounds good.** Real instruments or real sound, mixed well, about -14 LUFS, the voice clear if there is one.
-6. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
-7. **Honest about the product.** It shows what the product can do; staging and editing are fine.
-8. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
-9. **Obviously an iPhone app, and obviously easy.** A real iPhone is on screen, large, the way Apple shows apps,
+6. **Sounds good.** Real instruments or real sound, mixed well, about -14 LUFS, the voice clear if there is one.
+7. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
+8. **Honest about the product.** It shows what the product can do; staging and editing are fine.
+9. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
+10. **Obviously an iPhone app, and obviously easy.** A real iPhone is on screen, large, the way Apple shows apps,
    not a flat rectangle of UI or a cartoon. The app's part is the shortest real path to the result, with the
    cleanest screens; never linger on dense lists, forms or settings. If it looks complicated, it is wrong, however
    true it is.
-10. **Findable.** A viewer who wants the app knows what to type: the search phrase is on screen in the last beat,
+11. **Findable.** A viewer who wants the app knows what to type: the search phrase is on screen in the last beat,
    readable for 1.5 s or more, and on the description's first line (`posting.md`, "Find the app").
 
 **Owner verdicts to design against (2026-11-12).** The full list is `../ledger/verdicts.md`; every reviewer gets it. On the Importron robot cut (pixel-art mascot, robot voice,
@@ -108,8 +149,12 @@ Check every mix: `ffmpeg -i cut.mp4 -af ebur128=peak=true -f null -` (about -14 
 
 ## Type and colour
 
-- Choose the typeface for the idea from the fonts installed on the Mac (`fc-list` or Font Book) or an OFL font
-  saved with the episode. Do not reuse the previous Short's face, size and box.
+- **Sans-serif only, everywhere in a Short:** captions, titles, end card and cover. Subtitles are a simple, very clear
+  sans-serif (SF Pro, Helvetica Neue, Avenir Next, Inter and the like). No serif or slab face, not even as an
+  accent. James, 2026-12-02: "I, in general, don't like serif fonts at all anywhere, so I would prefer that none of
+  my shorts have that." `reviewProblems` refuses a cut whose design review lists a serif font.
+- **Vary the look, not the clarity.** Weight, size, case, colour, placement and motion can change from Short to
+  Short; no house style. Do not reuse the previous Short's face, size and box.
 - **Contrast is not taste.** A caption's every word reaches 4.5:1 against what is behind it. An accent word in the
   app's brand colour over a background of the same hue fails, as Füd's purple "count?" on lavender did. Put text on
   a solid or shadowed ground when the picture behind it moves.
@@ -136,22 +181,36 @@ fresh every time. That output holds this skill's rules, the app's or business's 
 profile's `rules`; for Vegas Microworks its marketing skill's Rules and its playbook's Never list), and the owner's
 verdicts on past Shorts. If `rules` reports a missing source, fix it before the panel runs. Each has one lens:
 
-1. **The viewer.** Someone the app is for (a Function Health member, a parent, a casual mobile gamer), scrolling
+1. **The buyer.** Someone the app is for (a Function Health member, a parent, a casual mobile gamer), scrolling
    Shorts on a phone. Would they stop? By 3 seconds, do they know what this is and that it is an iPhone app? Does it
-   look easy? Would they look it up?
-2. **The editor.** A short-form creative director: hook, pacing, type, colour, motion, sound design, originality.
-   Is anything corny, templated or amateur?
-3. **The skeptic.** Truth, clarity and brand: is every claim real, is the app on sale today (a "coming soon" Short
-   fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything ugly or busy, anything that repeats an owner verdict? The
+   look easy? In their own words: what would this app do for them, and would they download it now? Anything that
+   made them want it less (a disclaimer, a weird name, a mechanic they do not care about) is named.
+2. **The designer.** A senior visual designer who judges the picture alone: it gets the contact sheet, the full-size
+   frames and the cover, and nothing about the story. It scores 1 to 10, each with one line of why:
+   **typography** (simple, clear sans-serif; sized and placed so every word reads at a glance), **composition** (one
+   focal point a frame, intentional space, nothing under YouTube's controls), **colour** (a deliberate palette,
+   strong contrast, nothing muddy or clashing), **motion** (cuts, moves and pacing feel deliberate, nothing janky),
+   **polish** (no glitch, artifact, blurry or stretched frame; it looks professionally made, not like a template),
+   **iphone** (the app looks great and easy on a real iPhone). It lists every typeface it sees, says whether any is
+   a serif, and gives a verdict, `pass` or `not yet`, with the ugliest frame named. It never asks for a house style:
+   a fresh look is welcome as long as it is beautiful.
+3. **The skeptic.** Truth, clarity, brand and selling: is every claim real, is the app on sale today (a "coming soon" Short
+   fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything ugly or busy, any disclaimer, disclosure or caution line (a fault in itself: guideline 16), any word that does
+   not help sell, anything that repeats an owner verdict? The
    skeptic checks every rule in the pack, one by one, and names each breach with the rule's words. Only a written
    rule is a breach: a real headline the app shows, even one naming a public figure, is never one.
 
-Each answers with scores on every line of the bar, the single weakest moment, and what to change. A Short that
+The buyer and the skeptic answer with scores on every line of the bar, the single weakest moment, and what to change. A Short that
 breaks a written rule or repeats a recorded verdict fails as a **rule breach**: it is a concrete fault, never a taste
 note, and it is fixed before posting in any round. Their feedback
-drives the next round; it is not a pass mark. The owner's rule (2026-11-12): "each round the reviewers provide
+drives the next round; it is not a pass mark. **The designer's answer is a gate:** it passes when the verdict is
+`pass`, every design score is 8 or more, and no typeface is a serif. Save its last answer as `final` in
+`qa/design-review.json` (`{ "verdict", "serif", "fonts": [], "scores": { typography, composition, colour, motion,
+polish, iphone } }`) and point the episode's `designReview` at it; `record` and `yt-api.mjs upload` refuse a new Short
+without a passing one. If it has not passed after the third round, change the look itself (type, palette,
+composition), not the details, and judge again with a fresh designer; never post a cut it failed. The owner's rule (2026-11-12): "each round the reviewers provide
 feedback. max 3 rounds." Run at most three rounds. After the third, fix every concrete fault the last panel named
-(a rule breach, a pricing line, a glitch or blank frame, unreadable words, an untrue claim, not saying what the app
+(a rule breach, a disclaimer or disclosure, an ending that is not the app's name, a pricing line, a glitch or blank frame, unreadable words, an untrue claim, not saying what the app
 is, no search phrase, not obviously an iPhone app) without another round, then post. Taste notes ("feels like a template") guide the next
 Short, not this one. Why: after 13 attempts with no pass, the panel ranked the owner's own verdicts in reverse
 (`../ledger/experiments.md`); it finds faults well and cannot judge taste, so the audience's numbers decide.

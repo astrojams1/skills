@@ -43,6 +43,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSync, renameSync, openSync, closeSync, unlinkSync } from 'node:fs';
 import { join, dirname, isAbsolute, resolve as absolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 // Analytics settle 48–72 hours after the day they describe, so the first real read is at day 3.
 export const READS = [3, 7, 28];
@@ -109,8 +110,12 @@ export function sync(registry, apps) {
 // its marketing profile's stage is "live" (app-marketing flips it when Apple's lookup finds the app), or the profile's
 // `preorder` names a live pre-order page. An App Store app with no profile is unconfirmed, so no. An entry with no App
 // Store record at all (no team, no ascAppId), such as a local business, is not an app and this rule does not hold it.
+// An app marketed outside app-marketing (Pipsqueak, by its own go-to-market routine) has no profile, so its registry
+// entry carries `stage: "live"` once Apple's lookup finds it (2026-12-02: without it every gate read Pipsqueak as not
+// on sale, and its Short went up around them).
 export function onSale(app, profile) {
   if (profile) return profile.stage === 'live' || /^https:\/\//.test(profile.preorder ?? '');
+  if (app?.stage) return app.stage === 'live';
   return !(app?.team || app?.ascAppId);
 }
 
@@ -140,11 +145,23 @@ export function profilePhrase(profile) {
 // profile (Vegas Microworks), its registry name is the name and the phrase.
 // Production notes and caution lines (how it was filmed, that it was staged, what was sped up or drawn in) stay out of
 // descriptions and captions: the owner's rule (2026-11-12) is that staged or scripted footage gets no self-imposed
-// caution lines or disclaimers. Add one only when a platform rule requires it, and name that rule in the ledger.
-export const CAUTION = /\b(staged|unedited|not by a person|filmed in the real|drawn in|sped up|slowed (down|to)|recorded (from|at|in|on)|nothing (in|that happens in) .{0,40}(is|was) edited|offline (round|game) against|(vs|against) (bots|computer worms))\b/i;
+// caution lines or disclaimers. Disclaimers and disclosures are out too (James, 2026-12-02: "People don't care that
+// the voice is computer generated ... it is not going to help us sell"): one the product owes its users lives in the
+// product, and YouTube's own rule is met with YouTube's upload setting, never in text.
+export const CAUTION = /\b(computer[- ]generated|ai[- ](generated|voice|voiced)|synthetic voice|text[- ]to[- ]speech|not a (real )?person'?s?( voice)?|not (medical|legal|financial) advice|not a (diagnosis|substitute)|for (informational|entertainment) purposes|results (may|can) vary|disclaimer|staged|unedited|not by a person|filmed in the real|drawn in|sped up|slowed (down|to)|recorded (from|at|in|on)|nothing (in|that happens in) .{0,40}(is|was) edited|offline (round|game) against|(vs|against) (bots|computer worms))\b/i;
 export function cautionProblems(id, text, where = 'description') {
   const hit = (text ?? '').match(CAUTION);
-  return hit ? [`${id}: the ${where} carries a production note or caution line ("${hit[0]}"); the owner's rule (2026-11-12): no self-imposed caution lines or disclaimers. Cut it unless a platform rule requires it`] : [];
+  return hit ? [`${id}: the ${where} carries a production note or caution line ("${hit[0]}"); the owner's rule (2026-11-12): no self-imposed caution lines or disclaimers, and (2026-12-02) no disclosures in marketing. Cut it`] : [];
+}
+// The words a name is made of, compared without case or accents ("Füd" matches "fud").
+export const nameWords = text => String(text ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+// A Short ends on the app's name as people say it: every word of the phrase comes from the app's name. Never the
+// developer's name or words added to win the search rank (James, 2026-12-02, on "Pipsqueak Ouro": "The app's name is
+// Pipsqueak ... a really weird way to frame this whole thing").
+export function phraseFromName(phrase, ...names) {
+  const allowed = new Set(names.flatMap(nameWords));
+  const words = nameWords(phrase);
+  return words.length > 0 && allowed.size > 0 && words.every(w => allowed.has(w));
 }
 export function findability(episode, { profile = null, app = null } = {}) {
   if (episode.legacy) return [];
@@ -155,10 +172,16 @@ export function findability(episode, { profile = null, app = null } = {}) {
   const business = !profile && app && !(app.team || app.ascAppId) ? app.name : null;
   const wanted = profilePhrase(profile);
   const names = [profile?.name ?? business, wanted?.phrase].filter(Boolean);
-  const out = [...cautionProblems(episode.id, episode.description), ...cautionProblems(episode.id, episode.tiktok?.caption, 'TikTok caption')];
+  const captionText = [episode.captions ?? []].flat().map(c => (typeof c === 'string' ? c : c?.text ?? c?.line)).filter(Boolean).join('\n');
+  const out = [...cautionProblems(episode.id, episode.description), ...cautionProblems(episode.id, episode.tiktok?.caption, 'TikTok caption'),
+    ...cautionProblems(episode.id, episode.title, 'title'), ...cautionProblems(episode.id, episode.firstComment, 'first comment'),
+    ...cautionProblems(episode.id, captionText, 'on-screen captions')];
   if (names.length && !titleNamesApp(episode.title, names)) out.push(`${episode.id}: the title must name "${names.join('" or "')}" within its first ${TITLE_VISIBLE} characters (the player hides the rest)`);
   const phrase = (episode.searchPhrase ?? business ?? '').trim();
   if (!phrase) return [...out, `${episode.id} has no searchPhrase: add the app's verified phrase (node shorts.mjs phrase ${episode.app})`];
+  if (profile?.platform !== 'web' && !business && (profile?.name || app?.name) && !/\.[a-z]{2,}$/i.test(phrase) && !phraseFromName(phrase, profile?.name, app?.name, app?.storeName)) {
+    out.push(`${episode.id} ends on "${phrase}", which is not the app's name: use only words from "${profile?.name ?? app?.name}" (never the developer's name or added words)`);
+  }
   if (wanted && phrase.toLowerCase() !== wanted.phrase.trim().toLowerCase()) {
     out.push(`${episode.id} ends on "${phrase}", but the profile's phrase is "${wanted.phrase}" (${wanted.rank ? `the store's search finds the app with it, rank ${wanted.rank}` : 'no phrase finds the app yet, so the end card gives this exact store name'})`);
   }
@@ -224,6 +247,47 @@ export function checklistProblems(episode, text, { read = p => JSON.parse(readFi
     if (!c) out.push(`${episode.id}: rule not on its checklist (the rules changed; top it up): ${short}`);
     else if (c.result === 'fail') out.push(`${episode.id} breaks a written rule (${c.evidence ?? 'no evidence'}): ${short}`);
     else if (!['pass', 'n/a'].includes(c.result) || !String(c.evidence ?? '').trim()) out.push(`${episode.id}: rule not marked pass or n/a with the frame or caption that shows it: ${short}`);
+  }
+  return out;
+}
+
+// The two review gates (references/creative.md, "The script gate" and "The reviewer panel"). Before any footage, fresh
+// judges score the script's story and count its disclaimers; after the cut, a fresh designer judges the picture. James,
+// 2026-12-02: "the story should be judged as excellent ... and the number of disclaimers should be basically 0", and
+// "none of my shorts" may use a serif font. A Short not yet on YouTube needs both files, passing, before record or upload.
+export const STORY_CRITERIA = ['hook', 'problem', 'benefit', 'desire', 'clarity', 'believability', 'ending'];
+export const DESIGN_CRITERIA = ['typography', 'composition', 'colour', 'motion', 'polish', 'iphone'];
+export const STORY_MIN = 8, STORY_MEAN = 9, DESIGN_MIN = 8;
+// Serif and slab families on the Mac and common OFL fonts. "Sans Serif" names are sans.
+export const SERIF = /\b(serif|times|georgia|garamond|baskerville|palatino|didot|bodoni|iowan|charter|cochin|hoefler|caslon|new york|merriweather|playfair|lora|cormorant|crimson|slab|rockwell|courier|typewriter|bookman|cambria|century schoolbook|constantia|minion|mrs eaves|sabon|athelas|clarendon|superclarendon|charis|literata|fraunces|spectral|domine|bitter|zilla|arvo)\b/i;
+export const isSerif = font => SERIF.test(String(font ?? '').replace(/sans[- ]?serif/gi, ''));
+export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p, 'utf8')), exists = existsSync } = {}) {
+  if (episode.legacy || episode.videoId) return [];
+  const out = [], id = episode.id;
+  const load = (field, how) => {
+    const file = episode[field];
+    if (!file) { out.push(`${id} has no ${field}: ${how}`); return null; }
+    if (!exists(file)) { out.push(`${id}: its ${field} ${file} is missing`); return null; }
+    return read(file).final ?? null;
+  };
+  const scored = (scores, names) => names.map(n => [n, Number(scores?.[n])]);
+  const story = load('scriptReview', 'judge the script before any footage (references/creative.md, "The script gate") and point scriptReview at the result');
+  if (story) {
+    const scores = scored(story.story?.scores, STORY_CRITERIA), nums = scores.map(([, v]) => v);
+    const low = scores.filter(([, v]) => !(v >= STORY_MIN)).map(([n, v]) => `${n} ${Number.isFinite(v) ? v : 'unscored'}`);
+    const mean = nums.reduce((a, b) => a + b, 0) / nums.length;
+    if (story.story?.verdict !== 'excellent' || low.length || !(mean >= STORY_MEAN)) out.push(`${id}: the story judge did not find the script excellent (verdict ${story.story?.verdict ?? 'none'}, mean ${Number.isFinite(mean) ? mean.toFixed(1) : 'none'} of ${STORY_MEAN} needed${low.length ? `, below ${STORY_MIN}: ${low.join(', ')}` : ''}). Rewrite it and judge again with fresh judges`);
+    const found = story.disclaimers?.found ?? [];
+    if (story.disclaimers?.count !== 0 || found.length) out.push(`${id}: the script carries ${story.disclaimers?.count ?? 'uncounted'} disclaimers, disclosures or caution lines (${found.join('; ') || 'not listed'}); the count must be 0`);
+  }
+  const design = load('designReview', 'have a fresh designer judge the cut (references/creative.md, "The reviewer panel") and point designReview at the result');
+  if (design) {
+    const low = scored(design.scores, DESIGN_CRITERIA).filter(([, v]) => !(v >= DESIGN_MIN)).map(([n, v]) => `${n} ${Number.isFinite(v) ? v : 'unscored'}`);
+    if (design.verdict !== 'pass' || low.length) out.push(`${id}: the designer did not pass the cut (verdict ${design.verdict ?? 'none'}${low.length ? `, below ${DESIGN_MIN}: ${low.join(', ')}` : ''})`);
+    const fonts = [design.fonts ?? []].flat();
+    if (!fonts.length) out.push(`${id}: the design review lists no fonts; name every typeface in the cut and on the cover`);
+    const serif = fonts.filter(isSerif);
+    if (serif.length || design.serif !== false) out.push(`${id} uses a serif font (${serif.join(', ') || 'the designer saw serif type'}); every word on screen and on the cover is a simple sans-serif (James, 2026-12-02)`);
   }
   return out;
 }
@@ -404,8 +468,20 @@ export function searchRank(html, appId) {
   return at < 0 ? null : at + 1;
 }
 
-// The store's search page rate-limits (429) after a few queries (2026-11-12), so wait and try again before giving up.
+// Apple's public search API ranks results as the store's search does. The store's search page no longer lists results
+// in its HTML (2026-12-02: every query came back empty, so no phrase ever ranked and makers improvised "Pipsqueak
+// Ouro"), so the page is only the fallback when the API refuses. Both rate-limit (429): wait and try again.
 export async function checkPhrase(phrase, appId, { fetcher = fetch, waits = [10000, 30000], sleep = ms => new Promise(r => setTimeout(r, ms)) } = {}) {
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await fetcher(`https://itunes.apple.com/search?term=${encodeURIComponent(phrase)}&country=us&entity=software&limit=50`);
+    if (res.ok && typeof res.json === 'function') {
+      const ids = ((await res.json()).results ?? []).map(r => String(r.trackId));
+      const at = ids.indexOf(String(appId));
+      return at < 0 ? null : at + 1;
+    }
+    if (res.ok || ![429, 503].includes(res.status) || attempt >= waits.length) break;
+    await sleep(waits[attempt]);
+  }
   for (let attempt = 0; ; attempt += 1) {
     const res = await fetcher(`https://apps.apple.com/us/iphone/search?term=${encodeURIComponent(phrase)}`, { headers: { 'User-Agent': 'Mozilla/5.0' } });
     if (res.ok) return searchRank(await res.text(), appId);
@@ -432,8 +508,9 @@ export const webAddress = profile => (profile?.platform === 'web' && profile.web
 export const webEndCard = host => `Open ${host} in your browser.`;
 
 // The phrase a Short gives: the profile's searchPhrase when app-marketing has set one (it checks it daily), else the
-// first candidate the store ranks first, else the best-ranked one. Candidates: --try, the store name, its part
-// before a colon, the store name without punctuation, the registry and profile names.
+// first candidate the store ranks first, else the store name. Candidates, shortest first: the store name's part
+// before a colon, the profile's phrase, --try, the store name, the registry and profile names. Only words from the
+// app's own name count (phraseFromName): never the developer or added words, whatever they rank.
 export async function phrase(registry, slug, { profiles = [], tries = [], fetcher = fetch, waits, sleep } = {}) {
   const profile = profileFor(profiles, slug);
   const app = registry.apps[slug] ?? (profile?.platform === 'web' && profile.webUrl ? profile : null);
@@ -446,7 +523,8 @@ export async function phrase(registry, slug, { profiles = [], tries = [], fetche
   if (host) return { app: slug, phrase: host, rank: null, ending: 'address', endCard: webEndCard(host), source: 'web product: its address', checked: [] };
   const store = await storeName(app.ascAppId, { fetcher }) ?? name;
   const plain = n => n.replace(/[:|–—-]/g, ' ').replace(/\s+/g, ' ');
-  const candidates = [...new Set([fromProfile, ...tries, store, store.split(':')[0], plain(store), name, app.name].map(c => c?.trim()).filter(Boolean))];
+  const candidates = [...new Set([store.split(':')[0], fromProfile, ...tries, store, plain(store), name, app.name].map(c => c?.trim()).filter(Boolean))]
+    .filter(c => phraseFromName(c, store, name, app.name));
   const checked = [];
   for (const candidate of candidates) {
     // One refused query (rate limit, outage) is recorded and the next candidate is tried; it never ends the check.
@@ -455,8 +533,7 @@ export async function phrase(registry, slug, { profiles = [], tries = [], fetche
     checked.push({ phrase: candidate, rank, ...(error ? { error } : {}) });
     if (rank === 1) return { app: slug, phrase: candidate, rank, ending: 'search', endCard: endCard(candidate, rank), source: candidate === fromProfile ? 'profile' : 'checked', checked };
   }
-  const best = checked.filter(c => c.rank).sort((a, b) => a.rank - b.rank)[0];
-  if (best) return { app: slug, phrase: best.phrase, rank: best.rank, ending: 'search', endCard: endCard(best.phrase, best.rank), source: 'checked', checked };
+  // No name ranks first: end on the full store name, which a viewer can type and recognise in the results.
   return { app: slug, phrase: store, rank: null, ending: 'name', endCard: endCard(store, null), source: 'store name: no phrase finds the app today', checked };
 }
 
@@ -497,14 +574,18 @@ export function section(text, name) {
 // The rules every reviewer must check a Short against: this skill's own rules, the app's or business's written
 // rules (its marketing profile's `rules`, and the sources in assets/rule-sources.json), and the owner's recorded
 // verdicts. A Short that breaks one fails review as a rule breach.
-export function rules(slug, { profiles = [], sources = null, read = p => readFileSync(p, 'utf8'), exists = existsSync } = {}) {
+// A rule source with `repo` and `ref` is read from that git ref (git show), so a checkout left on another branch
+// still gives the rules on main (the Pipsqueak checkout sat on a feature branch without its rule, 2026-12-02).
+const gitShow = (repo, ref, file) => { try { return execFileSync('git', ['-C', repo, 'show', `${ref}:${file}`], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+export function rules(slug, { profiles = [], sources = null, read = p => readFileSync(p, 'utf8'), exists = existsSync, show = gitShow } = {}) {
   const config = sources ?? JSON.parse(readFileSync(join(SKILL, 'assets', 'rule-sources.json'), 'utf8'));
   const resolve = p => (isAbsolute(p) ? p : join(SKILL, p));
   const parts = [], missing = [];
-  const add = ({ file, section: name, title }) => {
-    const path = resolve(file);
-    if (!exists(path)) { missing.push(path); return; }
-    const body = name ? section(read(path), name) : read(path).trim();
+  const add = ({ file, section: name, title, repo, ref }) => {
+    const path = repo ? `${repo} ${ref}:${file}` : resolve(file);
+    const text = repo ? show(repo, ref, file) : exists(path) ? read(path) : null;
+    if (text == null) { missing.push(path); return; }
+    const body = name ? section(text, name) : text.trim();
     if (!body) { missing.push(`${path} (section "${name}")`); return; }
     parts.push(`## ${title ?? `${file}${name ? `, "${name}"` : ''}`}\n\n${body}`);
   };
@@ -556,7 +637,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const unlock = writes ? lock(path) : () => {};
   const registry = load(path);
   const print = value => console.log(JSON.stringify(value, null, 2));
-  const checkRules = episode => checklistProblems(episode, rules(episode.app, { profiles }).text);
+  const checkRules = episode => [...checklistProblems(episode, rules(episode.app, { profiles }).text), ...reviewProblems(episode)];
   try {
   switch (command) {
     case 'roster': print(roster(code)); break;

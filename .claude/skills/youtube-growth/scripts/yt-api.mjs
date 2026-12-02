@@ -54,7 +54,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { due, findable, findability, loadProfiles, profileFor, rules, checklistProblems } from '../../app-shorts/scripts/shorts.mjs';
+import { due, findable, findability, loadProfiles, profileFor, rules, checklistProblems, reviewProblems } from '../../app-shorts/scripts/shorts.mjs';
 
 const ITEM = 'YouTube API', VAULT = 'API Tokens';
 const SCOPES = ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/yt-analytics.readonly',
@@ -481,7 +481,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const profiles = loadProfiles(profileDir);
       const refused = findable({ ...episode, status: 'scheduled' }, { profile: profileFor(profiles, episode.app), app: registry.apps?.[episode.app] });
       if (refused) throw new Error(refused);
-      const unmet = checklistProblems(episode, rules(episode.app, { profiles }).text);
+      const unmet = [...checklistProblems(episode, rules(episode.app, { profiles }).text), ...reviewProblems(episode)];
       if (unmet.length) throw new Error(unmet.join('\n'));
       const geometry = pixelAspectProblem(episode.file);
       if (geometry) throw new Error(geometry);
@@ -660,6 +660,28 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       fresh.episodes.find(e => e.id === id).comment = { id: posted.id, text: posted.text, at: new Date().toISOString() };
       writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
       console.log(JSON.stringify({ episode: id, videoId: episode.videoId, comment: posted.id, next: 'pin it on the Short\'s page, then shorts.mjs mark ' + id + ' --pinned ' + posted.id }));
+    } else if (command === 'edit-comment') {
+      // Rewrite the channel's own comment in place (comments.update keeps its pin): the 2026-12-02 Pipsqueak comment
+      // gave the developer's name as the search phrase.
+      const id = option('--episode', null), text = option('--text', null), confirm = args.includes('--confirm');
+      const registry = JSON.parse(readFileSync(registryPath, 'utf8'));
+      const episode = registry.episodes.find(e => e.id === id);
+      const commentId = option('--id', null) ?? episode?.comment?.id;
+      if (!commentId || !text) throw new Error('edit-comment needs --episode ID (or --id COMMENT) and --text T');
+      const request = { id: commentId, snippet: { textOriginal: text } };
+      if (!confirm) { console.log(JSON.stringify({ dryRun: true, episode: id, ...request }, null, 2)); process.exit(0); }
+      const token = await accessToken();
+      const res = await fetch('https://www.googleapis.com/youtube/v3/comments?part=snippet', { method: 'PUT',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8' }, body: JSON.stringify(request) });
+      const body = await res.json();
+      if (!res.ok) throw new Error(`Edit failed: ${body.error?.message ?? res.status}`);
+      if (episode) {
+        const fresh = JSON.parse(readFileSync(registryPath, 'utf8'));
+        const e = fresh.episodes.find(x => x.id === id);
+        e.comment = { ...(e.comment ?? {}), id: commentId, text: body.snippet?.textOriginal ?? text, editedAt: new Date().toISOString() };
+        writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
+      }
+      console.log(JSON.stringify({ episode: id, comment: commentId, text: body.snippet?.textOriginal }));
     } else if (command === 'comments') {
       if (!video) throw new Error('--video ID is required');
       const token = await accessToken();
