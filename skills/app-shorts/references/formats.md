@@ -22,9 +22,13 @@ numbers. Each line below is a starting point, not a script.
   (crusts, leftovers, dinner for three) and comment-supplied meals. Live as series 1.
 - **Giraffe Stretch** (letter game for little learners): a 7–10 s calm loop per letter ("Calm and cute ABCs"),
   the channel's best performer so far. It was not on sale on 2026-11-12: no new Short until it is (`SKILL.md`, Rules).
-- **Pipsqueak** (speech and language practice for children): one-sound parent tips with the app modelling the sound;
-  never imply therapy outcomes, and never mention AI in the video, captions, title, description or tags (James,
-  2026-12-01; astrojams1/pipsqueak AGENTS.md, "Never mention AI in external copy"). Not the "Can the app do this?" format.
+- **Pipsqueak: Speech Practice** (speech practice at home, for parents of a child working on speech sounds, and the
+  speech therapists who assign it): sell the outcome a parent wants: practice the child enjoys (Pip leads, a star for
+  every try, a flower for Pip's garden), done in minutes at home, built the way speech therapists teach. Show
+  the child-facing game, never the parent's setup screens. The first beat names the problem ("Speech practice at
+  home?"), the end is "Search 'Pipsqueak' on the App Store." Never mention AI, and never say how Pip's voice is
+  made (James, 2026-12-01 and 2026-12-02; astrojams1/pipsqueak AGENTS.md, "Never mention AI in external copy").
+  Never promise therapy results. Not "one-sound tips": a tip helps without the app (2026-12-02).
 - **Nametag** (badges for parent meetups): "Which badge would you wear?" (a quick build, with the choice asked in
   the comments).
 - **Newsworthy** (world news rated 1–10): "Today's biggest story, rated", with the app's own score and its real
