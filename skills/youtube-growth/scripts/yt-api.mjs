@@ -54,7 +54,7 @@ import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { due, findable, findability, loadProfiles, profileFor, rules, checklistProblems } from '../../app-shorts/scripts/shorts.mjs';
+import { due, findable, findability, loadProfiles, profileFor, rules, checklistProblems, reviewProblems } from '../../app-shorts/scripts/shorts.mjs';
 
 const ITEM = 'YouTube API', VAULT = 'API Tokens';
 const SCOPES = ['https://www.googleapis.com/auth/youtube.readonly', 'https://www.googleapis.com/auth/yt-analytics.readonly',
@@ -480,7 +480,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const profiles = loadProfiles();
       const refused = findable({ ...episode, status: 'scheduled' }, { profile: profileFor(profiles, episode.app), app: registry.apps?.[episode.app] });
       if (refused) throw new Error(refused);
-      const unmet = checklistProblems(episode, rules(episode.app, { profiles }).text);
+      const unmet = [...checklistProblems(episode, rules(episode.app, { profiles }).text), ...reviewProblems(episode)];
       if (unmet.length) throw new Error(unmet.join('\n'));
       const geometry = pixelAspectProblem(episode.file);
       if (geometry) throw new Error(geometry);
