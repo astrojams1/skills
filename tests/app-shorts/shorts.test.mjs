@@ -208,6 +208,12 @@ test('phrase prefers the profile, then the shortest name the store ranks first, 
   assert.deepEqual([web.phrase, web.ending, web.endCard], ['lob-game.vercel.app', 'address', 'Open lob-game.vercel.app in your browser.'], 'a web product ends on its address, never the App Store');
 });
 
+test('an app marketed outside app-marketing is on sale by its registry stage', () => {
+  assert.equal(onSale({ name: 'Pipsqueak', ascAppId: '6829277120', team: 'T' }, null), false);
+  assert.equal(onSale({ name: 'Pipsqueak', ascAppId: '6829277120', team: 'T', stage: 'live' }, null), true);
+  assert.equal(onSale({ name: 'Pipsqueak', ascAppId: '6829277120', team: 'T', stage: 'live' }, { stage: 'hold' }), false, 'a profile wins');
+});
+
 test('no disclaimer or disclosure reaches a Short\'s words', () => {
   assert.match(cautionProblems('p', "Pip's voice is computer-generated.")[0], /computer-generated/);
   assert.match(cautionProblems('p', 'Not a diagnosis or therapy.', 'title')[0], /title/);

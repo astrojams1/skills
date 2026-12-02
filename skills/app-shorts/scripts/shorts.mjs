@@ -110,8 +110,12 @@ export function sync(registry, apps) {
 // its marketing profile's stage is "live" (app-marketing flips it when Apple's lookup finds the app), or the profile's
 // `preorder` names a live pre-order page. An App Store app with no profile is unconfirmed, so no. An entry with no App
 // Store record at all (no team, no ascAppId), such as a local business, is not an app and this rule does not hold it.
+// An app marketed outside app-marketing (Pipsqueak, by its own go-to-market routine) has no profile, so its registry
+// entry carries `stage: "live"` once Apple's lookup finds it (2026-12-02: without it every gate read Pipsqueak as not
+// on sale, and its Short went up around them).
 export function onSale(app, profile) {
   if (profile) return profile.stage === 'live' || /^https:\/\//.test(profile.preorder ?? '');
+  if (app?.stage) return app.stage === 'live';
   return !(app?.team || app?.ascAppId);
 }
 

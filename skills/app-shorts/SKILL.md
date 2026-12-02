@@ -132,7 +132,9 @@ Repository rules and approval holds outrank this skill.
 - **Only an app on sale gets Shorts.** Shorts exist to win downloads, and no one can download an app that is not on
   sale. Make and publish a Short only when the app's marketing profile stage is `live`. `app-marketing` sets that
   stage when Apple's lookup finds the app. An app with a live pre-order page a viewer can act on counts too: its
-  profile's `preorder` holds that page's link. An app with no profile is not confirmed, so it gets none. The owner
+  profile's `preorder` holds that page's link. An app marketed outside `app-marketing` (Pipsqueak) has no profile:
+  its registry entry carries `stage: "live"` once Apple's lookup finds it. Any other app with no profile is not
+  confirmed, so it gets none. The owner
   asked (James, 2026-11-12): "why have we been creating giraffe stretch youtube shorts if the app is not even
   released in the app store yet?"
 - **Hold a Short made for an app not on sale.** It stays on YouTube, private, with no publish time, as `held`. When
