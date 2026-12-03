@@ -14,8 +14,10 @@
 // Downloads come from app-marketing's metrics (app-sites marketing/metrics.jsonl): `asc-analytics` rows whose `days`
 // map each date to { first, re, sources? }, where `sources` (when present) splits that day's first-time downloads by
 // Apple's source type ("App Store search", "App Store browse", ...). Apple leaves out a day with no downloads, so a day the reports cover but do
-// not list is zero, never unknown. The reports cover an app from its first ongoing row (from its first day once
+// not list is zero, never unknown. The reports cover an app from its first listed day (its first-ever download once
 // Apple's one-time historical snapshot is stored as an `asc-snapshot` row) through two days before the newest pull.
+// A day before an app's first download is unknown, not zero: the app was not on sale yet, so it is no baseline, and
+// a Short then could not have lifted anything.
 //
 // Each Short gets a verdict 72 hours after it went public (James, 2026-12-03: "such a high inconclusive rate is
 // unacceptable"):
@@ -23,7 +25,7 @@
 //   lifted         the app's first-time downloads from search and browse in those 72 hours beat its prior 7-day
 //                  daily baseline
 //   no-effect      they did not
-//   kept-on-views  500+ views, but the downloads can never be known (before the app's data starts, with no snapshot)
+//   kept-on-views  500+ views, but the downloads can never be known (before the app's first download or its data)
 //   pending        not due yet, or Apple's data is still inside its lag (`dueAt` and `missing` say which)
 // A business with no App Store record (Vegas Microworks) is judged the same way on its site's visits and leads
 // (`site-visits` rows in --site-metrics: { app, source: 'site-visits', days: { date: { visits, leads } } }).
@@ -52,7 +54,7 @@ const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * DAY)
 // Each app's first-time downloads by day, from asc-analytics rows and asc-snapshot rows (Apple's one-time history).
 // A day can appear in several rows (Apple reprocesses days, and older rows repeat days): the newest ongoing row's
 // value wins, so a day is never counted twice. Inside the span the reports cover, a day no row lists had no downloads
-// (Apple leaves such days out): from the app's first listed ongoing day (or its whole life, once a snapshot is
+// (Apple leaves such days out): from the app's first listed day (its first-ever download, once a snapshot is
 // stored) through `covered`, two days before the newest pull of any app or the app's newest listed day if later
 // (Apple's daily numbers lag a day or two).
 export function downloadDays(rows) {
@@ -65,9 +67,9 @@ export function downloadDays(rows) {
     const app = (out[row.app] ??= { days: {}, through: null, first: null, snapshot: false, covered: null });
     for (const [day, v] of Object.entries(row.days)) app.days[day] = v;
     const listed = Object.keys(row.days).sort();
+    if (listed.length && (!app.first || listed[0] < app.first)) app.first = listed[0];
     if (row.source === 'asc-snapshot') app.snapshot = true;
     else {
-      if (listed.length && (!app.first || listed[0] < app.first)) app.first = listed[0];
       const done = row.processedThrough ?? row.throughDay;
       if (done && (!pulled || done > pulled)) pulled = done;
     }
@@ -80,7 +82,7 @@ export function downloadDays(rows) {
 // Whether a day's count is known: listed, or inside the covered span (then it had none). Data without coverage
 // fields (a business's site rows) knows only the days it lists.
 export const knows = (data, day) => Boolean(data?.days[day])
-  || Boolean(data?.covered && day <= data.covered && (data.snapshot || (data.first && day >= data.first)));
+  || Boolean(data?.covered && data.first && day <= data.covered && day >= data.first);
 
 export function readMetrics(path) {
   if (!existsSync(path)) return [];

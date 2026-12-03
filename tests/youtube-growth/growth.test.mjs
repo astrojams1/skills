@@ -135,7 +135,7 @@ test('download days keep the newest value of each day, never a sum', () => {
   assert.deepEqual(Object.keys(downloadsBySlug(metrics, profiles)).sort(), ['fud', 'nametag', 'space-worms-2']);
 });
 
-test('a day Apple leaves out inside the covered span had no downloads; a snapshot covers the app\'s whole life', () => {
+test('a day Apple leaves out inside the covered span had no downloads; a snapshot reaches back to the first download', () => {
   const row = (app, source, days, extra = {}) => ({ at: '2026-11-20T13:00:00Z', app, source, days, ...extra });
   const d = downloadDays([
     row('a', 'asc-analytics', { '2026-11-10': { first: 2 }, '2026-11-14': { first: 1 } }, { processedThrough: '2026-11-20' }),
@@ -145,7 +145,8 @@ test('a day Apple leaves out inside the covered span had no downloads; a snapsho
   assert.equal(d.a.covered, '2026-11-18', 'two days before the newest pull of any app');
   assert.ok(knows(d.a, '2026-11-12') && !d.a.days['2026-11-12'], 'a left-out day in the span is known (zero)');
   assert.ok(!knows(d.a, '2026-11-09') && !knows(d.a, '2026-11-19'));
-  assert.ok(knows(d.b, '2026-09-01'), 'a snapshot covers the days before the ongoing rows');
+  assert.ok(knows(d.b, '2026-10-05') && !d.b.days['2026-10-05'], 'a snapshot covers the days before the ongoing rows');
+  assert.ok(!knows(d.b, '2026-09-30'), 'a day before the first download is unknown: the app was not on sale');
   assert.equal(d.b.days['2026-10-01'].first, 4);
 });
 
@@ -172,6 +173,12 @@ test('a Short is weak, lifted, no-effect, kept on views or pending; never inconc
   assert.equal(downloadVerdict(pub('g', 'fud', '2026-10-20T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).label, 'kept-on-views');
   assert.match(downloadVerdict(pub('h', 'fud', '2026-11-02T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).why, /unknown for 2026-10-26/);
   assert.equal(downloadVerdict(pub('i', 'rhythm', '2026-11-02T01:00:00Z'), undefined, rule, { now: AFTER, views: 900 }).label, 'kept-on-views');
+  const prelaunch = downloadDays([{ at: '2026-11-20T00:00:00Z', app: 'g', source: 'asc-snapshot', days: { '2026-11-10': { first: 2 } } },
+    { at: '2026-11-20T00:00:00Z', app: 'g', source: 'asc-analytics', processedThrough: '2026-11-20', days: { '2026-11-11': { first: 1 } } }]).g;
+  assert.equal(downloadVerdict(pub('k', 'g', '2026-11-01T01:00:00Z'), prelaunch, rule, { now: AFTER, views: 1300 }).label, 'kept-on-views',
+    'a Short before the app\'s first download is judged on views, not on zeros');
+  assert.equal(downloadVerdict(pub('l', 'g', '2026-11-10T01:00:00Z'), prelaunch, rule, { now: new Date('2026-11-20T00:00:00Z'), views: 1000 }).label, 'kept-on-views',
+    'a launch-day Short has no baseline of sale days');
   assert.equal(downloadVerdict(pub('i', 'rhythm', '2026-11-02T01:00:00Z'), undefined, rule, { now: AFTER, views: 40 }).label, 'weak');
   const all = downloadVerdict(pub('j', 'nametag', '2026-11-05T01:00:00Z'), data.nametag, rule, { now: AFTER, views: 900 });
   assert.match(all.basis, /all first-time/);
