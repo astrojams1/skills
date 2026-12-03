@@ -2,7 +2,7 @@
 name: youtube-growth
 description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.16.0"
+  version: "1.16.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -99,7 +99,7 @@ When you use an app-sites worktree, pass its `marketing/apps` path to `yt-api.mj
   (`references/metrics.md`).
 - **Every Short gets a verdict; a failed one is retired.** Under 500 views at 72 hours is `weak`: too few people saw
   it to sell anything. `weak` and `no-effect` Shorts go back to private (`retire-short`). A Short with 500+ views
-  whose downloads can never be known (before the app's data starts) is `kept-on-views`. `pending` means not 72 hours
+  whose downloads can never be known (before the app's first download, so not on sale) is `kept-on-views`. `pending` means not 72 hours
   old, or Apple's numbers still inside their lag (3 days, then it is judged on views). There is no "inconclusive"
   (James, 2026-12-03: "poor performing shorts should be retired ... such a high inconclusive rate is unacceptable ... you need to keep trying new ideas forever").
 - **Apple leaves out days with no downloads.** A day inside the span the reports cover, but not listed, is zero.
