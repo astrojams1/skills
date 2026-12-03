@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.19.0"
+  version: "2.20.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -93,8 +93,9 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
    Claim the music beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`. It refuses a bed
    used by a Short that is public or goes public within 14 days, so makers working in parallel never share one.
 3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
-   must find the script excellent and a fresh disclaimer counter must find none. Rewrite until both pass; after
-   three rounds, change the idea. Point `scriptReview` at the result.
+   must find the script excellent and a fresh disclaimer counter must find none. A fail goes back to the writer with
+   the judges' notes, in a loop, until both pass; after three rounds on one idea the loop continues with a new angle.
+   A failed round never ends the app's Short for the run. Point `scriptReview` at the result.
 4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
    fastest. Use synthetic data.
 5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
