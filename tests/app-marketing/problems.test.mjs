@@ -220,3 +220,12 @@ test('an export with no .git reads skills history from a checkout that has one',
   mkdirSync(join(tmp, '.git'));
   assert.equal(skillsGitRoot([join(tmp, 'missing'), tmp]), tmp);
 });
+
+test('owner-only means a password, a two-factor prompt, a payment or a signature', async () => {
+  const { OWNER_ONLY } = await import('../../skills/app-marketing/scripts/problems.mjs');
+  assert.ok(OWNER_ONLY.test('Sign in to App Store Connect once, approving the two-factor prompt'));
+  assert.ok(OWNER_ONLY.test('Sign the agreement through Autograph'));
+  assert.ok(!OWNER_ONLY.test('Open the TikTok app signed in as astrojams and look at Inbox'));
+  assert.ok(!OWNER_ONLY.test('Email hn@ycombinator.com from your own address'));
+  assert.ok(!OWNER_ONLY.test('Say which bar you want for Shorts'));
+});

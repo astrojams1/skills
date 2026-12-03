@@ -120,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-03 | Claude | Owner-only means a password, two-factor, payment or signature (AGENTS.md). `app-marketing` 1.41.0: the Mac pass reads the provider token, checks TikTok and emails the Hacker News moderators; `log` refuses other standing lines | this PR |
 | 2026-12-03 | Claude | `app-marketing` 1.40.1: a directory form counts only with the site's own confirmation page; a submission sent without a receipt stays in the shared gate's `held` map and `reconcile`, not in `left_open` or a problem line each run | this PR |
 | 2026-12-03 | Claude | `youtube-growth` 1.16.1: days before an app's first download are unknown, not zero downloads, so a Short posted before launch is judged on views, not on pre-launch zeros | this PR |
 | 2026-12-03 | Claude | Shorts: every failed Short is retired, and no app is. `youtube-growth` 1.16.0 judges every Short at 72 hours: under 500 views is `weak`, then `lifted` or `no-effect` on downloads; `weak` and `no-effect` Shorts get `retire-short` (back to private). A day Apple leaves out of its reports counts as zero downloads, and `marketing.mjs lifetime --write` stores Apple's history as `asc-snapshot` rows, so 67 of 72 "inconclusive" verdicts become real ones. `retire-app` is gone; formats still retire after 3 failed Shorts. `app-shorts` 2.19.0 and `app-marketing` follow | [skills#378](https://github.com/astrojams1/skills/pull/378) |

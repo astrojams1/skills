@@ -122,6 +122,16 @@ everything else waited behind it. Now a slow or failed Short leaves the rest alr
    `submitted` date. A `STALE` test from `learn` is a gap to close in this run.
 6. **Directories.** Work every `directories` item as in [channels](channels.md), "Directories and review sites",
    in Claude in Chrome. Never sign in; a form that needs an account is skipped.
+6a. **Work that only looked like the owner's (James, 2026-12-03).** Each in the owner's signed-in Chrome profile, never
+   typing a password. A page that asks to sign in waits for the next pass; it is never handed to him.
+   - **Provider token** (`downloads-not-attributable`): in App Store Connect, open Apps, any app of each team, Analytics,
+     Acquisition, Campaigns, and generate a campaign link. Copy the number after `pt=` into `campaign.providerToken`
+     in `sites/ouro/src/data/apps.json` (Ouro, AYCDG243RJ) and `sites/astrojams/src/data/apps.json` (James Thompson,
+     CWQ9AWJF8T), ship and verify one store link on each site carries it. Once both are in, this step is done.
+   - **TikTok** (`tiktok-post-refused`): open tiktok.com as `astrojams`: the notifications inbox, Settings > Account
+     status, and the profile for private or draft copies of the three Füd posts of 2026-11-18. Record what each shows.
+     A restriction the site lets you appeal or clear is cleared; a review hold is waited out and read again next pass.
+   - **Hacker News** (`hn-posts-dead`): the moderators' email in [Hacker News](hacker-news.md#when-the-accounts-posts-are-dead).
 7. **Ship and end the core stage.** `marketing.mjs board` (it also writes `marketing/show-hn.txt` and the Mac's copy
    in `/Volumes/ssd/projects/app-marketing/show-hn.txt`), then `mirror`. Ship through a `marketing-run/` branch and
    PR, merge once CI passes, verify. Log the core stage's `end`. `log` refuses it while `next --runner mac` lists an
