@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { retiredFromShorts, roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems, reviewProblems, isSerif } from '../../skills/app-shorts/scripts/shorts.mjs';
+import { roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems, reviewProblems, isSerif } from '../../skills/app-shorts/scripts/shorts.mjs';
 
 test('roster reads app-release configs and prefers a main checkout over its worktrees', () => {
   const code = mkdtempSync(join(tmpdir(), 'shorts-code-'));
@@ -393,15 +393,12 @@ test('check flags a Short scheduled more than an hour ahead as a defect; within 
   assert.match(out[1].problems.join('\n'), /more than an hour ahead: a defect/);
 });
 
-test('an app retired from Shorts has no next due date until a later return is recorded', () => {
+test('an app is never retired from Shorts: an old shortsRetired record does not stop its next due date', () => {
   const registry = emptyRegistry();
   registry.apps = { fud: { cadenceDays: 7, shortsRetired: { at: '2026-11-20T00:00:00Z', why: 'fud retired from Shorts: last 3 judged Shorts had no effect' } } };
   const [fud] = status(registry, { now: new Date('2026-11-25T00:00:00Z') });
-  assert.equal(fud.nextDue, null);
-  assert.match(fud.retired, /no effect/);
-  assert.equal(retiredFromShorts(registry.apps.fud), true);
-  registry.apps.fud.shortsReturn = { at: '2026-11-24T00:00:00Z', why: 'version 2.0 shipped' };
-  assert.equal(status(registry, { now: new Date('2026-11-25T00:00:00Z') })[0].nextDue, 'now');
+  assert.equal(fud.nextDue, 'now');
+  assert.equal(fud.retired, undefined);
 });
 
 test('ruleItems reads numbered guidelines with their continuation lines', () => {

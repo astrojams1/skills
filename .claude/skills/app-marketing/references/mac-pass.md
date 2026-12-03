@@ -75,7 +75,8 @@ everything else waited behind it. Now a slow or failed Short leaves the rest alr
    changes what that section says.
    Then `marketing.mjs lifetime --write`: first-time downloads since launch per live app and in all, the count the
    owner's goal uses (2026-11-18: "Lifetime, all apps", 1,000 across Ouro and astrojams). It reads Apple's one-time
-   historical snapshot plus the daily pulls, and says "a floor" while a snapshot is not ready. The first real read
+   historical snapshot plus the daily pulls, and says "a floor" while a snapshot is not ready. It stores the
+   snapshot's days as `asc-snapshot` rows, which `youtube-growth` reads to judge Shorts older than the daily pulls. The first real read
    (2026-11-19) showed what to expect: Apple gives each app one DAILY instance and no WEEKLY or MONTHLY ones, so the
    monthly branch has still never run on real data; the days begin on the app's public release date (Füd's on
    2025-04-25, from the iTunes lookup's `releaseDate`) and match the daily pulls on every day both hold. Apple
@@ -129,9 +130,9 @@ everything else waited behind it. Now a slow or failed Short leaves the rest alr
    ready. There is no posting cap (`app-shorts`, "Cadence", since 2.6.0): each Short goes public the moment it
    passes review, several a day when several are ready. Never schedule one or wait for an hour or a slot.
    - **Which apps.** `next` lists a Shorts item for each app whose last Short is not live or scheduled in the registry
-     (pulled, superseded or never uploaded), or whose registry `cadenceDays` have passed since its last Short. Skip
-     an app or format `evaluate.mjs` retired (3 no-effect Shorts in a row; `retire-app`, `retire-format`) and run
-     `evaluate.mjs --record` so the reason is in the registry.
+     (pulled, superseded or never uploaded), or whose registry `cadenceDays` have passed since its last Short. Take
+     every Short `evaluate.mjs` lists under `retire-short` back to private (its `run` command). Skip a format it
+     retired (`retire-format`) and run `evaluate.mjs --record` so the reason is in the registry. Never skip an app.
      `youtube-growth` owns that cadence and raises it when Shorts lift downloads. Make one for each. An app whose
      profile stage is not `live` gets no Short, and any Short scheduled for it is held (`app-shorts`, Rules).
      Several Shorts may go public at the same minute on the one channel. That is intended: no posting cap. Shorts

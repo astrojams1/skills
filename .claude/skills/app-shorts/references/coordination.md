@@ -27,7 +27,7 @@ Shorts are one surface of each app's marketing. Keep them in step with the other
   `pulled`, `held` and `superseded` ones never count), `liveOrScheduled` (a live or scheduled Short exists now),
   `held` and `nextPublic`, keyed by the registry slug with the profile's `marketingId`. The registry's `status` field
   means: `scheduled` private until `publishAt` (a defect since 2026-11-12: make it public at once), `held` private with no publish time until its app is on sale, `live`
-  and `retired` public, `pulled` taken back to private, `superseded` never uploaded (see the top of
+  and `retired` public, `pulled` taken back to private (a Short `youtube-growth` retires for failing is `pulled`, with a `pulledReason` starting "Retired ("), `superseded` never uploaded (see the top of
   `scripts/shorts.mjs`).
 - **Which apps get Shorts:** only apps on sale, read from the profile's `stage` (`live`) or `preorder` link. An
   app not yet live has `requires: live` on its profile's Shorts item, so `marketing.mjs next` lists the item only

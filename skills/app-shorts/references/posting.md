@@ -138,8 +138,8 @@ There is no calendar, no slot and no cap. Post every Short as soon as it is read
 owner (2026-11-12): "I have way too many apps to be so reserved." The old caps (one every two days, then one a day)
 had no data behind them. Quality per Short is what YouTube rewards: each one is judged on whether viewers keep watching
 and act on it, not on how many the channel posts (`youtube-growth/references/metrics.md`).
-`youtube-growth`'s `evaluate.mjs` lists the apps to produce for, and leaves out apps and formats retired after three
-no-effect Shorts. Post the moment a Short is ready; never hold one for a better hour.
+`youtube-growth`'s `evaluate.mjs` lists the apps to produce for, and the formats retired after three failed Shorts.
+No app is ever left out for failing. Post the moment a Short is ready; never hold one for a better hour.
 
 ## Gotchas
 

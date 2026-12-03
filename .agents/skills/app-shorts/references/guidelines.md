@@ -120,8 +120,9 @@ lists every public Short still missing a step under "After it is public".
 26. **Never delete and re-post a Short to retry it;** make a new one. _Platform fact: YouTube treats it as spam._
 27. **At day 3 read "viewed vs. swiped away" and average % viewed** in Studio and add them to the snapshot
     (`viewedRate`). _Platform fact: the feed's own signal._
-28. **Judge at 72 hours on downloads** (site visits for a web product or Vegas Microworks); three no-effect verdicts in
-    a row retire an app or a format. _Owner's rule (2026-11-12)._
+28. **Judge at 72 hours on downloads** (site visits for a web product or Vegas Microworks). A Short under 500 views
+    or with no effect goes back to private; three failed Shorts in a row retire a format, never an app.
+    _Owner's rule (2026-12-03)._
 
 ### TikTok (the same run)
 

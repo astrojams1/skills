@@ -1,8 +1,8 @@
 ---
 name: app-shorts
-description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and retired when they do not lift downloads. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
+description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.18.1"
+  version: "2.19.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -13,8 +13,9 @@ parent, a player or a reader would stop scrolling for. A feature tour is an ad a
 
 Done means: every due episode is recorded, checked, public and in the registry. Nothing is scheduled into the future:
 a Short that passes the rule gate and review goes public at once, so its effect shows within days (James,
-2026-11-12). Every Short tells the viewer how to find the app, and is judged on the downloads that follow. An app
-or format whose Shorts do not lift downloads is retired from Short-making ("Retire what does not work" below).
+2026-11-12). Every Short tells the viewer how to find the app, and is judged on the downloads that follow. A Short
+that fails is taken back to private, and a format that keeps failing is dropped; an app never is ("Retire what does
+not work" below).
 
 The craft is in `youtube-shorts`. The follow-up is in `youtube-growth`.
 
@@ -79,8 +80,8 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
    `due` and `check`. Hold every Short `due` lists under `hold` (`yt-api.mjs unschedule --hold --confirm`). Make
    every other scheduled Short that passes `check` public now (`yt-api.mjs publish --episode ID --confirm`): a
    future publish time is a defect. An app not on sale gets no Short. Read this ledger and `youtube-growth`'s
-   latest decisions (`evaluate.mjs`): make Shorts for the apps it lists to `produce`, never for a retired app or
-   format. A `double-down` format goes first, as does any app whose Shorts `lifted` downloads.
+   latest decisions (`evaluate.mjs`): make Shorts for the apps it lists to `produce`, never in a retired format.
+   A `double-down` format goes first, as does any app whose Shorts `lifted` downloads.
    Run `node $S/shorts.mjs rules <app>` and read every line: they bind the plan, the cut and the review.
 2. **Start from what worked, then a blank page.** Read `references/guidelines.md` first: it is the checklist the cut
    is held to, and the experiments in `ledger/experiments.md` say which arm this Short is in. Watch the channel's best Shorts first (`references/creative.md`,
@@ -148,15 +149,13 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
   (James, 2026-11-12): "you're spending lots of time SCHEDULING shorts so by your own design you're not going to see
   their impact for a long time ... if you wanted to test a short you should have released it right away."
   `shorts.mjs check` fails any Short scheduled more than an hour ahead.
-- **Retire what does not work.** Each public Short gets a verdict 72 hours after it went public: `lifted`,
-  `no-effect` or `inconclusive` (`youtube-growth`). An app whose last 3 judged Shorts are all `no-effect` is retired
-  from Short-making. So is a format with 3 `no-effect` verdicts in a row across apps. Vegas Microworks has no app,
-  so its Shorts are judged on site visits and leads, with the same 3 strikes. Shorts of one app that went public
-  within the same 72 hours count as one verdict. `inconclusive` (missing Apple data, too few views) is never a
-  strike. `evaluate.mjs --record` writes the reason to the registry, and a retired app gets no `produce`. It comes
-  back only when something changes that could plausibly change the result: a new version, or a format that lifted
-  elsewhere. Record that as `shortsReturn: { at, why }` on the app. The owner (2026-11-12): "I hope that we
-  decommission shorts that are not proving working."
+- **Retire what does not work.** Each public Short gets a verdict 72 hours after it went public (`youtube-growth`).
+  Under 500 views is `weak`; `lifted` or `no-effect` judge the downloads (site visits and leads for Vegas
+  Microworks). A `weak` or `no-effect` Short goes back to private at once (`retire-short`). A format with 3 failed
+  Shorts in a row across apps is retired (`retire-format`); Shorts of one app public within the same 72 hours count
+  as one. An app is never retired: we miss often, so keep trying new ideas for every app on sale. The owner
+  (James, 2026-12-03): "poor performing shorts should be retired ... retire-app is wrong ... you need to keep trying
+  new ideas forever." This replaces the 2026-11-12 rule that retired an app after 3 no-effect Shorts.
 - **Name what the app works with.** An app built around someone else's service names it on screen and in the title
   ("Function Health labs → Apple Health"). A side feature is never the subject of an app's first Shorts. The App
   Store's naming limits are for the store listing; they do not apply on YouTube (2026-11-11).

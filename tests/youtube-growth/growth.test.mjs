@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluate, quantile, cutoffs, RULES, downloadDays, downloadVerdict, downloadsBySlug, readMetrics, siteDays, siteVerdict, decommission } from '../../skills/youtube-growth/scripts/evaluate.mjs';
+import { evaluate, quantile, cutoffs, RULES, downloadDays, downloadVerdict, downloadsBySlug, readMetrics, siteDays, siteVerdict, decommission, knows, FAILED } from '../../skills/youtube-growth/scripts/evaluate.mjs';
 import { analyticsQuery, rowsToSnapshots, uploadRequest, unansweredThreads, replyRequest, unscheduleStatus, updatedStatus, updatedSnippet, heldOrPulled, publishNowStatus, publishedNow, commentRequest, sameTags, sarProblem, localizationProblems, localizedVideo, coverAfterProcessing } from '../../skills/youtube-growth/scripts/yt-api.mjs';
 
 const rules = JSON.parse(readFileSync(RULES, 'utf8'));
@@ -130,11 +130,26 @@ test('download days keep the newest value of each day, never a sum', () => {
   const days = downloadDays(metrics);
   assert.deepEqual(days.fud.days['2026-11-01'], { first: 6, re: 0, sources: { 'App Store search': 1, 'App Store browse': 0, 'Web referrer': 5 } });
   assert.equal(days.fud.through, '2026-11-10');
-  assert.ok(!days['space-worms'].days['2026-11-11'], 'a day no row reported is unknown, not zero');
+  assert.ok(!knows(days['space-worms'], '2026-11-11'), 'a day after the covered span is unknown');
+  assert.ok(!knows(days['space-worms'], '2026-10-31'), 'a day before the first ongoing row is unknown without a snapshot');
   assert.deepEqual(Object.keys(downloadsBySlug(metrics, profiles)).sort(), ['fud', 'nametag', 'space-worms-2']);
 });
 
-test('a Short is lifted, no-effect or inconclusive on search and browse downloads in its 72 hours', () => {
+test('a day Apple leaves out inside the covered span had no downloads; a snapshot covers the app\'s whole life', () => {
+  const row = (app, source, days, extra = {}) => ({ at: '2026-11-20T13:00:00Z', app, source, days, ...extra });
+  const d = downloadDays([
+    row('a', 'asc-analytics', { '2026-11-10': { first: 2 }, '2026-11-14': { first: 1 } }, { processedThrough: '2026-11-20' }),
+    row('b', 'asc-snapshot', { '2026-10-01': { first: 4 } }),
+    row('b', 'asc-analytics', { '2026-11-12': { first: 1 } }, { processedThrough: '2026-11-19' })
+  ]);
+  assert.equal(d.a.covered, '2026-11-18', 'two days before the newest pull of any app');
+  assert.ok(knows(d.a, '2026-11-12') && !d.a.days['2026-11-12'], 'a left-out day in the span is known (zero)');
+  assert.ok(!knows(d.a, '2026-11-09') && !knows(d.a, '2026-11-19'));
+  assert.ok(knows(d.b, '2026-09-01'), 'a snapshot covers the days before the ongoing rows');
+  assert.equal(d.b.days['2026-10-01'].first, 4);
+});
+
+test('a Short is weak, lifted, no-effect, kept on views or pending; never inconclusive', () => {
   const data = downloadsBySlug(metrics, profiles), rule = rules.downloads;
   const lifted = downloadVerdict(pub('a', 'fud', '2026-11-08T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 });
   assert.equal(lifted.label, 'lifted');
@@ -142,14 +157,22 @@ test('a Short is lifted, no-effect or inconclusive on search and browse download
   const flat = downloadVerdict(pub('b', 'space-worms-2', '2026-11-08T01:00:00Z'), data['space-worms-2'], rule, { now: AFTER, views: 800 });
   assert.equal(flat.label, 'no-effect');
   const few = downloadVerdict(pub('c', 'fud', '2026-11-08T01:00:00Z'), data.fud, rule, { now: AFTER, views: 120 });
-  assert.equal(few.label, 'inconclusive');
-  assert.match(few.why, /too few/);
-  assert.equal(downloadVerdict(pub('d', 'fud', '2026-11-08T01:00:00Z'), data.fud, rule, { now: AFTER, views: null }).why, 'no views read yet');
-  assert.match(downloadVerdict(pub('e', 'fud', '2026-11-10T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).why, /not over/);
-  assert.match(downloadVerdict(pub('f', 'fud', '2026-11-09T01:00:00Z'), data.fud, rule, { now: new Date('2026-11-13T00:00:00Z'), views: 900 }).why, /not in yet for 2026-11-11/);
-  assert.match(downloadVerdict(pub('g', 'fud', '2026-10-20T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).why, /starts 2026-11-01/);
-  assert.match(downloadVerdict(pub('h', 'fud', '2026-11-02T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).why, /baseline has 1 of 7/);
-  assert.match(downloadVerdict(pub('i', 'rhythm', '2026-11-02T01:00:00Z'), undefined, rule, { now: AFTER, views: 900 }).why, /no Apple first-time downloads data/);
+  assert.equal(few.label, 'weak', 'under 500 views is a failure, not inconclusive');
+  assert.match(few.why, /too few people/);
+  const noViews = downloadVerdict(pub('d', 'fud', '2026-11-08T01:00:00Z'), data.fud, rule, { now: AFTER, views: null });
+  assert.deepEqual([noViews.label, noViews.why], ['pending', 'no views read yet']);
+  const young = downloadVerdict(pub('e', 'fud', '2026-11-10T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 });
+  assert.equal(young.label, 'pending');
+  assert.match(young.why, /not over/);
+  const lag = downloadVerdict(pub('f', 'fud', '2026-11-09T01:00:00Z'), data.fud, rule, { now: new Date('2026-11-13T00:00:00Z'), views: 900 });
+  assert.equal(lag.label, 'pending', 'Apple\'s lag is waited out');
+  assert.match(lag.why, /not in yet for 2026-11-11/);
+  const never = downloadVerdict(pub('f', 'fud', '2026-11-09T01:00:00Z'), data.fud, rule, { now: new Date('2026-11-20T00:00:00Z'), views: 900 });
+  assert.equal(never.label, 'kept-on-views', 'after the grace days, a Short with 500+ views is judged on views');
+  assert.equal(downloadVerdict(pub('g', 'fud', '2026-10-20T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).label, 'kept-on-views');
+  assert.match(downloadVerdict(pub('h', 'fud', '2026-11-02T01:00:00Z'), data.fud, rule, { now: AFTER, views: 900 }).why, /unknown for 2026-10-26/);
+  assert.equal(downloadVerdict(pub('i', 'rhythm', '2026-11-02T01:00:00Z'), undefined, rule, { now: AFTER, views: 900 }).label, 'kept-on-views');
+  assert.equal(downloadVerdict(pub('i', 'rhythm', '2026-11-02T01:00:00Z'), undefined, rule, { now: AFTER, views: 40 }).label, 'weak');
   const all = downloadVerdict(pub('j', 'nametag', '2026-11-05T01:00:00Z'), data.nametag, rule, { now: AFTER, views: 900 });
   assert.match(all.basis, /all first-time/);
   assert.equal(all.label, 'no-effect');
@@ -224,75 +247,78 @@ const judgedShort = (id, app, format, day, views = 900) => ({ id, app, format, s
 const dregistry = (episodes, apps = {}) => ({ apps: { flat: { team: 'T', ascAppId: '1' }, mixed: { team: 'T', ascAppId: '2' }, nodata: { team: 'T', ascAppId: '3' }, vmw: { name: 'Vegas Microworks' }, ...apps }, episodes });
 const run = (registry, extra = {}) => evaluate(registry, rules, { now: DNOW, downloads: downloadsBySlug(dmetrics, dprofiles), sites: siteDays(dmetrics), profiles: dprofiles, ...extra });
 
-test('an app whose last 3 judged Shorts are all no-effect is retired, with its reason, and gets no produce action', () => {
-  const result = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14), judgedShort('f3', 'flat', 'demo', 18)]));
-  assert.deepEqual(result.downloads.map(v => v.label), ['no-effect', 'no-effect', 'no-effect']);
-  assert.deepEqual(result.retired.apps.map(r => r.app), ['flat']);
-  assert.match(result.retired.apps[0].why, /last 3 judged Shorts had no effect \(f1, f2, f3\)/);
-  assert.ok(result.actions.some(a => a.kind === 'retire-app' && a.app === 'flat'));
-  assert.ok(!result.actions.some(a => a.kind === 'produce' && a.app === 'flat'), 'a retired app is not listed to produce');
-  assert.ok(result.actions.some(a => a.kind === 'produce' && a.app === 'mixed'));
+test('every public Short that is weak or had no effect gets a retire-short action; no app is ever retired', () => {
+  const result = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14), judgedShort('f3', 'flat', 'demo', 18),
+    judgedShort('w1', 'mixed', 'demo2', 6, 40), judgedShort('m2', 'mixed', 'demo2', 14)]));
+  assert.deepEqual(result.downloads.map(v => [v.episode, v.label]), [['f1', 'no-effect'], ['f2', 'no-effect'], ['f3', 'no-effect'], ['w1', 'weak'], ['m2', 'lifted']]);
+  const retire = result.actions.filter(a => a.kind === 'retire-short');
+  assert.deepEqual(retire.map(a => a.episode), ['f1', 'f2', 'f3', 'w1']);
+  assert.match(retire[0].run, /^node yt-api\.mjs unschedule --episode f1 --live --reason "Retired \(no-effect\): .+" --confirm$/);
+  assert.ok(!result.actions.some(a => a.kind === 'retire-app'));
+  assert.equal(result.retired.apps, undefined);
+  assert.deepEqual(FAILED, ['weak', 'no-effect']);
+  const idle = run(dregistry([judgedShort('f1', 'flat', 'demo', 1)]));
+  assert.ok(idle.actions.some(a => a.kind === 'produce' && a.app === 'flat'), 'an app whose Shorts failed still gets new ones');
 });
 
-test('a retirement on few expected downloads says too few to tell, with the pooled counts', () => {
-  const result = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14), judgedShort('f3', 'flat', 'demo', 18)]));
-  const r = result.retired.apps[0];
+test('a Short a run already retired is not retired again, but still counts against its format', () => {
+  const pulled = { ...judgedShort('t3', 'mixed', 'talk', 22), status: 'pulled', pulledReason: 'Retired (no-effect): 15 in 3 days vs 15 expected' };
+  const ownerPulled = { ...judgedShort('t4', 'mixed', 'talk', 26), status: 'pulled', pulledReason: 'Owner review: remade' };
+  const result = run(dregistry([judgedShort('t1', 'flat', 'talk', 10), judgedShort('t2', 'flat', 'talk', 18), pulled, ownerPulled]));
+  assert.deepEqual(result.actions.filter(a => a.kind === 'retire-short').map(a => a.episode), ['t1', 't2']);
+  assert.ok(!result.downloads.some(v => v.episode === 't4'), 'a Short the owner pulled is not judged');
+  assert.deepEqual(result.retired.formats.map(r => r.format), ['talk']);
+});
+
+test('a format with 3 weak or no-effect judgements in a row across apps is retired; a lift or a keep breaks the run', () => {
+  const two = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m1', 'mixed', 'talk', 10), judgedShort('f2', 'flat', 'other', 18)]));
+  assert.deepEqual(two.retired.formats, []);
+  const three = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m1', 'mixed', 'talk', 10, 30), judgedShort('m3', 'mixed', 'talk', 18)]));
+  assert.deepEqual(three.retired.formats.map(r => r.format), ['talk']);
+  assert.match(three.retired.formats[0].why, /weak or had no effect \(f1, m1, m3\)/);
+  assert.ok(three.actions.some(a => a.kind === 'retire-format' && a.format === 'talk'));
+  const lift = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m2', 'mixed', 'talk', 14), judgedShort('f3', 'flat', 'talk', 18), judgedShort('f4', 'flat', 'talk', 22)]));
+  assert.deepEqual(lift.retired.formats, [], 'the lift on day 14 resets the count');
+  const batch = run(dregistry([judgedShort('b1', 'flat', 'talk', 10), judgedShort('b2', 'flat', 'talk', 10), judgedShort('b3', 'flat', 'talk', 11)]));
+  assert.deepEqual(batch.retired.formats, [], 'three Shorts public within one 72-hour window are one judgement');
+  const returned = evaluate({ ...dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m1', 'mixed', 'talk', 10), judgedShort('m3', 'mixed', 'talk', 18)]),
+    retiredFormats: { talk: { at: '2026-11-19T00:00:00Z', why: 'x', return: { at: '2026-11-20T00:00:00Z', why: 'new hook' } } } }, rules,
+    { now: DNOW, downloads: downloadsBySlug(dmetrics, dprofiles), sites: siteDays(dmetrics), profiles: dprofiles });
+  assert.deepEqual(returned.retired.formats, [], 'only Shorts public after a recorded return count');
+});
+
+test('a format retirement on few expected downloads says too few to tell, with the pooled counts', () => {
+  const result = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('f2', 'flat', 'talk', 14), judgedShort('f3', 'flat', 'talk', 18)]));
+  const r = result.retired.formats[0];
   assert.ok(Number.isFinite(r.pooled.downloads) && Number.isFinite(r.pooled.expected));
   assert.equal(r.tooFew, r.pooled.expected < rules.decommission.lowPowerExpected);
   const strict = decommission(result.downloads, dregistry([]), { ...rules.decommission, lowPowerExpected: 1e9, windowHours: 72 }, { now: DNOW });
-  assert.match(strict.apps[0].why, /too few to tell: \d+ against [\d.]+ expected across the 3 windows/);
+  assert.match(strict.formats[0].why, /too few to tell: \d+ against [\d.]+ expected across the 3 windows/);
   const loose = decommission(result.downloads, dregistry([]), { ...rules.decommission, lowPowerExpected: 0, windowHours: 72 }, { now: DNOW });
-  assert.ok(!loose.apps[0].tooFew && !/too few/.test(loose.apps[0].why), 'enough expected downloads: no note');
+  assert.ok(!loose.formats[0].tooFew && !/too few/.test(loose.formats[0].why), 'enough expected downloads: no note');
+  assert.deepEqual(decommission([], { apps: {} }, { ...rules.decommission, windowHours: 72 }).formats, []);
 });
 
-test('two strikes, a lift in between, or Shorts sharing one window do not retire an app', () => {
-  const two = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14)]));
-  assert.deepEqual(two.retired.apps, []);
-  assert.equal(two.retired.standing.flat.noEffectInARow, 2);
-  const lifted = run(dregistry([judgedShort('m1', 'mixed', 'demo', 10), judgedShort('m2', 'mixed', 'demo', 14), judgedShort('m3', 'mixed', 'demo', 18), judgedShort('m4', 'mixed', 'demo', 22)]));
-  assert.deepEqual(lifted.downloads.map(v => v.label), ['no-effect', 'lifted', 'no-effect', 'no-effect']);
-  assert.deepEqual(lifted.retired.apps, [], 'the lift on day 14 resets the count');
-  const batch = run(dregistry([judgedShort('b1', 'flat', 'demo', 10), judgedShort('b2', 'flat', 'demo', 10), judgedShort('b3', 'flat', 'demo', 11)]));
-  assert.equal(batch.retired.standing.flat.judged, 1, 'three Shorts public within one 72-hour window are one judgement');
-  assert.deepEqual(batch.retired.apps, []);
+test('pending verdicts say when they are due and are never retired', () => {
+  const result = run(dregistry([judgedShort('n1', 'nodata', 'demo', 28)]));
+  assert.equal(result.downloads[0].label, 'pending');
+  assert.equal(result.downloads[0].dueAt, '2026-12-01T01:00:00.000Z');
+  assert.ok(!result.actions.some(a => a.kind === 'retire-short'));
+  const old = run(dregistry([judgedShort('n2', 'nodata', 'demo', 10)]));
+  assert.equal(old.downloads[0].label, 'kept-on-views', 'no Apple data at all: judged on views');
 });
 
-test('inconclusive verdicts from missing Apple data are not strikes and say what data is missing', () => {
-  const result = run(dregistry([judgedShort('n1', 'nodata', 'demo', 10), judgedShort('n2', 'nodata', 'demo', 14), judgedShort('n3', 'nodata', 'demo', 18)]));
-  assert.deepEqual(result.downloads.map(v => v.label), ['inconclusive', 'inconclusive', 'inconclusive']);
-  assert.match(result.downloads[0].missing, /Apple first-time downloads for nodata/);
-  assert.deepEqual(result.retired.apps, []);
-  const pending = run(dregistry([judgedShort('p1', 'flat', 'demo', 28)]));
-  assert.equal(pending.downloads[0].dueAt, '2026-12-01T01:00:00.000Z', 'a Short still in its window says when its verdict is due');
-});
-
-test('a format with 3 no-effects across apps is retired; a recorded return lets an app count again', () => {
-  const result = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m1', 'mixed', 'talk', 10), judgedShort('f2', 'flat', 'other', 18)]));
-  assert.deepEqual(result.retired.formats.map(r => r.format), []);
-  const three = run(dregistry([judgedShort('f1', 'flat', 'talk', 10), judgedShort('m1', 'mixed', 'talk', 10), judgedShort('m3', 'mixed', 'talk', 18)]));
-  assert.deepEqual(three.retired.formats.map(r => r.format), ['talk']);
-  assert.ok(three.actions.some(a => a.kind === 'retire-format' && a.format === 'talk'));
-  const back = run(dregistry([judgedShort('f1', 'flat', 'demo', 10), judgedShort('f2', 'flat', 'demo', 14), judgedShort('f3', 'flat', 'demo', 18)],
-    { flat: { team: 'T', ascAppId: '1', shortsRetired: { at: '2026-11-22T00:00:00Z', why: 'x' }, shortsReturn: { at: '2026-11-23T00:00:00Z', why: 'version 2.0 shipped' } } }));
-  assert.deepEqual(back.retired.apps, [], 'only Shorts public after the return count');
-  assert.ok(!back.actions.some(a => a.kind === 'retire-app'));
-  const idleBack = run(dregistry([], { flat: { team: 'T', ascAppId: '1', shortsRetired: { at: '2026-11-01T00:00:00Z', why: 'x' }, shortsReturn: { at: '2026-11-02T00:00:00Z', why: 'version 2.0 shipped' } } }));
-  assert.ok(idleBack.actions.some(a => a.kind === 'produce' && a.app === 'flat'), 'a returned app is listed to produce again');
-  const recorded = run(dregistry([], { flat: { team: 'T', ascAppId: '1', shortsRetired: { at: '2026-11-22T00:00:00Z', why: 'x' } } }));
-  assert.ok(!recorded.actions.some(a => a.kind === 'produce' && a.app === 'flat'), 'a recorded retirement holds with no return');
-});
-
-test('Vegas Microworks Shorts are judged on site visits and leads, with the same three strikes', () => {
+test('Vegas Microworks Shorts are judged on site visits and leads, and retired the same way', () => {
   const data = siteDays(dmetrics).vmw, rule = rules.downloads;
   assert.equal(siteVerdict(judgedShort('v1', 'vmw', 'tip', 10), data, rule, { now: DNOW, views: 900 }).label, 'no-effect');
   const lead = siteVerdict(judgedShort('v2', 'vmw', 'tip', 22), data, rule, { now: DNOW, views: 900 });
   assert.equal(lead.label, 'lifted');
   assert.equal(lead.basis, 'site leads');
-  assert.match(siteVerdict(judgedShort('v3', 'vmw', 'tip', 10), undefined, rule, { now: DNOW, views: 900 }).missing, /site visits and leads/);
+  assert.equal(siteVerdict(judgedShort('v3', 'vmw', 'tip', 10), undefined, rule, { now: DNOW, views: 900 }).label, 'kept-on-views');
+  assert.equal(siteVerdict(judgedShort('v3', 'vmw', 'tip', 10), data, rule, { now: DNOW, views: 20 }).label, 'weak');
   const result = run(dregistry([judgedShort('v1', 'vmw', 'tip', 10), judgedShort('v4', 'vmw', 'tip', 14), judgedShort('v5', 'vmw', 'tip', 18)]));
-  assert.equal(result.retired.standing.vmw.basis, 'site visits and leads');
-  assert.deepEqual(result.retired.apps.map(r => r.app), ['vmw']);
-  assert.deepEqual(decommission([], { apps: {} }, { ...rules.decommission, windowHours: 72 }).apps, []);
+  assert.deepEqual(result.actions.filter(a => a.kind === 'retire-short').map(a => a.episode), ['v1', 'v4', 'v5']);
+  assert.deepEqual(result.retired.formats.map(r => r.format), ['tip']);
 });
 
 test('commentRequest builds the channel\'s first comment and refuses links, blanks and long text', () => {

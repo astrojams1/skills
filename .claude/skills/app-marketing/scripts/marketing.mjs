@@ -1164,6 +1164,11 @@ async function cmdLifetime(root, args) {
     const values = { lifetimeDownloads: life.downloads, lifetimeFrom: life.from, lifetimeThrough: life.through, lifetimeSnapshot: ready };
     console.log(`${p.id}: ${life.downloads} first-time downloads${life.from ? ` from ${life.from} to ${life.through}` : ''}${ready ? ` (snapshot: ${life.days} days${life.monthsBeforeDays ? `, ${life.monthsBeforeDays} earlier months` : ''})` : ' (snapshot not ready: only the days the daily pulls hold)'}`);
     if (args.write) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at: new Date().toISOString(), app: p.id, source: 'asc-lifetime', values }) + '\n');
+    // The snapshot's days, stored once, let youtube-growth judge Shorts that went public before the daily pulls began
+    // (a day the snapshot covers but does not list had no downloads). Written again only when it adds days.
+    const stored = metrics.filter(m => m.app === p.id && m.source === 'asc-snapshot').flatMap(m => Object.keys(m.days || {}));
+    if (args.write && daily && Object.keys(daily).some(d => !stored.includes(d)))
+      appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at: new Date().toISOString(), app: p.id, source: 'asc-snapshot', throughDay: Object.keys(daily).sort().pop(), days: daily }) + '\n');
   }
   console.log(`Lifetime first-time downloads, all live apps: ${total} of the goal of 1,000${waiting ? ` (${waiting} of ${profiles.length} apps still wait for Apple's historical snapshot, so this is a floor)` : ''}`);
 }
