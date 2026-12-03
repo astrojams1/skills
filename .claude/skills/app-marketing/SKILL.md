@@ -171,7 +171,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    [channels](references/channels.md) and [content](references/content.md) in full. In app-sites, `npm ci`, then a
    branch `marketing-run/<RUN_ID>`. Run `node $R/marketing.mjs check`, then
    `node $R/marketing.mjs recurring` and print its first line ([Repeating problems](#repeating-problems)). Log a `start` event. Merge or close any
-   `marketing-run/` PR left open by an earlier run.
+   `marketing-run/` PR left open by an earlier run. A PR this session cannot merge (no merge tool, or the merge
+   refused) stays open and green for the Mac pass, which merges it; it is never reported as the owner's step.
 2. **Measure.** `node $R/marketing.mjs public --write`, then `launches --write` (first opens per app per day from the
    first-launch app standard, beside Apple's first-time downloads; they arrive in minutes, Apple's in two days), then `visits --write` (visits to both apps sites and every web
    product, per app and per channel tag, from the sites' own counter). It leaves out agent test loads: tagged ones
