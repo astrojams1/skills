@@ -68,7 +68,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 |---|---|---|---|---|
 | App marketing (daily) | Claude cloud, then Codex | 07:10 full, 13:10 midday, 17:10 reply; also on new app-sites issues | `app-marketing` / `app-marketing-cloud` | `skills/app-marketing/SKILL.md`, "A run" |
 | App marketing Mac pass | Mac (Claude Desktop), then Codex | Daily 05:30. Carries Shorts, Show HN and the Vegas weekly pass (Wednesdays) | `app-marketing` / `app-marketing-mac` | [Mac pass](../skills/app-marketing/references/mac-pass.md) and [provider check register](../skills/app-marketing/references/problem-families.json) |
-| Vegas Microworks outreach (daily) | Claude cloud, then Codex | Weekdays 04:55, 12:55, 16:55; also on new issues | `vegas-microworks` / `vegas-microworks-outreach` | `docs/outreach.md`, "Each daily run" |
+| Vegas Microworks outreach (daily) | Claude cloud, then Codex | Weekdays 04:55, 12:55, 16:55; also on new issues | `vegas-microworks` / `vegas-microworks-outreach` | `docs/outreach.md`, "Each daily run"; every pass works bid mail (`rfp_inbox`, `docs/rfps.md` "Bid mail") |
 | Money coaching lead gen (daily) | Claude cloud, then Codex | 04:40, 12:40, 16:40; also on new issues | `money-coaching` / `money-coaching-lead-gen` | `skills/lead-gen/SKILL.md` |
 | Clean Streets Patreon growth | Claude cloud, then Codex | Hourly 07:20 to 20:20 (09:20 full, 13:20 midday, 18:20 builds the next day's queue) | `cleanstreets` / `cs-patreon-growth` | `.claude/skills/README.md`, "A routine run" |
 | Clean Streets inbox processor | Claude cloud, then Codex | 07:00, 10:00, 13:00, 16:00. Runs in its own lane beside Patreon and field updates. A newer inbox time takes over from an older idle inbox run. | `cleanstreets` / `cs-inbox-processor` | the same |
@@ -120,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-03 | Claude | Vegas Microworks reads bid mail: every pass works portal invitations, addenda and Jinjin's bid asks from the inbox (`rfp_inbox`), answers her in-thread, and says "nothing needs you" only when none is open. NGEM is no longer a registration blocker (James has the supplier account). | [vegas-microworks#204](https://github.com/astrojams1/vegas-microworks/pull/204) |
 | 2026-12-02 | Claude | Practice P-043 (watching): short Short hooks that talk to the viewer, from a study of viral TikTok ad scripts against Claude drafts. No skill change: app-shorts hooks are already short and often questions, and the study found these traits do not separate high-view from low-view videos. Its trained script writer and views judge were skipped. | `skills/marketing-research/ledger/practices.md` |
 | 2026-12-02 | Codex | The app register tracks missing GitHub Actions checks by PR and head commit during a provider outage. | [Problem register](../skills/app-marketing/references/problem-families.json) |
 | 2026-12-02 | Codex | Both skill discovery folders now include the current Mac review steps and Shorts story and design rules. | [Mac pass](../skills/app-marketing/references/mac-pass.md) and [Shorts review](../skills/app-shorts/references/creative.md) |
