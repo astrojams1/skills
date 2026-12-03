@@ -5,81 +5,118 @@
 // each with its source, so they change with evidence rather than with code. Node 22, no dependencies.
 //
 //   node evaluate.mjs [--registry PATH] [--rules PATH] [--metrics PATH] [--site-metrics PATH] [--profiles DIR] [--now ISO]
-//                     [--record]   decisions as JSON; --record writes each newly retired app or format, with its
-//                                  reason, into the registry (apps[slug].shortsRetired, retiredFormats[format])
+//                     [--record]   decisions as JSON; --record writes each newly retired format, with its reason,
+//                                  into the registry (retiredFormats[format])
 //
 // A snapshot is { at, source, views, engagedViews?, averageViewPercentage?, viewedRate?, likes?, comments?,
 // shares?, subscribersGained? }; viewedRate (Studio's "viewed vs. swiped away", percent viewed) comes from Studio.
 //
 // Downloads come from app-marketing's metrics (app-sites marketing/metrics.jsonl): `asc-analytics` rows whose `days`
 // map each date to { first, re, sources? }, where `sources` (when present) splits that day's first-time downloads by
-// Apple's source type ("App Store search", "App Store browse", ...). Each Short gets a download verdict: did the app's
-// first-time downloads from search and browse in the 72 hours after it went public beat the app's prior 7-day daily
-// baseline? `lifted`, `no-effect`, or `inconclusive` (too few views, or the data is not in yet; `missing` names the
-// data). A business with no App Store record (Vegas Microworks) is judged the same way on its site's visits and leads
+// Apple's source type ("App Store search", "App Store browse", ...). Apple leaves out a day with no downloads, so a day the reports cover but do
+// not list is zero, never unknown. The reports cover an app from its first ongoing row (from its first day once
+// Apple's one-time historical snapshot is stored as an `asc-snapshot` row) through two days before the newest pull.
+//
+// Each Short gets a verdict 72 hours after it went public (James, 2026-12-03: "such a high inconclusive rate is
+// unacceptable"):
+//   weak           under 500 views: too few people saw it to sell anything
+//   lifted         the app's first-time downloads from search and browse in those 72 hours beat its prior 7-day
+//                  daily baseline
+//   no-effect      they did not
+//   kept-on-views  500+ views, but the downloads can never be known (before the app's data starts, with no snapshot)
+//   pending        not due yet, or Apple's data is still inside its lag (`dueAt` and `missing` say which)
+// A business with no App Store record (Vegas Microworks) is judged the same way on its site's visits and leads
 // (`site-visits` rows in --site-metrics: { app, source: 'site-visits', days: { date: { visits, leads } } }).
 //
-// Decommissioning (James, 2026-11-12: "I hope that we decommission shorts that are not proving working"): an app
-// whose last 3 judged Shorts are all no-effect is retired from Short-making, and so is a format with 3 no-effects in
-// a row across apps. Shorts of one app that went public within the same 72 hours share one window and count as one
-// judgement. Inconclusive verdicts are never strikes. A retired app or format returns only when the registry records
-// a change that could plausibly change the result (apps[slug].shortsReturn or retiredFormats[f].return: { at, why },
-// such as a new version or a format that lifted elsewhere); only Shorts public after that count again.
+// Retiring (James, 2026-12-03: "poor performing shorts should be retired"): every public Short whose verdict is weak
+// or no-effect gets a `retire-short` action, which takes it back to private. A format with 3 weak or no-effect
+// verdicts in a row across apps is retired too, so the next Short tries a new idea. An app is never retired: it gets
+// new ideas for as long as it is on sale (James, 2026-12-03: "you need to keep trying new ideas forever"). Shorts of
+// one app that went public within the same 72 hours share one window and count as one judgement. A retired format
+// returns only when the registry records a change that could plausibly change the result
+// (retiredFormats[f].return: { at, why }); only Shorts public after that count again.
 
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { onSale, profileFor, retiredFromShorts } from '../../app-shorts/scripts/shorts.mjs';
+import { onSale, profileFor } from '../../app-shorts/scripts/shorts.mjs';
 
 const DAY = 86400000;
 export const RULES = fileURLToPath(new URL('../assets/rules.json', import.meta.url));
 const PUBLIC = ['live', 'retired'];
+// The pulledReason a retire-short action writes, so a retired Short's verdict still counts against its format.
+export const RETIRED_REASON = /^Retired \((weak|no-effect)\)/;
 const dateOf = t => new Date(t).toISOString().slice(0, 10);
 const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * DAY).toISOString().slice(0, 10);
 
-// Each app's first-time downloads by day, from asc-analytics rows. A day can appear in several rows (Apple
-// reprocesses days, and older rows repeat days): the newest row's value wins, so a day is never counted twice. A
-// day is known only if some row reported it; a missing day is unknown, not zero.
+// Each app's first-time downloads by day, from asc-analytics rows and asc-snapshot rows (Apple's one-time history).
+// A day can appear in several rows (Apple reprocesses days, and older rows repeat days): the newest ongoing row's
+// value wins, so a day is never counted twice. Inside the span the reports cover, a day no row lists had no downloads
+// (Apple leaves such days out): from the app's first listed ongoing day (or its whole life, once a snapshot is
+// stored) through `covered`, two days before the newest pull of any app or the app's newest listed day if later
+// (Apple's daily numbers lag a day or two).
 export function downloadDays(rows) {
   const out = {};
-  for (const row of [...rows].filter(r => r.source === 'asc-analytics' && r.days).sort((a, b) => String(a.at).localeCompare(String(b.at)))) {
-    const app = (out[row.app] ??= { days: {}, through: null });
+  const snapshotFirst = r => (r.source === 'asc-snapshot' ? 0 : 1);
+  const ordered = [...rows].filter(r => ['asc-analytics', 'asc-snapshot'].includes(r.source) && r.days)
+    .sort((a, b) => snapshotFirst(a) - snapshotFirst(b) || String(a.at).localeCompare(String(b.at)));
+  let pulled = null;
+  for (const row of ordered) {
+    const app = (out[row.app] ??= { days: {}, through: null, first: null, snapshot: false, covered: null });
     for (const [day, v] of Object.entries(row.days)) app.days[day] = v;
-    if (row.throughDay && (!app.through || row.throughDay > app.through)) app.through = row.throughDay;
+    const listed = Object.keys(row.days).sort();
+    if (row.source === 'asc-snapshot') app.snapshot = true;
+    else {
+      if (listed.length && (!app.first || listed[0] < app.first)) app.first = listed[0];
+      const done = row.processedThrough ?? row.throughDay;
+      if (done && (!pulled || done > pulled)) pulled = done;
+    }
+    if (listed.length && (!app.through || listed.at(-1) > app.through)) app.through = listed.at(-1);
   }
+  for (const app of Object.values(out)) app.covered = [pulled && addDays(pulled, -2), app.through].filter(Boolean).sort().pop() ?? null;
   return out;
 }
+
+// Whether a day's count is known: listed, or inside the covered span (then it had none). Data without coverage
+// fields (a business's site rows) knows only the days it lists.
+export const knows = (data, day) => Boolean(data?.days[day])
+  || Boolean(data?.covered && day <= data.covered && (data.snapshot || (data.first && day >= data.first)));
 
 export function readMetrics(path) {
   if (!existsSync(path)) return [];
   return readFileSync(path, 'utf8').split('\n').filter(Boolean).map(line => { try { return JSON.parse(line); } catch { return null; } }).filter(Boolean);
 }
 
-// The download verdict for one Short. `data` is downloadDays()[app]; `views` the Short's latest public views.
-// `what` names the data in reasons: Apple's first-time downloads, or a business's site visits and leads.
+// The verdict for one Short (see the top of this file). `data` is downloadDays()[app]; `views` the Short's latest
+// public views. `what` names the data in reasons: Apple's first-time downloads, or a business's site visits and leads.
 export function downloadVerdict(episode, data, rule, { now = new Date(), views = null, what = 'Apple first-time downloads' } = {}) {
   const at = episode.publishAt ?? episode.postedAt;
   const base = { episode: episode.id, app: episode.app, videoId: episode.videoId ?? null, format: episode.format ?? null, publicAt: at ?? null, views };
-  const inconclusive = (why, missing = null) => ({ ...base, label: 'inconclusive', why, ...(missing ? { missing } : {}) });
-  if (!at || new Date(at) > now) return inconclusive('not public yet');
+  const pending = (why, extra = {}) => ({ ...base, label: 'pending', why, ...extra });
+  if (!at || new Date(at) > now) return pending('not public yet');
   const windowDays = Math.ceil(rule.windowHours / 24);
   const first = dateOf(at);
   const window = Array.from({ length: windowDays }, (_, i) => addDays(first, i));
   const before = Array.from({ length: rule.baselineDays }, (_, i) => addDays(first, i - rule.baselineDays));
   const dueAt = new Date(new Date(at).getTime() + rule.windowHours * 3600000).toISOString();
-  if (Date.parse(dueAt) > now.getTime()) return { ...inconclusive(`the ${rule.windowHours} hours after it went public are not over (verdict due ${dueAt})`), dueAt };
-  if (!data || !Object.keys(data.days).length) return inconclusive(`no ${what} data for ${episode.app} yet (not on sale, or the data is not being collected)`, `${what} for ${episode.app}, ${before[0]} to ${window.at(-1)}`);
-  const earliest = Object.keys(data.days).sort()[0];
-  if (window[0] < earliest) return inconclusive(`the app's ${what} data starts ${earliest}, after this Short went public`, `${what} for ${window[0]} to ${window.at(-1)}`);
-  const missing = window.filter(d => !data.days[d]);
-  if (missing.length) return inconclusive(`${what} data not in yet for ${missing.join(', ')}`, `${what} for ${missing.join(', ')}`);
-  const known = before.filter(d => data.days[d]);
-  if (known.length < rule.minBaselineDays) return inconclusive(`baseline has ${known.length} of ${rule.baselineDays} days (needs ${rule.minBaselineDays})`,
-    `${what} for ${before.filter(d => !data.days[d]).join(', ')}`);
+  if (Date.parse(dueAt) > now.getTime()) return pending(`the ${rule.windowHours} hours after it went public are not over (verdict due ${dueAt})`, { dueAt });
+  if (!Number.isFinite(views)) return pending('no views read yet', { missing: 'YouTube views (run yt-api.mjs pull)' });
+  // Too few people saw it to sell anything: a failure, whatever the downloads did.
+  if (views < rule.minViews) return { ...base, label: 'weak', why: `${views} views, under ${rule.minViews}: too few people saw it to move downloads` };
+  // The whole window must be known; the baseline needs minBaselineDays known days.
+  const known = before.filter(d => knows(data, d));
+  const unknown = [...window.filter(d => !knows(data, d)), ...(known.length < rule.minBaselineDays ? before.filter(d => !knows(data, d)) : [])];
+  if (unknown.length) {
+    // Apple's numbers lag: wait out the grace days, then judge on views, since the downloads will never come.
+    const graceEnds = new Date(Date.parse(dueAt) + rule.dataGraceDays * DAY).toISOString();
+    if (Date.parse(graceEnds) > now.getTime()) return pending(`${what} not in yet for ${unknown.join(', ')} (verdict on views from ${graceEnds} if they never come)`, { dueAt: graceEnds, missing: `${what} for ${unknown.join(', ')}` });
+    return { ...base, label: 'kept-on-views', why: `${views} views; ${what} unknown for ${unknown.join(', ')}, so judged on views: enough people saw it` };
+  }
   const wanted = rule.sources.map(x => x.toLowerCase());
-  const bySource = [...window, ...known].every(d => data.days[d].sources);
+  const bySource = [...window, ...known].filter(d => data.days[d]).every(d => data.days[d].sources);
   const count = d => {
     const v = data.days[d];
+    if (!v) return 0;
     if (!bySource) return v.first ?? 0;
     return Object.entries(v.sources).filter(([k]) => wanted.includes(k.toLowerCase())).reduce((sum, [, n]) => sum + (Number(n) || 0), 0);
   };
@@ -89,12 +126,9 @@ export function downloadVerdict(episode, data, rule, { now = new Date(), views =
   const needed = Math.max(rule.minExtra, rule.z * Math.sqrt(Math.max(expected, 1)));
   const result = { ...base, window: { days: window, downloads: total }, baseline: { days: known.length, perDay: Math.round(perDay * 100) / 100 },
     expected: Math.round(expected * 10) / 10, needed: Math.ceil(needed), basis: bySource ? rule.sources.join(' + ') : 'all first-time downloads (no per-day sources yet)' };
-  // Too few views cannot move downloads either way, so a rise then is someone else's doing and a flat line proves
-  // nothing.
-  if (!Number.isFinite(views)) return { ...result, label: 'inconclusive', why: 'no views read yet', missing: 'YouTube views (run yt-api.mjs pull)' };
-  if (views < rule.minViews) return { ...result, label: 'inconclusive', why: `${views} views, under ${rule.minViews}: too few to move downloads` };
-  if (total - expected >= needed) return { ...result, label: 'lifted', why: `${total} first-time downloads in ${windowDays} days vs ${result.expected} expected, after ${views} views` };
-  return { ...result, label: 'no-effect', why: `${total} first-time downloads in ${windowDays} days vs ${result.expected} expected, after ${views} views` };
+  const why = `${total} in ${windowDays} days vs ${result.expected} expected, after ${views} views`;
+  if (total - expected >= needed) return { ...result, label: 'lifted', why };
+  return { ...result, label: 'no-effect', why };
 }
 
 // A business's site visits and leads by day, from site-visits rows (newest row wins per day, like downloadDays).
@@ -113,7 +147,7 @@ export function siteVerdict(episode, data, rule, { now = new Date(), views = nul
   const what = 'site visits and leads';
   const asDays = key => (data ? { days: Object.fromEntries(Object.entries(data.days).map(([d, v]) => [d, { first: Number(v[key]) || 0 }])), through: data.through } : data);
   const visits = downloadVerdict(episode, asDays('visits'), { ...rule, sources: [] }, { now, views, what });
-  if (visits.label === 'inconclusive' || visits.label === 'lifted') return { ...visits, basis: 'site visits' };
+  if (visits.label !== 'no-effect') return { ...visits, basis: 'site visits' };
   const leads = downloadVerdict(episode, asDays('leads'), { ...rule, sources: [], minExtra: rule.site.leadsExtra, z: 0 }, { now, views, what });
   if (leads.label === 'lifted') return { ...leads, basis: 'site leads', why: `leads: ${leads.why}` };
   return { ...visits, basis: 'site visits and leads', why: `${visits.why}; leads ${leads.window.downloads} vs ${leads.expected} expected` };
@@ -122,28 +156,35 @@ export function siteVerdict(episode, data, rule, { now = new Date(), views = nul
 // Whether an app has no App Store record, so its Shorts are judged on its site, not on downloads.
 const isBusiness = app => Boolean(app) && !(app.team || app.ascAppId);
 
-// The three-strikes rule. Judged verdicts only (lifted or no-effect); Shorts of one app whose windows start within
-// the same 72 hours are one judgement (lifted if any lifted). Returns the retired apps and formats with reasons.
+// Verdicts that fail a Short: it is retired, and it is a strike against its format.
+export const FAILED = ['weak', 'no-effect'];
+const JUDGED = ['lifted', 'kept-on-views', ...FAILED];
+
+// The format three-strikes rule. Judged verdicts only; Shorts of one app whose windows start within the same 72 hours
+// are one judgement (failed only if all of them failed). Apps are never retired (James, 2026-12-03). Returns the
+// retired formats with reasons.
 export function decommission(verdicts, registry, rule, { now = new Date() } = {}) {
   const sinceReturn = at => v => !at || Date.parse(v.publicAt) > Date.parse(at);
   const judgements = list => {
     const groups = [];
     for (const v of [...list].sort((a, b) => a.publicAt.localeCompare(b.publicAt))) {
       const last = groups.at(-1);
-      if (last && last.app === v.app && Date.parse(v.publicAt) - Date.parse(last.start) < rule.windowHours * 3600000) { last.episodes.push(v.episode); if (v.label === 'lifted') last.label = 'lifted'; }
-      else groups.push({ app: v.app, start: v.publicAt, label: v.label, episodes: [v.episode], downloads: v.window?.downloads, expected: v.expected });
+      if (last && last.app === v.app && Date.parse(v.publicAt) - Date.parse(last.start) < rule.windowHours * 3600000) {
+        last.episodes.push(v.episode);
+        if (!FAILED.includes(v.label)) last.failed = false;
+      } else groups.push({ app: v.app, start: v.publicAt, failed: FAILED.includes(v.label), episodes: [v.episode], downloads: v.window?.downloads, expected: v.expected });
     }
     return groups;
   };
-  const judged = verdicts.filter(v => ['lifted', 'no-effect'].includes(v.label) && v.publicAt);
+  const judged = verdicts.filter(v => JUDGED.includes(v.label) && v.publicAt);
   const verdictOf = (groups, n, what) => {
     const lastN = groups.slice(-n);
-    if (lastN.length < n || lastN.some(g => g.label !== 'no-effect')) return null;
-    const why = `${what}: its last ${n} judged Shorts had no effect (${lastN.map(g => g.episodes.join('+')).join(', ')})`;
+    if (lastN.length < n || lastN.some(g => !g.failed)) return null;
+    const why = `${what}: its last ${n} judged Shorts were weak or had no effect (${lastN.map(g => g.episodes.join('+')).join(', ')})`;
     const out = { why, strikes: lastN.map(g => g.episodes).flat(), at: now.toISOString() };
     // Say when the strikes cannot tell a dud from noise (marketing-research brief of 2026-11-30): with few downloads
-    // expected, a Short that doubled them would often still read no-effect three times. The retirement stands (the
-    // owner's rule); the note keeps the verdict honest and tells the next run what a return needs.
+    // expected, a Short that doubled them would often still read no-effect three times. The retirement stands; the
+    // note keeps the verdict honest and tells the next run what a return needs.
     if (lastN.every(g => Number.isFinite(g.downloads) && Number.isFinite(g.expected))) {
       const pooled = { downloads: lastN.reduce((s, g) => s + g.downloads, 0), expected: Math.round(lastN.reduce((s, g) => s + g.expected, 0) * 10) / 10 };
       out.pooled = pooled;
@@ -155,27 +196,18 @@ export function decommission(verdicts, registry, rule, { now = new Date() } = {}
     }
     return out;
   };
-  const apps = [], formats = [], standing = {};
-  for (const slug of [...new Set(judged.map(v => v.app))].sort()) {
-    const app = registry.apps?.[slug] ?? {};
-    const groups = judgements(judged.filter(v => v.app === slug).filter(sinceReturn(app.shortsReturn?.at)));
-    const trailing = groups.length - (groups.findLastIndex(g => g.label === 'lifted') + 1);
-    standing[slug] = { judged: groups.length, noEffectInARow: trailing, basis: isBusiness(app) ? 'site visits and leads' : 'downloads' };
-    const out = verdictOf(groups, rule.strikes, `${slug} retired from Shorts`);
-    if (out) apps.push({ app: slug, ...out });
-  }
+  const formats = [];
   for (const format of [...new Set(judged.map(v => v.format).filter(Boolean))].sort()) {
     const back = registry.retiredFormats?.[format]?.return?.at;
     const groups = judgements(judged.filter(v => v.format === format).filter(sinceReturn(back)));
     const out = verdictOf(groups, rule.formatStrikes, `format "${format}" retired`);
     if (out) formats.push({ format, ...out });
   }
-  return { apps, formats, standing };
+  return { formats };
 }
 
-// Whether an app or format is retired now: by this run's verdicts, or recorded earlier with no return since.
+// Whether a format is retired now: by this run's verdicts, or recorded earlier with no return since.
 const recordedRetired = r => r?.at && !(r.return?.at && Date.parse(r.return.at) > Date.parse(r.at));
-export const appRetired = (app, found) => Boolean(found) || retiredFromShorts(app);
 
 export function quantile(values, q) {
   const v = values.filter(x => Number.isFinite(x)).sort((a, b) => a - b);
@@ -232,8 +264,10 @@ export function evaluate(registry, rules, { now = new Date(), downloads = {}, si
     shorts.push({ episode: e.id, app: e.app, format: e.format ?? null, age: Math.round(m.age), reach: m.reach, notes });
   }
 
-  // Downloads: every Short that has gone public (scheduled ones whose time passed included), legacy ones too.
-  const publicNow = registry.episodes.filter(e => !e.sameVideoAs && (PUBLIC.includes(e.status) || e.status === 'scheduled') && (e.publishAt ?? e.postedAt) && new Date(e.publishAt ?? e.postedAt) <= now);
+  // Verdicts: every Short that has gone public (scheduled ones whose time passed included), legacy ones too, and the
+  // ones a run already retired (their verdicts still count against their format).
+  const wasRetired = e => e.status === 'pulled' && RETIRED_REASON.test(e.pulledReason ?? '');
+  const publicNow = registry.episodes.filter(e => !e.sameVideoAs && (PUBLIC.includes(e.status) || e.status === 'scheduled' || wasRetired(e)) && (e.publishAt ?? e.postedAt) && new Date(e.publishAt ?? e.postedAt) <= now);
   const verdicts = publicNow.map(e => {
     const snap = (e.metrics ?? []).filter(m => Number.isFinite(m.views)).sort((a, b) => a.at.localeCompare(b.at)).at(-1);
     const judge = isBusiness(registry.apps?.[e.app]) ? siteVerdict : downloadVerdict;
@@ -242,13 +276,17 @@ export function evaluate(registry, rules, { now = new Date(), downloads = {}, si
     const overlaps = publicNow.filter(o => o !== e && o.app === e.app && Math.abs(Date.parse(dateOf(o.publishAt ?? o.postedAt)) - Date.parse(day)) / DAY <= rules.downloads.baselineDays).map(o => o.id);
     return overlaps.length ? { ...v, overlaps } : v;
   });
-  const label = id => verdicts.find(v => v.episode === id)?.label ?? 'inconclusive';
+  const label = id => verdicts.find(v => v.episode === id)?.label ?? 'pending';
   for (const s of shorts) s.downloads = label(s.episode);
   const retired = decommission(verdicts, registry, { ...rules.decommission, windowHours: rules.downloads.windowHours }, { now });
-  const found = slug => retired.apps.find(r => r.app === slug);
-  const isRetired = slug => appRetired(registry.apps?.[slug], found(slug));
   const formatRetired = f => Boolean(f) && (retired.formats.some(r => r.format === f) || recordedRetired(registry.retiredFormats?.[f]));
-  for (const r of retired.apps) actions.push({ kind: 'retire-app', app: r.app, why: r.why });
+  // Every public Short that failed is taken back to private (James, 2026-12-03).
+  for (const v of verdicts) {
+    const e = registry.episodes.find(x => x.id === v.episode);
+    if (!FAILED.includes(v.label) || !PUBLIC.includes(e?.status)) continue;
+    actions.push({ kind: 'retire-short', episode: v.episode, app: v.app, videoId: v.videoId, why: `${v.label}: ${v.why}`,
+      run: `node yt-api.mjs unschedule --episode ${v.episode} --live --reason ${JSON.stringify(`Retired (${v.label}): ${v.why}`)} --confirm` });
+  }
   for (const r of retired.formats) actions.push({ kind: 'retire-format', format: r.format, why: r.why });
 
   // Formats: decide only with enough mature episodes, so one unlucky post does not kill a series.
@@ -278,18 +316,18 @@ export function evaluate(registry, rules, { now = new Date(), downloads = {}, si
   for (const f of formats) if (['double-down', 'drop', 'iterate'].includes(f.decision)) actions.push({ kind: `format-${f.decision}`, app: f.app, format: f.format, ...(f.provisional ? { provisional: true } : {}), why: f.why });
   // The next episode follows downloads first, then views. A Short whose views did not move downloads gets no
   // make-next-episode; one whose download verdict is still out gets a provisional one.
-  for (const v of verdicts) if (v.label === 'lifted' && !isRetired(v.app)) actions.push({ kind: 'make-next-episode', app: v.app, format: registry.episodes.find(e => e.id === v.episode)?.format ?? null, why: `${v.episode}: lifted downloads (${v.why})` });
+  for (const v of verdicts) if (v.label === 'lifted' && PUBLIC.includes(registry.episodes.find(e => e.id === v.episode)?.status)) actions.push({ kind: 'make-next-episode', app: v.app, format: registry.episodes.find(e => e.id === v.episode)?.format ?? null, why: `${v.episode}: lifted downloads (${v.why})` });
   for (const s of shorts) for (const n of s.notes) {
-    if (n.verdict !== 'outperformer' || s.downloads === 'lifted' || isRetired(s.app) || formatRetired(s.format)) continue;
-    if (s.downloads === 'no-effect') actions.push({ kind: 'point-to-the-app', app: s.app, format: s.format, why: `${s.episode}: ${n.detail}, but downloads did not move: make the search phrase plainer on screen and in the description` });
+    if (n.verdict !== 'outperformer' || s.downloads === 'lifted' || formatRetired(s.format)) continue;
+    if (FAILED.includes(s.downloads)) actions.push({ kind: 'point-to-the-app', app: s.app, format: s.format, why: `${s.episode}: ${n.detail}, but downloads did not move: make the search phrase plainer on screen and in the description` });
     else actions.push({ kind: 'make-next-episode', app: s.app, format: s.format, provisional: true, why: `${s.episode}: ${n.detail}; downloads not judged yet` });
   }
 
   // Apps the channel has not shown in a long time get a nudge, so the calendar does not starve them. A pulled,
-  // held or superseded Short does not count as shown. An app not on sale gets no Short, so no nudge (app-shorts), and
-  // neither does an app retired from Shorts.
+  // held or superseded Short does not count as shown. An app not on sale gets no Short, so no nudge (app-shorts).
+  // Every app on sale keeps getting new ideas: none is ever retired from Shorts (James, 2026-12-03).
   for (const [slug, app] of Object.entries(registry.apps ?? {})) {
-    if (app.active === false || !onSale(app, profileFor(profiles, slug)) || isRetired(slug)) continue;
+    if (app.active === false || !onSale(app, profileFor(profiles, slug))) continue;
     const last = registry.episodes.filter(e => e.app === slug && [...PUBLIC, 'scheduled'].includes(e.status)).map(e => e.publishAt ?? e.postedAt).filter(Boolean).sort().pop();
     const idle = last ? (now - new Date(last)) / DAY : Infinity;
     if (idle > rules.idleAppDays) actions.push({ kind: 'produce', app: slug, why: last ? `no live or scheduled Short for ${Math.floor(idle)} days` : 'no live or scheduled Short' });
@@ -319,7 +357,6 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (args.includes('--record')) {
     // Other makers write the registry meanwhile: read it again and change only the retirement fields.
     const fresh = JSON.parse(readFileSync(registryPath, 'utf8'));
-    for (const r of result.retired.apps) if (fresh.apps[r.app] && !appRetired(fresh.apps[r.app])) fresh.apps[r.app].shortsRetired = { at: r.at, why: r.why, strikes: r.strikes };
     for (const r of result.retired.formats) if (!recordedRetired(fresh.retiredFormats?.[r.format])) (fresh.retiredFormats ??= {})[r.format] = { at: r.at, why: r.why, strikes: r.strikes };
     writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
   }

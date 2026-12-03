@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.39.7"
+  version: "1.40.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -184,7 +184,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
 3. **Learn.** `node $R/marketing.mjs learn --write` judges every channel on first-time downloads
    ([channels](references/channels.md), "How each channel is judged"):
    - **Shorts:** the app's App Store search and browse downloads in the 72 hours after a Short goes public, against
-     its 7 days before. An app or format with 3 no-effect Shorts in a row is retired from Shorts (`youtube-growth`).
+     its 7 days before. A Short under 500 views or with no effect goes back to private, and a format with 3 failed
+     Shorts in a row is retired (`youtube-growth`). No app is ever retired from Shorts.
      Shorts do produce downloads: the Newsworthy Shorts of 2026-10-21 to 10-28 did, with no other marketing running
      (James, 2026-11-12).
    - **Guides, site pages and directories:** web-referrer downloads, in 4-week blocks from 8 weeks on. Visits to the

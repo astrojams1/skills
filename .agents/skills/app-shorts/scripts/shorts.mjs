@@ -53,7 +53,7 @@ export const READS = [3, 7, 28];
 //   held                       on YouTube, private, no publish time: made for an app that is not on sale, kept until
 //                              it is, then re-checked against the current rules before it is scheduled
 //   live                       public
-//   retired                    still public, but its series stopped
+//   retired                    still public, but its series stopped (a Short a run retires for failing is "pulled")
 //   pulled                     taken back to private (by the owner or a run); never counts as a Short
 //   superseded                 replaced by a remake before it was ever uploaded
 export const STATUSES = ['idea', 'recorded', 'rendered', 'scheduled', 'held', 'live', 'retired', 'pulled', 'superseded'];
@@ -417,13 +417,6 @@ export function link(registry, slug, campaign) {
   return { url: url.toString(), attributed: Boolean(pt) };
 }
 
-// Whether an app is retired from Short-making: youtube-growth's evaluate.mjs records `shortsRetired` after three
-// no-effect Shorts in a row, and only a later `shortsReturn` (a new version, a format that lifted elsewhere) undoes it.
-export function retiredFromShorts(app) {
-  const at = app?.shortsRetired?.at;
-  return Boolean(at) && !(app.shortsReturn?.at && Date.parse(app.shortsReturn.at) > Date.parse(at));
-}
-
 export function status(registry, { now = new Date(), profiles = [] } = {}) {
   return Object.entries(registry.apps).map(([slug, a]) => {
     const selling = onSale(a, profileFor(profiles, slug));
@@ -431,10 +424,9 @@ export function status(registry, { now = new Date(), profiles = [] } = {}) {
     const counts = Object.fromEntries(STATUSES.map(s => [s, mine.filter(e => e.status === s).length]).filter(([, n]) => n));
     const posted = mine.filter(onChannel).map(postedAt).filter(Boolean).sort().pop() ?? null;
     const next = posted ? new Date(new Date(posted).getTime() + (a.cadenceDays ?? 7) * DAY).toISOString().slice(0, 10) : 'now';
-    const retired = retiredFromShorts(a);
+    // No app is ever retired from Shorts: each keeps getting new ideas while it is on sale (James, 2026-12-03).
     return { app: slug, active: a.active !== false, onSale: selling, formats: a.formats?.length ?? 0, ...counts, liveOrScheduled: mine.some(onChannel),
-      lastPost: posted, ...(retired ? { retired: a.shortsRetired.why } : {}),
-      nextDue: a.active === false || !selling || retired ? null : next < now.toISOString().slice(0, 10) ? 'now' : next };
+      lastPost: posted, nextDue: a.active === false || !selling ? null : next < now.toISOString().slice(0, 10) ? 'now' : next };
   });
 }
 

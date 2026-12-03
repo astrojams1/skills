@@ -1,8 +1,8 @@
 ---
 name: youtube-growth
-description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), retire an app or format after 3 no-effect Shorts in a row, decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
+description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.15.1"
+  version: "1.16.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -55,8 +55,10 @@ When you use an app-sites worktree, pass its `marketing/apps` path to `yt-api.mj
      page, never sign in: leave it out; `evaluate.mjs` works without it, and it is not an open item.
    - **Without the API,** read everything from Studio (`references/api.md`, "Without the API").
    - **Downloads** need no step here: `app-marketing` writes them to its metrics each day, and `evaluate.mjs` reads them.
-3. **Decide.** Run `node $G/evaluate.mjs`. It reports the baseline, cut-offs, notes, a download verdict per Short
+3. **Decide.** Run `node $G/evaluate.mjs`. It reports the baseline, cut-offs, notes, a verdict per Short
    (`downloads`) and per-format decisions, then these actions:
+   - `retire-short`: the Short was `weak` or `no-effect` (Rules). Take it back to private now: run the command in
+     its `run` field. Do every one in the same run; a failed Short never stays up.
    - `make-next-episode`: a Short that lifted downloads, or a views outperformer whose downloads are not judged yet
      (`provisional`), gets its format made next (`app-shorts`).
    - `point-to-the-app`: many views, no download lift. Keep the look; make the search phrase plainer.
@@ -66,14 +68,11 @@ When you use an app-sites worktree, pass its `marketing/apps` path to `yt-api.mj
    - `format-drop`: retire the format (mark its episodes' format retired in the app's `formats`). Try another shape
      from `app-shorts/references/formats.md`.
    - `produce`: an app with no live Short for three weeks. A pulled or held Short does not count. An app not on sale
-     or retired from Shorts gets no `produce` (`app-shorts`, Rules).
-   - `retire-app`: its last 3 judged Shorts all had no effect (Shorts public within one 72 hours count as one). Run
-     `evaluate.mjs --record` to write the reason to the registry. No Short is made for it until a change that could
-     plausibly change the result (a new version, a format that lifted elsewhere) is recorded as `shortsReturn`.
-   - `retire-format`: 3 no-effect Shorts in a row across apps. `--record` writes it to `retiredFormats`.
-   - Every verdict comes 72 hours after the Short went public. `inconclusive` is never a strike; when data is
-     missing, its `missing` field says which (Apple downloads for which days, site visits, or views), and
-     `dueAt` says when a Short still in its window will be judged. Vegas Microworks is judged on site visits and
+     gets no `produce` (`app-shorts`, Rules). No app is ever retired from Shorts: keep trying new ideas.
+   - `retire-format`: 3 weak or no-effect Shorts in a row across apps (Shorts of one app public within one 72 hours
+     count as one). Run `evaluate.mjs --record` to write it to `retiredFormats`. The next Short tries a new idea.
+   - Every verdict comes 72 hours after the Short went public. Only `pending` waits: `dueAt` says when, and
+     `missing` names any data still due. Vegas Microworks is judged on site visits and
      leads, read from `/Volumes/ssd/projects/app-shorts/site-metrics.jsonl` (`site-visits` rows); with none there,
      its verdicts say so.
 4. **Work the comments.** Every public Short has the channel's pinned first comment and a Related video
@@ -96,16 +95,25 @@ When you use an app-sites worktree, pass its `marketing/apps` path to `yt-api.mj
 
 - **Judge a Short on downloads first.** `evaluate.mjs` compares the app's first-time downloads from App Store search
   and browse in the 72 hours after a Short goes public with its own daily mean over the 7 days before. `lifted`
-  means clearly more; `no-effect` means not, after enough views; `inconclusive` means too few views, or the data is
-  not in yet (Apple's numbers lag a day or two). Thresholds are in `assets/rules.json`, `downloads`
+  means clearly more; `no-effect` means not, after 500+ views. Thresholds are in `assets/rules.json`, `downloads`
   (`references/metrics.md`).
+- **Every Short gets a verdict; a failed one is retired.** Under 500 views at 72 hours is `weak`: too few people saw
+  it to sell anything. `weak` and `no-effect` Shorts go back to private (`retire-short`). A Short with 500+ views
+  whose downloads can never be known (before the app's data starts) is `kept-on-views`. `pending` means not 72 hours
+  old, or Apple's numbers still inside their lag (3 days, then it is judged on views). There is no "inconclusive"
+  (James, 2026-12-03: "poor performing shorts should be retired ... such a high inconclusive rate is unacceptable ... you need to keep trying new ideas forever").
+- **Apple leaves out days with no downloads.** A day inside the span the reports cover, but not listed, is zero.
+  `marketing.mjs lifetime --write` stores Apple's one-time history as `asc-snapshot` rows, so older Shorts are judged
+  too.
+- **Never retire an app.** Most new Shorts fail, so three misses in a row says little about the app. Keep making
+  new ideas for every app on sale; retire the failed Shorts and formats instead.
 - **Compare Shorts with the channel, on engaged views.** Public views now count every start and the first frame
   (`references/api.md`). Since November 2026 public views also add an estimate of people watching together on a TV;
   engaged views leave it out (YouTube Help, answer 12220281). YouTube publishes no benchmarks.
 - **Say when three strikes cannot tell.** With few downloads expected, a Short that doubled them often still reads
-  no-effect (probability 0.638 three times running at 1 expected per window). A retirement under 18 pooled expected
-  downloads says "too few to tell" with the pooled counts (`decommission.lowPowerExpected`); weigh that before
-  refusing a return.
+  no-effect (probability 0.638 three times running at 1 expected per window). A format retirement under 18 pooled
+  expected downloads says "too few to tell" with the pooled counts (`decommission.lowPowerExpected`); weigh that
+  before refusing a format's return.
 - **Judge a format on 5–8 mature episodes,** not one. Many Shorts stall in their seed audience by chance.
 - **Fix the first second before anything else.**
   - A weak "viewed" rate is a hook problem.
