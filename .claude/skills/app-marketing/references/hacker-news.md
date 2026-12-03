@@ -142,10 +142,13 @@ owner's account posted.
   2026-11-02 and Plenty's Show HN on 2026-11-18. Each had 1 point and no comments. The Plenty post had been logged
   `ok` and put on the owner's calendar as live.
 - **`hn` says not due** while the account's two newest stories are both dead. Posting again would reach no one.
-- **Only the moderators can lift it,** and only the account's owner can ask. Hacker News's FAQ gives the address:
-  hn@ycombinator.com. The ask is the owner's own email, in his words: the account name, the item link, that he made
-  the app and is around to answer. A run never sends it and never writes it as him. This is the standing line of
-  problem family `hn-posts-dead`.
+- **Only the moderators can lift it, and the Mac pass asks them (James, 2026-12-03: "you can do them yourself").**
+  Hacker News's FAQ gives the address: hn@ycombinator.com. While `hn` reports the account's newest stories dead and no
+  ask has gone out in the last 30 days (the ledger: an `action` with item `hn-unkill`), the Mac pass sends one short
+  email from the owner's Gmail, signed with his name: the account name (`4stro`), the dead item links, that he made the
+  apps and can answer questions, and a request that they look at the account. Nothing more: no votes, no complaint,
+  no second ask within 30 days. Log the `action` with the sent message id as `evidence`. A reply from the moderators is
+  read in the next pass and acted on.
 - **Never post around it.** No second account, no delete and resubmit, no different link to get past a filter
   ([Never](#never)).
 - **When a later `hn` shows the newest story alive,** the family is over and the usual limits decide again.
