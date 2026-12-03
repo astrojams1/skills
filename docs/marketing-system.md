@@ -120,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-02 | Claude | Practice P-043 (watching): short Short hooks that talk to the viewer, from a study of viral TikTok ad scripts against Claude drafts. No skill change: app-shorts hooks are already short and often questions, and the study found these traits do not separate high-view from low-view videos. Its trained script writer and views judge were skipped. | `skills/marketing-research/ledger/practices.md` |
 | 2026-12-02 | Codex | The app register tracks missing GitHub Actions checks by PR and head commit during a provider outage. | [Problem register](../skills/app-marketing/references/problem-families.json) |
 | 2026-12-02 | Codex | Both skill discovery folders now include the current Mac review steps and Shorts story and design rules. | [Mac pass](../skills/app-marketing/references/mac-pass.md) and [Shorts review](../skills/app-shorts/references/creative.md) |
 | 2026-12-02 | Codex | Registered five new Shorts trials for December 9. The Vegas quote tool also has a December 16 decision on completed comparisons and inquiries. | [Shorts experiment register](../skills/app-shorts/ledger/experiments.md#the-mac-pass-of-2026-12-02) |
