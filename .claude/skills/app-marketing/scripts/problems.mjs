@@ -155,6 +155,8 @@ export function changeRefs(text) {
 }
 
 // closeProblems: why a closing line closes nothing (empty when it is valid).
+// Lines logged before the rule are history: they are corrected by new lines, never refused by check.
+export const OWNER_ONLY_FROM = Date.parse('2026-12-03T17:00:00Z');
 export const OWNER_ONLY = /\b(password|passcode|two-factor|2fa|sign in|log in|payment|pay|signature|autograph)\b/i;
 
 export function closeProblems(e) {
@@ -285,7 +287,7 @@ export function logProblems(event, events, families, { metrics = [], git } = {})
     problems.push(...invalid);
     // Owner-only means a password, a two-factor prompt, a payment or a signature, nothing else (James, 2026-12-03: "you
     // can do them yourself"). A check of an app or site, an email he asked for, or a judgement call is the run's.
-    if (event.closes === 'standing' && !OWNER_ONLY.test(String(event.owner_step || ''))) problems.push('a standing line is only for a step that needs James\'s password, a two-factor prompt, a payment or his signature (AGENTS.md, "Owner-only means four things"); do this step in a run instead (the Mac pass has his signed-in browser and Gmail)');
+    if (event.closes === 'standing' && !(Date.parse(event.ts) < OWNER_ONLY_FROM) && !OWNER_ONLY.test(String(event.owner_step || ''))) problems.push('a standing line is only for a step that needs James\'s password, a two-factor prompt, a payment or his signature (AGENTS.md, "Owner-only means four things"); do this step in a run instead (the Mac pass has his signed-in browser and Gmail)');
     if (event.closes === 'fixed' && known(event.problem) && !invalid.length && git) {
       const rec = familyRecords(events, families, metrics)[event.problem], j = judge(rec, git);
       if (j.failed.some(x => x.change === event.change)) problems.push(`${event.change} already failed to fix ${event.problem}: find why and cite the change that removes the cause`);
