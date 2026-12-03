@@ -203,8 +203,12 @@ How:
 3. Fill the form with facts from the live listing only: name, the App Store link, one or two plain lines, and the
    contact the app's support page already publishes. Submit once per site per app. Never resubmit a site the ledger
    already shows.
-4. Log an `action` with the site, what was sent and the confirmation as `evidence`. A run that finds no new site logs
-   `ok` with that finding.
+4. Stay on the page until the site shows its own confirmation (a thank-you page, a message or a listing link), and
+   save it. A form with no confirmation page is skipped: pick a site whose form confirms. Then log an `action` with the
+   site, what was sent and the confirmation as `evidence`. A run that finds no new site logs `ok` with that finding.
+5. A submission already sent with no receipt is the shared gate's to hold. Each run checks it once in `reconcile`, and
+   resolves it the day a receipt or a listing shows. It is not a `left_open` entry or a problem line again: the gate's
+   `held` map is its record (James's gate rules: absence from a listing never proves it failed).
 
 ## Not operable today
 
