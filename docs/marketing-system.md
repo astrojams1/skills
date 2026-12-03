@@ -120,6 +120,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-03 | Claude | `app-shorts` 2.20.0: the script gate loops (judges' notes back to the writer, fresh judges, until it passes) instead of stopping the app's Short for the run; the bar stays | this PR |
 | 2026-12-03 | Claude | Owner-only means a password, two-factor, payment or signature (AGENTS.md). `app-marketing` 1.41.0: the Mac pass reads the provider token, checks TikTok and emails the Hacker News moderators; `log` refuses other standing lines | this PR |
 | 2026-12-03 | Claude | `app-marketing` 1.40.1: a directory form counts only with the site's own confirmation page; a submission sent without a receipt stays in the shared gate's `held` map and `reconcile`, not in `left_open` or a problem line each run | this PR |
 | 2026-12-03 | Claude | `youtube-growth` 1.16.1: days before an app's first download are unknown, not zero downloads, so a Short posted before launch is judged on views, not on pre-launch zeros | this PR |

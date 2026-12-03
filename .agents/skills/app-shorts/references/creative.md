@@ -88,9 +88,14 @@ the story should be judged as excellent on some criteria, and the number of disc
    `{ "story": { "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
    "disclaimers": { "count", "found": [] } }`, and point the episode's `scriptReview` at it. `record` and
    `yt-api.mjs upload` refuse a new Short without a passing one.
-4. **Not yet:** rewrite from the judges' notes and judge again with fresh judges. After three rounds without a pass,
-   the idea is weak: start a new pitch or angle, not a polish. If a second idea also fails three rounds, make no
-   Short for that app this run and log why in `../ledger/experiments.md`. Never film a script that has not passed.
+4. **Not yet: loop until it passes (James, 2026-12-03: "I don't want a failure to mean that we just stop and try
+   again next time ... it should go in a loop").** A failed round is never the end of the app's Short. Hand both
+   judges' full answers (every score, its one line of why, the beats they named, the disclaimers found) back to the
+   script's writer, who rewrites from them and says in `script.md` what changed for each note. Fresh judges score the
+   rewrite. Repeat until the script passes. After three rounds on one idea without a pass, the writer keeps the loop
+   going with a new pitch or angle built on what every judge so far asked for, not a polish. Save every round in
+   `qa/script-review.json`. If the session ends mid-loop, the next pass resumes from the last round's notes; it never
+   starts over or logs the app as done. Never film a script that has not passed, and never lower the bar to pass it.
 
 ## The bar
 
