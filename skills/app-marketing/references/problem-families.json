@@ -655,7 +655,7 @@
         "IndexNow.{0,100}no HTTP (?:reply|response)"
       ],
       "cause": "A form or indexing request ended before the sender received proof of its outcome.",
-      "fix": "Check the original submission in the provider's records and the run ledger. Keep its gate scope open until there is a receipt. Use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
+      "fix": "Submit only on forms that show their own confirmation, and save it (channels.md, Directories step 4). An action already sent without a receipt stays in the gate's held map and is settled in reconcile; it is not recorded again as a problem line or a left_open entry (step 5). Use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
     },
     {
       "key": "github-actions-check-missing",

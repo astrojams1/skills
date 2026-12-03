@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.40.0"
+  version: "1.40.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -171,7 +171,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    [channels](references/channels.md) and [content](references/content.md) in full. In app-sites, `npm ci`, then a
    branch `marketing-run/<RUN_ID>`. Run `node $R/marketing.mjs check`, then
    `node $R/marketing.mjs recurring` and print its first line ([Repeating problems](#repeating-problems)). Log a `start` event. Merge or close any
-   `marketing-run/` PR left open by an earlier run.
+   `marketing-run/` PR left open by an earlier run. A PR this session cannot merge (no merge tool, or the merge
+   refused) stays open and green for the Mac pass, which merges it; it is never reported as the owner's step.
 2. **Measure.** `node $R/marketing.mjs public --write`, then `launches --write` (first opens per app per day from the
    first-launch app standard, beside Apple's first-time downloads; they arrive in minutes, Apple's in two days), then `visits --write` (visits to both apps sites and every web
    product, per app and per channel tag, from the sites' own counter). It leaves out agent test loads: tagged ones
@@ -246,7 +247,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
 9. **End.** Log `end` with `status`, `next` and `left_open`.
    - `left_open` lists every issue still open, each as `{issue, blocked_by, needs}`. `needs` says what unblocks it:
      the date the outside thing is due, or the rule that lifts. Use `[]` when the run fixed everything. Nothing in it
-     ever waits on the owner.
+     ever waits on the owner. A provider action the shared gate still holds without a receipt stays out of it: the
+     gate's `held` map tracks it ([directories](references/channels.md#directories-and-review-sites), step 5).
    - `log` refuses an `end` while `next` still lists an item for this runner, and an `end` that says work was "not
      reached" or "not blocked". Do the item, or log it with a blocker.
    - The Mac pass ends twice: its core stage (`mkt-mac-...`) answers for every item but Shorts, and its Shorts stage
