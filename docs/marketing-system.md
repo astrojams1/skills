@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Claude | Vegas Microworks outreach pushes are written in words, not bare counts. The Dec 4 push was sent as "0 replies, 0 form leads, 0 bid emails worked, 0 waiting" and reached James as "[redacted] replies, ..."; step 11 of `docs/outreach.md` now leads the push with the event or ask, counts in words, with ids and totals left to the report. | [vegas-microworks#220](https://github.com/astrojams1/vegas-microworks/pull/220) |
 | 2026-12-04 | Codex | The app sites now use the same catalog setting to choose which guides appear in recommendations and search. LOB uses it to feature game help and puzzles. | [app-sites#373](https://github.com/astrojams1/app-sites/pull/373) |
 | 2026-12-04 | Claude | `marketing-research` source: Volume's free "What's working" page (short-form formats and hook formulas by niche, daily Markdown), read for Family and pets, Food and nutrition and Gaming, graded C to B because it counts only breakout posts. Volume's paid editor and TikTok scheduler were skipped. | this PR |
 | 2026-12-03 | Claude | LinkedIn closed for good (James, 2026-12-03: "dont post on linkedin ever"): rule in AGENTS.md and the row above. An audit that day found no agent-made LinkedIn posts to delete; the Buffer sender posts only to X. | this PR |
