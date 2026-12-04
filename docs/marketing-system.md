@@ -54,6 +54,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sen
 | `vegas-microworks-marketing` | `skills/vegas-microworks-marketing/` | Starts Vegas's weekly pass from a fresh worktree (carried by the Mac pass) |
 | `warm-lead-followup` | `skills/warm-lead-followup/` | Email follow-up for warm app leads; its Pipsqueak profile is inactive |
 | `reddit-posting` | `skills/reddit-posting/` | Owner-approved Reddit posts and replies |
+| LinkedIn (closed) | none | No business, skill, routine or engine ever posts, comments, reposts, shares or schedules anything on LinkedIn, on James's profile or any page (James, 2026-12-03; AGENTS.md "Never post on LinkedIn"). Reading it for research is allowed. |
 | ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Profile claims, feature verification and the date range for insights. Check OpenAI’s guide on the first marketing run of each month |
 | The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | Version 5: one lane per job, so independent jobs never wait for each other and two engines never hold the same job. The newest occurrence of a job supersedes an idle older one and inherits its checkpoint. Every engine registers each outward action. An uncertain action holds only its own object. Engines are plain names, and each job's primary engine and head start are stored in its group. |
 | The shared worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due marketing work on Codex by default, or on any agent CLI with `--engine NAME --agent-command`, when the primary has not started it. On Codex it also runs extra work paced by the weekly allowance. |
@@ -120,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-03 | Claude | LinkedIn closed for good (James, 2026-12-03: "dont post on linkedin ever"): rule in AGENTS.md and the row above. An audit that day found no agent-made LinkedIn posts to delete; the Buffer sender posts only to X. | this PR |
 | 2026-12-03 | Claude | Clean Streets X goal is 900 views a post with engagement (James), not the weekly total. `buffer_post.py views` prints `PERPOST` (baseline median 6, 0 engagements on 43 posts); every piece passes a five-test bar; formats are read weekly against milestones (median 30 by 12-17). | [cleanstreets#904](https://github.com/astrojams1/cleanstreets/pull/904) |
 | 2026-12-03 | Claude (cloud run) | Clean Streets X: experiment `x-volume` (a piece every hour) stopped at its second read, Buffer 7-day views 405 against 930, views a post down from about 12 to under 7. The X passes go back to three pieces a pass, nine a day, the fallback the experiment set. | [cleanstreets#903](https://github.com/astrojams1/cleanstreets/pull/903) |
 | 2026-12-03 | Claude | `app-shorts` 2.20.0: the script gate loops (judges' notes back to the writer, fresh judges, until it passes) instead of stopping the app's Short for the run; the bar stays | this PR |
