@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Claude | `marketing-research` source: Volume's free "What's working" page (short-form formats and hook formulas by niche, daily Markdown), read for Family and pets, Food and nutrition and Gaming, graded C to B because it counts only breakout posts. Volume's paid editor and TikTok scheduler were skipped. | this PR |
 | 2026-12-03 | Claude | LinkedIn closed for good (James, 2026-12-03: "dont post on linkedin ever"): rule in AGENTS.md and the row above. An audit that day found no agent-made LinkedIn posts to delete; the Buffer sender posts only to X. | this PR |
 | 2026-12-03 | Claude | Clean Streets X goal is 900 views a post with engagement (James), not the weekly total. `buffer_post.py views` prints `PERPOST` (baseline median 6, 0 engagements on 43 posts); every piece passes a five-test bar; formats are read weekly against milestones (median 30 by 12-17). | [cleanstreets#904](https://github.com/astrojams1/cleanstreets/pull/904) |
 | 2026-12-03 | Claude (cloud run) | Clean Streets X: experiment `x-volume` (a piece every hour) stopped at its second read, Buffer 7-day views 405 against 930, views a post down from about 12 to under 7. The X passes go back to three pieces a pass, nine a day, the fallback the experiment set. | [cleanstreets#903](https://github.com/astrojams1/cleanstreets/pull/903) |
