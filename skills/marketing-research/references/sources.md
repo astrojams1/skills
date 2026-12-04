@@ -49,6 +49,11 @@ Look in at least four kinds each week.
    launch retrospectives, app developers' ASO write-ups. Usually B or C; follow each to its numbers.
 6. **Industry data.** Similarweb, Sensor Tower, Appfigures, Pew Research, and trade groups for our audiences
    (for speech pathologists, ASHA). Platform-wide numbers, graded by method.
+   For short-form video, Volume's free "What's working" page (`https://tryvolume.app/working.md`, updated daily,
+   one Markdown page per niche: `working/<niche>.md`). It ranks TikTok and Instagram formats and hook formulas by
+   how far breakout posts beat their own account's usual reach. Read the niches our apps sit in (Family and pets,
+   Food and nutrition, Gaming). It counts only posts that broke out, so it shows what winners did, not what wins:
+   C for a hook, B at best for a format two independent sources also back.
 
 ## Sources added or marked weak
 
@@ -74,3 +79,4 @@ Append a row each time.
 | 2026-11-30 | ASOWorld case studies | Weak | Its "organic" case was driven by keyword installs bought from itself |
 | 2026-11-30 | Everything-PR pitch response "study" | Weak | Repeats Propel's Q1 2024 data as new and contradicts its own sample size |
 | 2026-11-30 | asha.org, support.patreon.com, papers.ssrn.com, businesswire.com | Unreadable | 403 to automated reads on 2026-11-30 (asha.org and Patreon for the second week); the web archive copy was refused too |
+| 2026-12-04 | Volume "What's working" (tryvolume.app/working.md) | Added, C to B | Free daily Markdown of short-form formats and hooks by niche, each with post counts and links; counts only breakout posts, and Volume sells the editor it promotes. Its paid plans (from $29.99 a month, TikTok scheduling) are not needed to read it |
