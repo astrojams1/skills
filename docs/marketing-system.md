@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Claude | Practice P-044 (watching): competitors' long-running ads in the free Meta Ad Library as proof of hooks that sell, from a Virlo how-to. Virlo itself was skipped: every search costs paid credits, and its outlier-against-own-average judging, comment-driven episodes and hook and format research are already covered by `youtube-growth` and the free Volume source. | `skills/marketing-research/ledger/practices.md` |
 | 2026-12-04 | Codex | The hourly Mac recovery check now runs in one Codex chat and keeps using its existing checkpoint. | Private `marketing-orchestration/README.md` |
 | 2026-12-04 | Claude | Pipsqueak's daily run never drops a warm introduction: an introduced SLP is a `gtm` prospect (status `replied`, notes `WARM INTRO`) with their message in `replies`, so the sender's reply sync follows the thread; each pass answers them and books the call, and after 4 quiet school days sends one warm nudge (two at most). First case: Melissa Bright, introduced by Peter Wong. | [pipsqueak#119](https://github.com/astrojams1/pipsqueak/pull/119) |
 | 2026-12-04 | Codex | The app sites now use the same catalog setting to choose which guides appear in recommendations and search. LOB uses it to feature game help and puzzles. | [app-sites#373](https://github.com/astrojams1/app-sites/pull/373) |
