@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Claude | Pipsqueak's daily run never drops a warm introduction: an introduced SLP is a `gtm` prospect (status `replied`, notes `WARM INTRO`) with their message in `replies`, so the sender's reply sync follows the thread; each pass answers them and books the call, and after 4 quiet school days sends one warm nudge (two at most). First case: Melissa Bright, introduced by Peter Wong. | [pipsqueak#119](https://github.com/astrojams1/pipsqueak/pull/119) |
 | 2026-12-04 | Codex | The app sites now use the same catalog setting to choose which guides appear in recommendations and search. LOB uses it to feature game help and puzzles. | [app-sites#373](https://github.com/astrojams1/app-sites/pull/373) |
 | 2026-12-04 | Claude | `marketing-research` source: Volume's free "What's working" page (short-form formats and hook formulas by niche, daily Markdown), read for Family and pets, Food and nutrition and Gaming, graded C to B because it counts only breakout posts. Volume's paid editor and TikTok scheduler were skipped. | this PR |
 | 2026-12-03 | Claude | LinkedIn closed for good (James, 2026-12-03: "dont post on linkedin ever"): rule in AGENTS.md and the row above. An audit that day found no agent-made LinkedIn posts to delete; the Buffer sender posts only to X. | this PR |
