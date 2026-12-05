@@ -79,7 +79,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Pipsqueak go-to-market (daily) | Claude cloud, then Codex | 06:40 full, 12:40 midday, 16:40 late; also on new issues | `pipsqueak` / `pipsqueak-gtm` | `docs/go-to-market.md`, "Each daily run" |
 | Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | Codex heartbeat in one chat | Hourly | none | Checks the worker and all queues against the latest checkpoint. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. |
+| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
 
 "Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
 Codex or any other registered engine takes it if Claude has not
@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Codex | Moved the hourly recovery check to a macOS background job. Reports and checkpoints stay on the Mac without creating Codex chats. | Private `marketing-orchestration/README.md` |
 | 2026-12-04 | Claude | Practice P-044 (watching): competitors' long-running ads in the free Meta Ad Library as proof of hooks that sell, from a Virlo how-to. Virlo itself was skipped: every search costs paid credits, and its outlier-against-own-average judging, comment-driven episodes and hook and format research are already covered by `youtube-growth` and the free Volume source. | `skills/marketing-research/ledger/practices.md` |
 | 2026-12-04 | Codex | The hourly Mac recovery check now runs in one Codex chat and keeps using its existing checkpoint. | Private `marketing-orchestration/README.md` |
 | 2026-12-04 | Claude | Pipsqueak's daily run never drops a warm introduction: an introduced SLP is a `gtm` prospect (status `replied`, notes `WARM INTRO`) with their message in `replies`, so the sender's reply sync follows the thread; each pass answers them and books the call, and after 4 quiet school days sends one warm nudge (two at most). First case: Melissa Bright, introduced by Peter Wong. | [pipsqueak#119](https://github.com/astrojams1/pipsqueak/pull/119) |
