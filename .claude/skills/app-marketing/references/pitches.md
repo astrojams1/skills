@@ -20,6 +20,11 @@ download to the own sites or the own channel, and every known download came from
   `astrojams1+office@gmail.com` for astrojams pitches, `in:sent astrojams1+ouro@gmail.com` (or with `label:Claude`)
   for Ouro pitches, since James already uses that address; `to:` either address for replies. The tags must never
   change: a new one splits the history (`packages/pitches/reply-marker.mjs`).
+- **Ouro pitches CC Jinjin** (James, 2026-12-04: "for ouro pitches you can mention my wife and business partner jinjin
+  and cc her on the emails. use the same +ouro on her email too"): the sender adds a Cc to Jinjin's `+ouro`
+  address (kept in app-sites' `docs/facts.md`, never in this public repo) to every Ouro first email, follow-up and answer, and a body may mention "my wife and
+  business partner, Jinjin" where it reads naturally. Her own messages in a thread are never the recipient's reply.
+  astrojams pitches don't CC her.
 - What still binds every email: it is true, written for one person, signed with the sender's real name, and carries no
   opt-out line (James, 2026-12-04: "you don't need a opt-out message for a personal email"); any no is honoured. These are the standard below; the sender and the queue check enforce them.
 
