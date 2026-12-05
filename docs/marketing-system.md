@@ -121,6 +121,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-04 | Claude | Ouro email (Pipsqueak outreach and Ouro-site app pitches) CCs Jinjin, James's wife and business partner, at her +ouro address, and may mention her; Pipsqueak replies go to +ouro (an Ouro app). | app-marketing 1.42.0; pipsqueak and app-sites sender PRs |
 | 2026-12-04 | Claude | No outreach or pitch email carries an opt-out line (James: "you don't need a opt-out message for a personal email"); any no is still honoured. Also: Pipsqueak cold mail may go to principals and directors, not only SLPs. | app-marketing 1.41.1; [pipsqueak#123](https://github.com/astrojams1/pipsqueak/pull/123), [pipsqueak#122](https://github.com/astrojams1/pipsqueak/pull/122); app-sites, ouro-apps, money-coaching senders |
 | 2026-12-04 | Codex | Moved the hourly recovery check to a macOS background job. Reports and checkpoints stay on the Mac without creating Codex chats. | Private `marketing-orchestration/README.md` |
 | 2026-12-04 | Claude | Practice P-044 (watching): competitors' long-running ads in the free Meta Ad Library as proof of hooks that sell, from a Virlo how-to. Virlo itself was skipped: every search costs paid credits, and its outlier-against-own-average judging, comment-driven episodes and hook and format research are already covered by `youtube-growth` and the free Volume source. | `skills/marketing-research/ledger/practices.md` |
