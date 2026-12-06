@@ -1,0 +1,6 @@
+# Amendments to protocol.json (each recorded before the affected repos ran)
+
+1. Probe items that the reference solution cannot pass in some condition by construction (they require editing a text file that the condition removes or stubs) are excluded from scoring in every condition, and the judge never sees them. Listed per task in `task.json` `exclude_items`. Affects: lob (`delay_documented_with_reason`), nametag (`privacy_table_lists_pronouns`). Reason: such items measure the text's own existence, not the agent's work.
+2. Text-coupled metadata: when a repo's own lint or test lists the agent-text files (so condition C's untouched tree would fail it), C carries a copy of that lint/test reduced to the files C keeps. The file joins `text_paths` (hidden from the judge). Affects: mandarin-flashcards, robo-auto (and any later repo, noted in its design/notes.md).
+3. Data inside skill folders (ledgers, scripts, CSV/JSON) is never deleted in any condition; only instruction markdown is. Affects: robo-auto.
+4. `work_root` may be set per spec when the project home is a symlink into the live checkout (nametag), and `env` per task passes cache locations the repo's own text assumes (Swift module caches).

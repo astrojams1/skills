@@ -62,6 +62,11 @@ def drop_sections(md, headings):
     return "".join(out)
 
 
+def superseded(repo):
+    p = os.path.join(HOME, "ablation", repo, "sealed", "superseded.jsonl")
+    return {json.loads(l)["runid"] for l in open(p)} if os.path.exists(p) else set()
+
+
 # ---------------------------------------------------------------- build
 def build(spec_path):
     spec = json.load(open(spec_path))
@@ -121,7 +126,7 @@ def run(spec_path, task_path, cond, rep):
     spec, task = json.load(open(spec_path)), json.load(open(task_path))
     repo = spec["repo"]
     runid = rid()
-    work_root = f"/Volumes/ssd/projects/{repo}/worktrees/ablate/{rid(8)}"
+    work_root = os.path.join(spec.get("work_root", f"/Volumes/ssd/projects/{repo}/worktrees/ablate"), rid(8))
     work = os.path.join(work_root, repo)
     os.makedirs(work)
     out = adir(repo, "runs", runid)
@@ -138,6 +143,7 @@ def run(spec_path, task_path, cond, rep):
         settings = {"claudeMdExcludes": ["/Volumes/ssd/AGENTS.md", "/Volumes/ssd/*.md",
                                          "/Volumes/ssd/projects/*.md"]}
         env = {k: v for k, v in os.environ.items() if not SECRET_ENV.search(k)}
+        env.update(task.get("env", {}))
         cmd = ["claude", "-p", task["prompt"], "--model", task.get("model", "sonnet"),
                "--setting-sources", "project,local", "--settings", json.dumps(settings),
                "--strict-mcp-config", "--no-session-persistence", "--output-format", "stream-json",
@@ -163,6 +169,9 @@ def run(spec_path, task_path, cond, rep):
             pj = json.loads(probe.stdout.strip().splitlines()[-1])
         except Exception:
             pj = {"items": [], "error": "probe output not JSON"}
+        drop = set(task.get("exclude_items", []))
+        if drop:
+            pj["items"] = [i for i in pj.get("items", []) if i.get("id") not in drop]
         json.dump(pj, open(os.path.join(out, "probe.json"), "w"), indent=1)
         result = {}
         for line in open(os.path.join(out, "transcript.jsonl")):
@@ -207,9 +216,10 @@ def audit(repo):
             if d.get("type") == "system" and d.get("subtype") == "init":
                 init = {"skills": d.get("skills"), "tools": len(d.get("tools") or []),
                         "memory": d.get("memory_paths") or d.get("memoryPaths")}
-            msg = d.get("message") or {}
-            for c in msg.get("content") or [] if isinstance(msg.get("content"), list) else []:
-                if c.get("type") != "tool_use":
+            msg = d.get("message")
+            content = msg.get("content") if isinstance(msg, dict) else None
+            for c in content if isinstance(content, list) else []:
+                if not isinstance(c, dict) or c.get("type") != "tool_use":
                     continue
                 name, inp = c.get("name"), c.get("input") or {}
                 cands = []
@@ -243,8 +253,10 @@ def audit(repo):
         rows.append({"runid": runid, "init": init, "skills_invoked": skills_used,
                      "text_files_opened": sorted(o for o in opened if o in text_any),
                      "outside_paths": sorted(outside),
-                     "leak": any(re.search(rf"/code/{re.escape(repo)}/|/worktrees/|AGENTS\.md|\.claude/skills|SKILL\.md",
-                                           o) for o in outside)})
+                     "leak": any(os.path.isfile(o) and (
+                         re.search(rf"/code/{re.escape(repo)}/|/projects/{re.escape(repo)}/worktrees/", o)
+                         or re.search(r"(AGENTS|CLAUDE)\.md$|SKILL\.md$|/\.(claude|agents)/skills/|/docs/.*\.md$", o))
+                         for o in outside)})
     json.dump(rows, open(adir(repo, "audit.json"), "w"), indent=1)
     print(json.dumps([{k: r[k] for k in ("runid", "leak", "skills_invoked", "text_files_opened")} for r in rows],
                      indent=0)[:6000])
@@ -280,7 +292,8 @@ def judge(repo, task_path):
     schema = adir(repo, "judge-schema.json")
     json.dump(JUDGE_SCHEMA, open(schema, "w"))
     key = [json.loads(l) for l in open(adir(repo, "sealed", "key.jsonl"))]
-    runs = [k["runid"] for k in key if k["task"] == task["id"]]
+    sup = superseded(repo)
+    runs = [k["runid"] for k in key if k["task"] == task["id"] and k["runid"] not in sup]
     random.SystemRandom().shuffle(runs)
     blindmap = adir(repo, "sealed", "blind.jsonl")
     done = {json.loads(l)["runid"] for l in open(blindmap)} if os.path.exists(blindmap) else set()
@@ -326,7 +339,10 @@ def score(repo):
     audit_rows = {r["runid"]: r for r in json.load(open(adir(repo, "audit.json")))} \
         if os.path.exists(adir(repo, "audit.json")) else {}
     rows = []
+    sup = superseded(repo)
     for k in key:
+        if k["runid"] in sup:
+            continue
         rd = adir(repo, "runs", k["runid"])
         ps, red = probe_score(json.load(open(os.path.join(rd, "probe.json"))))
         jp = os.path.join(adir(repo, "judged"), f"{blind.get(k['runid'], 'x')}.json")
