@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.42.0"
+  version: "1.43.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -216,6 +216,11 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    scheduled tasks think of ideas like this... so also keep improving the skills too". So `next` lists
    `<app>/invent` for every profile, web products too. It comes back each week, and the next day again while the app
    has no experiment in flight. Read [Invent](references/invent.md) in full and do its step for each app named:
+   - Read `OKR.md` at the root of app-sites first: the month's target, and the efforts with their bars (growth
+     retro, James 2026-12-06). Every idea and experiment names the effort it serves in an `okr` field, such as
+     `apps/search-keywords`, with its expected lift in downloads a week. An idea that fits no effort gets
+     `okr: "new:apps/<slug>"` for the retro to adopt or drop. An idea that serves no download goal isn't built.
+     Read each one 7 days after it ships: retire it then if it's dead, but call no winner before its `judge` date.
    - Write at least five new ideas into the profile's `ideas`, at least three neither cold email nor Shorts. Draw on
      the catalog, what the app alone has, this week's results in the owner's other skills, and the news and calendar.
    - Score each honestly: who it reaches, how many, effort, and the one number it should move.
