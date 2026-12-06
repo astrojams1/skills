@@ -21,7 +21,11 @@ experiment with its state: `DUE`, `in flight` or its last verdict.
 
 Do it for every app `next` names, in the same run.
 
-1. **Read five things.**
+1. **Read the growth plan first.** `OKR.md` at the root of app-sites holds the month's download target and its
+   efforts. Each idea and experiment names its effort in an `okr` field with its expected lift (James, 2026-12-06).
+   Its first read comes no more than 7 days after it ships. That read can retire a dead experiment (no visits, no
+   use), but nothing is called a winner before its `judge` date.
+2. **Read five things.**
    - **The catalog** below.
    - **What the app uniquely has:** its data, its users, its physical presence, its content, its screens, its
      highest-traffic page (from `site-visits` or the site's analytics).
@@ -40,24 +44,24 @@ Do it for every app `next` names, in the same run.
      (in a checkout of this repository, `skills/marketing-research/ledger/briefs/latest.md`). Read its "Top three"
      and the "Apps" handoff (the owner, 2026-11-26: "researching the latest best practices of using agents to drive
      marketing"). A brief you cannot read is noted in `evidence`, never a reason to stop.
-2. **Write at least five new ideas** for the app into its profile's `ideas`. At least three are neither cold email
+3. **Write at least five new ideas** for the app into its profile's `ideas`. At least three are neither cold email
    nor Shorts. An idea already in `ideas` or `experiments` is not new.
    At least one comes from the brief's "Apps" handoff, or from a brief finding that fits the app better. Keep its
    tag (`source: "research:YYYY-MM-DD#P-NNN"`) on the idea and on any experiment built from it, so the research run
    can read the result back.
-3. **Score each honestly** with these fields: `reaches` (who), `size` (about how many, with where the number came
+4. **Score each honestly** with these fields: `reaches` (who), `size` (about how many, with where the number came
    from), `effort` (1 to 5), `moves` (the one number it should move, such as page visits, downloads, sign-ups or
    links in). Add `pattern` (a catalog name, or `new`).
-4. **Build the best one and release it in this run.** Best means the most of the moved number per unit of effort
+5. **Build the best one and release it in this run.** Best means the most of the moved number per unit of effort
    that the run can ship today with no spending, no new account and no password. Not a plan: a live page, file, tool,
    repo, listing or post that someone can open now. Ship it the usual way (Ship and Verify in `SKILL.md`).
-5. **Record it as an experiment** in the profile's `experiments`:
+6. **Record it as an experiment** in the profile's `experiments`:
    `{ "id", "idea", "pattern", "url", "measure", "shipped", "judge" }`. `measure` names the number and where it is
    read. `judge` is 14 days after `shipped`. A longer wait needs `judge_reason`, such as a search page that takes 8
    weeks to rank. Set the idea's `status` to `shipped`.
-6. **Log one `action`** with `item: "invent"`, `channel: "invent"`, `status: "ok"`, `experiment` (the id) and
+7. **Log one `action`** with `item: "invent"`, `channel: "invent"`, `status: "ok"`, `experiment` (the id) and
    `evidence` (the live URL and the ideas' ids). `log` refuses an `ok` invent action without `experiment`.
-7. **The owner's options list.** An idea that needs a person (the owner, a crew, a partner) or money gets
+8. **The owner's options list.** An idea that needs a person (the owner, a crew, a partner) or money gets
    `needs: "person"` or `needs: "money"`, with `cost` and `returns` (what it would likely bring, with the basis).
    It never blocks the run. It goes in the report's options line. Pick the best idea that needs neither to build.
 
