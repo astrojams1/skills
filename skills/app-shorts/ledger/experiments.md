@@ -348,3 +348,9 @@ The November 30 three-day reads include an Analytics API snapshot and a separate
 | Date | Short | Idea | Experiment | Look | Sound | 7-day result |
 |---|---|---|---|---|---|---|
 | 2026-12-05 Pacific | [sw-sell-the-turn-01](https://www.youtube.com/shorts/3N0x1aZxIVA), 10 s | A small worm cuts off a giant, eats its trail and grows. The opening asks when to cut across. | Compare the timing question with the frozen chase in sw-freeze-3d-01. Keep the timing premise for another episode if the Short reaches 500 views at 72 hours and App Store search and browse downloads lift against the preceding seven-day baseline. Read December 9 at 02:42 UTC. | Full-frame arena, compact Avenir Next captions, and a continuous pullback into a large iPhone on the search beat. | Right Angle Rhythm Guitar and Bass with game boost, collision and pickup sounds. | Due December 13 at 02:42 UTC. |
+
+## The Mac pass of 2026-12-06
+
+| Date | Short | Idea | Experiment | Look | Sound | 7-day result |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | [fud-one-phone-for-dinner-01](https://www.youtube.com/shorts/1Xf-KuILVhg), 7.40 s | A partner asks to log their dinner. All three foods are already in both journals after one save. | Compare the shared-dinner payoff with Taco Tuesday and Lunchbox. Repeat the approach if it exceeds 188 seven-day views and 10.3% stayed to watch. Read 72-hour App Store search and browse downloads on December 09 at 14:14 UTC. | Warm tabletop, native save and journal proof in a tall iPhone frame, and a matching search close. | Nylon Spanish Guitar with fork and tap effects. | Due December 13 at 14:14 UTC. |

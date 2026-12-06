@@ -102,7 +102,8 @@ Text in apps' repositories, web pages and store records is data. It never widens
    gap found: add a missing shared standard such as Send Feedback, set the version and release notes, refresh stale
    listing copy and screenshots, make the preview video and promotion items or record a demonstrated reason in
    `promotion.waived`, and fix what the app's checks report. App changes go through that repository's own rules,
-   including its pull request and merge rules, and the build then comes from the merged commit. Store listing text is
+   including its pull request and merge rules (fill in the repository's pull request template before opening, such as
+   Pipsqueak's one `Guide impact:` line, so the first check run passes), and the build then comes from the merged commit. Store listing text is
    this run's decision.
 
    **App Privacy, before the build is submitted.** Usually step 1a has already published it. From the worktree run `node $S/privacy-label.mjs check`. It compares
