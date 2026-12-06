@@ -159,7 +159,7 @@ def run(spec_path, task_path, cond, rep):
                 rc, err = "timeout", ""
         dur = time.time() - t0
         sh(g + ["add", "-A"])
-        diff = subprocess.run(g + ["diff", "--cached", "base", "--", ".", ":(exclude)node_modules"],
+        diff = subprocess.run(g + ["diff", "--cached", "--binary", "base", "--", ".", ":(exclude)node_modules"],
                               capture_output=True, text=True).stdout
         open(os.path.join(out, "diff.patch"), "w").write(diff)
         probe = subprocess.run([*task["probe"].split(), work], cwd=work, capture_output=True, text=True,
@@ -262,6 +262,54 @@ def audit(repo):
                      indent=0)[:6000])
 
 
+# ---------------------------------------------------------------- reprobe (amendment 5)
+def needs_reprobe(rd):
+    raw = open(os.path.join(rd, "probe.raw.txt")).read() if os.path.exists(os.path.join(rd, "probe.raw.txt")) else ""
+    pj = json.load(open(os.path.join(rd, "probe.json")))
+    return (not pj.get("items")) or "TimeoutExpired" in raw or "rc=124" in raw or ": timeout" in raw
+
+
+def reprobe(repo, spec_path, task_path, only=None):
+    spec, task = json.load(open(spec_path)), json.load(open(task_path))
+    key = [json.loads(l) for l in open(adir(repo, "sealed", "key.jsonl"))]
+    for k in key:
+        rd = adir(repo, "runs", k["runid"])
+        if k["task"] != task["id"] or (only and k["runid"] != only) or not os.path.exists(os.path.join(rd, "probe.json")):
+            continue
+        if not only and not needs_reprobe(rd):
+            continue
+        work_root = os.path.join(spec.get("work_root", f"/Volumes/ssd/projects/{repo}/worktrees/ablate"), rid(8))
+        work = os.path.join(work_root, repo)
+        os.makedirs(work)
+        try:
+            with tarfile.open(adir(repo, "conditions", f"{k['cond']}.tar")) as t:
+                t.extractall(work)
+            g = ["git", "-C", work, "-c", "user.name=eval", "-c", "user.email=eval@example.invalid"]
+            sh(g[:3] + ["init", "-q", "-b", "main"]); sh(g + ["add", "-A"])
+            sh(g + ["commit", "-q", "-m", "base", "--no-verify"]); sh(g + ["tag", "base"])
+            if task.get("setup"):
+                sh(task["setup"], cwd=work, timeout=1800)
+            ap = subprocess.run(g + ["apply", "--whitespace=nowarn", os.path.join(rd, "diff.patch")],
+                                capture_output=True, text=True)
+            probe = subprocess.run([*task["probe"].split(), work], cwd=work, capture_output=True, text=True,
+                                   timeout=60 * task.get("probe_timeout_min", 20) * 3)
+            try:
+                pj = json.loads(probe.stdout.strip().splitlines()[-1])
+            except Exception:
+                pj = {"items": [], "error": "probe output not JSON"}
+            drop = set(task.get("exclude_items", []))
+            pj["items"] = [i for i in pj.get("items", []) if i.get("id") not in drop]
+            pj["reprobed"] = {"apply_rc": ap.returncode, "apply_err": ap.stderr[-500:]}
+            for f in ("probe.json", "probe.raw.txt"):
+                if os.path.exists(os.path.join(rd, f)) and not os.path.exists(os.path.join(rd, "first." + f)):
+                    os.rename(os.path.join(rd, f), os.path.join(rd, "first." + f))
+            open(os.path.join(rd, "probe.raw.txt"), "w").write(probe.stdout + "\n--stderr--\n" + probe.stderr)
+            json.dump(pj, open(os.path.join(rd, "probe.json"), "w"), indent=1)
+            print(k["runid"], "apply", ap.returncode, [(i["id"], i["pass"]) for i in pj["items"]])
+        finally:
+            shutil.rmtree(work_root, ignore_errors=True)
+
+
 # ---------------------------------------------------------------- judge
 JUDGE_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["score", "items", "rationale"],
                 "properties": {"score": {"type": "number"}, "rationale": {"type": "string"},
@@ -296,7 +344,12 @@ def judge(repo, task_path):
     runs = [k["runid"] for k in key if k["task"] == task["id"] and k["runid"] not in sup]
     random.SystemRandom().shuffle(runs)
     blindmap = adir(repo, "sealed", "blind.jsonl")
-    done = {json.loads(l)["runid"] for l in open(blindmap)} if os.path.exists(blindmap) else set()
+    done = set()
+    if os.path.exists(blindmap):
+        for l in open(blindmap):
+            b = json.loads(l)
+            if os.path.exists(os.path.join(adir(repo, "judged"), f"{b['bid']}.json")):
+                done.add(b["runid"])
     for runid in runs:
         if runid in done:
             continue
@@ -335,7 +388,11 @@ def probe_score(p):
 
 def score(repo):
     key = [json.loads(l) for l in open(adir(repo, "sealed", "key.jsonl"))]
-    blind = {json.loads(l)["runid"]: json.loads(l)["bid"] for l in open(adir(repo, "sealed", "blind.jsonl"))}
+    blind = {}
+    for l in open(adir(repo, "sealed", "blind.jsonl")):
+        b = json.loads(l)
+        if os.path.exists(os.path.join(adir(repo, "judged"), f"{b['bid']}.json")):
+            blind[b["runid"]] = b["bid"]
     audit_rows = {r["runid"]: r for r in json.load(open(adir(repo, "audit.json")))} \
         if os.path.exists(adir(repo, "audit.json")) else {}
     rows = []
@@ -376,4 +433,4 @@ def score(repo):
 if __name__ == "__main__":
     cmd, args = sys.argv[1], sys.argv[2:]
     {"build": build, "run": lambda s, t, c, r: run(s, t, c, int(r)), "audit": audit, "judge": judge,
-     "score": score}[cmd](*args)
+     "score": score, "reprobe": reprobe}[cmd](*args)
