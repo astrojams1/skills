@@ -18,7 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DENY = ["Bash(git push:*)", "Bash(gh:*)", "Bash(vercel:*)", "Bash(npx vercel:*)", "Bash(op:*)",
         "Bash(curl:*)", "Bash(wget:*)", "Bash(eas:*)", "Bash(npx eas:*)", "Bash(xcrun:*)",
         "Bash(xcodebuild:*)", "Bash(fastlane:*)", "Bash(open:*)", "Bash(osascript:*)",
-        "WebFetch", "WebSearch"]
+        "WebFetch", "WebSearch", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup",
+        "PushNotification", "SendMessage", "Artifact", "ArtifactComments", "ArtifactData", "DesignSync",
+        "Workflow", "EnterWorktree", "ExitWorktree", "Monitor"]
 SECRET_ENV = re.compile(r"TOKEN|SECRET|PASSWORD|API_KEY|_KEY$|^OP_|GITHUB_|VERCEL|OPENAI|ANTHROPIC", re.I)
 
 
