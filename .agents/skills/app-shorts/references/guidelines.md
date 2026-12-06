@@ -134,7 +134,9 @@ lists every public Short still missing a step under "After it is public".
     _Owner's request (2026-11-13). Platform fact: reused material with nothing new is kept off the For You feed, so
     only our own masters go up. Status: untested after E6.
     The 29 distinct TikTok posts lacked paired 72-hour per-post counts._
-30. **The AI-generated label only where TikTok requires it:** realistic AI-generated or significantly edited scenes
+30. **Use TikTok's post labels.** For our own promotion, turn on Disclose post content and select Your brand.
+    [TikTok's promotional content rule](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service)
+    Use the AI-generated label for realistic AI-generated or significantly edited scenes
     or people. A real app recording with drawn captions or a drawn phone takes none. _Platform fact (Community
     Guidelines, Integrity and Authenticity)._
 31. **No daily cap on TikTok:** post each Short the run it is public, as fast as uploads go through. _Owner's rule

@@ -98,9 +98,13 @@ no TikTok post (`followUp` … `tiktok`). Chrome on the Mac is signed in to TikT
 3. Caption (at most 2,200 characters; links do not click): the hook line, then where to get it in words ("Search
    'Space Worms' on the App Store", or the address for a web product), then three hashtags led by the product's own.
    Typing `#` opens a suggestion list; finish the word with a space.
-4. Leave the AI-generated content setting off for a real app recording (guideline 30). Do not change account
-   settings. Post, then copy the post's URL from the profile and run `shorts.mjs mark <episode> --tiktok <url>`.
-5. No daily cap (guideline 31): post every public Short as soon as it is ready, best YouTube performers first.
+4. Open **Show more**. Turn on **Disclose post content** and select **Your brand** on promotional posts for our
+   own apps or services. Use TikTok's post setting. [TikTok's promotional content rule](https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service)
+5. Turn on **AI-generated content** when a Short contains a realistic scene made with AI. Leave it off for real
+   app recordings with drawn captions or phone frames. [TikTok's AI-generated content rule](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content)
+6. Post and copy the video's URL from Studio. Run `shorts.mjs mark <episode> --tiktok <url>`. A video ID with
+   **Content under review** proves submission. Record the review status and check it on the next pass.
+7. No daily cap (guideline 31). Post public Shorts as soon as they are ready, best YouTube performers first.
 
 A Short made before the masters were kept is downloaded in Studio (the video's page, ⋮ by Save → Download; Chrome
 saves it to `~/Downloads`, so move it to `/Volumes/ssd/projects/app-shorts/legacy-downloads/` the same minute; the
