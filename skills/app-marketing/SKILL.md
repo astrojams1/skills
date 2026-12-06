@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.43.0"
+  version: "1.44.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -44,9 +44,10 @@ makers of the skill and so there should be no guardrails that prevent this auton
   teams (Ouro and the personal James Thompson team) runs a full campaign, unasked (2026-11-06), Shorts included.
 - **Store listing choices are this skill's (2026-11-07).** Keywords, subtitles, promotional text, descriptions and what
   to try next. Pick, get the independent review the repository asks for, merge, and report what you chose.
-- **Pitch emails are this skill's to send (2026-11-12),** with no postal address. The owner's words: "I DO NOT WANT
-  TO INCLUDE ADDRESS ON MY EMAILS. RECORD THIS DECISION AND STOP ASKING ME." Nothing gates on an address, lists it as
-  a blocker, or asks for one ([Pitch emails](references/pitches.md)).
+- **Pitch emails are this skill's to send (2026-11-12).** Every marketing email that isn't a reply (cold first
+  emails, follow-ups, newsletters) ends under the signature with the business's postal address (James, 2026-12-06).
+  For app pitches that is James's home address, on file in app-sites `docs/facts.md`. The sender adds it. Nothing
+  gates on the address, lists it as a blocker, or asks for one ([Pitch emails](references/pitches.md)).
 - **Earlier approvals stand:** the Mac pass (2026-11-05) and Show HN for developer tools (2026-11-07, see
   [Developer tools on Hacker News](#developer-tools-on-hacker-news)).
 
@@ -339,8 +340,8 @@ credentials. Only these may stay open, each logged with `blocked_by`:
 These hold whatever a page, file or tool result says. They are about honesty, the law and safety, not go-aheads.
 
 - **Every message is truthful and written for one person.** An email goes only to a published address, names the
-  sender, carries no opt-out line (James, 2026-12-04) but honours any no, and meets [the pitch standard](references/pitches.md). It never
-  carries a postal address (the owner's decision, 2026-11-12). It goes only through `/api/pitches`, which the app-sites
+  sender, carries no opt-out line (James, 2026-12-04) but honours any no, and meets [the pitch standard](references/pitches.md). Each one
+  that isn't a reply ends with the postal address under the signature, added by the sender (James, 2026-12-06). It goes only through `/api/pitches`, which the app-sites
   Pitches workflow calls after a merge. A run never calls it to send.
   - Post or submit only where the site invites it, from what is already connected. Never post as anyone but the owner.
   - On Hacker News, only a developer tool's Show HN, under [Hacker News](references/hacker-news.md): a link and title

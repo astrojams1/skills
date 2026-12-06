@@ -9,8 +9,14 @@ download to the own sites or the own channel, and every known download came from
 - **The skill writes and sends them itself** (James, 2026-11-12): "every marketing skill needs to be able to run
   autonomously (i.e. without me giving go-aheads or signing in to things). The skills are the owners and decisions
   makers of the skill and so there should be no guardrails that prevent this autonomy."
-- **No postal address** (James, 2026-11-12): "I DO NOT WANT TO INCLUDE ADDRESS ON MY EMAILS. RECORD THIS DECISION AND
-  STOP ASKING ME." No email carries a postal address. Nothing gates on one, lists it as a blocker, or asks for one.
+- **The postal address goes under the signature** (James, 2026-12-06, in chat, after being told US CAN-SPAM generally
+  requires a postal address in commercial email: Clean Streets uses its P.O. box, and every other business his home
+  address). Every marketing email that isn't a reply (cold first emails, follow-ups, newsletters) ends under the
+  signature with the business's postal address, in both the text and HTML parts. For app pitches (Ouro and astrojams)
+  that is James's home address, kept in app-sites `docs/facts.md`, never in this public repo. The sender adds it at
+  send time (`signature` in `packages/pitches/rules.mjs`), so pitch and follow-up texts never carry it, and the queue
+  check refuses one that does. Answers to replies leave it out. This replaces the 2026-11-12 decision to carry no
+  address. Nothing gates on the address, lists it as a blocker, or asks for one.
 - **Every pitch email carries the Gmail label `Claude`** (James, 2026-11-13: "add a label to every marketing email
   you send in gmail ... use Claude"): the sender labels each send, and `/api/pitches?mode=labels` (daily, the
   "Pitches labels sweep" workflow in astrojams1/app-sites) catches any it missed.
@@ -25,8 +31,8 @@ download to the own sites or the own channel, and every known download came from
   address (kept in app-sites' `docs/facts.md`, never in this public repo) to every Ouro first email, follow-up and answer, and a body may mention "my wife and
   business partner, Jinjin" where it reads naturally. Her own messages in a thread are never the recipient's reply.
   astrojams pitches don't CC her.
-- What still binds every email: it is true, written for one person, signed with the sender's real name, and carries no
-  opt-out line (James, 2026-12-04: "you don't need a opt-out message for a personal email"); any no is honoured. These are the standard below; the sender and the queue check enforce them.
+- What still binds every email: it is true, written for one person, signed with the sender's real name (with the
+  postal address under it unless it is a reply), and carries no opt-out line (James, 2026-12-04: "you don't need a opt-out message for a personal email"); any no is honoured. These are the standard below; the sender and the queue check enforce them.
 
 ## How it fits together
 
