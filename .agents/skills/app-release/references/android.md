@@ -104,7 +104,7 @@ A personal developer account created after 13 November 2023 needs a **closed tes
 opted in continuously for the preceding 14 days**, then an application for production access; internal
 testing does not count and approval is not automatic at day 14 (see [accounts](accounts.md)). Record the
 closed-test track, opt-in link, start date, participant count and feedback as `google.closed-test`. Recruiting
-testers (for example through the `reddit-posting` skill) is owner-approved outreach.
+testers is owner-approved outreach, never a Reddit post (James, 2026-12-06: "no reddit posts").
 
 ## Gotchas
 

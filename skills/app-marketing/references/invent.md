@@ -195,7 +195,7 @@ Each pattern says when it fits, the smallest real version one run can ship, what
 
 ### 13. Public resource lists that welcome additions
 
-- **When:** a curated list (an awesome-list, a directory, a library guide, a subreddit wiki) invites submissions and
+- **When:** a curated list (an awesome-list, a directory, a library guide) invites submissions and
   the product fits its rules.
 - **Smallest version:** one pull request or submission that follows the list's rules exactly.
 - **Measure:** accepted or not, then visits from that list.
