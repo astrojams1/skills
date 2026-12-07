@@ -12,6 +12,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.2.0 | 2026-11-29 | Start a new week from the prior brief's questions. On a rerun, keep the dated brief. Reuse a source already read for another question and check it again when the claim calls for it. | A new week needs the open questions. The graded findings stay available for follow-up. |
 | 1.3.0 | 2026-11-29 | Use publisher search for questions about a known site and check the source before grading it. | Find the relevant page without rereading an entire site. |
 | 1.4.0 | 2026-11-30 | Step 3 also asks each `Open question:` left in the practices register's "Results back" column | `article-intake` notes a practice there for the Monday run to grade; without this step the run never read it |
+| 1.5.0 | 2026-12-06 | Tightened; `tests/test_marketing_research_docs.py` checks each brief (dated Monday, `latest.md` is the newest, source minimums, two tagged ideas per business, practice ids, handoff headings), run in "A run" step 9. No behavior change | An audit of agent-facing text: rules a check can catch move into checks; history, quotes and rationale go to git history |
 
 ## Runs
 

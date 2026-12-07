@@ -1,7 +1,7 @@
 # Where to look, and how to grade it
 
-The conference never ends, and no list of speakers is complete. Use these as the first places to look each week.
-Add a source when it teaches something strong. Mark one weak when its claims keep failing to hold up.
+Use these as the first places to look each week; no list is complete. Add a source when it teaches something
+strong. Mark one weak when its claims keep failing to hold up.
 
 For a question about a known publisher, use its advertised search when available. Read the canonical source
 before grading a finding. Use broad search for new sources and across kinds of source. See the [web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md).
@@ -49,11 +49,10 @@ Look in at least four kinds each week.
    launch retrospectives, app developers' ASO write-ups. Usually B or C; follow each to its numbers.
 6. **Industry data.** Similarweb, Sensor Tower, Appfigures, Pew Research, and trade groups for our audiences
    (for speech pathologists, ASHA). Platform-wide numbers, graded by method.
-   For short-form video, Volume's free "What's working" page (`https://tryvolume.app/working.md`, updated daily,
-   one Markdown page per niche: `working/<niche>.md`). It ranks TikTok and Instagram formats and hook formulas by
-   how far breakout posts beat their own account's usual reach. Read the niches our apps sit in (Family and pets,
-   Food and nutrition, Gaming). It counts only posts that broke out, so it shows what winners did, not what wins:
-   C for a hook, B at best for a format two independent sources also back.
+   For short-form video, Volume's free "What's working" page (`https://tryvolume.app/working.md`, one Markdown page
+   per niche: `working/<niche>.md`) ranks TikTok and Instagram formats and hooks from breakout posts. Read the niches
+   our apps sit in (Family and pets, Food and nutrition, Gaming). It counts only breakouts: C for a hook, B at best
+   for a format two independent sources also back.
 
 ## Sources added or marked weak
 

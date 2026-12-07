@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.20.1"
+  version: "2.21.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -11,60 +11,44 @@ metadata:
 **Give every app a steady drip of Shorts on the owner's one channel.** Each Short is a moment from the real app that a
 parent, a player or a reader would stop scrolling for. A feature tour is an ad and gets swiped.
 
-Done means: every due episode is recorded, checked, public and in the registry. Nothing is scheduled into the future:
-a Short that passes the rule gate and review goes public at once, so its effect shows within days (James,
-2026-11-12). Every Short tells the viewer how to find the app, and is judged on the downloads that follow. A Short
-that fails is taken back to private, and a format that keeps failing is dropped; an app never is ("Retire what does
-not work" below).
+Done means: every due episode is recorded, checked, public and in the registry. A Short that passes the rule gate and
+review goes public at once, never scheduled. Every Short tells the viewer how to find the app and is judged on the
+downloads that follow. A failed Short goes back to private and a format that keeps failing is dropped; an app never
+is (Rules).
 
 The craft is in `youtube-shorts`. The follow-up is in `youtube-growth`.
 
 ## The job is to sell
 
-**A Short exists to get the app downloaded.** Every decision answers one question: does this make someone who
-needs the app want it? (James, 2026-12-02: "you have forgotten your goal here, which is to drive downloads of the
-app.") Rule checks, contrast ratios and loudness keep a Short from failing; they never make it sell.
+**A Short exists to get the app downloaded (James, 2026-12-02).** Every choice answers one question: does this make
+someone who needs the app want it? Rule checks, contrast and loudness keep a Short from failing; they never make it
+sell.
 
-- **Start from the pitch, in plain words,** before any look or footage: who it is for, the problem they have, what
-  the app gives them, and why they would want it today. If the pitch is weak, no cut saves it.
-- **Every word on screen and in the description sells or explains.** Benefits and outcomes in the buyer's words
-  ("Pip leads the speech practice; you just sit alongside"), never mechanics ("Tap Hear it again").
-- **No disclaimers or disclosures in marketing.** Not on screen, in the title, the description, the comment or a
-  caption: not "computer-generated", "AI voice", "not medical advice", "not a diagnosis", "staged". A disclosure
-  a product owes its users (a voice provider's terms, Apple's rules) lives in the product, where the user meets it.
-  It never moves into an ad. James, 2026-12-02: "People don't care that the voice is computer generated ... it is
-  not going to help us sell." The only exception is YouTube's own rule, met with YouTube's own upload setting.
-- **Say the app's name the way people say it.** The ending names the app ("Search 'Pipsqueak' on the App
-  Store"), never the developer ("Pipsqueak Ouro") or words added to game the search rank. James, 2026-12-02: "The
-  app's name is Pipsqueak."
+- **Start from the pitch, in plain words,** before any look or footage: who it is for, their problem, what the app
+  gives them, and why they would want it today. If the pitch is weak, no cut saves it.
+- **Every word on screen and in the description sells or explains.** Benefits in the buyer's words ("Pip leads the
+  speech practice; you just sit alongside"), never mechanics ("Tap Hear it again").
+- **No disclaimers or disclosures in marketing** (guideline 16). The ending names the app the way people say it
+  (Rules).
 
 ## Where things are
 
-| File | What it is |
+| What | Where |
 |---|---|
-| `scripts/shorts.mjs` | The registry (`/Volumes/ssd/projects/app-shorts/registry.json`): `roster`, `sync`, `record`, `phrase`, `claim`, `check`, `views`, `rules`, `due`, `link`, `status` |
-| `assets/rule-sources.json` | Where each app's or business's written rules live, for `shorts.mjs rules` |
-| `ledger/verdicts.md` | The owner's verdicts on past Shorts: what he rejected and why, what worked |
+| The registry | `/Volumes/ssd/projects/app-shorts/registry.json`, through `scripts/shorts.mjs` (run it with no command for its commands) |
 | App profiles | `/Volumes/ssd/code/app-sites/marketing/apps/<id>.json` (owned by `app-marketing`): stage, `searchPhrase`, `rules` |
-| `references/guidelines.md` | **The one-page guidelines**: what to do, each with its source and its status in our testing |
-| `references/research-2026-11.md` | The evidence behind the guidelines, with sources |
-| `references/creative.md` | The creative plan, the bar every Short is scored against, sound, type and colour |
-| `references/formats.md` | Idea starters per app; never a template |
-| `ledger/experiments.md` | Every Short's idea, look, sound and result, so no experiment repeats |
-| `references/recording.md` | The real-app recording rig, and unattended routes when the Simulator tool refuses |
-| `references/posting.md` | Posting through the API or Studio, public at once, with its traps |
-| `references/coordination.md` | Releases, App Store links, promotional text, the marketing websites, channel settings |
+| Each app's or business's written rules | `assets/rule-sources.json`, printed by `shorts.mjs rules` |
+| The owner's verdicts on past Shorts | `ledger/verdicts.md` |
+| Every Short's idea, look, sound and result | `ledger/experiments.md` |
+| How to make and post | `references/`: `guidelines.md` (the checklist), `creative.md`, `formats.md`, `recording.md`, `posting.md`, `coordination.md`; `research-2026-11.md` is the evidence behind the guidelines |
 
 ## Authority
 
-The owner's standing instruction (2026-11-06): every app live on the App Store on either team runs Shorts, without
-approval of each one. His standing rule (James, 2026-11-12): "every marketing skill needs to be able to run
-autonomously (i.e. without me giving go-aheads or signing in to things). The skills are the owners and decisions
-makers of the skill and so there should be no guardrails that prevent this autonomy."
+Every app live on the App Store on either team runs Shorts without approval of each one (James, 2026-11-06). Every
+marketing skill runs on its own, with no go-aheads or sign-ins (James, 2026-11-12).
 
-- **No go-ahead needed** to start a new app or series, post, or change channel settings (links,
-  description, handle, branding). Log a setting's old value so the change can be undone. Never park an episode for
-  approval.
+- **No go-ahead needed** to start a new app or series, post, or change channel settings (links, description, handle,
+  branding). Log a setting's old value so the change can be undone. Never park an episode for approval.
 - **No step waits for the owner** to approve or sign in. A step only he could do by signing in is dropped and routed
   around, never reported as open.
 - **Never create accounts or channels, type passwords or spend money.** Honesty, law and safety rules still hold.
@@ -74,46 +58,40 @@ Repository rules and approval holds outrank this skill.
 ## A run
 
 `S` is this skill's `scripts/` (in an app repository, `skills/skills/app-shorts/scripts`). Node 22, no dependencies.
-For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address from the app-sites profile, even before its first series.
 
 1. **Read the state.** `node $S/shorts.mjs sync` (new apps from `app-release.config.json` files), then `status`,
    `due` and `check`. Hold every Short `due` lists under `hold` (`yt-api.mjs unschedule --hold --confirm`). Make
-   every other scheduled Short that passes `check` public now (`yt-api.mjs publish --episode ID --confirm`): a
-   future publish time is a defect. An app not on sale gets no Short. Read this ledger and `youtube-growth`'s
-   latest decisions (`evaluate.mjs`): make Shorts for the apps it lists to `produce`, never in a retired format.
-   A `double-down` format goes first, as does any app whose Shorts `lifted` downloads.
-   Run `node $S/shorts.mjs rules <app>` and read every line: they bind the plan, the cut and the review.
+   every other scheduled Short that passes `check` public now (`yt-api.mjs publish --episode ID --confirm`).
+   Read this ledger and `youtube-growth`'s latest decisions (`evaluate.mjs`): make Shorts for the apps it lists to
+   `produce`, never in a retired format. A `double-down` format goes first, as does any app whose Shorts `lifted`
+   downloads. Run `node $S/shorts.mjs rules <app>` and read every line: they bind the plan, the cut and the review.
 2. **Start from what worked, then a blank page.** Read `references/guidelines.md` first: it is the checklist the cut
-   is held to, and the experiments in `ledger/experiments.md` say which arm this Short is in. Watch the channel's best Shorts first (`references/creative.md`,
-   "Start from what already worked"). Read the app's listing and website, then write the episode's creative plan
-   (`references/creative.md`) before touching footage: the pitch (who, their problem, what they get, why today), the one-line idea, the experiment it tests and how we will
-   know, the look, the sound, the type, the structure, and how the ending shows the search phrase. Read `experiments.md` in this skill's `ledger/` and change at
-   least three of those dimensions from every earlier Short on the channel. Reusing a layout, a caption style, a
-   music bed or an ending is not allowed; a format the numbers marked `double-down` keeps its idea, not its look.
-   Claim the music beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`. It refuses a bed
-   used by a Short that is public or goes public within 14 days, so makers working in parallel never share one.
+   is held to. `ledger/experiments.md` says which arm this Short is in. Watch the channel's best Shorts
+   (`references/creative.md`, "Start from what already worked"). Read the app's listing and website, then write the
+   creative plan (`references/creative.md`) before touching footage: the pitch, the one-line idea, the experiment
+   and how we will know, the look, the sound, the type, the structure, and how the ending shows the search phrase.
+   Change at least three of those dimensions from every earlier Short on the channel. Never reuse a layout, a
+   caption style, a music bed or an ending; a `double-down` format keeps its idea, not its look. Claim the music
+   beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`.
 3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
    must find the script excellent and a fresh disclaimer counter must find none. A fail goes back to the writer with
-   the judges' notes, in a loop, until both pass; after three rounds on one idea the loop continues with a new angle.
+   the judges' notes, in a loop, until both pass; after three rounds on one idea the loop goes on with a new angle.
    A failed round never ends the app's Short for the run. Point `scriptReview` at the result.
 4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
    fastest. Use synthetic data.
-5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg filter graphs, a
-   Remotion or HTML/canvas scene rendered frame by frame, motion type, split screens, real-world props
-   photographed or generated as stills, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An
-   E7 arm Short (`ledger/experiments.md`) is built in Blender. The tool follows the idea. Score the sound from scratch for this Short
+5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg, a Remotion or canvas
+   scene rendered frame by frame, props, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An E7
+   arm Short (`ledger/experiments.md`) is built in Blender. Score the sound from scratch for this Short
    (`references/creative.md`, "Sound"). `soundtrack.mjs` is for sound effects only, never the music.
 6. **Watch it, then fix it, at least twice.** Each round:
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
      failure in the design, not by lowering the bar.
-   - Check the audio: loudness about -14 LUFS, no clipping, the music under any voice (`ffmpeg -af ebur128`), and
-     a spectrogram (`showspectrumpic`) to see that the bed has real instruments, not sine tones.
+   - Measure the audio as `references/creative.md`, "Sound" says.
    - Score it against `references/creative.md`, "The bar". Write down what is weakest and change it.
    - Fill the rules checklist before any review: `node $S/shorts.mjs rules <app> --checklist <file> --episode <id>`.
-     It also links the file to the episode (`rulesChecklist`). Mark every rule `pass`, `n/a` or `fail`, each with
-     the frame (in seconds) or caption that shows it. A failed rule is fixed, and marked again, before the taste
-     review starts.
+     Mark every rule `pass`, `n/a` or `fail`, each with the frame (in seconds) or caption that shows it. Fix and
+     re-mark a failed rule before the taste review starts.
    - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the buyer,
      the designer, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
    At most three rounds, each driven by the panel's feedback. Then fix every concrete fault it named and post. A
@@ -121,16 +99,12 @@ For a live website, `shorts.mjs phrase <app> --profiles DIR` reads its address f
    is not a pass mark.
 7. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
    not made for kids.
-8. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`
-   never schedules), as many a day as are ready. Never give it a future time or wait for a slot or an hour.
-   `record` the episode with `videoId`, `status`, `searchPhrase` and `postedAt` immediately, and add its row to
-   `ledger/experiments.md`. `record` refuses a made episode whose phrase is not the profile's, or whose
-   description's first line lacks it. It also refuses a rendered or scheduled one whose music was not claimed, or
-   whose rules checklist has a rule failed, unmarked or missing. `yt-api.mjs upload` refuses the same checklist.
-   The same hour, do guidelines 22 and 23: the channel's first comment (`yt-api.mjs comment`), pinned, and the
-   Related video, each recorded (`shorts.mjs mark`). `due` lists every public Short still missing one (`followUp`).
-9. **Hand over to `youtube-growth`.** It reads views at 3, 7 and 28 days and downloads in the 72 hours after a Short
-   goes public, and decides what the next episode changes.
+8. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`),
+   as many a day as are ready, never at a future time or a better hour. `record` the episode with `videoId`,
+   `status`, `searchPhrase` and `postedAt` at once, and add its row to `ledger/experiments.md`. `record` and `upload`
+   refuse a Short that breaks a gate; their message says what to fix. The same hour, do guidelines 22 and 23: the
+   channel's first comment (`yt-api.mjs comment`), pinned, and the Related video, each recorded (`shorts.mjs mark`).
+9. **Hand over to `youtube-growth`,** which reads the numbers and decides what the next episode changes.
 10. **Log** to the app repository's run notes, the activity ledger, and this ledger for anything reusable.
 
 ## Rules
@@ -200,22 +174,12 @@ When a scheduled pass runs this skill (the `app-marketing` Mac pass), the run ru
 
 ## Gotchas
 
-- **Pinning and Related video work through Chrome (2026-11-13).** The Mac's Chrome is signed in to Studio for the
-  channel, so the 2026-11-12 note calling them "not operable" was wrong. Neither has an API: pin on the Short's page,
-  set Related video in Studio. If Chrome ever shows a sign-in page, never sign in: post the comment by API and leave
-  the pin and the link; they are not open items.
-- **The store's search can miss a new app for days (2026-11-12).** Data Center went on sale 2026-11-11, and the next
-  day no phrase found it. `phrase` then returns the exact store name with `rank: null` and `ending: "name"`. End on
-  that name, and let `app-marketing`'s daily check replace it.
-- **Count helpers on the Mac (James, 2026-11-12).** Six subagents plus builds and renders at once took the Claude
-  app down on the owner's Mac ("you crashed my computer"). At most three subagents are alive at once, nested ones
-  included, and one render or recording runs at a time. A maker that is itself a helper runs its panel's three
-  reviewers one after another, so it and its reviewer make two. The 2026-11-13 Mac pass had four makers and up to
-  eleven subagents alive at once.
-- **Makers may run side by side within that count (2026-11-12).** Two Shorts made side by side picked the same music loop. Claim the beds
-  with `claim` at plan time. Write commands lock the registry, and `upload` re-reads it before it writes.
-- **Reviewers missed written rules twice (2026-11-12).** The panel passed an Importron Short whose results screens
-  lacked "not medical advice". The rules checklist is the gate now; the panel judges taste only.
+- **Pinning and Related video work through Chrome (2026-11-13).** Neither has an API; do both in the Mac's Chrome,
+  which is signed in to Studio (`references/posting.md`). If Chrome shows a sign-in page, never sign in: post the
+  comment by API and leave the pin and the link; they are not open items.
+- **Count helpers on the Mac (James, 2026-11-12).** At most three subagents are alive at once, nested ones included,
+  and one render or recording runs at a time. A maker that is itself a helper runs its panel's three reviewers one
+  after another, so it and its reviewer make two. Makers may run side by side within that count.
 - **The owner's taste lives in `ledger/verdicts.md`.** Add his words there the day he gives them, or the next panel
   passes the same mistake.
 

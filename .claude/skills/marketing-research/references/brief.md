@@ -44,8 +44,7 @@ Each research idea a business has tried: its status or verdict, linked to the pr
 What we still want to know, and why.
 ```
 
-Every business gets at least two ideas. A new business with a marketing skill gets its own heading and a row in the
-table below the week it starts.
+A new business with a marketing skill gets its own heading here and a row in the table below the week it starts.
 
 ## The businesses
 
