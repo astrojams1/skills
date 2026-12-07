@@ -1,0 +1,13 @@
+{"source": "list_triggers, 2026-12-07 (enabled routines)",
+ "exempt": {
+  "growth-okrs": [".claude/skills/growth-retro/SKILL.md"],
+  "ira-rotation": [".claude/skills/ira-strategy-review/SKILL.md", "README.md"],
+  "skills": ["skills/marketing-research/SKILL.md", "skills/app-marketing/SKILL.md"],
+  "pipsqueak": ["AGENTS.md", "docs/go-to-market.md"],
+  "vegas-microworks": ["AGENTS.md", "docs/outreach.md"],
+  "money-coaching": ["skills/lead-gen/SKILL.md"],
+  "Predictions": [".claude/skills/market-predictions/SKILL.md", ".claude/skills/skill-improver/SKILL.md"],
+  "cleanstreets": [".claude/skills/README.md", ".claude/skills/crew-pay/SKILL.md", ".claude/skills/field-updates/SKILL.md", ".claude/skills/site-refresh/SKILL.md", ".claude/skills/skill-improver/SKILL.md", ".claude/skills/patreon-growth/SKILL.md", ".claude/skills/inbox-processor/SKILL.md"],
+  "newsworthy": ["(served by /api/instructions: see repo)"]
+ },
+ "note": "Routine instructions are not exercised by a coding-task eval; protocol exemption keeps them. AGENTS.md is a target where the routine prompt says 'Read AGENTS.md'."}
