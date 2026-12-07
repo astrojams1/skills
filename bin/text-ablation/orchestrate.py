@@ -36,6 +36,10 @@ def main():
     jobs = 4
     if "--jobs" in args:
         i = args.index("--jobs"); jobs = int(args[i + 1]); del args[i:i + 2]
+    serial = set()
+    if "--serial" in args:  # repos whose replicates must never overlap (fixed ports, shared build paths, size)
+        i = args.index("--serial"); serial = set(args[i + 1].split(",")); del args[i:i + 2]
+    locks = {r: threading.Lock() for r in serial}
     repos = args
     q = queue.Queue()
 
@@ -56,7 +60,7 @@ def main():
                         q.put((repo, spec, task, cond, rep))
     for repo in repos:
         spec, _ = design(repo)
-        if finished(repo) and os.path.exists(os.path.join(HOME, "ablation", repo, "conditions", "A.tar")):
+        if os.path.exists(os.path.join(HOME, "ablation", repo, "conditions", "A.tar")):
             log(repo, "resume: keeping existing conditions")
             continue
         subprocess.run([sys.executable, H, "build", spec], capture_output=True, text=True)
@@ -69,7 +73,12 @@ def main():
             except queue.Empty:
                 return
             try:
-                run_one(*item)
+                lock = locks.get(item[0])
+                if lock:
+                    with lock:
+                        run_one(*item)
+                else:
+                    run_one(*item)
             finally:
                 q.task_done()
     ts = [threading.Thread(target=worker) for _ in range(jobs)]

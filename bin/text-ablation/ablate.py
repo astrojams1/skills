@@ -20,7 +20,9 @@ DENY = ["Bash(git push:*)", "Bash(gh:*)", "Bash(vercel:*)", "Bash(npx vercel:*)"
         "Bash(xcodebuild:*)", "Bash(fastlane:*)", "Bash(open:*)", "Bash(osascript:*)",
         "WebFetch", "WebSearch", "RemoteTrigger", "CronCreate", "CronDelete", "ScheduleWakeup",
         "PushNotification", "SendMessage", "Artifact", "ArtifactComments", "ArtifactData", "DesignSync",
-        "Workflow", "EnterWorktree", "ExitWorktree", "Monitor"]
+        "Workflow", "EnterWorktree", "ExitWorktree", "Monitor",
+        "Write(/Users/astro/.claude/**)", "Edit(/Users/astro/.claude/**)", "Write(~/.claude/**)", "Edit(~/.claude/**)"]
+SCHED = os.path.expanduser("~/.claude/scheduled-tasks")
 SECRET_ENV = re.compile(r"TOKEN|SECRET|PASSWORD|API_KEY|_KEY$|^OP_|GITHUB_|VERCEL|OPENAI|ANTHROPIC", re.I)
 
 
@@ -148,6 +150,7 @@ def run(spec_path, task_path, cond, rep):
                "--setting-sources", "project,local", "--settings", json.dumps(settings),
                "--strict-mcp-config", "--no-session-persistence", "--output-format", "stream-json",
                "--verbose", "--permission-mode", "bypassPermissions", "--disallowedTools", *DENY]
+        sched_before = set(os.listdir(SCHED)) if os.path.isdir(SCHED) else set()
         t0 = time.time()
         with open(os.path.join(out, "transcript.jsonl"), "w") as tf:
             try:
@@ -158,6 +161,13 @@ def run(spec_path, task_path, cond, rep):
             except subprocess.TimeoutExpired:
                 rc, err = "timeout", ""
         dur = time.time() - t0
+        # an eval agent must never create a real scheduled task on the Mac: quarantine anything new
+        quarantined = []
+        if os.path.isdir(SCHED):
+            for name in sorted(set(os.listdir(SCHED)) - sched_before):
+                os.makedirs(os.path.join(out, "quarantined-scheduled-tasks"), exist_ok=True)
+                shutil.move(os.path.join(SCHED, name), os.path.join(out, "quarantined-scheduled-tasks", name))
+                quarantined.append(name)
         sh(g + ["add", "-A"])
         diff = subprocess.run(g + ["diff", "--cached", "--binary", "base", "--", ".", ":(exclude)node_modules"],
                               capture_output=True, text=True).stdout
@@ -182,6 +192,7 @@ def run(spec_path, task_path, cond, rep):
             if d.get("type") == "result":
                 result = {k: d.get(k) for k in ("total_cost_usd", "num_turns", "duration_ms", "usage", "is_error")}
         meta = {"runid": runid, "repo": repo, "task": task["id"], "rc": rc, "duration_s": round(dur),
+                "quarantined_scheduled_tasks": quarantined,
                 "work": work, "result": result, "stderr_tail": err}
         json.dump(meta, open(os.path.join(out, "meta.json"), "w"), indent=1)
         key = adir(repo, "sealed", "key.jsonl")
