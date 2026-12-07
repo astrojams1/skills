@@ -364,7 +364,7 @@ else
 fi
 
 echo ""
-echo "Testing standalone discovery cleanup..."
+echo "Testing standalone link writes no discovery copies..."
 standalone="$TMPDIR/standalone"
 mkdir -p "$standalone/bin" "$standalone/skills/shared-example"
 cp "$MANAGE" "$standalone/bin/manage.sh"
@@ -374,31 +374,11 @@ for discovery in .claude/skills .agents/skills; do
     echo "local instructions" > "$standalone/$discovery/local-tool/SKILL.md"
 done
 (cd "$standalone" && bash bin/manage.sh link >/dev/null 2>&1)
-rm -rf "$standalone/skills/shared-example"
-(cd "$standalone" && bash bin/manage.sh link >/dev/null 2>&1)
 for discovery in .claude/skills .agents/skills; do
-    if [ -f "$standalone/$discovery/local-tool/SKILL.md" ] \
-        && [ ! -e "$standalone/$discovery/shared-example" ]; then
-        pass "standalone link preserves local skills and removes proven stale copies in $discovery"
+    if [ -f "$standalone/$discovery/local-tool/SKILL.md" ] && [ ! -e "$standalone/$discovery/shared-example" ]; then
+        pass "standalone link keeps local skills and copies nothing into $discovery"
     else
-        fail "standalone discovery cleanup lost ownership boundaries in $discovery"
-    fi
-done
-
-# Invalid ownership evidence must preserve the potentially local directory.
-mkdir -p "$standalone/skills/unverified-example"
-echo "shared instructions" > "$standalone/skills/unverified-example/SKILL.md"
-(cd "$standalone" && bash bin/manage.sh link >/dev/null 2>&1)
-for discovery in .claude/skills .agents/skills; do
-    echo "invalid provenance" > "$standalone/$discovery/.astrojams-skills.json"
-done
-rm -rf "$standalone/skills/unverified-example"
-(cd "$standalone" && bash bin/manage.sh link >/dev/null 2>&1)
-for discovery in .claude/skills .agents/skills; do
-    if [ -f "$standalone/$discovery/unverified-example/SKILL.md" ]; then
-        pass "link preserves an unverified stale copy after malformed provenance in $discovery"
-    else
-        fail "link deleted an unverified stale copy in $discovery"
+        fail "standalone link wrote or removed files in $discovery"
     fi
 done
 
