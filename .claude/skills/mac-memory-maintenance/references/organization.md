@@ -1,17 +1,36 @@
 # Home folder and project organization
 
-Follow `/Users/astro/AGENTS.md` for current owner preferences; when this reference conflicts, the personal conventions take precedence. Current preferences: Git repositories belong under `/Volumes/ssd/code`; projects/work areas used by Claude and OpenAI belong under `/Volumes/ssd/projects`. Research and propose other fixes/file cleanups as part of maintenance.
+The owner rules in `/Users/astro/AGENTS.md` win over this file.
 
-Inventory every home-folder top-level entry, including hidden files and folders, and assign a purpose, supporting evidence, disposition and next action. Maintain the baseline at `/Volumes/ssd/codex/2026-10-11/create-a-skill-x20/outputs/home-folder-audit.json` and its readable `.md` companion. Treat a known purpose separately from evidence of current necessity: flag unconfirmed dependencies for review rather than inventing a reason to keep them. On nightly runs, reconcile added/removed entries and changed evidence, then investigate selected large or misplaced directories. Treat hidden service/config directories, `Library`, standard macOS folders, credentials and application-managed state separately from loose personal files. Avoid exhaustive scans every night; reuse prior inventories and inspect new or growing candidates. Use metadata and repository markers before opening contents.
+Inventory every top-level entry in the home folder, hidden ones too. Give each a purpose, evidence, disposition and
+next action. Keep the baseline at `/Volumes/ssd/codex/2026-10-11/create-a-skill-x20/outputs/home-folder-audit.json`
+and its readable `.md` companion. A known purpose is not proof the entry is still needed: flag unconfirmed
+dependencies for review rather than inventing a reason to keep them. On nightly runs, reconcile added and removed
+entries and changed evidence, then look into selected large or misplaced folders. Reuse prior inventories and check new or
+growing entries rather than scanning everything each night. Treat hidden service folders, `Library`, standard macOS folders, credentials and
+app-managed state apart from loose personal files. Read metadata and repository markers before contents.
 
-Find Git repository roots using `.git` directories **or files**; stop descending after finding a repo, and do not traverse symlinks, cloud mounts, dependencies, app state, caches or virtual disks. Nested repos and worktrees require Git-aware handling. Do not scan every source file or collect remote URLs that may embed credentials.
+Find Git repository roots by a `.git` folder **or file**. Stop descending at a repo, and never traverse symlinks,
+cloud mounts, dependencies, app state, caches or virtual disks. Handle nested repos and worktrees with Git. Never
+scan every source file or collect remote URLs, which may hold credentials.
 
-For each proposed relocation record source, exact destination, allocated size, Git/worktree status, whether active app/terminal/jobs reference it, app project associations, config references, name collisions and rollback. Prefer stable existing names, avoiding speculative merges. Moving folders normally frees no disk space; only proven redundant copies yield savings, and unique/uncommitted work must be preserved.
+For each proposed move, record the source, exact destination, allocated size, Git and worktree status, active
+references from apps, terminals and jobs, app project links, config references, name clashes and the way back.
+Keep stable existing names and avoid guessed merges. Moving a folder frees no space; only a proven redundant copy
+does, and unique or uncommitted work is kept.
 
-When a tool project is also a Git repository, propose one canonical checkout under `code` with a project directory/link under `projects` if supported by the app. Explain this interpretation; don't create a second checkout or duplicate data merely to satisfy both locations. Preserve app-managed worktrees in their managed location unless the app supports relocation. Never edit app SQLite databases or automatically move Codex's worktree store.
+When a tool project is also a Git repository, propose one checkout under `code` with a project folder or link under
+`projects` where the app supports it. Never make a second checkout or duplicate data to fill both places. Leave
+app-managed worktrees where the app keeps them unless it supports moving them. Never edit app SQLite databases or
+move Codex's worktree store automatically.
 
-Home-folder organization is proposal work in the current authorization. Save a concrete migration plan at `/Volumes/ssd/codex/2026-10-11/create-a-skill-x20/outputs/organization-proposals.md`, highlighting active references and proposed link/registration updates. Do not move user projects, rewrite app registrations, delete duplicates/personal files or break existing paths unattended without authorization for that specific migration. Continue safe cache and resource maintenance independently.
+Home-folder organization is proposal work. Save a concrete plan at
+`/Volumes/ssd/codex/2026-10-11/create-a-skill-x20/outputs/organization-proposals.md`, with active references and the
+link or registration updates each move needs. Without the owner's OK for that move, never move user projects, rewrite
+app registrations, delete duplicates or personal files, or break existing paths. Safe cache and resource work goes
+on regardless.
 
-For cleanup proposals distinguish reproducible cache, generated artifact, backup, downloaded installer, apparent duplicate and unique personal data. Age alone does not establish disposability. Show realistic storage savings and the consequence of removal. Research supported app controls for large caches/VM images before proposing filesystem deletion. Verify any claimed duplicate by metadata and, when warranted, hashes; same names are insufficient.
-
-Initial leads to revisit: Claude application support about 24 GiB; Minecraft about 8.5 GiB; Codex managed worktrees about 4.9 GiB; npm cache about 4 GiB; Codex archived sessions about 2.1 GiB. These are dated baseline observations, not deletion permission or confirmed causes of recurring growth.
+In a cleanup proposal, tell apart a cache that can be rebuilt, a generated artifact, a backup, a downloaded
+installer, an apparent duplicate and unique personal data. Age alone does not make a file disposable. Show real
+savings and what removal costs. Look for an app's own controls for large caches and VM images before proposing a
+file deletion. Prove a duplicate by metadata, and by hashes when it matters; the same name is not enough.

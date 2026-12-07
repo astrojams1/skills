@@ -54,8 +54,7 @@ Check each item; report a point for every failure, with the location.
 
 ## Checklist C — arXiv submission
 
-- [ ] `build.sh --strict` passes: zero LaTeX errors, zero undefined references/citations, zero overfull
-      boxes over 10 pt (list the rest).
+- [ ] `build.sh --strict` passes (list the overfull boxes under 10 pt).
 - [ ] `check_refs.py` passes: every `\cite` key exists; every bib entry has `eprint` or `doi`; every
       `eprint`/`doi` resolved (HTTP 200 from arXiv/doi.org) at least once during this run.
 - [ ] Title ≤ 150 characters; abstract ≤ 1920 characters (arXiv limit) and no LaTeX macros in it that arXiv's
@@ -63,11 +62,9 @@ Check each item; report a point for every failure, with the location.
 - [ ] Author names and affiliations final; contact email present; ORCID optional.
 - [ ] Primary category and cross-lists chosen; MSC/ACM classes optional.
 - [ ] Licence chosen (arXiv default non-exclusive licence unless the user asks for CC BY).
-- [ ] All figures vector or ≥ 300 dpi; total source < 50 MB; no absolute paths; fonts embedded
-      (`pdffonts build/main.pdf` shows no non-embedded fonts).
-- [ ] Source builds with pdflatex from a clean directory using only `main.tex`, `refs.bib`, `figures/`,
-      `tables/`. arXiv runs its own TeX. Include `.bbl`, since arXiv does not run BibTeX for every submission:
-      generate it and ship it.
+- [ ] All figures vector or ≥ 300 dpi; total source < 50 MB; no absolute paths; fonts embedded (if `pdffonts` was
+      missing, `build.sh` skipped that check).
+- [ ] `bundle.sh` passes, and the tarball holds `main.bbl` (arXiv does not run BibTeX for every submission).
 - [ ] Code/data availability statement with the repository URL and commit hash.
 - [ ] AI-assistance disclosure paragraph present if AI tools were used.
 - [ ] Limitations section present and specific.

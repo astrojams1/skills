@@ -8,7 +8,7 @@ description: >-
   systems, theming, visual styling, color palette, typography, dark mode, or
   when a project needs a cohesive visual identity applied from scratch.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Design system
@@ -18,14 +18,7 @@ it precise yet inviting.
 
 Done means: every item in the [Checklist](#checklist) passes, in light and dark mode.
 
-## Where things are
-
-| What | Where |
-|---|---|
-| Principles, tokens, fonts, Tailwind config, checklist | This file |
-| Component HTML/CSS patterns, exact classes, code examples | [references/components.md](references/components.md) |
-| Layout patterns, global styles, interaction details | [references/layout.md](references/layout.md) |
-| Reference implementation | https://pinch-pleat-simulator-731832823064.us-west1.run.app/ |
+Reference implementation: https://pinch-pleat-simulator-731832823064.us-west1.run.app/
 
 ## Core principles
 
@@ -34,8 +27,9 @@ Done means: every item in the [Checklist](#checklist) passes, in light and dark 
    `rounded-2xl` and `rounded-full` (except on icon buttons) from the whole project. Never mix rounded and sharp
    corners. If a component library has rounded defaults, override them globally.
 2. **Borders define structure, not shadows.** Use thin 1px borders (`border border-border`). Put shadows only on
-   overlaying elements: the sidebar overlay, the floating control bar and the active toggle. Remove all `shadow-sm`,
-   `shadow-md`, `shadow-lg` and `shadow-xl` from cards, panels, sections and containers.
+   overlaying elements: the sidebar, floating action buttons and the expand button, the floating control bar, dropdown
+   panels and the active toggle. Remove all `shadow-sm`, `shadow-md`, `shadow-lg` and `shadow-xl` from cards, panels,
+   sections and containers.
 3. **Warm organic palette.** Sage green, terracotta, stone, parchment. No cool blues or saturated primaries. Both
    themes keep warm undertones.
 4. **Warm neutrals dominate.** Background (`#F9F8F6`) and surface (`#FFFFFF`) cover 85%+ of the visible area. Primary
@@ -111,23 +105,14 @@ export default {
 **Use [Lucide](https://lucide.dev/) only.** Use `lucide-react` for React and `lucide` for vanilla JS. Don't mix icon
 libraries.
 
-**Set every icon's size.** Lucide defaults to 24px, so override it:
+**Set every icon's size.** Lucide defaults to 24px. Every icon button uses a `w-5 h-5` (20px) icon, whatever the
+button's size; its padding sets the hit target. Inline body icons are `w-4 h-4` (16px). A missing size is this
+system's most common mistake: oversized icons break the sidebar header alignment. See
+[components.md, Icons](references/components.md#icons).
 
-| Context | Class | Size |
-|---------|-------|------|
-| Sidebar header icon buttons | `w-5 h-5` | 20px |
-| Floating action buttons (`w-12 h-12`) | `w-5 h-5` | 20px |
-| Inline body icons | `w-4 h-4` | 16px |
-
-All icon buttons use one icon size (`w-5 h-5`). The button's padding and size set the hit target, not the icon size.
-Put `className="w-5 h-5"` (or `size={20}`) on every Lucide icon component. A missing size is this system's most
-common mistake: oversized icons break the sidebar header alignment.
-
-**Style sidebar header icon buttons as a tuned set.** They use `p-2.5`, `rounded-full`, `text-text-muted`, and hover to
-`text-primary` (sage green) on `bg-secondaryHover`. The `hover:text-primary` is mandatory: never use
-`hover:text-text-main` or another hover color. The `w-5 h-5` icon, `p-2.5` padding and `items-start` on the parent
-flex row work together. They line the icon centers up with the title's cap-height, so changing one breaks the
-alignment. The full class string and the reasons are in `references/components.md`, Sidebar Header.
+**Keep the sidebar header icon buttons a tuned set.** Their icon size, padding and the parent row's `items-start` line
+the icons up with the title's cap-height, so changing one breaks it. They hover to sage (`hover:text-primary`), never
+to `hover:text-text-main`. Copy them from [components.md, Sidebar Header](references/components.md#sidebar-header).
 
 **Use these icons:**
 
@@ -158,56 +143,28 @@ and pick the simplest. If two are alike, pick the one with fewer strokes.
 | **Inline action** | `text-[10px] font-bold uppercase tracking-widest text-accent` | 10px |
 | **Computed value** | `font-mono font-medium text-text-main` (uses body size context) | 14px |
 
-**Minimum sizes.** No UI text is smaller than `10px`. Only inline action buttons (like "Set to Floor") use `10px`.
-Labels, helper text and all readable content are `11px` or larger. Micro-labels at `11px` are the smallest readable
-tier. They make up for it with `font-bold` and `uppercase tracking-[0.15em]`.
-
 ### 6. Components
 
-Full HTML/CSS patterns, exact classes and code examples are in
-[references/components.md](references/components.md).
+Copy the exact classes from [references/components.md](references/components.md). It has buttons (Primary,
+Secondary, Accent, Ghost, Icon), floating action buttons with the dark mode toggle, and the sidebar expand button.
+Its inputs are text and number inputs, toggle groups, sliders, the Control Input and the dropdown. It also has cards,
+computed values and SVG or canvas measurement annotations. The checklist holds the rules each must meet. Two more:
 
-- **Buttons:** Primary (sage fill), Secondary (surface + border), Accent (terracotta fill), Ghost (transparent).
-  Icon buttons are the only exception to `rounded-none`: they use `rounded-full` and must have a `title` attribute.
-  Floating Action buttons are circular (`w-12 h-12 rounded-full shadow-lg`), sit in the main content area and must
-  have a `title` attribute.
-- **Form controls:** Input (sharp corners, border-based, `font-mono` for number inputs). Toggle Group (a segmented
-  control: the active item is raised with surface bg + shadow, no colored fills). Slider (terracotta thumb, with a
-  `var(--c-surface)` thumb border for dark mode). Control Input (a labeled number input + synced range slider +
-  optional suffix, tip or action).
-- **Dropdown (Select Menu):** A custom select with sharp corners and a border-based trigger styled like an input. It
-  has a `ChevronDown` indicator (`w-4 h-4`, rotates 180° when open) and an overlay options panel (`shadow-lg`). The
-  selected option uses `text-primary bg-primary/5`. It supports grouped options with micro-label headings.
-- **Containers:** Card (`bg-surface border border-border rounded-none`). Computed Value display (`bg-secondary/30`
-  with a mono value).
-- **Unit suffix on number inputs:** Show it for measurement fields (`in`, `%`, `px`). Leave it off dimensionless
-  counts.
-- **SVG / canvas annotations:** Apps that draw measurements or dimension lines on a canvas or SVG use the terracotta
-  accent (`#C67D63`), never default black. This covers lines, end caps and value labels. The full SVG pattern and React helper
-  are in [references/components.md](references/components.md).
+- **Toggle groups** raise the active item with the surface background and a shadow, never a colored fill.
+- **Dropdowns** replace the native `<select>`: a trigger styled like an input opens an overlay options panel.
 
 ### 7. Layout
 
-The design system has two main layouts. Full HTML patterns, class strings and interaction details are in
-[references/layout.md](references/layout.md).
+The design system has two main layouts. Copy them from [references/layout.md](references/layout.md).
 
-**Sidebar app shell.** This is the main layout. A collapsible sidebar (`w-[400px]`, `bg-background`, `shadow-2xl`)
-sits on the left. Its header holds the app title and icon buttons, and its body holds accordion sections. The main
-content area (`flex-1`, `bg-secondary`) sits on the right, with floating action buttons top-right and an optional
-floating bottom bar. The sidebar animates open and closed with `transition-all duration-300 ease-in-out`. The canvas
-or content must re-zoom when the sidebar opens or closes.
+**Sidebar app shell.** This is the main layout. A collapsible sidebar sits on the left. Its header holds the app title
+and the action buttons (collapse, reset and so on), and its body holds accordion sections. The main content sits on
+the right, with floating action buttons top-right and an optional floating bottom bar.
 
-- **Header:** The app title and action buttons (collapse, reset and so on) live **inside** the sidebar header.
-- **Accordions:** Only one section is open at a time. Titles use `font-header`, with `ChevronDown` rotation and a
-  grid-row animation.
-- **Width:** All sidebar controls are full width.
-- **Collapse and expand:** `Minimize2` in the sidebar header collapses it. A floating `Maximize2` button in the main
-  content expands it.
+**Header-based layout.** Use it for apps with no sidebar. The header has a neutral background and a bottom border,
+never a colored fill.
 
-**Header-based layout.** Use it for apps with no sidebar. The header is `bg-background border-b border-border`: a
-neutral background, never a colored fill.
-
-**Other patterns.** Card grid (border-based, no shadows). Floating bottom bar (backdrop-blur, border-t, shadow).
+**Other patterns.** Card grid (border-based, no shadows). Floating bottom bar.
 
 **Any other layout.** The look comes from the palette, the type, sharp geometry and border-based structure, not from
 one layout. Follow the core principles.
@@ -215,23 +172,22 @@ one layout. Follow the core principles.
 ### 8. Global styles
 
 - **Selection:** `selection:bg-accent/20` on the outermost container.
-- **Scrollbars:** `scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent`.
+- **Scrollbars:** `scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent`. These need the
+  `tailwind-scrollbar` plugin or equivalent CSS.
 - **Theme transition:** `transition-colors duration-300` on every element that changes color.
-- **Dark mode:** Toggle the `dark` class on the root container. All colors update through the CSS custom properties.
-  Add a circular floating action button (`w-12 h-12 rounded-full shadow-lg`) in the top-right corner of the main
-  content area. It shows a sun icon in light mode and a moon icon in dark mode.
+- **Dark mode:** Toggle the `dark` class on the root container or `<html>`
+  (`document.documentElement.classList.toggle('dark')`). All colors update through the CSS custom properties. The
+  toggle is a floating action button in the top-right corner of the main content area.
 
 ## Apply to an existing project
 
 1. **Audit existing colors.** Search for every hardcoded color (`blue-`, `gray-`, `indigo-`, `#3B82F6` and the like).
    Replace each with a design system token.
-2. **Strip all border-radius.** Remove every `rounded-*` class, except `rounded-full` on icon buttons. Add
-   `rounded-none` explicitly where needed.
+2. **Strip all border-radius** as Core principle 1 says. Add `rounded-none` explicitly where needed.
 3. **Replace shadow-based structure with borders.** Remove `shadow-*` from cards, panels and other containers that
-   don't overlay. Add `border border-border` instead. **Keep shadows on overlaying elements:** the sidebar
-   (`shadow-2xl`), floating action buttons (`shadow-lg`), the floating bottom bar and the expand button (`shadow-lg`).
-4. **Check headers and navbars.** If a header has a colored background (`bg-blue-*`, `bg-primary`, `bg-accent`,
-   `bg-green-*` and the like), replace it with `bg-background border-b border-border`.
+   don't overlay. Add `border border-border` instead. Keep shadows on the overlaying elements in Core principle 2.
+4. **Check headers and navbars.** If a header has a colored or gradient background (`bg-blue-*`, `bg-primary`,
+   `bg-accent`, `bg-green-*` and the like), replace it with `bg-background border-b border-border`.
 5. **Install the fonts and CSS custom properties.** Both are mandatory.
 
 ## Contribute new patterns
@@ -241,10 +197,8 @@ For a UI pattern this system doesn't cover yet, like a toast, data table, modal,
 1. **Ask the human.** Propose a look that follows the core principles: warm palette, sharp geometry, border-based
    structure, few color accents. Wait for approval.
 2. **Apply the approved pattern** the same way everywhere it appears.
-3. **Add it to this skill,** with the reasons and context, so future projects benefit:
-   - New component patterns go in `references/components.md`.
-   - New layout patterns go in `references/layout.md`.
-   - New tokens or core ideas go in this file (`SKILL.md`).
+3. **Add it to this skill,** with the reasons, so future projects benefit. Component patterns go in
+   `references/components.md`, layout patterns in `references/layout.md`, and new tokens or core ideas in this file.
 
 ## Checklist
 
@@ -253,13 +207,13 @@ For a UI pattern this system doesn't cover yet, like a toast, data table, modal,
 - [ ] CSS custom properties (`:root` and `.dark`) are defined
 - [ ] Light bg is #F9F8F6 (warm off-white), dark bg is #1A1918 (warm charcoal)
 - [ ] Terracotta accent #C67D63 is the same in both themes
-- [ ] Theme switches smoothly; no cool blues or default Tailwind colors leak through
+- [ ] Theme switches smoothly
 
 **Geometry and Structure:**
-- [ ] All buttons/inputs/cards/containers use `rounded-none`; icon buttons use `rounded-full`
-- [ ] No `rounded-sm` through `rounded-2xl` classes remain in the project (except icon buttons)
+- [ ] All buttons/inputs/cards/containers use `rounded-none`; icon buttons use `rounded-full`; no `rounded-sm` through
+  `rounded-2xl` classes remain in the project
 - [ ] Cards and sections use `border border-border`, not `shadow-*`
-- [ ] Shadows only on sidebar overlay, floating bar, and active toggle items
+- [ ] Shadows only on the overlaying elements in Core principle 2
 
 **Color Distribution:**
 - [ ] Background/surface (warm neutrals) covers 85%+ of visible area
@@ -274,7 +228,6 @@ For a UI pattern this system doesn't cover yet, like a toast, data table, modal,
 - [ ] Sidebar header icon buttons use `hover:text-primary hover:bg-secondaryHover`, NOT `hover:text-text-main`
 - [ ] Sidebar collapse uses `Minimize2`; expand uses `Maximize2`
 - [ ] Section accordions use `ChevronDown` with `rotate-180` when open
-- [ ] Dark mode toggle uses `Sun` (day) / `Moon` (night) from Lucide
 
 **Layout and Interaction:**
 - [ ] Sidebar header: `flex justify-between items-start`, so title and icon buttons are top-aligned
@@ -290,7 +243,7 @@ For a UI pattern this system doesn't cover yet, like a toast, data table, modal,
 - [ ] Control inputs pair a number input (unit suffix when it applies) with a synced range slider below
 - [ ] Unit suffixes shown only on measurement fields (inches, %, px), not on dimensionless counts
 - [ ] All icon-only buttons and floating action buttons have a `title` attribute (native browser tooltip)
-- [ ] Dark mode toggle is a circular floating action button (`w-12 h-12 rounded-full shadow-lg`) with a sun/moon icon
+- [ ] Dark mode toggle is a circular floating action button (`w-12 h-12 rounded-full shadow-lg`) with Lucide `Sun` (day) / `Moon` (night)
 - [ ] Floating action buttons sit at `absolute top-4 right-4 z-10` in the main content
 
 **SVG / Canvas Annotations:**
@@ -301,8 +254,7 @@ For a UI pattern this system doesn't cover yet, like a toast, data table, modal,
 
 **Typography and Details:**
 - [ ] No text smaller than 10px; 10px only for inline action buttons
-- [ ] Micro-labels at 11px are the smallest readable content tier
-- [ ] Micro-labels: `text-[11px] font-bold uppercase tracking-[0.15em] text-text-muted`
+- [ ] Micro-labels (`text-[11px] font-bold uppercase tracking-[0.15em] text-text-muted`) are the smallest readable tier
 - [ ] Number inputs use `font-mono`
 - [ ] Slider thumb border uses `var(--c-surface)`, not hardcoded white
 - [ ] Buttons have focus rings and disabled states

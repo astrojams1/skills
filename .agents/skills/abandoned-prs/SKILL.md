@@ -2,7 +2,7 @@
 name: abandoned-prs
 description: Find abandoned GitHub pull requests in the owner's repositories, decide whether each should merge, close or wait, and see that through. Use for the weekly PR cleanup, or when asked to triage, clean up, finish or close stale, abandoned or forgotten PRs.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Abandoned PRs
@@ -32,7 +32,7 @@ The stored prompt is:
 > Read `/Volumes/ssd/code/skills/skills/abandoned-prs/SKILL.md` and follow "Start the weekly task" unattended.
 
 Check that `/Volumes/ssd` is mounted. If it is absent, stop and report exactly that.
-Use Node 22. Make a new export folder under `/Volumes/ssd/projects/abandoned-prs/run/`:
+Make a new export folder under `/Volumes/ssd/projects/abandoned-prs/run/`:
 
 ```sh
 set -e -o pipefail
@@ -130,8 +130,6 @@ needed doing, say so in one line.
 
 ## Gotchas
 
-- **Discovery sees every open PR (2026-11-10),** however long it has been quiet. A 30-day window once hid the most
-  abandoned ones. Keep `windowDays` null.
 - **Holds hide in text (2026-11-07).** Read the PR body and every comment before acting. Discovery can't see a
   hold there.
 - **Green is only what ran (2026-11-07).** `checks: SUCCESS` covers the checks that ran. Some repositories run their

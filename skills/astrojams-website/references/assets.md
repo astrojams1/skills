@@ -46,9 +46,8 @@ corners.
 A model scene or generated lifestyle image goes in the catalog's separate `lifestyle: { file, alt, caption }` field,
 only on the owner's direction. Never put it in `screenshots`.
 
-- **Disclose it.** Its caption and alt text must say it is generated or staged. Never imply a real customer or
+- **Disclose it and keep provenance** as the site repository's `AGENTS.md` says. Never imply a real customer or
   endorsement.
-- **Keep provenance** in the site's `docs/media/`.
 - **Don't require it.** Lifestyle art is optional.
 
 ## Badge

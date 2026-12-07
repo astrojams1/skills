@@ -58,16 +58,10 @@ relying on it for a decision, and date what you find in the ledger.
 - **Altered or synthetic content.** For realistic content a viewer could
   mistake for real people, places or events. Clearly animated or
   motion-graphic work does not need it.
-- **Made for kids: always "No"** (owner's rule); a "yes" turns off comments and personalised features.
+- **Made for kids: always "No"** (James, 2026-11-12); a "yes" turns off comments and personalised features.
 
 ## After it is up
 
-- **Watch it on a phone** as the owner, and as a viewer if you can (another
-  account, or signed out). Screenshot the frames with the most text. Anything
-  covered means measuring again (`references/safe-zone.md`) and, if it is
-  worth it, a corrected upload.
-- **A corrected upload is a new video.** Views, likes and comments do not
-  carry over, so frame it right before posting.
 - **Cross-posting.** The same 1080×1920 file serves TikTok and Instagram
   Reels, but their overlays differ and are not yet measured here. Check each
   on a phone before relying on this safe box.

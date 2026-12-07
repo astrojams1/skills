@@ -2,7 +2,7 @@
 name: reddit-posting
 description: Write, post and follow up Reddit posts and replies for a project, such as recruiting app testers, test-for-test swaps or launch notes, in a wildly concise voice that matches the subreddit. Use when asked to post on Reddit, recruit testers there, answer Reddit comments, or keep a Reddit outreach log.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Reddit posting
@@ -47,8 +47,8 @@ made or kept.
 
 ## Rules
 
-- **The owner posts; the agent drafts.** Reddit is blocked for agent tools (the desktop built-in browser, Claude in
-  Chrome and web fetch) as of 2026-10-15. Don't route around it with curl, mirrors or other tools.
+- **The owner posts; the agent drafts.** Reddit is blocked for agent tools (the built-in browser, Claude in Chrome
+  and web fetch, 2026-10-15). Don't route around it with curl, mirrors or other tools.
 - **The owner signs in** if a later session can reach Reddit. Never type, store or ask for the Reddit password.
 - **Approve every post and reply.** Each needs the owner's yes on the exact text before it is sent, even if they said
   future ones need none.
@@ -67,6 +67,5 @@ made or kept.
 ## Ledger
 
 [ledger/LEDGER.md](ledger/LEDGER.md) is append-only. Read it before a run. Each run's record and posts go in the
-project's own Reddit file. The copy installed in a project is rebuilt on refresh, so a row added there is lost. Don't
-edit the installed copy or the skills submodule. Add a row here only from a checkout of the skills repository, for
-lessons that should change this skill.
+project's own Reddit file. Add a row here only from a checkout of the skills repository, for lessons that should
+change this skill: an installed copy is rebuilt on refresh.

@@ -2,7 +2,7 @@
 name: warm-lead-followup
 description: Coordinate warm app leads and expert partnerships from email, reading full conversations before tailored replies and tracking next steps in a durable ledger. Use for warm lead followup, replies to Jinjin's outreach, expert onboarding, or scheduled lead coordination; cold prospecting remains with the outreach owner.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Warm lead followup
@@ -56,8 +56,7 @@ Repository rules and approval holds outrank this skill.
 7. **Choose one next step** that answers what the person actually asked. Answer real questions before you propose a
    call. Respect a time or channel they asked for. Ask only for a missing detail that blocks progress. Don't repeat
    facts already in the thread.
-8. **Follow the app's notes** in [references/apps.md](references/apps.md). Pipsqueak's cover experts to look for,
-   iPhone access, links to verify, and no child or patient records.
+8. **Follow the app's notes** in [references/apps.md](references/apps.md).
 9. **Plan meetings from real free time,** with explicit dates and time zones. Check the owner's calendar, and
    Jinjin's when she attends. Without hers, use free times she gave that still hold, or ask in the thread. Keep
    proposed times apart from confirmed ones. Never make up a meeting link, or claim an invite went out without the

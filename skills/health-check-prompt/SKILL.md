@@ -8,7 +8,7 @@ description: >-
   integration. Use when you need to verify a consumer repo's integration or
   debug issues remotely.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Health check prompt
@@ -18,13 +18,10 @@ fixed shape, so it is quick to diagnose.
 
 Done means: the whole prompt is on screen in one block the owner can copy.
 
-Use it after the first `manage.sh install`, and after `manage.sh sync` to confirm the update landed. Use it when a
-consumer repo says skills are missing or stale, and at the start of a support session for a baseline.
-
 ## A run
 
-1. **Output the prompt at once.** When the owner mentions running a health check, diagnosing a consumer repo or
-   checking a skills integration, print the full prompt. Don't wait to be asked. The point is to hand it over fast.
+1. **Output the prompt at once.** When the owner mentions a health check or a consumer repo's skills integration,
+   print the full prompt. Don't wait to be asked.
 2. **Use one block.** Print everything between `---START---` and `---END---` inside one fenced code block made of
    **four backticks**. The owner then copies the whole prompt in one action, and the inner three-backtick fences still
    render.
@@ -40,7 +37,7 @@ consumer repo says skills are missing or stale, and at the start of a support se
 ---START---
 
 Run a full diagnostic of the skills integration in this repo and return a structured health report. Run the commands
-below and collect their EXACT output. Do NOT paraphrase or summarize command output. Include it verbatim. If a command
+below and collect their EXACT output. Include it verbatim: do NOT paraphrase, summarize or reformat it. If a command
 fails, include the error message.
 
 **CONSTRAINTS. Read these before you do anything:**
@@ -56,15 +53,15 @@ fails, include the error message.
 3. Use `##` for the report title and `###` for each numbered section, exactly as the template shows.
 4. Use `- **Key:** value` for one-line data items.
 5. Indent multi-line command output by 4 spaces. Don't use fenced code blocks: they can't nest inside the outer fence.
-6. All command output must be verbatim after ANSI stripping. Never paraphrase, summarize or reformat it.
-7. Commands 13 and 14 below already strip ANSI color codes. If you run any other command, strip it too:
+6. Commands 13 and 14 below already strip ANSI color codes. If you run any other command, strip it too:
    `command 2>&1 | sed 's/\x1b\[[0-9;]*m//g'`
-8. If `git submodule status` output starts with `+` before the SHA, say so plainly. It means the checked-out commit
+7. If `git submodule status` output starts with `+` before the SHA, say so plainly. It means the checked-out commit
    differs from the pointer recorded in the parent repo.
-9. Copy the template structure exactly. Do not rename, reorder or merge sections, and add no new ones.
-10. In command 8's diff output, lines like `Only in skills/skills/: <name>` are **expected** for skills with
-    `internal: true` in their SKILL.md frontmatter. Internal skills are never copied to discovery dirs. Don't count
-    these as issues in the Discovery Directories verdict.
+8. Copy the template structure exactly. Do not rename, reorder or merge sections, and add no new ones. Replace only
+   the `<...>` placeholders. Use `PASS`, `WARN` or `FAIL` for each verdict.
+9. In command 8's diff output, lines like `Only in skills/skills/: <name>` are **expected** for skills with
+   `internal: true` in their SKILL.md frontmatter. Internal skills are never copied to discovery dirs. Don't count
+   these as issues in the Discovery Directories verdict.
 
 ### Commands to run (run each one and capture the output)
 
@@ -129,11 +126,8 @@ git log --oneline -10
 
 ### Report format
 
-Return the report in EXACTLY this structure. Copy the headers and bullet format character for character. Replace only
-the `<...>` placeholders with real data. Use `PASS`, `WARN` or `FAIL` for each verdict.
-
-For items marked `<verbatim ...>`, include the raw command output indented by 4 spaces. Do NOT use fenced code blocks,
-since the whole report is already inside one fence. For one-value items, put the value on the same line after the colon.
+Return the report in EXACTLY this structure. Put `<verbatim ...>` output indented by 4 spaces, and one-value items on
+the same line after the colon.
 
 ```
 ## Skills Health Report
@@ -214,45 +208,27 @@ since the whole report is already inside one fence. For one-value items, put the
 
 ## Reading the report
 
-When the consumer agent returns the report, check it against this table. `health-check-review` adds a row here for each
-new symptom it finds.
+Check the returned report against this table. `check` prints the fix for most other failures. `health-check-review`
+adds a row here for each new symptom it finds.
 
 | Symptom | Likely cause | Fix |
 |---|---|---|
-| Submodule FAIL, not registered | `manage.sh install` was never run | Run `manage.sh install .` |
-| Commits behind > 0 | Submodule not synced recently | Run `manage.sh sync` |
-| Modified files in submodule | Someone edited skills locally | `git -C skills checkout .` |
 | Discovery dirs missing or not in VCS | `git add .claude .agents` was skipped | Run `manage.sh link`, then commit |
 | Content mismatch in discovery dirs | Stale copies after a sync | Run `manage.sh link` |
-| SessionStart hook missing or old format | Old install or manual settings edit | Run `manage.sh check` (auto-fixes) |
-| CLAUDE.md present alongside AGENTS.md | Project predates the AGENTS.md-only rule | Merge anything unique into AGENTS.md, then `git rm CLAUDE.md` |
-| CLAUDE.md exists but AGENTS.md missing | Project predates the AGENTS.md-only rule | `git mv CLAUDE.md AGENTS.md` |
 | No "Skills" section in AGENTS.md | Step 5 of skill-orchestrator was skipped | Add the agent-instructions template |
 | Spec validation fails | Corrupted submodule content | Run `manage.sh sync` or `reinstall` |
-| `check` warns but doesn't auto-sync (or reports "Missing skill file .claude/skills/\<name\>.md" with a flat path) | Submodule is far behind. It runs an old manage.sh with no auto-sync and no directory-based checks | Run `manage.sh sync` first to get the latest tools, then re-run `check` |
-| Internal skill (e.g. health-check-prompt) in consumer discovery dirs | Old manage.sh copied it before `internal: true` filtering existed | Run `manage.sh check` (the latest version removes internal skills) |
-| Claude and Codex report different submodule SHAs on the same checkout | Claude's SessionStart hook ran `git submodule update` before the diagnostic, moving the submodule to the recorded commit | Compare "Recorded commit" (git ls-tree) with "Status line". If they match, the hook already ran |
-| `manage.sh status` lists internal skills (e.g. health-check-prompt) as available | Old manage.sh lacked `internal: true` filtering in `status` | Run `manage.sh sync` to get the latest version, then re-run `status` |
-| manage.sh check behaves differently across agents | Agents run different manage.sh versions because the submodule is at different commits | Sync the submodule first (`manage.sh sync`), then re-run the diagnostic |
-| `manage.sh status` shows `>-` or `>- >-` instead of skill descriptions | Old manage.sh doesn't strip YAML block scalar markers (`>-`, `\|`) from descriptions | Run `manage.sh sync` to get the fix |
-| `check` reports PASS on discovery dirs despite content mismatches in the diff output | Old manage.sh only checked that files exist, not that content matches | Run `manage.sh sync` to get the latest check logic, then re-run `check` |
-| `check` auto-fixes discovery dirs but the submodule is behind (discovery dirs downgraded) | Old manage.sh lacks auto-sync. It sees stale discovery dirs and refreshes them from the old submodule, replacing newer committed content with older versions | Run `manage.sh sync` first to update the submodule, then re-run `check` |
-| Submodule `+` prefix and old manage.sh version, though the recorded pointer is current | An ephemeral environment (e.g. Codex) started with the submodule at the wrong commit. Old manage.sh can't auto-sync (chicken and egg) | Run `git submodule update --init --recursive` first, or sync to the latest manage.sh, which resets to the recorded pointer during `check` |
-| SessionStart hook initializes but doesn't auto-sync (hook command ends with `manage.sh link` and has no fetch or update step) | Old hook format. It initializes to the recorded pointer and refreshes skill files, but never checks for upstream updates | Run `manage.sh check` to auto-fix the hook, or `manage.sh sync` to update both the submodule and the hook |
-| Codex fix commands succeed but the next session shows the same issues | Codex sessions are ephemeral, so working tree fixes vanish unless committed. `git submodule update` fixes the working tree but makes no diff when the index already records the right pointer | Change the consumer AGENTS.md Codex line to `git submodule update --init --recursive && ./skills/bin/manage.sh check` (see the agent-instructions template) |
+| `check` or `status` acts unlike the current manage.sh: no auto-sync, flat `.claude/skills/<name>.md` paths, internal skills (e.g. health-check-prompt) copied or listed, `>-` in place of descriptions, PASS despite content mismatches, discovery dirs downgraded, different results across agents | The submodule is behind, so an old manage.sh runs | Run `manage.sh sync` first, then re-run `check` |
+| Submodule `+` prefix in the status line | A sync or `check` moved the submodule but the pointer wasn't committed, or an ephemeral environment (e.g. Codex) started at the wrong commit | Commit the pointer (`git add skills && git commit`), or run `git submodule update --init --recursive` |
+| Claude and Codex report different submodule SHAs on the same checkout | Claude's SessionStart hook moved the submodule to the recorded commit before the diagnostic | Compare "Recorded commit" with "Status line". If they match, the hook already ran |
+| SessionStart hook command ends with `manage.sh link`, with no fetch or update | Old hook format: it never checks upstream | Run `manage.sh check` (auto-fixes the hook) |
+| Codex fixes succeed but the next session shows the same issues | Codex sessions are ephemeral, and `git submodule update` makes no diff when the index already has the right pointer | Change the consumer AGENTS.md Codex line to `git submodule update --init --recursive && ./skills/bin/manage.sh check` (see the agent-instructions template) |
 
 ## Gotchas
 
-- **Agents paraphrase command output (2026-03-19).** The prompt says "verbatim", but agents still summarize. If a
-  report is missing data, check whether the agent left out output it thought unimportant. Keep the stress on verbatim
-  output when you edit the prompt.
-- **ANSI codes leak through (2026-03-19).** Commands 13 and 14 strip ANSI, but agents sometimes run extra commands
-  without stripping. Any command you add to the prompt must end with `2>&1 | sed 's/\x1b\[[0-9;]*m//g'`.
-- **Agents merge or rename report sections (2026-03-19).** This makes reports harder to parse. Compare section headers
-  character for character when you review a report.
-- **Internal skills get flagged as issues (2026-03-19).** `diff -rq` shows `Only in skills/skills/: <name>` for
-  internal skills. Format rule 10 says these are expected, but agents and reviewers still flag them. Check the table
-  above before you escalate.
-- **The submodule `+` prefix is misread (2026-03-19).** Agents see `+` in `git submodule status` and report FAIL. It
-  only means the checked-out commit differs from the recorded pointer, often because a sync wasn't committed. Format
-  rule 8 covers this, but it is easy to miss.
+- **Agents paraphrase command output.** They summarize despite "verbatim". If data is missing, check whether the agent
+  dropped output. Keep the stress on verbatim output when you edit the prompt.
+- **Agents misread the `+` prefix and internal-skill diff lines as failures.** Format rules 7 and 9 cover both. Check
+  the table before you escalate.
+- **Agents merge or rename report sections.** Compare section headers character for character when you review.
+- **Keep commands and sections numbered in step.** The prompt and `health-check-review` cite them by number.
+  `tests/test_health_check_prompt_numbering.py` checks the numbers and the ANSI stripping on `manage.sh` commands.

@@ -2,11 +2,11 @@
 
 ## Skill activity
 
-Every invocation has one unique `run_id` and records start, meaningful action/finding, verify and end. Each event is one JSON object with required `v:1`, UTC ISO-8601 `ts`, `run_id`, canonical `skill`, `agent`, `event` (`start|action|finding|verify|end`) and `status` (`running|ok|failed|skipped|deferred|partial`). Optional fields are `targets`, `operation`, `evidence`, `metrics_before`, `metrics_after`, `artifacts`, `rollback`, `reason`, `next`, `elapsed_ms`.
+Every invocation has one unique `run_id` and records start, meaningful action/finding, verify and end. `scripts/activity_ledger.py` defines each event's fields, allowed values and size limit, and refuses anything else. Copy that schema into the cloud Page's instructions.
 
-Use source identifiers, decisions and counts rather than message contents or complete command arguments. Never put secrets, full mail text, health records or unrelated personal data in activity events. Keep an event below 16 KiB.
+Use source identifiers, decisions and counts rather than message contents or complete command arguments. Never put secrets, full mail text, health records or unrelated personal data in activity events.
 
-On the owner's Mac, append to `/Users/astro/Library/Application Support/AgentActivityLedger/events.jsonl`. The bundled helper defaults to this location on the owner's account. It uses the shared parent-directory `.lock`, private permissions and fsync, and compresses archives after 8 MiB. Feed one JSON object on stdin to `python3 scripts/activity_ledger.py`; use `--path` only for an explicitly configured destination or isolated tests. Read only relevant recent events and preserve archives.
+On the owner's Mac, pipe one JSON object to `python3 scripts/activity_ledger.py`; it appends to the shared ledger. Use `--path` only for an explicitly configured destination or isolated tests. Read only relevant recent events and preserve archives.
 
 A hosted run has no such filesystem. There, append the same JSONL schema to the private cloud ledger's activity section, with guarded Page edits and readback. Record `local_mirror: deferred` in structured evidence; do not claim the Mac ledger was written. The cloud ledger is durable run storage, while transient sandbox files are not. A later local run may import cloud events by `(run_id,event,ts)` without duplicating them. Report a failed append rather than claiming the invocation was recorded.
 
