@@ -4,19 +4,11 @@ Reusable agent skills. Other repositories pull them in with `bin/manage.sh`.
 
 ## Working here
 
-- **Edit the source in `skills/<name>/`,** then run `./bin/manage.sh link` and commit the refreshed `.claude/skills/`
-  and `.agents/skills/` copies.
 - **Run `bin/test` before you commit.** Every test must pass, including ones that failed before your change. It runs
   every `tests/**/test_*.py`, `tests/**/test-*.sh` and `tests/**/*.test.mjs` (Node 22), so a new test needs no entry here.
-- **Write and rework skills with [skill-writing](skills/skill-writing/SKILL.md).** A skill holds every step its run
-  needs. When it depends on another skill, it names that skill's sections instead of copying them.
-- **Web research:** the [web access guide](docs/web-access.md) covers search on a known site, blocked or partial
-  pages, and submissions with no clear receipt.
 - **Marketing:** read [docs/marketing-system.md](docs/marketing-system.md) before any marketing change, and update its
   rows and Changes in the same PR. That includes changes made from another repository, by either engine (Claude or
   Codex), or by a scheduled run.
-- **Lessons:** `tasks/lessons.md` holds past corrections (app releases, widgets, design migrations). Read the sections
-  that match your task. Put a new lesson in the Gotchas of the skill it concerns.
 
 ## Signatures and facts (shared rules, James 2026-11-30)
 
