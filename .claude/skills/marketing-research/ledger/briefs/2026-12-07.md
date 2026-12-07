@@ -10,12 +10,12 @@ little method, C raises a question only.
 
 ## Top three
 
-1. **Gmail's own policy bans unsolicited commercial mail sent from Gmail, and 0 replies in 380 is not just bad
-   luck.** Grade A (Google's rules, last updated Oct 20, 2026). Google's policy says not to use Gmail for "spam or
-   unsolicited commercial mail". At the benchmark rate of 0.45% human replies (Belkins, B), 0 replies in 380 sends
-   happens about 18% of the time. At 0.72%, the rate for companies of 0 to 10 people, it happens about 6.5% of the
-   time. A 5.3% bounce rate is well past the 2% danger line (Smartlead, B). Together they point at placement or the
-   list. 0 of 40 means nothing on its own: zero happens about 84% of the time at 0.45%. P-049.
+1. **Gmail's own policy bans unsolicited commercial mail sent from Gmail, and a long run of zero replies is not
+   just bad luck.** Grade A (Google's rules, last updated Oct 20, 2026). Google's policy says not to use Gmail for
+   "spam or unsolicited commercial mail". At the benchmark rate of 0.45% human replies (Belkins, B), zero replies in
+   a few hundred sends is unlikely by chance, and a bounce rate past the 2% danger line (Smartlead, B) points at
+   placement or the list. Zero in a few dozen sends means nothing on its own: at 0.45%, zero in 40 happens about 84%
+   of the time. Each business's own counts are in its private register. P-049.
    [Gmail policy](https://support.google.com/mail/answer/16734397),
    [Belkins](https://belkins.io/blog/cold-email-response-rates),
    [Smartlead](https://www.smartlead.ai/benchmarks/state-of-cold-email)
@@ -251,7 +251,7 @@ Handed to other repositories, for their next run:
   - Check placement before a family or angle is judged: one send to the business's own Gmail, Outlook and Yahoo test
     addresses, with the folder recorded.
   - Hold bounces under 2% by checking each address before the first send.
-  - Judge on pooled human replies, not 0 of 40 or 0 of 60 (P-049, P-030).
+  - Judge on pooled human replies, never on zero from a few dozen sends (P-049, P-030).
   - Gmail's policy bars unsolicited commercial mail; this report names it for the owner, who opened these lanes.
 - **Every business with a site:** read the new AI Overview and AI Mode clicks in Search Console monthly, beside the
   impressions (P-036). Check whether you're cited in AI answers only over repeated runs, at least 8 per question, never
@@ -264,7 +264,7 @@ step scores it beside its other ideas and decides.
 
 ### Apps (app-marketing)
 
-Weakest number this week: first-time downloads, 50 a week against the cycle's 90; search brings most of them.
+Weakest number this week: first-time downloads, behind the cycle's target ([OKR](https://github.com/astrojams1/app-sites/blob/main/OKR.md)); search brings most of them.
 
 - **Keywords out of promotional text** (`research:2026-12-07#P-045`):
   - What to build: for the six apps in `okr:apps/search-keywords`, put the search words only in name, subtitle and
@@ -293,7 +293,7 @@ Weakest number this week: first-time downloads, 50 a week against the cycle's 90
 
 ### Vegas Microworks
 
-Weakest number this week: human replies to cold email (0 of about 380).
+Weakest number this week: human replies to cold email, still none ([OKR](https://github.com/astrojams1/vegas-microworks/blob/main/OKR.md)).
 
 - **Placement check before the next family is judged** (`research:2026-12-07#P-049`):
   - What to build: before `bill-check` (EXP-016) is judged, send its first email to the business's own Gmail, Outlook
@@ -316,7 +316,7 @@ Weakest number this week: human replies to cold email (0 of about 380).
   - What to build: drop any address whose domain has no MX record, or that came from a guessed pattern, before it
     is queued.
   - effort 1. moves: sender standing.
-  - Measure: bounce rate per family. Bar: under 2% (5.3% last). Verdict: 14 days after it ships.
+  - Measure: bounce rate per family. Bar: under 2% (last family was above it). Verdict: 14 days after it ships.
 
 ### Money coaching
 
@@ -348,7 +348,7 @@ Weakest number this week: real visitors (none since Nov 17) and applications (0)
 
 ### Clean Streets
 
-Weakest number this week: Patreon patrons, flat at 27 since Nov 5.
+Weakest number this week: Patreon patrons, flat since early November ([OKR](https://github.com/astrojams1/cleanstreets/blob/master/OKR.md)).
 
 - **"Bring one neighbor" with a thank-you that needs both of you** (`research:2026-12-07#P-047`):
   - Background: a bare friend request moved 1.05% of donors; a reward paid only when the friend came moved 10.85%.
@@ -356,23 +356,23 @@ Weakest number this week: Patreon patrons, flat at 27 since Nov 5.
     neighbour joins. For example: both names on the next field update for their block, and the block photographed
     that week.
   - The study's reward was material and ours is symbolic, so this is a provisional transfer.
-  - reaches: the 27 patrons and their neighbours. size: 27. effort 1. moves: new patrons. pattern: referral.
+  - reaches: current patrons and their neighbours. size: current patrons (private register). effort 1. moves: new patrons. pattern: referral.
   - Measure: new patrons naming a current patron.
   - Bar: the `okr:cleanstreets/year-end-patrons` bar (2 new or returning by Dec 21).
   - Verdict: 2026-12-21.
   - Rules: field-updates' privacy rules; a name is shown only with that person's yes.
 - **A small token in the win-back note, not a call** (`research:2026-12-07#P-048`):
   - Background: a gift costing under $3 made lapsed donors 88% more likely to give, and thank-you calls did nothing.
-  - What to build: each of the 83 former patrons gets a before-and-after photo of a block their pledges paid for,
+  - What to build: each former patron gets a before-and-after photo of a block their pledges paid for,
     with the patron link.
   - Untested: whether a digital token works like a mailed one.
-  - reaches: former patrons. size: 83. effort 1. moves: returning patrons. pattern: ask-existing.
+  - reaches: former patrons. size: former patrons (private register). effort 1. moves: returning patrons. pattern: ask-existing.
   - Measure: returning patrons by Dec 31. Bar: the same effort bar. Verdict: 2026-12-21, then 2027-01-07.
   - Rules: `inbox-processor` sends; sender rules.
 
 ### Pipsqueak
 
-Weakest number this week: active SLPs (0) and human replies (0 of 40).
+Weakest number this week: active SLPs and human replies, both still none ([OKR](https://github.com/astrojams1/pipsqueak/blob/main/OKR.md)).
 
 - **Lead with paperwork time and speech-sound work** (`research:2026-12-07#P-054`):
   - Background: ASHA 2026 found paperwork is the top challenge for 73.3% of school SLPs, and 89.7% regularly serve
@@ -414,7 +414,7 @@ Weakest number this week: active SLPs (0) and human replies (0 of 40).
   - `x-short` (P-042) is judged 2026-12-09.
   - [ledger](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/patreon-growth/LEDGER.md)
 - **Pipsqueak:**
-  - GTM-001's preset cut (P-034) fired at 0 human replies in 40. That is the practice working as written: the cut
+  - GTM-001's preset cut (P-034) fired with no human reply. That is the practice working as written: the cut
     was set before sending. At these counts it says nothing about the angle (P-049).
   - GTM-006 (P-021) and GTM-007 (P-038) run to 2026-12-18.
   - [register](https://github.com/astrojams1/pipsqueak/blob/main/marketing/gtm/experiments.json)
