@@ -79,3 +79,9 @@ Append a row each time.
 | 2026-11-30 | Everything-PR pitch response "study" | Weak | Repeats Propel's Q1 2024 data as new and contradicts its own sample size |
 | 2026-11-30 | asha.org, support.patreon.com, papers.ssrn.com, businesswire.com | Unreadable | 403 to automated reads on 2026-11-30 (asha.org and Patreon for the second week); the web archive copy was refused too |
 | 2026-12-04 | Volume "What's working" (tryvolume.app/working.md) | Added, C to B | Free daily Markdown of short-form formats and hooks by niche, each with post counts and links; counts only breakout posts, and Volume sells the editor it promotes. Its paid plans (from $29.99 a month, TikTok scheduling) are not needed to read it |
+| 2026-12-07 | Apple's App Store search page (developer.apple.com/app-store/search) | Added, strong | Apple's own ranking inputs and the In-App Event card rule |
+| 2026-12-07 | Andon Labs MMM-Bench (andonlabs.com/evals/mmm-bench) | Added, strong | Agents running real shops with sales and spend reported per model |
+| 2026-12-07 | Sales.co cold-email statistics and Smartlead benchmarks | Added, B at best | Large stated samples and monthly series; each sells cold email |
+| 2026-12-07 | inte.asha.org survey mirror | Added | Reads ASHA survey PDFs that www.asha.org blocks (403) |
+| 2026-12-07 | Ahrefs and EZY Research llms.txt log studies | Added, strong | Server logs with counts per bot |
+| 2026-12-07 | searchengineland.com, sterlingsky.ca, mrbenchmarks.com key findings | Unreadable | 403, an empty page and a 404 on 2026-12-07 |
