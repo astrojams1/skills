@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.5.0"
+  version: "1.5.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -76,9 +76,9 @@ brief; it never writes a second one.
    this repository, such as `app-marketing`, `app-shorts` or `youtube-growth`, and list it in the brief. For a skill in
    another repository, write it in that business's handoff as a skill change for its next run.
    Update the system map and its Changes in the same PR as each skill change.
-9. **Ship.** Run `./bin/manage.sh link`. Then run `python3 tests/test_skills_spec.py`,
-   `python3 tests/test_readability.py`, `python3 tests/test_discovery_copies.py`,
-   `python3 tests/test_no_hidden_caps.py`, `python3 tests/test_marketing_map.py` and
+9. **Ship.** Run `python3 tests/test_skills_spec.py`, `python3 tests/test_readability.py`,
+   `python3 tests/test_no_discovery_copies.py`, `python3 tests/test_no_hidden_caps.py`,
+   `python3 tests/test_marketing_map.py` and
    `python3 tests/test_marketing_research_docs.py`. Commit, push, open a PR and merge it once they pass.
 10. **Verify.** Fetch the raw `latest.md` URL above. Check that it shows this week's date. Add a row to the ledger's
     runs table, ship it the same way, and [report](#report).
