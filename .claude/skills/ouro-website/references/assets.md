@@ -41,12 +41,11 @@ corners.
 A model scene or generated lifestyle image goes in the catalog's separate `lifestyle: { file, alt, caption }` field,
 only when the owner's direction calls for one. Never put it in `screenshots`: those stay genuine app captures.
 
-- **Disclose it.** The visible caption and alt text must say it is generated or model artwork. Never imply a real
-  customer, testimonial or endorsement.
-- **Keep provenance.** Record how it was generated and composed in the site's media records. Use original captures as
-  the factual reference for any app screen it shows.
-- **Keep the UI true.** Show the app's screens accurately, and follow Apple's device and branding rules.
-- **Don't require it.** Lifestyle art is optional. Add no approval gate beyond the owner's existing scope.
+- **Disclose it and keep provenance** as the site repository's `AGENTS.md` says. Never imply a real customer,
+  testimonial or endorsement.
+- **Keep the UI true.** Use original captures as the reference for any app screen it shows, and follow Apple's device
+  and branding rules.
+- **Don't require it.** Lifestyle art is optional.
 - **Look at it.** Check its crop and disclosure at desktop and phone widths.
 
 ## Badge
@@ -59,10 +58,6 @@ only when the owner's direction calls for one. Never put it in `screenshots`: th
 
 - **Füd's icon file is a template (2026-11-02).** Füd's repository `store/assets/app-icon.png` is Apple's icon-grid
   template, not the icon. Use the App Store artwork (`store.json` → `artworkUrl`).
-- **Build icons are small (2026-11-02).** App Store Connect build icons (`iconAssetToken`) are 120px at most. Take
-  icons from the app repository's `Assets.xcassets/AppIcon.appiconset` or, once live, the App Store artwork. Moment to
-  Meaning has no local repository. Its icon is a vector redraw (`iconNote`) until the live 1024px artwork can replace
-  it.
 - **Link-preview cards use Latin fonts (2026-11-02).** Satori draws them from `.woff` Latin fonts. Keep their text to
   Latin characters, with no emoji or ★.
 - **Satori ignores padding on a fixed height (2026-11-02).** Give a padded card `height: 630 - top - bottom`, or its

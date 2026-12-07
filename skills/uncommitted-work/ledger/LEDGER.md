@@ -15,6 +15,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.3.1 | 2026-11-10 | Move Node and export setup into the weekly entry point. | Keep the task prompt to a pointer. |
 | 1.3.2 | 2026-11-12 | The stored prompt reads the main checkout `/Volumes/ssd/code/skills`, not the side checkout. | The task file was updated to match word for word. |
 | 1.3.3 | 2026-11-29 | Compare the fetched skill with the local copy and use the export for all scripts and references. | A weekly run can reuse the instructions it already read when the copies match. |
+| 1.4.0 | 2026-12-06 | Agent text audit: the stash gotcha points to triage.md; drop lines that restate what `scan.py close` enforces. | Keep only what checks cannot catch. |
 
 ## Lessons
 

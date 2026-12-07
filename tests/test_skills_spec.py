@@ -14,7 +14,7 @@ Checks per skill directory:
   - Optional 'metadata': map of string keys to string values if present
   - Optional 'allowed-tools': must be a string if present
   - Optional 'internal': boolean, marks skills as repo-internal (not distributed)
-  - Body (after frontmatter) recommended under 500 lines
+  - Body (after frontmatter) under 500 lines; detail goes in references/
 """
 
 import os
@@ -307,8 +307,8 @@ class SpecValidator:
             return
         count = len(body_lines)
         if count > 500:
-            self.warned(
-                f"SKILL.md body is {count} lines (recommended: under 500)"
+            self.failed(
+                f"SKILL.md body is {count} lines; keep it under 500 and move detail into references/"
             )
         else:
             self.passed(f"SKILL.md body is within recommended length ({count} lines)")

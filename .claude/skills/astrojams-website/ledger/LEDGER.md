@@ -11,6 +11,7 @@ owner's shared activity ledger; the site's history is its git log.
 | 1.1.0 | 2026-11-03 | The site moved from its own repository into `astrojams1/app-sites` as `sites/astrojams`, built from the `packages/showcase` integration it shares with the Ouro site; paths, commands, the audit's default `--site` and the shared-change rule updated. | The owner wanted an update to either site to update the other. |
 | 1.1.1 | 2026-11-05 | Audit nonempty support/privacy targets in Marketing URL and actual Apple/local URL drift; preserve confirmed dedicated websites; discover linked main checkouts outside the scanned root. | Missing-only checks and blanket preservation let Importron's GitHub support page pass as its marketing site, while a stale SSD worktree could hide main's correction. Regressions reproduce the misses; Apple's actual field is now read as well. |
 | 1.2.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. Same structure and wording as its twin website skill wherever the two behave the same. | The owner asked that every skill read as one author wrote it, plainly. |
+| 1.3.0 | 2026-12-06 | Agent text audit: cut restated text. Design, shared-code and branch rules point to app-sites `AGENTS.md`; what `audit.mjs`, `sync:store` and `npm run check` print or enforce is no longer repeated; content.md lists only the field rules the check cannot catch; gotchas the audit and catalog already cover are gone. No behavior change. | Text the code or the site repository already holds goes stale. |
 
 ## Lessons
 

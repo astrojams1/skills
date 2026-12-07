@@ -2,7 +2,7 @@
 name: call-triage
 description: Turn a recorded call about any app, service or venture into finished follow-through. Finds the recording, transcribes it on the Mac, keeps audio and transcripts out of GitHub, sorts what was said into action items, product ideas, marketing insights and the rest, tracks every item until it is closed, and prepares a page and an email draft for the person on the call. Use for "process this call", "I just recorded a call with...", a voice memo, a customer, expert, partner or user interview, call notes, "what came out of that call", and any check on open call follow-ups. Never sends email.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -19,13 +19,13 @@ Done means: every item in `items.jsonl` is closed with evidence, or waits on a n
 |---|---|
 | One call | `/Volumes/ssd/projects/calls/<YYYY-MM-DD>-<person>-<product>/`, mode 700 |
 | Inside it | `audio/`, `transcript.txt`, `triage.md`, `items.jsonl`, `email-draft.md` |
-| Tool | `scripts/call_triage.py` (Python 3.9+, no dependencies) |
+| Tool | `scripts/call_triage.py` (`--help` lists its commands) |
 | Transcriber | `scripts/transcribe.swift`, built to `/Volumes/ssd/projects/calls/bin/transcribe` |
 | Getting a recording | [intake](references/intake.md) |
 | Where each item goes | [routing](references/routing.md) |
 | The page and the email | [deliverables](references/deliverables.md) |
 
-`/Volumes/ssd/projects/calls/` is not a repository, on purpose. Never `git init` there.
+Never `git init` in `/Volumes/ssd/projects/calls/`.
 
 ## Authority
 
@@ -58,20 +58,20 @@ Repository rules and approval holds outrank this skill.
 - **Audio and transcripts never reach GitHub** or any hosted service. Transcribe on this Mac. Only the SSD call folder
   holds them. Run `guard` before every commit, push and deploy that draws on a call.
 - **Nothing quoted leaves the call folder.** Issues, pages, emails and ledgers carry paraphrase. In Git, name the
-  person by role ("SLP advisor call, 2026-11-06"), not by name. Leave out family, health, students and small talk
-  entirely. Keep them out of the private notes too when they serve no item.
+  person by role ("SLP advisor call, 2026-11-06"), not by name. Leave out family, health, students and small talk,
+  in the private notes too when they serve no item.
 - **Never send email** or any message. Draft it and tell the owner it is ready.
 - **Open only the recording asked for.** A voice memo library holds private recordings. Find the call by date and
   length, and read nothing else.
-- **Check a claim made on the call** ("the link is live") before you repeat it to the person.
+- **Check a claim made on the call** ("the link is live") in the real system before you repeat it. A call
+  describes the plan, not the state.
 
 ## Follow-ups
 
-- **The last line wins.** `items.jsonl` is append-only; the last line for an id wins.
 - **Close only with evidence:** a merged PR, a draft id, a live URL, an approved build.
-- **A wait has a date.** `waiting` needs a `--due` date and says who it waits on.
-- **Check what is due.** `call_triage.py due` lists everything across all calls that is overdue or due within a week.
-  Run it at the start of any session about a product that has calls, and when the owner asks what came out of a call.
+- **A wait says who it waits on.** The tool requires its `--due` date.
+- **Check what is due.** Run `call_triage.py due` at the start of any session about a product that has calls, and
+  when the owner asks what came out of a call.
 - **Don't schedule it yourself.** Offer a scheduled check; the owner decides.
 
 ## Report
@@ -84,12 +84,8 @@ Repository rules and approval holds outrank this skill.
 - **Voice Memos is protected (2026-11-06).** The shell gets `Operation not permitted`, even for the clipboard's
   temporary copy. Don't route around it with a background job or a Python with Full Disk Access. Use the app
   ([intake](references/intake.md)).
-- **Recordings are titled by place, not person (2026-11-06).** Find the call by date and duration, then confirm it from
-  the transcript's first minutes.
 - **Machine transcripts mishear names and terms (2026-11-06)** ("IAP" for IEP, "circle palsy" for cerebral palsy).
   Check a term before it reaches an issue or a page. Speaker turns are a guess: there are no labels.
-- **A call describes the plan, not the state (2026-11-06).** "I'm setting up the tester link" may never have
-  happened. Check the real system.
 - **A guard you didn't see pass didn't run (2026-11-06).** Read its `guard: ok` line before pushing. Under zsh, a
   command held in a variable doesn't split into words, so it fails beside the commit, not before it.
 - **Keep what was said apart from what you concluded (2026-11-06).** Mark your own inference, so an agent's suggestion

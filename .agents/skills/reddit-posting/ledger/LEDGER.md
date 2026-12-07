@@ -10,3 +10,4 @@ holds the posts themselves; this is the index across projects.
 | 2026-10-15 | Newsworthy | Owner rejected the first draft's tagline title and clipped lines as marketing | Concise is not punchy: make the ask in plain words, no slogans or tags unless the subreddit requires them |
 | 2026-11-07 | Skills | v1.0.2: review fixes before merge | Runs in a project are recorded in its own Reddit file because installed copies are regenerated; the 14-day tester rule applies only to newer personal Play accounts |
 | 2026-11-10 | Skills | v1.1.0: Rewritten in the house style from `skill-writing`; no behavior change | The owner asked that every skill read as one author wrote it, plainly |
+| 2026-12-06 | Skills | v1.2.0: Agent text audit: cut restated text (ledger and Reddit-block lines shortened); no behavior change | Shorter skills keep only what no check catches |

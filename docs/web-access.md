@@ -33,8 +33,6 @@ Identify the item and the action you need. Follow the project's account and chan
 
 **On repeat runs,** consult the existing task record first. Save the item, method, result and what would justify another try. Repeat that method for that item only when something relevant changes, such as restored access or an elapsed retry time. Continue other eligible work.
 
-For the linked X post, the public embed identified the post and author. Its text ended with an ellipsis at 280 characters. The ordinary Mac browser showed the full post, including its conclusion. [Post](https://x.com/nikitabier/status/2126734812371369984) · [X's embed API](https://docs.x.com/x-for-websites/oembed-api)
-
 ## Publish an agent-readable site
 
 Use a public catalog, sitemap or documentation index as the source. Match the scope of pages the site intends

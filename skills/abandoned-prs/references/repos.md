@@ -16,10 +16,8 @@ What earlier runs learned. The repository's own `AGENTS.md` wins if they differ.
 
 ## astrojams1/skills
 
-- The only PR check is a Vercel preview. Run the tests locally on Node 22, on the merged result.
-  `tests/test_skills_spec.py` is a plain script, not a pytest file.
-- After a skill changes, run `bash bin/manage.sh link`, then commit the regenerated
-  `.claude/skills/` and `.agents/skills/` copies. Bump the skill's `metadata.version`.
+- The only PR check is a Vercel preview. Run `bin/test` locally on the merged result.
+- Bump a changed skill's `metadata.version`.
 - A public repository: check that a PR carries no personal data before merging.
 
 ## astrojams1/cleanstreets

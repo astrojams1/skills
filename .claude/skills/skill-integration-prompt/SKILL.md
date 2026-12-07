@@ -8,7 +8,7 @@ description: >-
   submodule, runs manage.sh install, applies workflow-orchestration, and
   optionally applies the design-system skill.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Skill integration prompt
@@ -19,15 +19,12 @@ agent there wires the submodule, agent instructions and hook, always applies `wo
 
 Done means: the whole prompt, set up for the design system choice, is on screen in one block the owner can copy.
 
-Use it for a brand-new consumer repo with no skills integration yet. One prompt does everything, and the agent needs no
-guidance. The consumer repo must be a git repository. Its agent needs shell access
-and network access to GitHub to clone the submodule.
+Use it for a git repository with no skills integration yet. Its agent needs shell access and network access to GitHub.
 
 ## A run
 
-1. **Output the prompt at once.** Print the full prompt when the owner talks about adding skills to a new project. That
-   covers integrating skills, bootstrapping a repo with skills, or setting up the skills submodule from scratch. Don't
-   wait to be asked.
+1. **Output the prompt at once.** Print the full prompt when the owner talks about adding skills to a new project.
+   Don't wait to be asked.
 2. **Set the design system choice** before you print it. Check whether the owner wants the design-system skill:
    - **Yes:** Uncomment the Design System section in Phase 4, and remove the `.skillsexclude` step from Phase 2.
    - **No, or not mentioned:** Leave the Design System section in Phase 4 commented out. Keep the `.skillsexclude` step
@@ -77,14 +74,11 @@ fi
 
 ## Phase 2: Run manage.sh install
 
-This copies skill directories into `.claude/skills/` and `.agents/skills/`, adds the `SessionStart` hook, and stages
-the changes:
-
 ```bash
 ./skills/bin/manage.sh install .
 ```
 
-If `install` says it has already run, that's fine. It is idempotent (safe to run again).
+If `install` says it has already run, that's fine. It is safe to run again.
 
 <!-- REMOVE THE BLOCK BELOW IF THE DESIGN SYSTEM SKILL SHOULD BE INCLUDED -->
 Exclude the design-system skill from this project so it is not copied into discovery directories:
@@ -92,13 +86,14 @@ Exclude the design-system skill from this project so it is not copied into disco
 ```bash
 echo "design-system" >> .skillsexclude
 ./skills/bin/manage.sh link
+git add .skillsexclude
 ```
 <!-- END EXCLUDE BLOCK -->
 
 Commit the install artifacts:
 
 ```bash
-git add .claude .agents .gitmodules skills .skillsexclude
+git add .claude .agents .gitmodules skills
 git commit -m "chore: run manage.sh install for skills integration"
 ```
 
@@ -213,7 +208,7 @@ Run the full integrity check:
 ./skills/bin/manage.sh check 2>&1
 ```
 
-Verify that all checks pass. If `check` auto-fixes anything, commit the fixes:
+If `check` auto-fixes anything, commit the fixes:
 
 ```bash
 git add .claude .agents skills
@@ -228,15 +223,11 @@ python3 ./skills/tests/test_skills_spec.py 2>&1
 
 Final verification checklist:
 
-- [ ] `git submodule status skills` shows a clean SHA (no `+` prefix)
-- [ ] `.claude/skills/` and `.agents/skills/` directories are committed (not just local)
-- [ ] `.claude/settings.json` has a `SessionStart` hook
-- [ ] `AGENTS.md` exists and contains a `## Skills` section
-- [ ] `AGENTS.md` contains every section the workflow-orchestration skill names
-- [ ] No `CLAUDE.md` exists in the project
-- [ ] `tasks/todo.md` and `tasks/lessons.md` exist
-- [ ] Excluded skills (if any) are listed in `.skillsexclude` and absent from discovery directories
 - [ ] `manage.sh check` passes with no failures
+- [ ] `git submodule status skills` shows a clean SHA (no `+` prefix)
+- [ ] `.claude/skills/`, `.agents/skills/` and `.skillsexclude` (if any) are committed (not just local)
+- [ ] `AGENTS.md` contains a `## Skills` section and every section the workflow-orchestration skill names
+- [ ] `tasks/todo.md` and `tasks/lessons.md` exist
 - [ ] The project builds and all existing tests still pass
 
 Report the results of each checklist item.
@@ -265,18 +256,7 @@ Print a summary of what was done:
 
 ## Gotchas
 
-- **Fresh clones skip the submodule (2026-03-19).** After integration, a `git clone` without `--recurse-submodules`
-  gives a broken setup: `skills/` exists but is empty. The agent-instructions template covers this. Verify it was
-  really added to AGENTS.md.
-- **Discovery directories go uncommitted (2026-03-19).** `manage.sh install` stages files but doesn't commit. If the
-  agent skips the commit or it fails silently, the discovery dirs exist only locally. Other developers and CI won't
-  have them.
-- **Agents recreate `CLAUDE.md` out of habit (2026-09-24).** Some agents create or edit `CLAUDE.md` during Phase 3 or
-  4. `AGENTS.md` is the only instructions file. If a `CLAUDE.md` appears, merge its content into `AGENTS.md` and
-  `git rm CLAUDE.md`. `manage.sh check` fails until it is gone.
-- **`.skillsexclude` goes uncommitted (2026-03-19).** When excluding the design system, agents create `.skillsexclude`
-  but sometimes forget to `git add` it. Without it, the next `manage.sh link` on a fresh clone copies the excluded
-  skill back.
-- **Agents re-add an installed submodule (2026-03-19).** On an already-installed repo, the prompt says `install` is
-  idempotent. But agents sometimes re-run the full Phase 1 submodule add, which fails because the submodule exists.
-  The `if` guard in Phase 1 prevents this. Make sure agents don't skip it.
+- **Check what the agent committed.** `install` stages files but doesn't commit. If the agent skips a commit, the
+  discovery dirs or `.skillsexclude` exist only locally, and a fresh clone copies the excluded skill back.
+- **Fresh clones skip the submodule.** A `git clone` without `--recurse-submodules` leaves `skills/` empty. Check that
+  the agent-instructions template, with its Codex session-start line, really landed in AGENTS.md.

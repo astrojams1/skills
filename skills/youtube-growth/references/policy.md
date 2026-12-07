@@ -20,8 +20,7 @@ For this pipeline:
 - **A human approves each concept and watches each final cut** before it is posted. Automate rendering, checks and
   packaging, not taste.
 
-Enforcement is active. YouTube's CEO named low-quality AI content a 2026 priority. Such channels were
-terminated in late January 2026 (tubefilter.com/2026/01/29/youtube-ai-slop-channel-crackdown-bans).
+Enforcement is active (tubefilter.com/2026/01/29/youtube-ai-slop-channel-crackdown-bans).
 
 ## Inauthentic content (monetisation)
 
@@ -40,10 +39,9 @@ whenever a Short adds realistic generated imagery or voice. API: `status.contain
 
 ## Made for kids
 
-Set every Short "not made for kids" (`selfDeclaredMadeForKids: false`): the owner's rule, 2026-11-12, because "made
-for kids" turns off comments and Test & Compare. Pitch each Short to parents and players (titles, hashtags such as
-#parenting, descriptions). YouTube may override the setting on its own review; if it does, record it in the
-ledger. (support.google.com/youtube/answer/9528076)
+Every Short is "not made for kids" (James, 2026-11-12); "made for kids" turns off comments. `yt-api.mjs` sets it.
+Pitch each Short to parents and players (titles, hashtags such as #parenting, descriptions). If YouTube overrides
+the setting on its own review, record it in the ledger. (support.google.com/youtube/answer/9528076)
 
 ## One channel or several
 

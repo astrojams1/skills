@@ -8,16 +8,13 @@ description: >-
   existing design system. The agent audits, strips, and replaces by following
   the design-system skill.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Design system migration prompt
 
 **Hand the user one prompt that makes an agent in a consumer repo replace its design system with Architectural
 Minimalist.** The prompt points to the `design-system` skill instead of copying it, so the two never drift apart.
-
-Use it when a consumer repo already has styling and needs a clean swap, or a project needs a full visual overhaul.
-Use it when an agent should run the whole migration with no manual guidance.
 
 Done means: the user has the whole prompt in one code block they can copy in one action.
 
@@ -51,8 +48,8 @@ This prompt does NOT repeat the skill. It adds the **migration-specific workflow
 **CONSTRAINTS:**
 1. Work file by file. Commit nothing until the full migration is verified.
 2. Do NOT delete functional logic, routing, state management or data-fetching code. Replace only visual and styling concerns.
-3. If the project uses a component library (shadcn, MUI, Chakra and the like), override its theme globally. Don't remove the library unless the user explicitly asks.
-4. **Convert the layout** to the design system's layout patterns. Do NOT blindly keep the existing layout structure. If the app has a sidebar with controls, adopt the Sidebar Application Layout. That means title and icon buttons inside the sidebar header, accordion sections, and floating action buttons in the main content area. If the app has a top navigation bar, adopt the Header-Based Layout. `references/layout.md` has the complete layout patterns.
+3. If the project uses a component library (shadcn, MUI, Chakra and the like), override its theme config globally first, colors and border-radius included. Don't override one component at a time, and don't remove the library unless the user explicitly asks.
+4. **Convert the layout** to the design system's layout patterns; restyling the old structure is not enough. A sidebar app adopts the Sidebar Application Layout and a top-navigation app the Header-Based Layout, exactly as `references/layout.md` shows them.
 5. After all changes, run the project's build, lint and test commands to verify nothing is broken.
 
 ---
@@ -62,7 +59,7 @@ This prompt does NOT repeat the skill. It adds the **migration-specific workflow
 Before you change anything, gather the facts and report a structured summary:
 
 1. **Tech stack:** Framework, styling approach (Tailwind / CSS Modules / styled-components / plain CSS / SCSS), component library (shadcn / MUI / Chakra / none), build tool.
-2. **Color audit:** Every non-design-system color: Tailwind color classes, hex codes, CSS custom properties, and `hsl(`/`rgb(`/`oklch(` values.
+2. **Color audit:** Every non-design-system color: Tailwind color classes, hex codes, CSS custom properties, and `hsl(`/`rgb(`/`oklch(` values. Include inline styles, SVG `fill` and `stroke` attributes, and custom properties set in JavaScript.
 3. **Geometry audit:** All `rounded-*` classes, `border-radius` in CSS, and all `shadow-*` classes.
 4. **Typography audit:** Font imports, font config, heading and body patterns.
 5. **File inventory:** Global CSS, Tailwind config, HTML entry point, layout and shell components, and every styled component file.
@@ -96,40 +93,29 @@ The one thing the skill doesn't give is a **translation mapping** from old Tailw
 | `white` / `#FFFFFF` (card/panel bg) | `surface` |
 | Any hardcoded hex, rgb, hsl | Map to nearest design system token |
 
-**Typography mapping.** Map each existing text role to the skill's type scale (step 5, Typography). Key conversions:
+**Typography mapping.** Map each existing text role to a row of the skill's step 5 Typography table, and take its exact classes and sizes from there:
 
 | Old pattern | Design system role |
 |---|---|
-| App title / page heading (any font/size) | **Page title**: uses `font-header` (Tenor Sans) |
-| Section headings / sidebar section titles | **Section heading**: uses `font-header` (Tenor Sans) |
-| Body text / labels | **Body text**: uses `font-sans` (DM Sans, the project default) |
-| Form field labels | **Micro-label**: small, bold, uppercase |
-| Number inputs / computed values | **Computed value**: uses `font-mono` |
+| App title / page heading (any font/size) | **Page title** |
+| Section headings / sidebar section titles | **Section heading** |
+| Body text / labels | **Body text** |
+| Form field labels | **Micro-label** |
+| Number inputs / computed values | **Computed value** |
 
-Take the exact classes and sizes from the skill's step 5 Typography table.
-
-**Component conversion.** Agents often get these wrong. For each, follow the exact pattern in `references/components.md`:
-- **Floating action buttons:** Circular icon-only buttons with `title` attributes and no text labels. See the Floating Action Buttons section.
-- **Toggle groups:** The active item uses surface elevation + shadow, NOT colored fills (`bg-primary`, `bg-accent`). See the Toggle Groups section.
-- **SVG / canvas annotations:** Measurement lines use the terracotta accent, not black. See the SVG / Canvas Measurement Annotations section.
-
-**Layout conversion.** Follow the exact layout pattern in `references/layout.md`:
-- **Sidebar apps:** The app title and action buttons go inside the sidebar header. The sidebar's width, background, shadow and transition must match the Sidebar Application Layout. Accordion sections use the grid-row animation, with one section open at a time.
-- **Header-based apps:** Use a neutral background with a border, never a colored fill.
-
-If a component library sets colors or border-radius in its theme config, override them globally there too.
+**Component conversion.** Agents often get three components wrong. Follow these sections of `references/components.md` exactly: Floating Action Buttons, Toggle Groups, and SVG / Canvas Measurement Annotations.
 
 ---
 
 ## Phase 4: Dark Mode
 
-If the project already has a dark mode mechanism, adapt it to toggle the `dark` class on `<html>`. If it has no toggle, add one as the design-system skill describes. Verify that the CSS custom properties switch correctly between `:root` and `.dark`.
+If the project already has a dark mode mechanism, adapt it to toggle the `dark` class on `<html>`. If it has no toggle, add one as the design-system skill describes. Toggle dark mode and check that the computed values of the `:root` and `.dark` custom properties actually switch.
 
 ---
 
 ## Phase 5: Verify
 
-1. Run the **Checklist** from the design-system skill's `SKILL.md`. Every item must pass. It covers foundations, geometry, color distribution, icons, layout, SVG annotations and typography.
+1. Run the **Checklist** from the design-system skill's `SKILL.md`. Every item must pass.
 2. Confirm the project builds without errors and all tests pass.
 3. **Sweep for stragglers from before the migration.** These searches catch old values that Phase 3 missed:
    - Hardcoded hex values (`#[0-9A-Fa-f]{3,8}`) that don't map to a `--c-*` token
@@ -145,18 +131,3 @@ If the project already has a dark mode mechanism, adapt it to toggle the `dark` 
 You will meet UI patterns the design system doesn't cover. Follow the **Contribute new patterns** section in the design-system skill's `SKILL.md`. Ask the human, apply the pattern the same way everywhere, and add it back to the skill.
 
 ---END---
-
-## Gotchas
-
-- **The color audit misses places.** Agents often miss hardcoded colors in inline styles, SVG `fill` and `stroke`
-  attributes, and CSS custom properties set in JavaScript. The Phase 1 audit must cover all of these, not just
-  Tailwind classes and CSS files.
-- **Component library themes get skipped.** With shadcn, MUI or Chakra, agents sometimes override single components
-  instead of setting the theme globally. New components then come out inconsistent. Always override the theme config
-  first.
-- **The old layout survives.** The prompt says to convert layouts, but agents tend to keep the old structure. A
-  sidebar app must adopt the Sidebar Application Layout, not just restyle its old sidebar.
-- **Dark mode properties go unchecked.** Agents apply the dark mode tokens but don't verify that the `:root` and
-  `.dark` custom properties actually switch. Always toggle dark mode and check the computed values.
-- **The straggler sweep isn't rerun.** Agents run the sweep, fix what it finds, then call the task done without
-  running it again. The prompt says "Run the searches again after the fixes"; enforce it.

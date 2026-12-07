@@ -3,7 +3,7 @@ name: mac-memory-maintenance
 description: Diagnose RAM pressure and low disk space on the owner's Mac, clear safe caches, and verify fixes. Use when the Mac runs out of memory or storage, for cleanup and file moves, or for the nightly run.
 internal: true
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Mac RAM and storage maintenance
@@ -19,14 +19,13 @@ Done means: check both kinds of pressure, make safe fixes, and log what the chec
 | Owner rules | `/Users/astro/AGENTS.md`, or `/Volumes/ssd/AGENTS.md` if the home copy is absent |
 | Scripts | Run `scripts/resources.py` and `scripts/ledger.py` from this skill directory |
 | Installed skill | `~/.codex/skills/mac-memory-maintenance` |
-| State | `~/Library/Application Support/CodexResourceMaintenance`, with private permissions |
+| State | `~/Library/Application Support/CodexResourceMaintenance` |
 | Nightly report | `/Volumes/ssd/codex/2026-10-11/create-a-skill-x20/outputs/latest-resource-report.md` |
 | Shared activity ledger | `~/Library/Application Support/AgentActivityLedger/events.jsonl` |
 
 ## Authority
 
 The owner approved safe cleanup and fixes for repeat shortages when this skill was set up on 2026-10-11.
-The Codex schedule invokes `$mac-memory-maintenance` nightly at 03:00 America/Los_Angeles.
 Make useful fixes you can undo. For admin access, data loss or live work, see [Rules](#rules).
 
 Repository rules and approval holds outrank this skill.
@@ -86,9 +85,8 @@ ledger and say the report path is out of reach.
 
 ## Gotchas
 
-- **The report moved (2026-10-15).** Use the SSD report path above. Keep the old home project path retired.
-- **The sampler runs on its own.** Read "Sampler setup" in [the measurements reference](references/measurements.md) when history is missing
-  or the collector changes. Keep the Mac on and the desktop app open for the nightly run.
+- **The sampler runs on its own.** Read "Sampler setup" in [the measurements reference](references/measurements.md)
+  when history is missing or the collector changes. Keep the Mac on and the desktop app open for the nightly run.
 
 ## Ledger
 

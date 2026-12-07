@@ -2,15 +2,15 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.5.0"
+  version: "1.6.0"
 ---
 
 # Skill writing
 
 **Write a skill an 8th grader can follow on the first read.** Clear steps help each run finish its work.
 
-Done means the skill keeps its behavior, follows the house style, scores grade 9 or under on `scripts/readability.py`,
-and passes the repo checks.
+Done means the skill keeps its behavior, follows the house style and passes the repo's tests (`bin/test` here, which
+grades the prose).
 
 ## The shape
 
@@ -23,11 +23,11 @@ Copy [assets/template.md](assets/template.md). Keep this order and omit empty se
 5. **A run.** Start each numbered step with a bold verb.
 6. **Rules.** Lead each bullet in bold. Name the action to avoid and what it protects.
 7. **Report.** Name the reader and the report format.
-8. **Gotchas.** Give each lesson a bold lead, a date and an action.
+8. **Gotchas.** Add one each time a run trips. Give each a bold lead, a date and an action.
 9. **Ledger.** Say where versions and lessons go.
 
 Keep code in `scripts/`, templates and data in `assets/`, and detail for some runs in `references/`.
-Link to each reference where the run needs it. Keep `SKILL.md` under 500 lines.
+Link to each reference where the run needs it. Don't repeat a reference's code or examples in `SKILL.md`.
 
 For repeated work, name the smallest check that can change the next action. If a run picks ideas or fixes, have it
 consult earlier verdicts before choosing another attempt. See [Design for repeated work](references/repeated-work.md).
@@ -59,7 +59,7 @@ block (James, 2026-11-30). A skill that may need James's signature or a business
 
 - **Lead with the action.** Open each section with what to do. Use a direct verb such as “Run the tests.”
 - **Keep it short.** Aim for 15 words per sentence. Split sentences over 25 words.
-- **Use plain words.** Explain a term on first use. Use full stops or commas in place of em dashes.
+- **Use plain words.** Explain a term on first use.
 - **Say “the owner”.** Credit a rule as “(James, YYYY-MM-DD)”. Use full dates.
 - **Name whose rule it is.** For each restriction in a skill, playbook or helper brief, cite the owner's dated words,
   a law, a platform rule or the measurable thing it protects. Omit any without a source (James, 2026-11-12).
@@ -73,15 +73,13 @@ block (James, 2026-11-30). A skill that may need James's signature or a business
 3. **Edit.** Cut repeated advice, history and facts the model already knows. Move shared rules into the run rules
    block or the repo's shared file.
 4. **Check the prose.** Run `python3 scripts/readability.py SKILL.md`. Split the long sentences it finds.
-5. **Verify.** Compare against your list. Run the spec check, cap check and repo tests. Aim for a shorter skill
-   unless it gained a step.
+5. **Verify.** Compare against your list. Run the repo's tests (`bin/test` here). Aim for a shorter skill unless it
+   gained a step.
 6. **Record.** Bump `metadata.version`, append a ledger row or a Changes entry, and open a PR.
 
 ## Gotchas
 
 - **Keep real names (2026-11-10).** Names and paths can raise the grade. Keep them precise.
-- **Refresh discovery copies (2026-11-10).** Update `.claude/skills/`, `.agents/skills/` and both
-  `.astrojams-skills.json` manifests when a source skill changes in the skills repo.
 - **Check size rules (2026-11-10).** Some skill-improvers require an edited `SKILL.md` to stay the same size or shrink.
 
 ## Ledger

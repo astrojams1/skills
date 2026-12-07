@@ -7,7 +7,7 @@ description: >-
   over-engineering, redundant code, missed abstractions, or unnecessary
   complexity before committing.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Simplify
@@ -15,18 +15,14 @@ metadata:
 **Make the code you just changed simpler, then fix what you find.** This pass produces better code, not a list of
 comments.
 
-Use it after a feature or bug fix and before you commit. Use it when code feels too complex or you suspect a simpler
-way. Use it as a last quality gate before you call a task done.
-
 Done means: every changed file was checked against the patterns below, each issue is fixed, and the user has a short
 summary.
 
 ## A run
 
-1. **Find what changed.** Run `git diff`, staged and unstaged, to list every modified and new file. Review only these.
+1. **Find what changed.** Run `git diff`, staged and unstaged, to list every modified and new file.
 2. **Check each file** for the patterns below.
-3. **Fix, don't report.** Fix each issue directly. Don't list findings or ask for permission. The user asked for
-   cleaner code, not a report.
+3. **Fix each issue directly.** Don't list findings or ask for permission.
 4. **Summarize.** Say how many files you reviewed. Give one line per fix: what changed and why. If nothing needed
    fixing, say "Reviewed N files, no simplification needed".
 
@@ -53,5 +49,3 @@ summary.
 
 - **Test code may repeat itself.** Tests are often verbose on purpose, for readability. Simplify them only when the
   duplication is truly excessive (5+ identical blocks).
-- **Three similar lines is fine.** Don't extract a function for something used twice. Wait until the pattern appears
-  three or more times.
