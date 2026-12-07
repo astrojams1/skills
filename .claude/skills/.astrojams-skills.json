@@ -3,9 +3,9 @@
   "source": "astrojams1/skills",
   "skills": {
     "abandoned-prs": "19689add0ad96f40f8e36b7bd9fd54cb6ec36d6cf82c7284c9134bb8377ec591",
-    "app-marketing": "401774247053e38b6ca7e3757cecae66025a10eaea2be6a95c64646e025a21e5",
-    "app-release": "93a84d844883df2ca1bbdbec80378d475e94d8f10d26840a21f8b39711fa5d2b",
-    "app-shorts": "772c6141ba48632f590b7d23f916ef73eb1999ad3b2fe68641fea218026af9f0",
+    "app-marketing": "a32e70562c126964df7af8327d6f6e258d4c7f7755de79993b1c4f64620910ca",
+    "app-release": "e9daad3953c75c06859486c45d63c750a90d0d0b292061b732c93b97c79398f7",
+    "app-shorts": "f830077fdd64f021b76da495b7c690475075905664562a2ff3d3106d7f531d27",
     "article-intake": "8f190550b8b3c2f538f2163f71160e8e2078260cec20dbd335eb39fc4f9130cd",
     "astrojams-website": "6e873cb9ebff4a36ea3c92ad073c9bf6e8b3d86bbd352d42a0877bcc44f470fa",
     "call-triage": "50cd1ed3ab6796e26a14495b7ef1891770cc5e392d25c71249667a42a524e78c",
@@ -18,7 +18,6 @@
     "mac-memory-maintenance": "469ad6392d6885f73d33fb4219331f55ec48008611fd033129ef5cf940ec763c",
     "marketing-research": "e5725b15959c1c0bbdf608e418e587f204f2f621613d838c21406a854cf3a326",
     "ouro-website": "35b4d00ed4f540bc6853612d77d10706b40a17bb672627ed9cdee44b5ac33f78",
-    "reddit-posting": "22931688095ffe233e2aff9948b4cbc53bfd32d5bd5291154fdc0c150bafe0d6",
     "research-paper": "cce8d4c7b0aa234ee70bb36a4812b4c417967443ee06239760219ba7f75189ae",
     "simplify": "2d47e6e1675c81ca046c7a30b645305c3a5feb11ca2bdc536170bc4a02afdf46",
     "skill-integration-prompt": "2af169a69d716b2b306638a473505b5cefcfdd2ee6ae017b5236aa3e0741c465",
@@ -29,6 +28,6 @@
     "warm-lead-followup": "10a3793d70e1299dcba39ef21c849faf8d9ac1ce5d7bef2e933927d4df60ab2c",
     "workflow-orchestration": "1553a386710f153554370c6743233e82642517da07a882e1bf059d806530844f",
     "youtube-growth": "5cbfe0bbee4890ac72c1921a0856b4d7db62638a0f58a0d4239637c83711b80d",
-    "youtube-shorts": "fb036460386a51bb6c065bb09328494b29c31b591a2889813939c2982db3145c"
+    "youtube-shorts": "86f099375176c5b2d5d7d66ce404d0a59eb1c4287d50b65168ed4bbb985e9c6a"
   }
 }

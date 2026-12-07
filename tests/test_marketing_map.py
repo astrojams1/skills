@@ -24,7 +24,7 @@ NOT_MARKETING = {
 }
 MARKETING_FILES = re.compile(
     r"^(skills/(app-marketing|app-shorts|youtube-shorts|youtube-growth|marketing-research|vegas-microworks-marketing"
-    r"|warm-lead-followup|reddit-posting|ouro-website|astrojams-website)/|bin/marketing_|docs/marketing-schedules\.md$)"
+    r"|warm-lead-followup|ouro-website|astrojams-website)/|bin/marketing_|docs/marketing-schedules\.md$)"
 )
 
 

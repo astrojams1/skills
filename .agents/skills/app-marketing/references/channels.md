@@ -216,12 +216,12 @@ Each needs a thing that does not exist today. No run waits on these, and none go
 
 | Channel | The missing thing |
 |---|---|
-| Reddit | A route for agent tools: Reddit blocks the built-in browser, Claude in Chrome and web fetch (since 2026-10-15, `reddit-posting`). Posting would need the owner |
 | TikTok | A connected account: the TikTok connector lists none, and connecting one is a sign-in |
 | A "More from the maker" row inside the apps (except Füd) | The owner's yes. It is a change to the app itself (SKILL.md, Never), the Space Worms, LOB and Importron repositories hold player-visible changes for the owner, and an app standard stops every app's next build until met, which is why the rating standard waited for his "Yes, every app" (2026-11-18). Füd, the largest base (278 of 343 lifetime downloads on 2026-11-19), has the row: wendigo124/FSRN_Subs#197, experiment `more-apps-row` in its profile, judge 2027-01-07. The other nine apps had about 65 lifetime downloads on 2026-11-19, so a row in them would reach few people yet; owner option |
 | Instagram, X, Discord, Product Hunt | A connected account or API credential named in any skill. Each needs a sign-in, and Product Hunt also a maker account |
 | Hacker News beyond a developer tool's Show HN | Nothing to fix: Hacker News's guidelines make other self-promotion unwelcome |
 | Apple Ads | Nothing: the owner declined it on 2026-11-19 ("no search ads"). Do not propose it again |
+| Reddit | Nothing: the owner closed it on 2026-12-06 ("no reddit posts. reddit sucks"). No post, comment or reply, and no draft for him to post. Reading Reddit for research is fine. Do not propose it again |
 | Paid placements, paid directories | A budget. None has been named |
 | A free weekend or other price promotion (Newsworthy) | A tool that sets a price with an end date in one schedule. `app-release`'s `pricing` sets one standing price, and an open-ended price change is not a promotion |
 | Campaign links (`pt=` provider token) | The token: App Store Connect shows it only in a signed-in session, and the API key cannot read it (`altool --list-providers` refuses API keys; no API resource holds it, checked 2026-11-12). Dropped: the Standard report's source type and the Detailed report's referrers attribute site traffic instead |
