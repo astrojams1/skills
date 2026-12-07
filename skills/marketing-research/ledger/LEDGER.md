@@ -13,6 +13,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.3.0 | 2026-11-29 | Use publisher search for questions about a known site and check the source before grading it. | Find the relevant page without rereading an entire site. |
 | 1.4.0 | 2026-11-30 | Step 3 also asks each `Open question:` left in the practices register's "Results back" column | `article-intake` notes a practice there for the Monday run to grade; without this step the run never read it |
 | 1.5.0 | 2026-12-06 | Tightened; `tests/test_marketing_research_docs.py` checks each brief (dated Monday, `latest.md` is the newest, source minimums, two tagged ideas per business, practice ids, handoff headings), run in "A run" step 9. No behavior change | An audit of agent-facing text: rules a check can catch move into checks; history, quotes and rationale go to git history |
+| 1.5.1 | 2026-12-07 | Ship no longer runs `manage.sh link` or the discovery-copy test; it runs `tests/test_no_discovery_copies.py` | The skills repo keeps no discovery copies (agent text ablation); `link` writes none here |
 
 ## Runs
 

@@ -307,7 +307,7 @@
         "2026-11-13 skills#233: .claude and .agents copies behind #224 to #232"
       ],
       "cause": "the repository's .claude/skills and .agents/skills copies are refreshed by hand with manage.sh link, and nothing failed when a skill changed without them",
-      "fix": "a test fails when a discovery copy differs from its skill, so every skill change ships its copies"
+      "fix": "the skills repo keeps no discovery copies: manage.sh link writes none there and tests/test_no_discovery_copies.py fails if any are tracked (2026-12-07); consumer repositories get theirs from manage.sh install"
     },
     {
       "key": "waits-on-owner",
