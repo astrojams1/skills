@@ -9,6 +9,9 @@ from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 
+# A hang guard, not a speed check: the worker CLI takes over 20 s when the Mac is busy (load 30-70).
+WORKER_TIMEOUT = float(os.environ.get("WORKER_TEST_TIMEOUT", "180"))
+
 BIN = Path(__file__).resolve().parents[1] / "bin"
 sys.path.insert(0, str(BIN))
 import marketing_due as due
@@ -78,7 +81,7 @@ else:
     def launch(self, option="--once", mode="done", login="Logged in using ChatGPT"):
         env = dict(os.environ, TEST_BEHAVIOR=mode, TEST_GATE=str(BIN / "marketing_gate.py"), TEST_LOGIN=login,
                    OPENAI_BASE_URL="https://fixture.invalid", OPENAI_API_KEY="fixture", CODEX_API_KEY="fixture")
-        p = subprocess.run(self.cmd+[option], env=env, text=True, capture_output=True, timeout=20)
+        p = subprocess.run(self.cmd+[option], env=env, text=True, capture_output=True, timeout=WORKER_TIMEOUT)
         self.assertNotIn("sensitive stderr", p.stderr)
         self.assertNotIn("private contents", p.stdout+p.stderr)
         return p
@@ -191,9 +194,11 @@ else:
 
     def test_quota_survives_restart_and_yields(self):
         jobs = self.setup_jobs([("one", "a")])
+        started = int(datetime.now(timezone.utc).timestamp())
         self.launch(mode="quota")
         self.assertIsNone(due.gate(jobs[0], "status")["active"]["expires"])
-        self.assertGreaterEqual(self.state()["cooldowns"]["*"] - int(datetime.now(timezone.utc).timestamp()), 3597)
+        # The hour-long cooldown is set while the worker runs, so measure from launch (load can stretch the run).
+        self.assertGreaterEqual(self.state()["cooldowns"]["*"] - started, 3597)
         self.launch(mode="done")
         self.assertEqual((self.runtime / "stub-calls").read_text().splitlines(), ["a"])
 
