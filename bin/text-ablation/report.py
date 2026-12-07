@@ -74,6 +74,9 @@ json.dump(out, open(f"{HOME}/report.json", "w"), indent=1)
 # ---- markdown
 L = []
 L.append("# Agent text audit: report\n")
+if os.path.exists(f"{HOME}/harness/report-narrative.md"):
+    L.append(open(f"{HOME}/harness/report-narrative.md").read())
+applied = J(f"{HOME}/harness/applied.json") if os.path.exists(f"{HOME}/harness/applied.json") else {}
 L.append(f"Claims classified: {sum(claim_tot.values())} ({claim_tot.get('restates',0)} restate code, "
          f"{claim_tot.get('enforceable',0)} enforceable, {claim_tot.get('judgment',0)} judgment). Checks added: {checks_tot}.\n")
 L.append("## Prune and enforce (phase 2)\n")
@@ -83,11 +86,15 @@ for r in rows:
     L.append(f"| {r['repo']} | {r['root_before']} → {r['root_after']} | {r['text_before']} → {r['text_after']} | "
              f"{r['restates']} / {r['enforceable']} / {r['judgment']} | {r['checks']} | {r['pr'] or '—'}{'' if r['merged'] or not r['pr'] else ' (open)'} |")
 L.append("\n## Ablation scorecard (phase 3)\n")
-L.append("| Repo | A text | B text | C text | median A | median B | median C | Decision | leaks | cost |")
-L.append("|---|---|---|---|---|---|---|---|---|---|")
+L.append("| Repo | A text bytes | B | C | median A | B | C | First scoring (before a probe fix) | Decision | Applied | leaks | cost |")
+L.append("|---|---|---|---|---|---|---|---|---|---|---|---|")
 for repo, c in sorted(cards.items()):
     m = c["medians"]; tb = c["text_bytes"]
-    L.append(f"| {repo} | {tb['A']} | {tb['B']} | {tb['C']} | {m['A']:.2f} | {m['B']:.2f} | {m['C']:.2f} | {c['decision']} | {c['leaks']} | ${c['cost_usd']} |")
+    v1p = f"{HOME}/ablation/{repo}/scorecard.v1.json"
+    v1 = "" if not os.path.exists(v1p) else " / ".join(f"{J(v1p)['medians'][k]:.2f}" for k in "ABC") + f" ({J(v1p)['decision'].split(' (')[0]})"
+    ap = applied.get(repo, ["", "", []])
+    prs = ", ".join(f"[{x}](https://github.com/astrojams1/{x.split('#')[0]}/pull/{x.split('#')[1]})" for x in ap[2]) or "no PR"
+    L.append(f"| {repo} | {tb['A']} | {tb['B']} | {tb['C']} | {m['A']:.2f} | {m['B']:.2f} | {m['C']:.2f} | {v1} | {c['decision'].split(' (')[0]} | {ap[1]}; {prs} | {c['leaks']} | ${c['cost_usd']} |")
 L.append("\n### Text agents actually opened in condition A\n")
 for repo, c in sorted(cards.items()):
     L.append(f"- **{repo}**: opened {c['opened_A'] or 'nothing beyond the auto-loaded AGENTS.md'}; skills invoked: {c['skills_invoked'] or 'none'}")

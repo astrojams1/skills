@@ -23,25 +23,34 @@ def match(path, globs):
     return any(fnmatch.fnmatch(path, g) or path == g.rstrip("/") or path.startswith(g.rstrip("/") + "/") for g in globs)
 
 
-def refs_elsewhere(repo, path):
-    hits = []
-    needle = path if "/" in path else None
-    if not needle:
-        return hits
+_CACHE = {}
+
+
+def _bodies(repo):
+    """Every other repo's default-branch text files that name this repo, read once and cached."""
+    if repo in _CACHE:
+        return _CACHE[repo]
+    out = []
     for r in sorted(os.listdir(CODE)):
         if r == repo or not os.path.isdir(os.path.join(CODE, r, ".git")) and not os.path.isfile(os.path.join(CODE, r, ".git")):
             continue
         ref = subprocess.run(["git", "-C", os.path.join(CODE, r), "symbolic-ref", "-q", "--short", "refs/remotes/origin/HEAD"],
                              capture_output=True, text=True).stdout.strip() or "origin/main"
-        out = subprocess.run(["git", "-C", os.path.join(CODE, r), "grep", "-l", "-F", f"{repo}", ref, "--", "."],
-                             capture_output=True, text=True).stdout
-        for f in out.splitlines()[:200]:
+        names = subprocess.run(["git", "-C", os.path.join(CODE, r), "grep", "-l", "-I", "-F", f"{repo}", ref, "--", "."],
+                               capture_output=True).stdout.decode("utf-8", "replace")
+        for f in names.splitlines()[:400]:
             fname = f.split(":", 1)[1]
-            body = subprocess.run(["git", "-C", os.path.join(CODE, r), "show", f"{ref}:{fname}"], capture_output=True,
-                                  text=True).stdout
-            if needle in body:
-                hits.append(f"{r}:{fname}")
-    return hits
+            body = subprocess.run(["git", "-C", os.path.join(CODE, r), "show", f"{ref}:{fname}"],
+                                  capture_output=True).stdout.decode("utf-8", "replace")
+            out.append((f"{r}:{fname}", body))
+    _CACHE[repo] = out
+    return out
+
+
+def refs_elsewhere(repo, path):
+    if "/" not in path:
+        return []
+    return [name for name, body in _bodies(repo) if path in body]
 
 
 def main():

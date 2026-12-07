@@ -64,6 +64,11 @@ def drop_sections(md, headings):
     return "".join(out)
 
 
+def reap(work):
+    """Kill processes an agent or probe left running from this run's folder (dev servers that detach)."""
+    subprocess.run(["pkill", "-f", work], capture_output=True)
+
+
 def superseded(repo):
     p = os.path.join(HOME, "ablation", repo, "sealed", "superseded.jsonl")
     return {json.loads(l)["runid"] for l in open(p)} if os.path.exists(p) else set()
@@ -175,6 +180,7 @@ def run(spec_path, task_path, cond, rep):
         probe = subprocess.run([*task["probe"].split(), work], cwd=work, capture_output=True, text=True,
                                timeout=60 * task.get("probe_timeout_min", 20))
         open(os.path.join(out, "probe.raw.txt"), "w").write(probe.stdout + "\n--stderr--\n" + probe.stderr)
+        reap(work)
         try:
             pj = json.loads(probe.stdout.strip().splitlines()[-1])
         except Exception:
@@ -315,6 +321,7 @@ def reprobe(repo, spec_path, task_path, only=None):
                 if os.path.exists(os.path.join(rd, f)) and not os.path.exists(os.path.join(rd, "first." + f)):
                     os.rename(os.path.join(rd, f), os.path.join(rd, "first." + f))
             open(os.path.join(rd, "probe.raw.txt"), "w").write(probe.stdout + "\n--stderr--\n" + probe.stderr)
+            reap(work)
             json.dump(pj, open(os.path.join(rd, "probe.json"), "w"), indent=1)
             print(k["runid"], "apply", ap.returncode, [(i["id"], i["pass"]) for i in pj["items"]])
         finally:

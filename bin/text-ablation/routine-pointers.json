@@ -1,13 +1,74 @@
-{"source": "list_triggers, 2026-12-07 (enabled routines)",
+{
+ "source": "list_triggers, 2026-12-07 (enabled routines)",
  "exempt": {
-  "growth-okrs": [".claude/skills/growth-retro/SKILL.md"],
-  "ira-rotation": [".claude/skills/ira-strategy-review/SKILL.md", "README.md"],
-  "skills": ["skills/marketing-research/SKILL.md", "skills/app-marketing/SKILL.md"],
-  "pipsqueak": ["AGENTS.md", "docs/go-to-market.md"],
-  "vegas-microworks": ["AGENTS.md", "docs/outreach.md"],
-  "money-coaching": ["skills/lead-gen/SKILL.md"],
-  "Predictions": [".claude/skills/market-predictions/SKILL.md", ".claude/skills/skill-improver/SKILL.md"],
-  "cleanstreets": [".claude/skills/README.md", ".claude/skills/crew-pay/SKILL.md", ".claude/skills/field-updates/SKILL.md", ".claude/skills/site-refresh/SKILL.md", ".claude/skills/skill-improver/SKILL.md", ".claude/skills/patreon-growth/SKILL.md", ".claude/skills/inbox-processor/SKILL.md"],
-  "newsworthy": ["(served by /api/instructions: see repo)"]
+  "growth-okrs": [
+   ".claude/skills/growth-retro/SKILL.md"
+  ],
+  "ira-rotation": [
+   ".claude/skills/ira-strategy-review/SKILL.md",
+   "README.md"
+  ],
+  "skills": [
+   "skills/marketing-research/SKILL.md",
+   "skills/app-marketing/SKILL.md"
+  ],
+  "pipsqueak": [
+   "AGENTS.md",
+   "docs/go-to-market.md"
+  ],
+  "vegas-microworks": [
+   "AGENTS.md",
+   "docs/outreach.md"
+  ],
+  "money-coaching": [
+   "skills/lead-gen/SKILL.md"
+  ],
+  "Predictions": [
+   ".claude/skills/market-predictions/SKILL.md",
+   ".claude/skills/skill-improver/SKILL.md"
+  ],
+  "cleanstreets": [
+   ".claude/skills/README.md",
+   ".claude/skills/crew-pay/SKILL.md",
+   ".claude/skills/field-updates/SKILL.md",
+   ".claude/skills/site-refresh/SKILL.md",
+   ".claude/skills/skill-improver/SKILL.md",
+   ".claude/skills/patreon-growth/SKILL.md",
+   ".claude/skills/inbox-processor/SKILL.md"
+  ],
+  "newsworthy": [
+   "(served by /api/instructions: see repo)"
+  ]
  },
- "note": "Routine instructions are not exercised by a coding-task eval; protocol exemption keeps them. AGENTS.md is a target where the routine prompt says 'Read AGENTS.md'."}
+ "note": "Routine instructions are not exercised by a coding-task eval; protocol exemption keeps them. AGENTS.md is a target where the routine prompt says 'Read AGENTS.md'.",
+ "local": {
+  "source": "~/.claude/scheduled-tasks/*/SKILL.md and ~/.codex/automations/*/automation.toml, 2026-12-07 (amendment 15)",
+  "app-store-review-submissions-daily": "skills/app-release/references/daily-review-run.md: reads every live iOS app's AGENTS.md, repository release skill, config, store data and release ledger, and honours any hold there",
+  "home": [
+   ".agents/skills/refresh-school-scout/SKILL.md",
+   "school-scout/ (task reads its SKILL.md and research docs)"
+  ],
+  "money-coaching": [
+   "skills/lead-gen/SKILL.md"
+  ],
+  "nametag": [
+   "AGENTS.md",
+   ".agents/skills/nametag-app-release/SKILL.md"
+  ],
+  "shrinking-theory": [
+   "skills/shrinking-theory-research/SKILL.md (~/.codex/skills symlink)"
+  ],
+  "skills": [
+   "skills/abandoned-prs/SKILL.md",
+   "skills/uncommitted-work/SKILL.md",
+   "skills/app-marketing/references/mac-pass.md",
+   "skills/app-marketing/references/hacker-news.md",
+   "skills/app-release/references/daily-review-run.md",
+   "skills/vegas-microworks-marketing/SKILL.md",
+   "bin/marketing_gate.py"
+  ],
+  "app-sites": [
+   "(app-marketing-mac works in this checkout)"
+  ]
+ }
+}
