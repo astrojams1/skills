@@ -108,3 +108,8 @@ app's repository; each run in the owner's activity ledger.
   YouTube descriptions and 3 TikTok captions (sw-giant-e5-01, sw-e1-01, sw-triple-01); `findability` now flags them.
   sw-giant-e5-01 still opens on the burned-in caption "Space Worms · offline vs bots"; only a re-upload removes it.
 - 2026-12-03: Under the script gate (verdict excellent, every story score 8+, mean 9+), app-footage-only scripts topped out at "good". Judges marked a buyer's problem and relief told in captions but not shown, read any tap, counter or card as a mechanic, and wanted people, a reaction or a spoken line, which the no-children, no-private-data and no-pricing rules rule out for these apps. What moved scores: the pain shown as a dare over something real the viewer cannot do yet (Hanzi: "Can't read your kid's Chinese book?", problem 9), the app's own result as the picture (Importron: a Health chart gaining its second dot, benefit 8), and time visibly passing (Data Center offline on a plane). Per-app notes from the five makers are in this run's experiments rows.
+
+- 2026-12-07, Codex, 2.21.1: In fresh reviews for Hanzi Cards, Plenty and Data Center, judges lowered the ending
+  score for giving the verified App Store phrase. One counter also flagged the real widget's status. Judge the
+  natural app name, readable search instruction and reason to act. Count audience-facing caveats about the
+  product or ad. See [The script gate](../references/creative.md#the-script-gate-before-any-footage).

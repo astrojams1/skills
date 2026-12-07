@@ -58,12 +58,16 @@ A well-made Short of a weak story still fails, and we cannot judge our own story
      **hook** (the first 2 seconds give the buyer a reason to keep watching), **problem** (a want or pain the
      buyer already feels, in their words), **benefit** (what the app does for them, shown, not a mechanic or a
      feature tour), **desire** (a buyer would want it after watching), **clarity** (one idea a stranger could
-     retell), **believability** (true to the listing, no overpromise), **ending** (the app's name, said the way
-     people say it, with a reason to search now). It names any beat that sells a mechanic the buyer does not care
-     about ("the beat goes silent and comes back") and gives a verdict: `excellent`, `good` or `weak`.
-   - **The disclaimer counter** lists, verbatim, every disclaimer, disclosure, caution line, hedge, production note
-     or legal line in the script, the title, the description and the comment ("computer-generated", "not medical
-     advice", "results may vary", "staged", "demo data"), and gives the count.
+     retell), **believability** (true to the listing, no overpromise), **ending** (a recognizable app name and a
+     reason to search now). The name can be read or heard. Score how naturally the ending uses the app's name,
+     how easily viewers can read the search instruction and why they would act. The verified App Store phrase may
+     include the subtitle. Name any beat that sells a mechanic the buyer does not care about ("the beat goes
+     silent and comes back") and give a verdict: `excellent`, `good` or `weak`.
+   - **The disclaimer counter** lists and counts every audience-facing disclaimer, disclosure, caution, hedge,
+     production note or legal line about the product or ad. Give the exact words from the script, title,
+     description or comment ("computer-generated", "not medical advice", "results may vary", "staged", "demo data").
+     Treat real product status and character dialogue as story content unless they disclaim a product claim.
+     Casting, shot and editing directions count when the audience reads or hears them as a production note.
 3. **Pass:** the verdict is `excellent`, every story score is 8 or more with a mean of 9 or more, and the disclaimer
    count is 0. Save both answers, round by round, in `qa/script-review.json`, with the last round as `final`:
    `{ "story": { "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
