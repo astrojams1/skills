@@ -52,7 +52,8 @@ A well-made Short of a weak story still fails, and we cannot judge our own story
 
 1. **Write the script** in `script.md`: the pitch (above), then every beat in order, with the time, what is on
    screen, every word shown or spoken, and the sound; then the title, the description and the pinned comment.
-2. **Two fresh judges read it,** one after another (the Mac's helper count), with no plan, scores or earlier answers:
+2. **Two fresh judges read it,** one after another (the Mac's helper count), with no plan, scores or earlier answers.
+   Each gets its prompt from [judge-prompts.md](judge-prompts.md) word for word; a maker adds nothing to it:
    - **The story judge** is a direct-response creative director who has never heard of the app. Give it the
      script and the app's App Store listing text, nothing else. It scores 1 to 10, each with one line of why:
      **hook** (the first 2 seconds give the buyer a reason to keep watching), **problem** (a want or pain the
