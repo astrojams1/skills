@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.45.1"
+  version: "1.46.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -133,7 +133,7 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
 
 1. **Start.** In both the skills and app-sites checkouts, `git checkout main && git pull --ff-only`. A cloud clone is
    shallow: run `git fetch --unshallow origin main` in both first, since `recurring` reads when each fix landed from
-   history. Read [channels](references/channels.md) and [content](references/content.md) in full. In app-sites,
+   history. Read [channels](references/channels.md) and [content](references/content.md). In app-sites,
    `npm ci`, then a branch `marketing-run/<RUN_ID>`. Run `node $R/marketing.mjs check`, then
    `node $R/marketing.mjs recurring` and print its first line ([Repeating problems](#repeating-problems)). Log a
    `start` event. Merge or close any `marketing-run/` PR left open by an earlier run. A PR this session cannot merge
@@ -153,7 +153,7 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    - **The kill rule:** when `learn` stops a channel for an app, log a `finding` with the three results and move the
      effort to a channel that works or one not yet tried, in this run.
 4. **Invent.** For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
-   [Invent](references/invent.md) in full and do its step, starting from app-sites `OKR.md` (James, 2026-11-12: wild,
+   [Invent](references/invent.md) and do its step, starting from app-sites `OKR.md` (James, 2026-11-12: wild,
    creative ideas beyond email and Shorts, and keep improving the skills).
 5. **Pick.** `node $R/marketing.mjs next --runner <cloud|mac>` lists every open item for the runner (for a cloud
    pass, only that pass's list; its first line names the pass), best first. Do them all, for every app, each to the
@@ -282,7 +282,8 @@ Six lines, for someone who wasn't watching:
    as `owner option`), or "none this week".
 5. `left_open`, each with what unblocks it, or "nothing left open".
 
-Say plainly if the ledger could not be written.
+Say plainly if the ledger could not be written, and name any problem with the task, its tools or this file
+that got in the way, so the next version can fix it.
 
 The full run sends its report as the day's push. **A midday or reply pass** reports in three lines (what it answered,
 what it queued, what is still open) and sends a push only when it answered a yes or an interested reply, when money,

@@ -35,12 +35,13 @@ relying on it for a decision, and date what you find in the ledger.
   app"). Put the link in the channel's links, which do click.
 - **Hashtags.** The first three show above the title; more than 60 and all of
   them are ignored ([YouTube Help](https://support.google.com/youtube/answer/6390658)).
-- **Related video: not used (2026-11-12).** Studio can link a video or
-  another Short as a row above the title
+- **Related video.** Studio can link a video or another Short as a row
+  above the title
   ([vidIQ](https://vidiq.com/blog/post/youtube-related-links-connect-shorts-long-videos/)),
-  but no API sets it and Studio needs the owner's sign-in. Unattended runs
-  cannot set it, so they skip it without logging it as open. Keep the bottom
-  stack measured without the row.
+  the one link on a Short that clicks. No API sets it; for the owner's apps,
+  `app-shorts` sets it in the Mac's Chrome, which is signed in to Studio
+  (guideline 23). The row sits above the title, and the bottom stack is not
+  yet measured with it (`references/safe-zone.md`, "Not yet measured").
 
 ## Cover, captions, settings
 
@@ -53,8 +54,8 @@ relying on it for a decision, and date what you find in the ledger.
 - **Captions.** Upload an `.srt` in Studio → Subtitles → Upload file → With
   timing. A Short with no speech can still carry sound descriptions.
 - **Paid promotion.** The box is for paid placements, sponsorships and
-  endorsements. A creator presenting their own product is none of those;
-  say the connection plainly instead ("I made…").
+  endorsements. A creator presenting their own product is none of those, so
+  answer "No". Add no disclosure line in its place (`app-shorts` guideline 16).
 - **Altered or synthetic content.** For realistic content a viewer could
   mistake for real people, places or events. Clearly animated or
   motion-graphic work does not need it.

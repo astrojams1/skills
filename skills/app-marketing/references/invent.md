@@ -1,6 +1,6 @@
 # Invent: new ways to reach people, built and judged
 
-Read this in full on any run where `next` lists an `invent` or `judge-` item. There are many ways to market besides
+Read this on any run where `next` lists an `invent` or `judge-` item. There are many ways to market besides
 cold email and Shorts: wild, creative ideas are wanted, and the skills keep improving too (James, 2026-11-12).
 
 ## When it runs
@@ -38,8 +38,9 @@ Do it for every app `next` names, in the same run.
      and the "Apps" handoff (the owner, 2026-11-26).
 
    A source you cannot read is noted in the `invent` action's `evidence`, never a reason to stop.
-3. **Write at least five new ideas** for the app into its profile's `ideas`. At least three are neither cold email
-   nor Shorts. An idea already in `ideas` or `experiments` is not new. At least one comes from the brief's "Apps"
+3. **Write at least five new ideas** for the app into its profile's `ideas`, so step 5 picks from a real spread. At
+   least three are neither cold email nor Shorts, since those channels are already worked every day and the owner
+   wants ideas beyond them (James, 2026-11-12). An idea already in `ideas` or `experiments` is not new. At least one comes from the brief's "Apps"
    handoff, or from a brief finding that fits the app better; keep its tag (`source: "research:YYYY-MM-DD#P-NNN"`) on
    the idea and on any experiment built from it, so the research run can read the result back.
 4. **Score each honestly:** `reaches` (who), `size` (about how many, with where the number came from), `effort` (1 to

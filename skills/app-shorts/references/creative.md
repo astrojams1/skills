@@ -84,8 +84,8 @@ A well-made Short of a weak story still fails, and we cannot judge our own story
 
 ## The bar
 
-Score every round 1 to 10 on each line, and write the scores in `qa/scores.md`. The scores show what to fix next; they
-are not a pass mark (see "The reviewer panel").
+Judge every round against each line below. The weakest line is what to fix next; the bar is not a pass mark (see
+"The reviewer panel").
 
 1. **Sells.** A buyer who watched it could say what the app does for them and wants it. Nothing on screen or in
    the description works against that: no disclaimer, disclosure, production note, internal jargon or awkward

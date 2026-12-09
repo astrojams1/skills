@@ -9,7 +9,7 @@ metadata:
 
 **The goal, in one line.** Why it matters, in one line.
 
-Done means: what a reader can see when the work is finished.
+Done means: what a reader can see when the work is finished. The run checks its work against this once, at the end.
 
 ## Where things are
 
@@ -26,16 +26,22 @@ Repository rules and approval holds outrank this skill.
 
 ## A run
 
-1. **Discover.** Which read shows what needs work?
-   For web research, where is the canonical source and what does the read need to prove?
-2. **Decide.** What guides the choice? If a result repeats or is missing, what next? Link detail from `references/` here.
-3. **Act.** What should change? What must be true for a retry?
-4. **Verify.** Which result proves success? What stays open?
-5. **Report** (see [Report](#report)).
+What the run is for and what it weighs, with the reasons. Which read shows what needs work? For web research, where
+is the canonical source and what must the read prove? What makes one choice better than another? If a result
+repeats or is missing, what then? Link detail from `references/` here.
+
+Number only the steps whose order or completeness matters, and say why:
+
+1. **Claim** the item before acting, so two runs don't both send it.
+2. **Send** only through the gated sender, which keeps the mailbox limit.
+3. **Report** (see [Report](#report)).
+
+Which result proves success that the tool result doesn't already show, such as a deploy that lands later? What
+real limits apply (time, quota, a cap in `cap-allowlist.txt`), and where does the run see how much is left?
 
 ## Rules
 
-- **Never …** One line on why.
+- **Don't …** when it applies, and why, in one line with its source.
 
 (Scheduled skills: paste the run rules block from `skill-writing` here.)
 
@@ -46,12 +52,14 @@ Write it for someone who wasn't watching.
 - **Needs you:** each decision or action, with what it waits for.
 - **Changed:** what you did, with links.
 - **Left open:** each item with what unblocks it, or "nothing left open".
+- **Problems:** anything about the task or its environment that got in the way (a missing tool, a wrong path, a
+  stale instruction), so the next version can fix it.
 
 Own any mistake you made and fixed.
 
 ## Gotchas
 
-- **Short name (YYYY-MM-DD).** The lesson, as a rule.
+- **Short name (YYYY-MM-DD).** A trap later runs would also meet, and what to do about it.
 
 ## Ledger
 
