@@ -21,6 +21,8 @@
 //                                                  phrase, rules checklist and the business's banned words. A Short
 //                                                  scheduled more than an hour ahead is a defect: make it public now
 //                                                  (yt-api.mjs publish) or hold it
+//   node shorts.mjs notes <script-review.json>     the script writer's notes: every round so far tallied by score,
+//                                                  the scores never at the mean the gate needs, the mechanic beats named
 //   node shorts.mjs views                          per app: Shorts views on public Shorts only, and whether a live or
 //                                                  scheduled Short exists (what app-marketing reads)
 //   node shorts.mjs rules <app> [--checklist FILE --episode ID]   the reviewer pack's rules: this skill's, the app's
@@ -290,6 +292,29 @@ export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p,
     if (serif.length || design.serif !== false) out.push(`${id} uses a serif font (${serif.join(', ') || 'the designer saw serif type'}); every word on screen and on the cover is a simple sans-serif (James, 2026-12-02)`);
   }
   return out;
+}
+
+// The writer's notes for the next script round (references/creative.md, "The script gate" step 4): every round so far,
+// tallied by score. A score that sits below the mean the gate needs, round after round, is what to fix; the last
+// round's notes alone sent Data Center's writer back and forth for 39 rounds (2026-12-08 and 09).
+export function scriptNotes(review) {
+  const rounds = (Array.isArray(review) ? review : review?.rounds ?? []).filter(r => r?.story?.scores);
+  const score = (r, n) => Number(r.story.scores[n]);
+  const means = rounds.map(r => STORY_CRITERIA.reduce((a, n) => a + score(r, n), 0) / STORY_CRITERIA.length);
+  const criteria = STORY_CRITERIA.map(name => {
+    const short = rounds.filter(r => !(score(r, name) >= STORY_MEAN));
+    const reasons = [...new Set(short.map(r => r.story.reasons?.[name]).filter(Boolean))];
+    return { name, best: rounds.length ? Math.max(...rounds.map(r => score(r, name))) : null, belowMean: short.length, last: rounds.length ? score(rounds.at(-1), name) : null, reasons: reasons.slice(-5) };
+  }).sort((a, b) => b.belowMean - a.belowMean || a.best - b.best);
+  const mechanicBeats = rounds.flatMap(r => r.story.mechanicBeats ?? r.story.mechanic_beats ?? []);
+  return {
+    rounds: rounds.length,
+    bestMean: means.length ? Math.round(Math.max(...means) * 100) / 100 : null,
+    neverReached: criteria.filter(c => rounds.length && c.best < STORY_MEAN).map(c => c.name),
+    criteria,
+    mechanicBeats: { rounds: rounds.filter(r => (r.story.mechanicBeats ?? r.story.mechanic_beats ?? []).length).length, recent: mechanicBeats.slice(-6) },
+    next: 'Read references/passed-scripts.md, then fix the scores in neverReached first. Answer a mechanic beat by making it the buyer\'s own choice with its payoff in the same shot, not by cutting to a result.',
+  };
 }
 
 // Music beds are claimed when the episode is started, so Shorts made in parallel never share one. A bed is taken
@@ -650,6 +675,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       break;
     }
     case 'phrase': print(await phrase(registry, rest[0], { profiles, tries })); break;
+    case 'notes': print(scriptNotes(JSON.parse(readFileSync(rest[0], 'utf8')))); break;
     case 'views': print(views(registry, { profiles })); break;
     case 'rules': {
       const r = rules(rest[0], { profiles });
@@ -669,7 +695,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     case 'link': print(link(registry, rest[0], rest[1] ?? 'youtube-shorts')); break;
     case 'status': print(status(registry, { now, profiles })); break;
     default:
-      console.error('usage: node shorts.mjs roster|sync|record <episode.json>|phrase <app> [--try "a|b"]|claim <episode> --app A --music "a|b"|check|views|rules <app> [--checklist FILE --episode ID]|due|mark <episode> [--pinned ID] [--related VIDEO] [--tiktok URL]|link <app> <campaign>|status [--registry PATH] [--profiles DIR] [--now ISO]');
+      console.error('usage: node shorts.mjs roster|sync|record <episode.json>|phrase <app> [--try "a|b"]|claim <episode> --app A --music "a|b"|check|views|notes <script-review.json>|rules <app> [--checklist FILE --episode ID]|due|mark <episode> [--pinned ID] [--related VIDEO] [--tiktok URL]|link <app> <campaign>|status [--registry PATH] [--profiles DIR] [--now ISO]');
       process.exitCode = 2;
   }
   } catch (error) {
