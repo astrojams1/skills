@@ -26,6 +26,23 @@ named as a mechanic (a defence, a placement, a cost readout). Each rewrite answe
 it swung between explaining play and cutting play for a result montage. Nothing in the gate pointed the writer at a
 script that had passed.
 
+## Data Center: Keep the valley lit (2026-12-09, 8 to 10, mean 9.00)
+
+The previous round showed the same working turbine and halls. The judge gave that round's hook and ending 8.
+The next script named what might go dark in the first question and showed the search instruction and app name in
+one beat over the lit halls. Both scores reached 9. The judges still scored problem and desire 8.
+
+| Time | Picture | On-screen words |
+|---|---|---|
+| 0.0–2.0 | Dusk reaches the solar field on a real iPhone. Two server halls are still lit. | Will your servers survive sunset? |
+| 2.0–4.0 | The player places one wind turbine as the panels fall into shadow. | Tycoon game · iPhone and iPad |
+| 4.0–7.5 | The turbine turns. Both halls stay lit as night falls. | You kept them running. |
+| 7.5–12.0 | The App Store icon and the search cue hold over the halls. | Search “Data Center: AI Frontier” |
+
+When a judge finds the ending hard to follow, try holding the search cue and verified name together over the payoff.
+A fresh review of the Hanzi Cards tea script also flagged a split cue. Its original passing score and later scores
+varied, so use the judge's concrete note to guide the rewrite.
+
 ## Hanzi Cards: Spot the tea (2026-12-07; 9 to 10, mean 9.29)
 
 Judge: benefit 10, "The viewer gets to recognize 茶 on the same menu before the traveler says it and a cup lands on the
