@@ -8,7 +8,7 @@ description: >-
   submodule, runs manage.sh install, applies workflow-orchestration, and
   optionally applies the design-system skill.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Skill integration prompt
@@ -46,11 +46,11 @@ Use it for a git repository with no skills integration yet. Its agent needs shel
 You are running a full skills integration on this project. This one-shot setup wires the `astrojams1/skills` submodule,
 configures agent instructions, applies workflow practices, and verifies that everything works.
 
-**CONSTRAINTS:**
+**Constraints:**
 1. Run every command from the **root of this project** unless told otherwise.
-2. Do NOT change any application logic. This prompt only sets up infrastructure and agent configuration.
+2. Don't change any application logic. This prompt only sets up infrastructure and agent configuration.
 3. Commit after each phase, so progress is saved as you go.
-4. If any command fails, stop and report the error. Do not carry on blindly.
+4. If a command fails, stop and report the error: each phase builds on the one before.
 
 ---
 

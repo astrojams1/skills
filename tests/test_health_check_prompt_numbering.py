@@ -71,7 +71,7 @@ def main():
     for number in cited(text, "command") - set(commands):
         failures.append(f"health-check-prompt cites command {number}, which does not exist")
 
-    rules_block = re.search(r"\*\*FORMAT RULES.*?\n(.*?)\n\n", prompt, re.S)
+    rules_block = re.search(r"\*\*Format rules.*?\n(.*?)\n\n", prompt, re.S)
     rules = {}
     if rules_block:
         for number, body in re.findall(r"^(\d+)\. (.*?)(?=^\d+\. |\Z)", rules_block.group(1), re.M | re.S):

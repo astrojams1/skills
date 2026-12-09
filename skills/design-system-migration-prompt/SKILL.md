@@ -8,7 +8,7 @@ description: >-
   existing design system. The agent audits, strips, and replaces by following
   the design-system skill.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Design system migration prompt
@@ -43,11 +43,11 @@ You are performing a complete design system migration. Strip the existing design
 2. `design-system/references/components.md`
 3. `design-system/references/layout.md`
 
-This prompt does NOT repeat the skill. It adds the **migration-specific workflow**: the audit, a translation mapping and safety constraints.
+This prompt does not repeat the skill. It adds the **migration-specific workflow**: the audit, a translation mapping and safety constraints.
 
-**CONSTRAINTS:**
+**Constraints:**
 1. Work file by file. Commit nothing until the full migration is verified.
-2. Do NOT delete functional logic, routing, state management or data-fetching code. Replace only visual and styling concerns.
+2. Don't delete functional logic, routing, state management or data-fetching code. Replace only visual and styling concerns.
 3. If the project uses a component library (shadcn, MUI, Chakra and the like), override its theme config globally first, colors and border-radius included. Don't override one component at a time, and don't remove the library unless the user explicitly asks.
 4. **Convert the layout** to the design system's layout patterns; restyling the old structure is not enough. A sidebar app adopts the Sidebar Application Layout and a top-navigation app the Header-Based Layout, exactly as `references/layout.md` shows them.
 5. After all changes, run the project's build, lint and test commands to verify nothing is broken.
@@ -119,10 +119,10 @@ If the project already has a dark mode mechanism, adapt it to toggle the `dark` 
 2. Confirm the project builds without errors and all tests pass.
 3. **Sweep for stragglers from before the migration.** These searches catch old values that Phase 3 missed:
    - Hardcoded hex values (`#[0-9A-Fa-f]{3,8}`) that don't map to a `--c-*` token
-   - CSS custom properties that are NOT `--c-*` design system tokens (leftover `--tw-*`, `--color-*`, framework vars)
+   - CSS custom properties that are not `--c-*` design system tokens (leftover `--tw-*`, `--color-*`, framework vars)
    - Tailwind arbitrary color values (`text-[#`, `bg-[#`, `border-[#`)
    - Old font-family declarations, or Google Fonts imports other than DM Sans / Tenor Sans
-4. **Zero tolerance.** Fix every straggler you find. Run the searches again after the fixes to confirm.
+4. **Fix every straggler you find,** then run the searches once more: done means they come back empty.
 
 ---
 
