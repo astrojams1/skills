@@ -36,7 +36,7 @@ The profile's `followup` settings are the fallback. A request or an agreement al
 
 - **First followup:** after `wait_business_days`. Count weekdays in the profile's time zone, leaving out known
   holidays. Don't guess a recipient's time zone from an email server timestamp.
-- **After the one gentle nudge:** wait `owner_review_after_nudge_business_days`. Then flag the stalled thread to the
-  owner instead of sending another automatic nudge.
-- **A blank or unclear reply:** follow `clarification_policy`. After that, wait for the person to clarify or for an
-  owner decision.
+- **After the one gentle nudge:** wait `owner_review_after_nudge_business_days`. Then close the thread as stalled and say
+  so in the report; send no further automatic nudge (no owner step, James, 2026-12-09).
+- **A blank or unclear reply:** follow `clarification_policy`. After that, wait for the person to clarify; anything
+  else the run decides itself (James, 2026-12-09).
