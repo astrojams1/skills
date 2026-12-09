@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.5.1"
+  version: "1.6.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -39,6 +39,10 @@ Repository rules and approval holds outrank this skill.
 Set `WEEK` to the Monday of this week in Pacific time (`YYYY-MM-DD`). A rerun in the same week updates that week's
 brief; it never writes a second one.
 
+Steps 1, 9 and 10 run as written: they set up the branch, run the checks and confirm what businesses read. Steps 2
+to 8 are the research. Their order follows the data: results shape the questions, and questions shape the search.
+How you search, how deep you go and how you group findings is your call.
+
 1. **Start.** `git checkout main && git pull --ff-only`, then branch `marketing-research/<WEEK>`. Read
    the system map and its recent Changes in `docs/marketing-system.md` at the repository root.
    Read [practices](ledger/practices.md), [sources](references/sources.md), [the brief shape](references/brief.md)
@@ -57,10 +61,13 @@ brief; it never writes a second one.
    them there. Ask what changed this week for agents in marketing, AI search, email and the platforms our businesses
    use.
 4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
-   studies with numbers. Follow claims to their first source and read it in full before grading it.
-   When questions share a source already read this run, reuse the finding. Reopen it if the page changed or a claim
-   needs a fresh check. Read at least 12 distinct sources, including 4 case studies with numbers, across at least 4
-   [kinds of source](references/sources.md). Keep going while each new source still teaches something.
+   studies with numbers. Follow each claim to its first source and grade it from that page. Summaries drop the
+   caveats that change a number (see the ledger's lessons). When questions share a source already read this run,
+   reuse the finding. Reopen it if the page changed or a claim needs a fresh check. Read at least 12 distinct sources,
+   including 4 case studies with numbers, across at least 4 [kinds of source](references/sources.md).
+   `tests/test_marketing_research_docs.py` fails a brief below these floors. Keep going while each new source still
+   teaches something. A page that blocks automated reads does not end a question. Log it as unreadable in
+   `sources.md` and look for the claim elsewhere.
 5. **Grade.** Give each finding a grade from [sources](references/sources.md#grades): A, B or C. Write down who said
    it, when, what they did, what happened, and the link. A C finding can raise a question. It never becomes an idea
    for a business until an A or B source backs it.
@@ -80,8 +87,9 @@ brief; it never writes a second one.
    `python3 tests/test_no_discovery_copies.py`, `python3 tests/test_no_hidden_caps.py`,
    `python3 tests/test_marketing_map.py` and
    `python3 tests/test_marketing_research_docs.py`. Commit, push, open a PR and merge it once they pass.
-10. **Verify.** Fetch the raw `latest.md` URL above. Check that it shows this week's date. Add a row to the ledger's
-    runs table, ship it the same way, and [report](#report).
+10. **Verify.** Fetch the raw `latest.md` URL above. Check that it shows this week's date. Every business reads
+    that URL, and its cache can lag the merge by a few minutes. Add a row to the ledger's runs table, ship it the
+    same way, and [report](#report).
 
 ## Rules
 

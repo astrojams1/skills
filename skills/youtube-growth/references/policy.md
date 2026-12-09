@@ -12,9 +12,9 @@ says "posting a few variations of a video is ok". Three strikes in 90 days can t
 
 For this pipeline:
 
-- **Vary the bed.** `soundtrack.mjs` derives tempo, key, progression, pattern and feel from a seed (default: the
-  output file's name). Record its printed signature as the episode's `music`. `shorts.mjs record` warns on a
-  repeat. The first Füd series shared one bed across three Shorts before this rule existed.
+- **Vary the bed.** Each Short's music is arranged fresh for it (`app-shorts/references/creative.md`, "Sound").
+  `shorts.mjs claim` refuses a bed used by a Short public within 14 days, and `record` warns on a repeat. The
+  first Füd series shared one bed across three Shorts before this rule existed.
 - **Vary the input and the hook,** not just the caption text. A series is the same shape with a different real
   moment each time.
 - **A human approves each concept and watches each final cut** before it is posted. Automate rendering, checks and

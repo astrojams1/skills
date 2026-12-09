@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.21.2"
+  version: "2.22.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -83,18 +83,19 @@ Repository rules and approval holds outrank this skill.
    scene rendered frame by frame, props, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An E7
    arm Short (`ledger/experiments.md`) is built in Blender. Score the sound from scratch for this Short
    (`references/creative.md`, "Sound"). `soundtrack.mjs` is for sound effects only, never the music.
-6. **Watch it, then fix it, at least twice.** Each round:
+6. **Watch it, then fix it, round by round.** Each round:
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
      failure in the design, not by lowering the bar.
    - Measure the audio as `references/creative.md`, "Sound" says.
-   - Score it against `references/creative.md`, "The bar". Write down what is weakest and change it.
+   - Judge it against `references/creative.md`, "The bar", and change its weakest line.
    - Fill the rules checklist before any review: `node $S/shorts.mjs rules <app> --checklist <file> --episode <id>`.
      Mark every rule `pass`, `n/a` or `fail`, each with the frame (in seconds) or caption that shows it. Fix and
      re-mark a failed rule before the taste review starts.
    - Run the reviewer panel (`references/creative.md`, "The reviewer panel"): three fresh subagents (the buyer,
      the designer, the skeptic) who never see your plan. Each gets the `rules` output. Fix what they find.
-   At most three rounds, each driven by the panel's feedback. Then fix every concrete fault it named and post. A
+   Stop when the designer passes the cut and the panel has nothing left to change. At most three rounds, each driven
+   by the panel's feedback (James, 2026-11-12). Then fix every concrete fault it named and post. A
    breach of a written rule is a concrete fault, never a taste note. The owner does not review cuts, and the panel
    is not a pass mark.
 7. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,

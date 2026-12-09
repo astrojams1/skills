@@ -153,8 +153,8 @@ per app as `evidence`. Steps 3, 4 and 7 are the full run's.
    people who fit "Who to pitch" and whom the queue has not pitched for that app, and write a pitch for each one the
    standard allows. **Daily target: about 10 new first pitches per live app, about 75 a day in all,** each with its day
    3 and day 7 follow-up texts. It is a floor, not a cap: with more real recipients, write more, up to the room the
-   sender reports. Research in parallel, one helper per app, then check every line before the merge. An app that falls
-   short says why in the log. Merge in batches of about 15 so sending starts while writing goes on. Keep two or three
+   sender reports. Each app's research is separate, so a helper per app pays off (on the Mac, within its limit of
+   three). Check every line before the merge, because the merge sends. An app that falls short says why in the log. Merge in batches of about 15 so sending starts while writing goes on. Keep two or three
    approaches live, so each can reach a verdict.
 6. **Ship.** `npm test` (it checks the queue), then the run's PR and merge. Do not call the endpoint to send: the
    merge starts the Pitches workflow, which waits for the deploy and sends. About ten minutes after the merge, run

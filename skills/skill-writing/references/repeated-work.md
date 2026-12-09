@@ -59,8 +59,8 @@ For example, a task that keeps a build register could store this prompt in eithe
 
 That section tells the run to compare the build service's finished attempts with the register, across all pages.
 If the register already shows `build 42 / attempt 2 / passed`, there is no need to open its log. A new attempt or a
-missing row calls for an update. Read the row back. If the write timed out, that same lookup tells the run whether
-it still needs to write. A failed list call leaves coverage unknown.
+missing row calls for an update. A write that succeeded needs no read-back. If the write timed out, one lookup
+tells the run whether it still needs to write. A failed list call leaves coverage unknown.
 
 ## Check the saving
 
