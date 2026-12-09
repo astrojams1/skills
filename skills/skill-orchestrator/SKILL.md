@@ -8,7 +8,7 @@ description: >-
   ensures fresh clones get the submodule, and trains the target agent to read
   and apply skills from the mounted submodule path.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Skill orchestrator
@@ -47,8 +47,8 @@ git commit -m "chore: add astrojams1/skills submodule"
 
 ### Step 2: Verify
 
-Run `./skills/skills/skill-orchestrator/scripts/quick-check.sh` for a fast pass/fail, then `./skills/bin/manage.sh check`
-for the full check. `check` fixes what it can and prints a command for the rest. Report what it found, then stage and
+Run `./skills/bin/manage.sh check`. It fixes what it can and prints a command for the rest. (`quick-check.sh` is a
+read-only pass/fail for when you must not change files; `check` covers everything it checks.) Report what it found, then stage and
 commit its fixes, or leftover changes confuse later checks.
 
 ### Step 3: Sync

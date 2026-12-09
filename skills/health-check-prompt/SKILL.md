@@ -8,7 +8,7 @@ description: >-
   integration. Use when you need to verify a consumer repo's integration or
   debug issues remotely.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Health check prompt
@@ -40,13 +40,14 @@ Run a full diagnostic of the skills integration in this repo and return a struct
 below and collect their EXACT output. Include it verbatim: do NOT paraphrase, summarize or reformat it. If a command
 fails, include the error message.
 
-**CONSTRAINTS. Read these before you do anything:**
-1. **Report only.** Do NOT commit, push, create PRs or change any files yourself.
+**Constraints:**
+1. **Report only.** Don't commit, push, create PRs or change any files yourself: the reviewer needs the repo as you
+   found it.
 2. `manage.sh check` (command 13) auto-fixes some issues as a side effect. That is expected, not something you should
    do. Report its output verbatim.
-3. After you collect all command output, return the report below and STOP.
+3. After you collect all command output, return the report below and end there.
 
-**FORMAT RULES. Follow these exactly when you write the report:**
+**Format rules** (a reviewer parses the report by its headings, so follow them exactly):
 1. **One block:** Wrap the **entire** report in one fenced code block, with triple backticks and the `markdown` tag.
    The user can then copy it in one action.
 2. Inside the report, use GitHub-flavored markdown: `**bold**` (not `__bold__`), and `-` for list items.
@@ -126,7 +127,7 @@ git log --oneline -10
 
 ### Report format
 
-Return the report in EXACTLY this structure. Put `<verbatim ...>` output indented by 4 spaces, and one-value items on
+Return the report in exactly this structure. Put `<verbatim ...>` output indented by 4 spaces, and one-value items on
 the same line after the colon.
 
 ```

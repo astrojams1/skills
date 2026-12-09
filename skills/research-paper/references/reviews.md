@@ -51,6 +51,7 @@ Check each item; report a point for every failure, with the location.
 9. **Citations.** Every claim about prior work has one; no orphan bib entries; no "et al." in author lists in
    the bib.
 10. **Length.** Within the target from `05-decisions.md`; suggest cuts if over.
+11. **Typos.** Read the compiled PDF once end to end and list every typo, broken reference (`??`) and stray macro.
 
 ## Checklist C — arXiv submission
 
@@ -69,4 +70,4 @@ Check each item; report a point for every failure, with the location.
 - [ ] AI-assistance disclosure paragraph present if AI tools were used.
 - [ ] Limitations section present and specific.
 - [ ] No "submitted to"/"under review" claims unless true; no anonymisation leftovers.
-- [ ] Final PDF read once end to end by a fresh-context agent for typos (cheap; do it).
+- [ ] Every typo the writing review listed is fixed in the final PDF.

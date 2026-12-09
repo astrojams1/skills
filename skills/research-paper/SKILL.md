@@ -2,7 +2,7 @@
 name: research-paper
 description: Generate a submission-ready research paper (arXiv-style LaTeX + PDF) end to end from a code repository. Understand the project, infer the research question, mine results, search the literature, establish novelty, pick a defensible thesis, paper type, audience, venue, scope, math level and style, find and run missing experiments, outline, draft, review scientifically and editorially, and run submission checks, while keeping a self-improvement ledger of tokens and issues per stage. Use whenever the user wants a paper, preprint, arXiv submission, technical report, or "write up this repo/project as a paper", even if they only say "paper" or "publish this".
 metadata:
-  version: "0.4.0"
+  version: "0.5.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -103,10 +103,11 @@ novelty) makes papers overclaim. A review finding may send you back to 06 or 07.
 17. **Scientific review.** Spawn a fresh-context reviewer subagent with rubric A from
     [references/reviews.md](references/reviews.md). Fix or rebut every point in writing in
     `08-review-scientific.md`.
-18. **Writing review.** Spawn a fresh-context editor with rubric B. Do the same in `09-review-writing.md`.
+18. **Writing review.** Spawn a fresh-context editor with rubric B, which includes the end-to-end typo read. Do the
+    same in `09-review-writing.md`.
 19. **Submission checks.** Run `python3 scripts/check_refs.py <dir> --resolve`, then
-    `scripts/build.sh <dir> --strict`, then `scripts/bundle.sh <dir>`. Then run a fresh-context proofread subagent and
-    checklist C in [references/reviews.md](references/reviews.md).
+    `scripts/build.sh <dir> --strict`, then `scripts/bundle.sh <dir>`. Then work through checklist C in
+    [references/reviews.md](references/reviews.md).
     Record pass or fail in `10-submission-checks.md`.
 20. **Close the run.** Run `python3 scripts/ledger.py close`. Fill the run log's issues and totals. Add any new open
     issue to `LEDGER.md`. Bump the skill version if the skill itself changed. Deliver the PDF.

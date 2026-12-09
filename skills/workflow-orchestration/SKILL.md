@@ -1,14 +1,13 @@
 ---
 name: workflow-orchestration
 description: >-
-  Apply structured workflow orchestration practices to any AI agent project.
-  Covers plan-first development, subagent strategy, self-improvement loops,
-  verification gates, elegance checks, and autonomous bug fixing. Use when the
-  user asks to set up agent instructions, improve task management discipline,
-  establish development standards, or when onboarding a new AI-assisted project
-  that needs disciplined habits for complex tasks.
+  Give any AI agent project steady working habits: completion criteria,
+  when to delegate, lessons kept across sessions, and autonomous bug fixing.
+  Use when the user asks to set up agent instructions, improve task
+  discipline, establish development standards, or onboard a new
+  AI-assisted project.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Workflow orchestration
@@ -24,27 +23,27 @@ Done means: the target project's `AGENTS.md` carries the sections below.
 
 ## Workflow Orchestration
 
-- **Plan first.** Plan any task with 3+ steps or an architectural decision, and write the spec up front. If something
-  goes sideways, stop and re-plan. If a plan fails twice, find what you misunderstand before you plan again.
-- **Use subagents** for research, exploration and parallel analysis, one task each, to keep the main context clean.
-  Spot-check what they return before you act on it, above all before anything destructive.
+- **Know what done means before you build.** For a task with an architectural decision or several parts, write the
+  spec or acceptance criteria first, in `tasks/todo.md` when the work spans sessions, so the next session can pick it
+  up. When the evidence contradicts the plan, re-plan rather than push on.
+- **Delegate when the work splits.** A subagent pays for itself on independent research paths or separable pieces
+  with a clean handoff, and it keeps your main context clean. Do small or tightly coupled work yourself. Check what a
+  subagent returns before you act on it, above all before anything destructive.
 - **Learn from corrections.** After any correction from the user, add the pattern to `tasks/lessons.md` as a rule for
   yourself. Read the lessons at session start.
 - **Prove it works before you call it done.** Run the tests, check the logs, and diff behavior against main when it
-  matters. Ask: "Would a staff engineer approve this?" If you can't run it, say why and what you checked instead.
-- **Seek the elegant fix** for a non-trivial change: "Knowing everything I know now, what is the clean solution?" Skip
-  this for simple, obvious fixes.
+  matters. If you can't run it, say why and what you checked instead.
+- **Prefer the clean fix** for a non-trivial change over a patch on a patch. A simple, obvious fix needs no redesign.
 - **Fix bugs on your own.** Given a bug report or failing CI, work from the logs, errors and failing tests without
-  asking for help. Fix the type errors, lint warnings and failing tests you meet in files you touch. Never dismiss one
-  as "pre-existing". Don't hunt for issues in unrelated files.
+  asking for help. Fix the type errors, lint warnings and failing tests you meet in files you touch, including ones
+  that were there before. Don't hunt for issues in unrelated files.
 
 ## Task Management
 
-1. **Plan** in `tasks/todo.md` with checkable items, and check in before you build.
-2. **Track** progress by ticking items, with a short summary at each step.
-3. **Review**: add a results section to `tasks/todo.md`, and update `tasks/lessons.md` after corrections.
+For work that spans sessions, keep `tasks/todo.md` as checkable items, tick them as they land, and add a results
+section at the end. Update `tasks/lessons.md` after corrections.
 
 ## Core Principles
 
 - **Simplicity first:** make every change as simple as possible, and touch as little code as you can.
-- **No laziness:** find root causes. No temporary fixes.
+- **Fix root causes,** not symptoms. A temporary fix comes back as the next bug.

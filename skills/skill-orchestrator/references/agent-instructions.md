@@ -28,8 +28,8 @@ git commit -m "chore: auto-fix skills integration issues"
 
 1. **AGENTS.md is the only agent instructions file.** Never create `CLAUDE.md` (in any case). `check` fails while one
    exists.
-2. **Zero failing tests.** All tests must pass before you commit. No exceptions: fix even failures that were already
-   there. Never ignore them.
+2. **All tests pass before you commit,** including failures that were there before your change. A failure left in
+   place hides the next one.
 3. **Commit `.claude/skills/` and `.agents/skills/`.** Without them, other clones and CI won't find the skills.
 
 ### Using Skills

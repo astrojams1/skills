@@ -8,7 +8,7 @@ description: >-
   bugs in manage.sh or skills code, suggests improvements to the
   health-check-prompt, and gives step-by-step next steps.
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Health check review
@@ -101,7 +101,7 @@ end with the full health check, the part most often left out. Use this template:
 ````
 <Context: what the health report found and what needs fixing>
 
-Run the following steps IN ORDER. Do not skip or reorder steps.
+Run these steps in order. Each one depends on the one before.
 
 ## Step 1: Sync submodule to latest
 ./skills/bin/manage.sh sync
@@ -119,7 +119,7 @@ git commit -m "chore: sync skills and apply auto-fixes"
 <specific instructions for issues check cannot auto-fix, or "No manual fixes needed.">
 
 ## Step 5: Verify — re-run the full health check
-<paste the full verification prompt from health-check-prompt SKILL.md: the "Commands to run" section, the "Report format" section (including format rules and the complete report template). The consumer agent does NOT have access to health-check-prompt — everything it needs to produce a correctly formatted report must be inlined here.>
+<paste the full verification prompt from health-check-prompt SKILL.md: the "Commands to run" section, the "Report format" section (including format rules and the complete report template). The consumer agent can't see health-check-prompt — everything it needs to produce a correctly formatted report must be inlined here.>
 
 Every section should now show PASS.
 ````
