@@ -2,7 +2,7 @@
 name: ouro-website
 description: Keep the Ouro apps website (https://ouro-apps.vercel.app, sites/ouro in repository astrojams1/app-sites, which it shares with the astrojams site) true to the App Store without being asked. Audit every app on Ouro LLC's App Store Connect team (team AYCDG243RJ) against the site, add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an Ouro app record is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "Ouro website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for an Ouro app.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -44,8 +44,9 @@ Use Node 22 (`PATH=/opt/homebrew/opt/node@22/bin:$PATH` on the owner's Mac); the
 3. **Audit App Store Connect.** Run `node <this skill>/scripts/audit.mjs` (`--json` for detail). Work every
    **Action** and **Follow-up** it lists.
 4. **Decide each new record.** Add it if it is for families: parents, kids, caregivers, home life. Otherwise, or if it
-   is a duplicate, placeholder or test record, add it to `excluded` with a one-line reason, so no audit asks again. Ask
-   the owner only when the listing leaves it truly unclear. An app appears once it has an App Store Connect record and
+   is a duplicate, placeholder or test record, add it to `excluded` with a one-line reason, so no audit asks again. When
+   the listing leaves it unclear, decide anyway. Say what you decided and why in the report. No record waits on the
+   owner (James, 2026-12-09). An app appears once it has an App Store Connect record and
    a listing to draw from. It does not wait for review.
 5. **Write or refresh the entry** per [content](references/content.md). Draw on the app's own listing (its
    repository's store data, else App Store Connect). Use its makers' materials too, such as their website and the app
@@ -91,6 +92,7 @@ Use Node 22 (`PATH=/opt/homebrew/opt/node@22/bin:$PATH` on the owner's Mac); the
 - **Changed:** what changed per app, the commit, the deployment and the live URLs. Say when a change reached both
   sites.
 - **Follow-ups:** the audit's remaining follow-ups.
+- **Decided:** each record whose fit was unclear, what you decided and why.
 - **Needs you:** only steps shown to need the owner.
 
 ## Gotchas

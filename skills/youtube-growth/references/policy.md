@@ -17,8 +17,9 @@ For this pipeline:
   first Füd series shared one bed across three Shorts before this rule existed.
 - **Vary the input and the hook,** not just the caption text. A series is the same shape with a different real
   moment each time.
-- **A human approves each concept and watches each final cut** before it is posted. Automate rendering, checks and
-  packaging, not taste.
+- **No person approves a concept or a cut (James, 2026-12-09).** Taste is still judged before posting, by fresh
+  reviewers rather than the run that made the Short: the script gate judges each concept and the reviewer panel each
+  final cut (`app-shorts/references/creative.md`, "The script gate" and "The reviewer panel").
 
 Enforcement is active (tubefilter.com/2026/01/29/youtube-ai-slop-channel-crackdown-bans).
 

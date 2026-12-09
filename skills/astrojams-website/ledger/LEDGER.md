@@ -12,6 +12,7 @@ owner's shared activity ledger; the site's history is its git log.
 | 1.1.1 | 2026-11-05 | Audit nonempty support/privacy targets in Marketing URL and actual Apple/local URL drift; preserve confirmed dedicated websites; discover linked main checkouts outside the scanned root. | Missing-only checks and blanket preservation let Importron's GitHub support page pass as its marketing site, while a stale SSD worktree could hide main's correction. Regressions reproduce the misses; Apple's actual field is now read as well. |
 | 1.2.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. Same structure and wording as its twin website skill wherever the two behave the same. | The owner asked that every skill read as one author wrote it, plainly. |
 | 1.3.0 | 2026-12-06 | Agent text audit: cut restated text. Design, shared-code and branch rules point to app-sites `AGENTS.md`; what `audit.mjs`, `sync:store` and `npm run check` print or enforce is no longer repeated; content.md lists only the field rules the check cannot catch; gotchas the audit and catalog already cover are gone. No behavior change. | Text the code or the site repository already holds goes stale. |
+| 1.4.0 | 2026-12-09 | Step 4: a record that may not be a real app no longer goes to the owner; the run decides and reports what it decided and why (new report line "Decided") | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged; an unclear record could stall a run chained after app-release |
 
 ## Lessons
 
