@@ -28,7 +28,7 @@ with that app unless the owner says it applies to all of them.
 3. **Check every app that uses it.** Search the consumer repositories (folders under `/Volumes/ssd/code` with
    `app-release.config.json`) for config fields, store data fields and commands the change affects. A breaking change
    ships with each app's migration, or waits.
-4. Open the pull request (with the owner's approval to push). After it merges, bump each app's submodule (`skills/` or
+4. Open the pull request and merge it once checks pass (`/Volumes/ssd/AGENTS.md`, "Pull requests"). After it merges, bump each app's submodule (`skills/` or
    `vendor/skills/`: `git -C <submodule> fetch origin main && git -C <submodule> checkout origin/main`, or
    `./skills/bin/manage.sh sync`) in that app's own pull request, and run a read-only command there (`asc.mjs status`,
    `android-release.mjs tracks`, `ledger.mjs status`) to confirm it still works.

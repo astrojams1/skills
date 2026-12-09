@@ -8,7 +8,7 @@ description: >-
   systems, theming, visual styling, color palette, typography, dark mode, or
   when a project needs a cohesive visual identity applied from scratch.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Design system
@@ -194,9 +194,9 @@ one layout. Follow the core principles.
 
 For a UI pattern this system doesn't cover yet, like a toast, data table, modal, progress bar or badge:
 
-1. **Ask the human.** Propose a look that follows the core principles: warm palette, sharp geometry, border-based
-   structure, few color accents. Wait for approval.
-2. **Apply the approved pattern** the same way everywhere it appears.
+1. **Design it from the core principles:** warm palette, sharp geometry, border-based structure, few color accents.
+   A new pattern is a reversible code change, so build it without waiting; say in your report what you added.
+2. **Apply the pattern** the same way everywhere it appears.
 3. **Add it to this skill,** with the reasons, so future projects benefit. Component patterns go in
    `references/components.md`, layout patterns in `references/layout.md`, and new tokens or core ideas in this file.
 
