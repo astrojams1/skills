@@ -2,7 +2,7 @@
 name: warm-lead-followup
 description: Coordinate warm app leads and expert partnerships from email, reading full conversations before tailored replies and tracking next steps in a durable ledger. Use for warm lead followup, replies to Jinjin's outreach, expert onboarding, or scheduled lead coordination; cold prospecting remains with the outreach owner.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
 ---
 
 # Warm lead followup
