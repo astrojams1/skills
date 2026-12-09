@@ -13,6 +13,7 @@ owner's shared activity ledger; the site's history is its git log.
 | 1.2.0 | 2026-11-03 | The site moved into `astrojams1/app-sites` as `sites/ouro`, built from the `packages/showcase` integration it shares with the astrojams site; paths, commands, the audit's default `--site` and the shared-change rule updated. Brand and voice lines now live in the catalog's `site.brand` and `site.copy`. | The owner wanted an update to either site to update the other; the two had been copies of one codebase with different brands. |
 | 1.3.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. Same structure and wording as its twin website skill wherever the two behave the same. | The owner asked that every skill read as one author wrote it, plainly. |
 | 1.4.0 | 2026-12-06 | Agent text audit: cut restated text. Design, shared-code and branch rules point to app-sites `AGENTS.md`; what `audit.mjs`, `sync:store` and `npm run check` print or enforce is no longer repeated; content.md lists only the field rules the check cannot catch. No behavior change. | Text the code or the site repository already holds goes stale. |
+| 1.5.0 | 2026-12-09 | Step 4: a record whose fit is unclear no longer goes to the owner; the run decides and reports what it decided and why (new report line "Decided") | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged; an unclear record could stall a run chained after app-release |
 
 ## Lessons
 

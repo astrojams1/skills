@@ -10,6 +10,7 @@ folders and the owner's activity ledger, never here.
 | 1.0.0 | 2026-11-06 | Initial skill: on-device transcription, item register, privacy guard, routing, the page and the email draft | The owner will hold calls about many apps and services, and wants each one followed through without audio or transcripts in GitHub |
 | 1.1.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. Authority moved from `references/routing.md` into `SKILL.md` | The owner asked that every skill read as one author wrote it, plainly |
 | 1.2.0 | 2026-12-06 | Agent text audit: cut restated text (what `call_triage.py` already enforces or prints) and merged duplicate gotchas; no behavior change | Prose the tool already enforces, or that repeated another line, cost reading time on every run |
+| 1.3.0 | 2026-12-09 | Follow-ups: the run schedules a later check itself and names it in the report, instead of offering one for the owner to decide | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged |
 
 ## Lessons
 

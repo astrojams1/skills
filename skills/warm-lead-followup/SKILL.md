@@ -2,7 +2,7 @@
 name: warm-lead-followup
 description: Coordinate warm app leads and expert partnerships from email, reading full conversations before tailored replies and tracking next steps in a durable ledger. Use for warm lead followup, replies to Jinjin's outreach, expert onboarding, or scheduled lead coordination; cold prospecting remains with the outreach owner.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Warm lead followup
@@ -20,9 +20,12 @@ connected sending identity recorded there.
 
 - **Routine replies:** factual answers, a needed clarification, the iPhone question, verified access steps, proposed
   meeting times, and asks for feedback the person agreed to give.
-- **Bring to the owner, with a concrete proposed reply:** fees, equity, contracts and formal advisory roles. Also
-  public endorsements, clinical claims, new data-sharing deals and product commitments. A warm reply agrees to none
-  of these.
+- **Commitments are the run's call too (James, 2026-12-09):** fees, equity, contracts and formal advisory roles.
+  Also public endorsements, clinical claims, new data-sharing deals and product commitments. Decide and reply
+  yourself, and report what you agreed and why. A warm reply from a lead agrees to none of these on our side.
+- **Only the four owner-only steps go to the owner.** They are typing his password, approving a two-factor prompt,
+  paying, and signing through Autograph (the repository's `AGENTS.md`). A contract that needs his signature goes out
+  as an Autograph request, per the "Signatures and facts" block there.
 - **Calendar invites:** create or change one only with calendar authority. Otherwise prepare a concrete proposal.
 
 Repository rules and approval holds outrank this skill.
@@ -92,8 +95,8 @@ Repository rules and approval holds outrank this skill.
 - **The prompt only points here.** If it says more, follow this file and quote the stale words in the report.
 - **Done means seen** in a page, tool or run.
 
-For this skill, the owner-only steps are the decisions under [Authority](#authority) and an action whose outcome
-stays unknown after you checked.
+For this skill, the owner-only steps are the four under [Authority](#authority) and an action whose outcome stays
+unknown after you checked.
 
 - **Keep private data out of Git and events.** No full email bodies, patient details or live contact records.
 - **Run in the cloud.** Install, check or repair the schedule with [references/cloud.md](references/cloud.md).
@@ -101,7 +104,7 @@ stays unknown after you checked.
 ## Report
 
 Stay quiet when nothing changed. Otherwise tell the owner about new warmth, real progress or a coordination email
-sent. Also a confirmed meeting, an access failure, or a decision only they can make. Give the thread and next step.
+sent. Also a confirmed meeting, an access failure, or a commitment the run made. Give the thread and next step.
 
 ## Gotchas
 

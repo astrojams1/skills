@@ -2,7 +2,7 @@
 name: call-triage
 description: Turn a recorded call about any app, service or venture into finished follow-through. Finds the recording, transcribes it on the Mac, keeps audio and transcripts out of GitHub, sorts what was said into action items, product ideas, marketing insights and the rest, tracks every item until it is closed, and prepares a page and an email draft for the person on the call. Use for "process this call", "I just recorded a call with...", a voice memo, a customer, expert, partner or user interview, call notes, "what came out of that call", and any check on open call follow-ups. Never sends email.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -72,7 +72,8 @@ Repository rules and approval holds outrank this skill.
 - **A wait says who it waits on.** The tool requires its `--due` date.
 - **Check what is due.** Run `call_triage.py due` at the start of any session about a product that has calls, and
   when the owner asks what came out of a call.
-- **Don't schedule it yourself.** Offer a scheduled check; the owner decides.
+- **Schedule the check yourself** when an item needs a later look, and name the scheduled task in the report. The
+  owner doesn't approve it (James, 2026-12-09).
 
 ## Report
 
