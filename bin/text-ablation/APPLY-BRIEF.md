@@ -31,8 +31,9 @@ You apply a pre-registered decision from a blinded ablation (A = full agent text
 6. Commit (end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`), `git push -u origin agent-text/ablation-apply`,
    `gh pr create` with the medians, what was cut, what was kept and why, and the test result (body ends with
    `🤖 Generated with [Claude Code](https://claude.com/claude-code)`). `gh pr checks --watch`; when green,
-   `gh pr merge --squash --delete-branch`. If merging is blocked or refused (for example it deploys production), stop and
-   report; never work around it. If nothing is left to change after the exemptions, open no PR.
+   `gh pr merge --squash --delete-branch`. A merge that deploys, to production included, is merged the same way; a deploy is
+   never a reason to leave a PR for the owner. If a tool or guard refuses the merge, report the refusal with the PR
+   URL; never work around it. If nothing is left to change after the exemptions, open no PR.
 7. `git -C /Volumes/ssd/code/<repo> worktree remove <path>` and delete the local branch. Never create CLAUDE.md.
    Don't touch senders, sending limits, routines, schedules or deploy config.
 
