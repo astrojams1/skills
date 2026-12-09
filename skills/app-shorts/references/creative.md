@@ -50,8 +50,11 @@ read. Measurements, frame times and QA notes go in `qa/`, never in the plan. Sho
 
 A well-made Short of a weak story still fails, and we cannot judge our own story (James, 2026-12-02).
 
-1. **Write the script** in `script.md`: the pitch (above), then every beat in order, with the time, what is on
-   screen, every word shown or spoken, and the sound; then the title, the description and the pinned comment.
+1. **Read the scripts that passed, then write the script** in `script.md`. [passed-scripts.md](passed-scripts.md)
+   holds them and the shape they share: one person's want asked in the first two seconds, one action in the app, a
+   physical payoff in the same scene that the viewer could try themselves. Write the pitch (above), then every beat
+   in order, with the time, what is on screen, every word shown or spoken, and the sound; then the title, the
+   description and the pinned comment.
 2. **Two fresh judges read it,** one after another (the Mac's helper count), with no plan, scores or earlier answers.
    Each gets its prompt from [judge-prompts.md](judge-prompts.md) word for word; a maker adds nothing to it:
    - **The story judge** is a direct-response creative director who has never heard of the app. Give it the
@@ -73,14 +76,21 @@ A well-made Short of a weak story still fails, and we cannot judge our own story
    count is 0. Save both answers, round by round, in `qa/script-review.json`, with the last round as `final`:
    `{ "story": { "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
    "disclaimers": { "count", "found": [] } }`, and point the episode's `scriptReview` at it.
-4. **Not yet: loop until it passes (James, 2026-12-03).** A failed round is never the end of the app's Short. Hand
-   both judges' full answers (every score, its one line of why, the beats they named, the disclaimers found) back to
-   the script's writer, who rewrites from them and says in `script.md` what changed for each note. Fresh judges
-   score the rewrite. Repeat until the script passes. After three rounds on one idea without a pass, the writer
-   keeps the loop going with a new pitch or angle built on what every judge so far asked for, not a polish. Save
-   every round in `qa/script-review.json`. If the session ends mid-loop, the next pass resumes from the last round's
-   notes; it never starts over or logs the app as done. Never film a script that has not passed, and never lower the
-   bar to pass it.
+4. **Not yet: loop until it passes (James, 2026-12-03).** A failed round is never the end of the app's Short. Save
+   the round in `qa/script-review.json`, then hand the writer both judges' full answers (every score, its one line
+   of why, the beats they named, the disclaimers found) and the tally of every round so far
+   (`node ../scripts/shorts.mjs notes qa/script-review.json`). The writer rewrites and says in `script.md` what
+   changed for each note. Fresh judges score the rewrite. Repeat until the script passes.
+   - **Fix what has held every round down,** the scores in `neverReached` first, not only the last round's notes.
+     Answering one note at a time sent Data Center's writer back and forth for 39 rounds.
+   - **Answer a mechanic note with the buyer's choice,** never by cutting the product out. Make the beat the
+     viewer's own decision with its payoff in the same shot ("You're gold. Cut across now?"). A result montage or
+     an onlooker's envy in its place held benefit and desire at 8 or below in every Data Center round.
+   - **After three rounds on one idea without a pass,** start a new angle from passed-scripts.md: a different scene
+     and want, built on what every judge so far asked for, not the same scene re-cut.
+
+   If the session ends mid-loop, the next pass resumes from the last round's notes and the tally; it never starts
+   over or logs the app as done. Never film a script that has not passed, and never lower the bar to pass it.
 
 ## The bar
 

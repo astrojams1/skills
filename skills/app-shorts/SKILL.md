@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.22.0"
+  version: "2.23.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -74,8 +74,10 @@ Repository rules and approval holds outrank this skill.
    caption style, a music bed or an ending; a `double-down` format keeps its idea, not its look. Claim the music
    beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`.
 3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
-   must find the script excellent and a fresh disclaimer counter must find none. A fail goes back to the writer with
-   the judges' notes, in a loop, until both pass; after three rounds on one idea the loop goes on with a new angle.
+   must find the script excellent and a fresh disclaimer counter must find none. The writer reads the scripts that
+   passed first (`references/passed-scripts.md`). A fail goes back to the writer with the judges' notes and the
+   tally of every round (`node $S/shorts.mjs notes`), in a loop, until both pass; after three rounds on one idea the
+   loop goes on with a new angle.
    A failed round never ends the app's Short for the run. Point `scriptReview` at the result.
 4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
    fastest. Use synthetic data.

@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems, reviewProblems, isSerif } from '../../skills/app-shorts/scripts/shorts.mjs';
+import { roster, sync, record, due, link, status, emptyRegistry, findable, findability, onSale, titleNamesApp, views, searchRank, phrase, section, rules, ruleItems, checklistTemplate, checklistProblems, attachChecklist, claimMusic, check, endCard, mark, followUpMissing, cautionProblems, reviewProblems, isSerif, scriptNotes } from '../../skills/app-shorts/scripts/shorts.mjs';
 
 test('roster reads app-release configs and prefers a main checkout over its worktrees', () => {
   const code = mkdtempSync(join(tmpdir(), 'shorts-code-'));
@@ -494,4 +494,27 @@ test('a new Short needs an excellent, disclaimer-free script and a passing sans-
   assert.equal(isSerif('Microsoft Sans Serif'), false);
   assert.equal(isSerif('PT Serif'), true);
   assert.equal(isSerif('New York Small'), true);
+});
+
+test('scriptNotes tallies every script round so the writer fixes the score that never reaches the mean', () => {
+  const round = (scores, reasons = {}, mechanicBeats = []) => ({ story: { verdict: 'good', scores, reasons, mechanicBeats } });
+  const base = { hook: 9, problem: 9, benefit: 8, desire: 8, clarity: 9, believability: 9, ending: 9 };
+  const notes = scriptNotes({ rounds: [
+    round({ ...base, ending: 7 }, { ending: 'name never heard', desire: 'a time-lapse of results' }, ['3.4-6.4 placing a hall']),
+    round({ ...base }, { desire: 'no sense of what playing feels like' }),
+    round({ ...base, benefit: 9, desire: 7 }, { desire: 'no sense of what playing feels like' }, ['defence mechanic']),
+    { round: 4, note: 'judge not run' },
+  ] });
+  assert.equal(notes.rounds, 3, 'a round without scores is skipped');
+  assert.equal(notes.bestMean, 8.71);
+  assert.deepEqual(notes.neverReached, ['desire'], 'benefit reached 9 once and ending twice; desire never did');
+  assert.equal(notes.criteria[0].name, 'desire', 'the score below the mean in the most rounds comes first');
+  assert.equal(notes.criteria[0].belowMean, 3);
+  assert.equal(notes.criteria[0].last, 7);
+  assert.deepEqual(notes.criteria[0].reasons, ['a time-lapse of results', 'no sense of what playing feels like'], 'repeated reasons are listed once');
+  assert.equal(notes.mechanicBeats.rounds, 2);
+  assert.deepEqual(notes.mechanicBeats.recent, ['3.4-6.4 placing a hall', 'defence mechanic']);
+  assert.match(notes.next, /passed-scripts\.md/);
+  assert.deepEqual(scriptNotes({ rounds: [{ story: { scores: base, mechanic_beats: ['x'] } }] }).mechanicBeats.recent, ['x'], 'snake_case answers count too');
+  assert.equal(scriptNotes({}).rounds, 0);
 });
