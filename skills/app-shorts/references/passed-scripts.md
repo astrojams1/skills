@@ -26,6 +26,18 @@ named as a mechanic (a defence, a placement, a cost readout). Each rewrite answe
 it swung between explaining play and cutting play for a result montage. Nothing in the gate pointed the writer at a
 script that had passed.
 
+## Space Worms — This giant thinks you’re trapped (2026-12-09, 8 to 10, mean 9.00)
+
+The opening says what the player could lose. The long worm in the closing coil lets the viewer see the stakes.
+The judge scored problem 9. The ending invites the viewer to try the move on their next run.
+
+| Time | Picture | On-screen words | Sound |
+| --- | --- | --- | --- |
+| 0.0–1.8 | Blue closes a loop around the yellow worm. Its long tail shows what it has earned. One gap remains. | Your best run. One exit. | Two worms boosting. |
+| 1.8–2.4 | Freeze with the two heads and the gap in view. The iPhone line holds through 3.0 s. | Space Worms on iPhone | The boost falls quiet. |
+| 2.4–6.8 | Yellow slips through and turns across blue’s path. Stay overhead as blue hits the yellow tail and bursts. Yellow grows from the light. | | The game’s collision and pickups. |
+| 6.8–10.8 | The longer yellow worm races into open space toward another rival. | Search “Space Worms” · App Store | “Take the gap on your next run.” |
+
 ## Data Center: Keep the valley lit (2026-12-09, 8 to 10, mean 9.00)
 
 The previous round showed the same working turbine and halls. The judge gave that round's hook and ending 8.
@@ -54,19 +66,6 @@ saucer." Desire 9, "Getting the drink you wanted makes ... reading a little Mand
 | 2.0–4.4 | A large real iPhone. One Hanzi Cards card shows the same character, its meaning and audio, in the same position as on the menu. | 茶 / chá / tea | The app says "chá." |
 | 4.4–8.6 | Back to the menu, held long enough to spot 茶. The traveler says "Chá." A cup slides onto the empty saucer. | Found it. | "Chá." A cup clinks down. |
 | 8.6–12.2 | Steam from the same cup. The App Store field names the app. | Search the App Store / Hanzi Cards: Learn Mandarin | "Learn your next menu word before you go. Search Hanzi Cards." |
-
-## Space Worms: Would you turn now? (2026-12-05; 9 to 10, mean 9.14)
-
-Judge: desire 9, "Waiting one beat before the cut makes the win feel earned and gives viewers a move they want to try."
-Gameplay passed because it was the viewer's own choice with its payoff in the same shot, not a system explained.
-The Short was later pulled for low views; this page is about what passes the script gate, not what wins views.
-
-| Time | Picture | On-screen words | Sound |
-| --- | --- | --- | --- |
-| 0.0–1.8 | Real gameplay, one overhead view. Tiny gold speeds along the arena edge; a giant purple worm closes fast. Open space ahead of the giant's nose. | You're gold. Cut across now? | Two accelerating pulses under the game audio. |
-| 1.8–4.2 | Gold waits a beat, then cuts across. The giant's nose touches gold's tail and the giant bursts. | | The game's rush and burst. |
-| 4.2–6.0 | Gold doubles back through the giant's light, its tail growing in the same shot. | One turn. All that light. | A bright run of pickups. |
-| 6.0–10.0 | Gold, longer, turns back into the arena. | Beat a bigger worm on your first run. / Search 'Space Worms' on the App Store. | One resolved note. |
 
 ## Füd: One dinner, two food journals (2026-12-05; 8 to 10, mean 9.14)
 
