@@ -11,7 +11,15 @@ export const FAIL_AT = 60; // judge confidence; calibration in references/calibr
 function rng(seed) { let s = seed >>> 0 || 1; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 2 ** 32); }
 function shuffle(a, r) { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; }
 
+// Same layout for every email, so line wrapping can't give the draft away: James's samples carry Gmail's hard wraps
+// at about 72 characters and drafts don't. Paragraph breaks stay; single line breaks inside a paragraph become spaces.
+export function normalize(text) {
+  return String(text).replace(/\r\n/g, '\n').trim().split(/\n\s*\n/)
+    .map((p) => p.replace(/\s*\n\s*/g, ' ').replace(/[ \t]+/g, ' ').trim()).filter(Boolean).join('\n\n');
+}
+
 export function makeLineups(samples, draft, { lineups = 2, perLineup = 4, seed = Date.now() } = {}) {
+  samples = samples.map(normalize); draft = normalize(draft);
   if (samples.length < perLineup) throw new Error(`need at least ${perLineup} samples, have ${samples.length}`);
   const r = rng(seed);
   return Array.from({ length: lineups }, () => {
