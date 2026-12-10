@@ -1,0 +1,71 @@
+---
+name: voice-check
+description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
+metadata:
+  version: "1.0.0"
+---
+
+# Voice check
+
+**Every email signed by James should read like he typed it.** James runs our drafts through AI detectors. A note that
+reads as AI-written costs him the reader's trust before they get to what it says.
+
+Done means: the draft passed a blind lineup (no judge picked it out with confidence of 60 or more), and the pass is
+recorded where the sender looks for it.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| James's real emails (private) | `docs/voice-samples.json` in the business repository; master copy on the Mac at `/Volumes/ssd/projects/marketing-voice/voice-samples.json` |
+| Lineup builder and scorer | [scripts/lineup.mjs](scripts/lineup.mjs) |
+| Judge prompt | [assets/judge-prompt.md](assets/judge-prompt.md) |
+| Why 60, and how the judge compares with a detector | [references/calibration.md](references/calibration.md) |
+| Weekly detector audit log (Mac) | `/Volumes/ssd/projects/marketing-voice/audit.md` |
+
+## Authority
+
+James, 2026-12-09: "i want you to reliably write authentic sounding email across all marketing efforts." This skill
+gates James-signed marketing email on its own. It sends nothing.
+
+Repository rules and approval holds outrank this skill.
+
+## A run
+
+Write the draft first, from what you actually share with the reader (see `/Volumes/ssd/AGENTS.md`, Marketing, "Write
+like a neighbor"). Read a few of James's samples before you write: his notes are short, a little rough, and ask for
+one plain thing.
+
+1. **Build the lineups.** Save the draft body (no signature block the sender adds) to a file, then
+   `node scripts/lineup.mjs make --samples <samples> --draft <file> --out <dir>`. The key stays in `<dir>/key.json`.
+2. **Judge each lineup blind.** Give each `lineup-N.txt` to a fresh judge that has seen nothing else: a new subagent
+   (Claude) or a new `codex exec` process (Codex), with the prompt in [assets/judge-prompt.md](assets/judge-prompt.md).
+   Never show a judge the key, the draft on its own, or this skill. Save each answer as `<dir>/judge-N.json`.
+3. **Score.** `node scripts/lineup.mjs score --out <dir>` exits 0 on a pass. On a fail, rewrite using the phrases the
+   judge named, and go back to step 1 with new lineups. If three rewrites fail, write it much shorter and plainer.
+4. **Record the pass** where the sender reads it (each sender's own field, named in its repository), with the date
+   and the judges' picks and confidences.
+
+## Weekly detector audit (Mac only)
+
+Once a week, take up to five marketing emails sent that week from different senders, remove names, and score each
+body on <https://solvely.ai/ai-detector> in the built-in browser (free, no sign-in; read the headline "AI
+possibility"). Add a row per email to the audit log. Any email above 50% that passed its lineup means the judge has
+drifted: lower `FAIL_AT` in `scripts/lineup.mjs` by 5, note it in the ledger, and say so in the report.
+
+## Rules
+
+- **Don't fake a pass.** A missing judge answer is a fail. A pass recorded without lineups misleads every later
+  check.
+- **Keep samples private.** This repository is public. Samples live only in private business repositories and on
+  the Mac.
+- **Don't add style rules to pass.** Rewrite the draft; don't write phrase lists into skills (`/Volumes/ssd/AGENTS.md`,
+  "Fix by deleting").
+
+## Report
+
+One line in the run's own report: passed or failed, rewrites needed, and the phrases judges flagged.
+
+## Ledger
+
+Versions and lessons go in [ledger/LEDGER.md](ledger/LEDGER.md).
