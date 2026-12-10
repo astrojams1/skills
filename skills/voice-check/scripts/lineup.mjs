@@ -59,6 +59,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     const judges = key.map((_, i) => { const f = path.join(out, `judge-${i + 1}.json`); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; });
     const v = verdict(key, judges);
     console.log(JSON.stringify(v, null, 1));
+    if (!v.pass) console.error('FAIL: rewrite the draft using the phrases the judges named, then run make again with new lineups and fresh judges. Repeat until it passes.');
     process.exit(v.pass ? 0 : 1);
   } else { console.error('usage: lineup.mjs make|score ...'); process.exit(2); }
 }
