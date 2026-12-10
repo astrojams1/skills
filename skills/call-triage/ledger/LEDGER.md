@@ -11,6 +11,7 @@ folders and the owner's activity ledger, never here.
 | 1.1.0 | 2026-11-10 | Rewritten in the house style from `skill-writing`; no behavior change. Authority moved from `references/routing.md` into `SKILL.md` | The owner asked that every skill read as one author wrote it, plainly |
 | 1.2.0 | 2026-12-06 | Agent text audit: cut restated text (what `call_triage.py` already enforces or prints) and merged duplicate gotchas; no behavior change | Prose the tool already enforces, or that repeated another line, cost reading time on every run |
 | 1.3.0 | 2026-12-09 | Follow-ups: the run schedules a later check itself and names it in the report, instead of offering one for the owner to decide | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged |
+| 1.4.0 | 2026-12-09 | The page no longer follows a set order (thanks, how to try, what we heard, what we are doing, what we ask), and the email is no longer "short and plain ... the one thing to do next"; it is in the owner's voice and carries the link | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
 
 ## Lessons
 

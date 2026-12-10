@@ -15,7 +15,7 @@ These are the rules it cannot check.
 | `name` | Short name used across the site: "Space Worms", not "Space Worms: Swarm" |
 | `fullName`, `subtitle` | The App Store name and subtitle, exactly (the audit flags drift). Until App Store Connect has a subtitle, use the store data's |
 | `headline` | Hero `h1` and preview-card title: the app's own tagline, the headline on its store screenshots or title screen, so the page and the store say the same thing |
-| `pitch` | Hero subhead and meta description, one or two sentences: what it does, for whom, why it is different |
+| `pitch` | Hero subhead and meta description |
 | `audience` | Who it is for: "For arcade fans, online or offline". Specific beats broad |
 | `priceNote` | Price line beside the badge, from the listing and its purchases: "Free", "$1.00 · No subscription or in-app purchases". `null` while price is undecided |
 | `devices` | Only devices the build supports (`TARGETED_DEVICE_FAMILY`, or the store's iPad screenshots) |
@@ -37,12 +37,11 @@ These are the rules it cannot check.
 ## Copy rules
 
 - **Message match.** The headline repeats the promise the App Store page or the app's title screen makes.
-- **Benefits first, specific always.** "Log only what's new" beats "Powerful importing".
 - **Nothing the sources do not support.** Every number, privacy claim, price and "free" needs a source. Use the app's
   current listing, store data, privacy label, in-app purchase setup, README or its own website. An app still in
   development is labelled so in its `note` and FAQ, and its features describe the build being tested.
-- **Calm and plain.** Short sentences, no hype, no exclamation marks, no superlatives about Apple.
-- **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app".
+- **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app", and no
+  superlatives about Apple. Copy: /Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
 - Health, money and safety claims keep the listing's own caveats (Importron is not medical advice; Newsworthy is not
   an emergency alert).
 

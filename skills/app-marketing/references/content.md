@@ -19,8 +19,8 @@ date.
 
 ## Voice
 
-Plain, specific and short. Say what the thing does. No "ultimate", "best", "revolutionary" or "#1", and no ranking claim
-without a source. Read the app's `rules` first: some words are banned per app.
+No ranking claim without a source. Read the app's `rules` first: some words are banned per app. Copy:
+/Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
 
 ## Short video
 

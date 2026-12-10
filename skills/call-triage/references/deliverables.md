@@ -7,8 +7,7 @@ when a three-line email would do. The owner sends it, so it speaks in the owner'
 
 ## The page
 
-Lead with what they need to act on. A usual order: thanks, how to try the thing, what we heard, what we're doing about it,
-what we'd like to ask them.
+Lead with what they need to act on.
 
 - Host it on the product's own site, in its design, as an unlisted page. Give it a random path segment and
   `noindex`, and keep it out of the sitemap and the navigation. Unlisted is not private, so write it as if anyone
@@ -29,7 +28,7 @@ Run `guard --file` on the page's source before deploying, and read the live page
   the account the conversation was held from. Check that the connected account is the right one. The thread may live
   in another mailbox, and a draft from the wrong address is worse than a file.
 - Never call a send tool. Never fill in an address you have not seen in the owner's mail or been given.
-- Keep it short and plain, in the owner's voice. It carries the link and the one thing to do next.
+- Write it in the owner's voice. It carries the link. Copy: /Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
 - If the page depends on something not ready yet, say when the email can go.
 - Leave the consent line to the owner when the recording wasn't mentioned on the call: include it, and flag it in the
   report.

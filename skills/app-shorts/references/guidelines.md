@@ -101,7 +101,7 @@ Every line under "Make it" goes on each Short's rules checklist (`shorts.mjs rul
 ### Comment and link (the same hour)
 
 22. **Post the channel's first comment and pin it:** where to get it, as the exact search phrase or address (no URL:
-    links in Shorts comments do not click), then one question a viewer can answer in a word. `yt-api.mjs comment
+    links in Shorts comments do not click). `yt-api.mjs comment
     --episode ID --text "..." --confirm`, then pin it on the Short's page. _Common practice; platform fact on links.
     Status: untested after E2._
 23. **Set the Related video in Studio** (Content → the Short → Related video), the one link on a Short that clicks.
