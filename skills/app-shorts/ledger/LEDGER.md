@@ -48,6 +48,7 @@ app's repository; each run in the owner's activity ledger.
 
 | 2.23.2 | 2026-12-09 | Added the passing Space Worms escape script to the examples. | Naming the player’s best run raised the problem score from 8 to 9. The same-shot escape and four-second search cue earned an excellent verdict and a 9.00 mean. |
 | 2.23.3 | 2026-12-09 | Added the passing Plenty Flap script to the examples. | One status check lets the buyer stop retrying and fix the proposal in the same scene. The independent judges scored a 9.00 mean and zero disclaimers. |
+| 2.24.0 | 2026-12-09 | Guideline 22: the pinned comment no longer has to end on "one question a viewer can answer in a word" (common practice, untested, no owner source). The script gate, the panel and every James-dated rule are unchanged | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
 
 ## Runs
 

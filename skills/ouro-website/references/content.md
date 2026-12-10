@@ -15,14 +15,14 @@ These are the rules it cannot check.
 | `name` | Short name used across the site: "Giraffe Stretch", not "Giraffe Stretch: ABC" |
 | `fullName`, `subtitle` | The App Store name and subtitle, exactly (the audit flags drift) |
 | `headline` | Hero `h1` and preview-card title: the app's own tagline, the headline on its store screenshots or title screen, so the page and the store say the same thing |
-| `pitch` | Hero subhead and meta description, one or two sentences: what it does, for whom, why it is different |
+| `pitch` | Hero subhead and meta description |
 | `audience` | Who it is for: "For the grown-ups who tag along". Specific beats broad |
 | `priceNote` | Price line beside the badge, from the listing and its purchases: "Free · Optional one-time purchases". `null` while price is undecided |
 | `devices` | Only devices the build supports |
 | `icon`, `screenshots` | See [assets](assets.md). Alt text says what each screenshot shows |
 | `features` | Benefits a parent would care about, in the listing's own terms |
 | `trust` | 2 to 4 short chips. Only claims the listing or privacy label states: "No ads", "No account", "Nothing uploaded" |
-| `faq` | 2 to 4 objections a parent would raise before downloading: account, cost, privacy, age, "is it therapy" |
+| `faq` | 2 to 4 questions a parent asks before downloading: account, cost, privacy, age, "is it therapy" |
 | `note` | Optional small print: disclaimers the listing makes (data sources, "not medical advice") |
 | `links` | `privacy` and `support` from App Store Connect; omit what the app lacks. `website` only for the app's own public site, never a private or preview URL |
 | `iconNote` | Why the icon is provisional, so the next run replaces it |
@@ -42,15 +42,14 @@ These are the rules it cannot check.
 
 - **Message match.** The headline repeats the promise the App Store page makes. A visitor who taps through should
   see the same words, colours and screenshots.
-- **Benefits first, specific always.** "Log a shared meal once" beats "Powerful meal logging".
 - **Nothing the sources do not support.** Every number, privacy claim, price and "free" needs a source. Use the app's
   current listing, store data, privacy label, in-app purchase setup, or its makers' own materials. A subscription
   anywhere in the app means no "no subscription" claim for that app or for Ouro as a whole. A feature the makers
   describe as in development is written as coming ("is being built to…", "you'll be able to…") with their caveat.
 - **The makers' words win.** When the app's team names wording they love, use it verbatim (Moment to Meaning's pitch
   is Jinjin's paragraph).
-- **Calm, warm, plain.** Short sentences, no hype, no exclamation marks, no superlatives about Apple.
-- **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app".
+- **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app", and no
+  superlatives about Apple. Copy: /Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
 - AI-generated voices or AI features are disclosed where the listing discloses them.
 
 ## Theme

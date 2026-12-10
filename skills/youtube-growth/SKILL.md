@@ -2,7 +2,7 @@
 name: youtube-growth
 description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -57,7 +57,7 @@ path to `yt-api.mjs --profiles DIR`.
    `comments --video <id>`, or Studio) and answer each with `reply --parent <id> --text "..." --confirm`.
    - A real question, or a meal or level request, becomes an `idea` episode quoting
      it ("You asked: …"). YouTube's "Reply with a Short" exists for exactly this.
-   - **Keep replies brief and factual,** in the owner's voice, with no private data. Skip spam and arguments.
+   - **Reply in the owner's voice,** with no private data. Skip spam and arguments.
 5. **Run the experiments** in `app-shorts/ledger/experiments.md`. Test & Compare does not work on Shorts, so each
    experiment changes one thing across Shorts that are due anyway, and each Short sits in one arm of one experiment.
    On an experiment's verdict date, write its result there and edit the guideline it tests
