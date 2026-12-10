@@ -47,6 +47,7 @@ app's repository; each run in the owner's activity ledger.
 | 2.23.1 | 2026-12-09 | Added the passing Data Center sunset script. The opening names what might go dark and the closing search cue holds over the working halls. | The fresh judge scored the hook and ending 9 after both scored 8 in the prior round. The Hanzi Cards replay also flagged a split search cue. |
 
 | 2.23.2 | 2026-12-09 | Added the passing Space Worms escape script to the examples. | Naming the player’s best run raised the problem score from 8 to 9. The same-shot escape and four-second search cue earned an excellent verdict and a 9.00 mean. |
+| 2.23.3 | 2026-12-09 | Added the passing Plenty Flap script to the examples. | One status check lets the buyer stop retrying and fix the proposal in the same scene. The independent judges scored a 9.00 mean and zero disclaimers. |
 
 ## Runs
 

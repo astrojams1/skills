@@ -26,6 +26,18 @@ named as a mechanic (a defence, a placement, a cost readout). Each rewrite answe
 it swung between explaining play and cutting play for a result montage. Nothing in the gate pointed the writer at a
 script that had passed.
 
+## Plenty — Do I hit Retry again? (2026-12-09, 8 to 10, mean 9.00)
+
+The previous round used a second AI service for the payoff. This one lets the buyer check the allowance
+and outage, then get back to their own work. The story judge scored benefit and desire 9. The second judge found zero disclaimers.
+
+| Time | Picture | On-screen words |
+| --- | --- | --- |
+| 0.0–1.8 | Claude freezes on a laptop. A thumb hovers over Retry beside a proposal that needs checking. | Claude froze. Do I retry? |
+| 1.8–4.9 | The hand wakes the iPhone. Plenty shows the labelled sample allowance on Flap and the major-outage status beside it. | Plenty |
+| 4.9–8.2 | The hand leaves Retry, spots the date on the proof and corrects it in the laptop draft. The phone stays in frame. | Keep working. |
+| 8.2–11.8 | Hold the corrected draft beside the phone and search line. | Search “Plenty: AI Limit Widgets” on the App Store. |
+
 ## Space Worms — This giant thinks you’re trapped (2026-12-09, 8 to 10, mean 9.00)
 
 The opening says what the player could lose. The long worm in the closing coil lets the viewer see the stakes.
