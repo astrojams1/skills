@@ -92,7 +92,9 @@ One JSON object per line, appended, never edited. Every line has `type`, `ts` an
 
 - `approach`: `id`, `hypothesis` (what this approach bets will make someone reply). Write it above its first pitch.
 - `pitch`: `id` (lowercase, dashes, unique), `app`, `approach`, `to`, `source`, `published`, `subject`, `body`,
-  `followUp: { days: 6 | 7 | 8, body }`.
+  `followUp: { days: 6 | 7 | 8, body }`. The body and each follow-up carry `voiceCheck` (date, md5 of that text, the
+  judges' picks) from a [voice-check](../../voice-check/SKILL.md) pass; the sender refuses cold mail without one.
+- `follow-up`: `pitch`, `step` (1 rewrites the day-3 follow-up, 2 is day 7), `body`, `voiceCheck`.
 - `reply`: `pitch`, `inReplyTo` (the reply's id from `pitches --replies`), `body`. Sent in the thread, signed.
 - `outcome`: `pitch`, `kind` (`positive`, `coverage`, `neutral`, `negative`, `auto`), and `url` for coverage. A
   `negative` outcome also suppresses that address. `auto` takes `reply` (the reply's id) and relabels a machine's
@@ -121,7 +123,8 @@ per app as `evidence`. Steps 3, 4 and 7 are the full run's.
    `failed` one is retried by the site after 15 minutes, five tries in all. If it failed for good (its page moved or is
    a 404), check that the address is still published, then add a `retry` line with the right `source`. An error that
    names a bot challenge means the sender cannot read that page: never work around it; give a `retry` (or a
-   replacement) a source page without one, or `drop` the pitch if no such page publishes the address. `sending` for
+   replacement) a source page without one, or `drop` the pitch if no such page publishes the address. A follow-up the sender
+   holds for its voice check (`voiceHeld`) gets a `follow-up` line for its step, checked. `sending` for
    over ten minutes was cut off, and `waiting` means Gmail asked the sender to slow down: do nothing for either.
    Bounces are the sender's to handle (it suppresses, and brakes all first emails while 5% or more of 3 days' cold
    mail bounced). Log `pitch-bounces` only when `/api/pitches?dry=1` shows `result.bounceBrake`, or
@@ -132,7 +135,8 @@ per app as `evidence`. Steps 3, 4 and 7 are the full run's.
    "no" gets no answer and no more email. A paid offer (a listing, a sponsorship, a partner package) is declined, since
    no budget is named, and the reply still gives what is free and concrete: the app's free tool or page that fits
    their readers, the press kit link, an offer to answer questions. The sender sends one reply per message, so write
-   it complete. An automatic reply (an acknowledgement, "passed to our editors", a rarely-read inbox, a menu of other
+   it complete. Run [voice-check](../../voice-check/SKILL.md) on each answer as you write it; the sender never holds
+   an answer for the field. An automatic reply (an acknowledgement, "passed to our editors", a rarely-read inbox, a menu of other
    addresses) gets an `auto` outcome and no answer; if the sync missed a common wording, add it to `autoKind` with a
    test. A route it names for pitches is a redirect: pitch there if it takes apps and was not the address used.
 3. **Look for coverage.** Search the web for each pitched outlet and the app's name; use an outlet's site index when
@@ -148,7 +152,8 @@ per app as `evidence`. Steps 3, 4 and 7 are the full run's.
    people who fit "Who to pitch" and whom the queue has not pitched for that app, and write a pitch for each one the
    standard allows. **Daily target: about 10 new first pitches per live app, about 75 a day in all,** each with its day
    3 and day 7 follow-up texts. It is a floor, not a cap: with more real recipients, write more, up to the room the
-   sender reports. Each app's research is separate, so a helper per app pays off (on the Mac, within its limit of
+   sender reports. Run [voice-check](../../voice-check/SKILL.md) on every body and follow-up text (samples:
+   app-sites `docs/voice-samples.json`) and record its pass as `voiceCheck` beside it. Each app's research is separate, so a helper per app pays off (on the Mac, within its limit of
    three). Check every line before the merge, because the merge sends. An app that falls short says why in the log. Merge in batches of about 15 so sending starts while writing goes on. Keep two or three
    approaches live, so each can reach a verdict.
 6. **Ship.** `npm test` (it checks the queue), then the run's PR and merge. Do not call the endpoint to send: the
