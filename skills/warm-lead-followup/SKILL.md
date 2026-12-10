@@ -2,7 +2,7 @@
 name: warm-lead-followup
 description: Coordinate warm app leads and expert partnerships from email, reading full conversations before tailored replies and tracking next steps in a durable ledger. Use for warm lead followup, replies to Jinjin's outreach, expert onboarding, or scheduled lead coordination; cold prospecting remains with the outreach owner.
 metadata:
-  version: "1.2.1"
+  version: "1.3.0"
 ---
 
 # Warm lead followup
@@ -64,7 +64,9 @@ Repository rules and approval holds outrank this skill.
    Jinjin's when she attends. Without hers, use free times she gave that still hold, or ask in the thread. Keep
    proposed times apart from confirmed ones. Never make up a meeting link, or claim an invite went out without the
    provider's proof.
-10. **Recheck before you send.** Reread the thread, drafts and sent mail. If Jinjin or the owner already handled it,
+10. **Recheck before you send.** Run [voice-check](../voice-check/SKILL.md) on the reply (samples:
+    `docs/voice-samples.json` in the app's own repository) and record the pass in the action claim; never hold a
+    reply waiting for the record. Reread the thread, drafts and sent mail. If Jinjin or the owner already handled it,
     wait and record why. Keep the subject, Gmail thread and RFC Message-ID references. Pick recipients from the
     current thread, verify Reply-To, and don't blindly widen Reply All.
 11. **Claim before you act.** Save and read back an action claim in the private ledger before any send or invite,

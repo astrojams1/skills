@@ -2,7 +2,7 @@
 name: call-triage
 description: Turn a recorded call about any app, service or venture into finished follow-through. Finds the recording, transcribes it on the Mac, keeps audio and transcripts out of GitHub, sorts what was said into action items, product ideas, marketing insights and the rest, tracks every item until it is closed, and prepares a page and an email draft for the person on the call. Use for "process this call", "I just recorded a call with...", a voice memo, a customer, expert, partner or user interview, call notes, "what came out of that call", and any check on open call follow-ups. Never sends email.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -49,7 +49,8 @@ Repository rules and approval holds outrank this skill.
 6. **Do the work.** Take every item as far as Authority allows: promises to the person, then anything blocking them,
    then the rest ([routing](references/routing.md)). Start slow outside steps (reviews, approvals) first.
 7. **Share.** If the person is owed something or would value it, build the page and the email draft
-   ([deliverables](references/deliverables.md)). The page says only what is true at that moment.
+   ([deliverables](references/deliverables.md)). The draft passes [voice-check](../voice-check/SKILL.md) before you
+   say it is ready. The page says only what is true at that moment.
 8. **Guard.** Run `guard` on every repository you touched and on the page.
 9. **Report.**
 
