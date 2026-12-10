@@ -2,7 +2,7 @@
 name: voice-check
 description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Voice check

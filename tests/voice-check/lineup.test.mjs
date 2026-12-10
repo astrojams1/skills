@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makeLineups, verdict, FAIL_AT } from '../../skills/voice-check/scripts/lineup.mjs';
+import { makeLineups, verdict, FAIL_AT, normalize } from '../../skills/voice-check/scripts/lineup.mjs';
 
 const samples = ['a one', 'b two', 'c three', 'd four', 'e five', 'f six'];
 
@@ -27,4 +27,10 @@ test('a missing judge answer is not a pass', () => {
 
 test('too few samples is an error, not a weak lineup', () => {
   assert.throws(() => makeLineups(['x', 'y'], 'draft'));
+});
+
+test('hard wraps inside a paragraph are removed from samples and draft alike', () => {
+  assert.equal(normalize('Hey Sam,\r\n\r\nThanks for the\r\nnote. See you\nFriday.\n\nJames'), 'Hey Sam,\n\nThanks for the note. See you Friday.\n\nJames');
+  const ls = makeLineups(['one\ntwo', 'three\nfour', 'five six', 'seven\neight'], 'draft\nline', { lineups: 1, seed: 3 });
+  assert.doesNotMatch(ls[0].text.replace(/=== Email \d+ ===\n/g, ''), /\w\n\w/);
 });
