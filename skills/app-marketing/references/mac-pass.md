@@ -56,6 +56,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.
+   When an experiment waits on a page's search queries, read them in Search Console with the question link in
+   `docs/marketing-system.md`, "Where to read the current state", and record them on the experiment.
    Then `marketing.mjs lifetime --write`: first-time downloads since launch, the count the owner's goal uses
    (2026-11-18: 1,000 lifetime across Ouro and astrojams). It says "a floor" while Apple's snapshot is not ready.
    Apple publishes the instances app by app over minutes, so rerun before writing a floor. An app released in the last
