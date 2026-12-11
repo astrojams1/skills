@@ -1,0 +1,136 @@
+#!/usr/bin/env python3
+"""Read-only audit of the agent jobs scheduled on this Mac against docs/mac-schedule.md.
+
+Lists every Claude Desktop scheduled task and Codex automation by local start time, then prints a
+finding for each start outside the overnight window and for each pair of starts closer than the gap.
+With samples, it also prints the hours of the past week when macOS reported memory pressure.
+Exit status 1 means at least one finding. Changes nothing.
+
+Run: python3 bin/mac_schedule_audit.py
+"""
+import argparse
+import collections
+import datetime
+import glob
+import json
+import re
+import sys
+from pathlib import Path
+
+HOME = Path.home()
+CLAUDE_TASKS = HOME / "Library/Application Support/Claude/claude-code-sessions/*/*/scheduled-tasks.json"
+CODEX_AUTOMATIONS = Path("/Volumes/ssd/.codex/automations")
+SAMPLES = HOME / "Library/Application Support/CodexResourceMaintenance/samples"
+WINDOW = (1, 6)  # starts from 01:00 up to (not including) 06:00, local time
+GAP_MINUTES = 30
+DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+RRULE_DAYS = {"MO": 0, "TU": 1, "WE": 2, "TH": 3, "FR": 4, "SA": 5, "SU": 6}
+
+
+def cron_field(text, low, high):
+    values = set()
+    for part in text.split(","):
+        step = 1
+        if "/" in part:
+            part, step = part.split("/")
+            step = int(step)
+        if part == "*":
+            start, end = low, high
+        elif "-" in part:
+            start, end = map(int, part.split("-"))
+        else:
+            start = end = int(part)
+        values.update(range(start, end + 1, step))
+    return values
+
+
+def cron_starts(expr):
+    """(weekday Mon=0, minute of day) for each weekly start of a 5-field cron (Sunday is 0 or 7). Ignores day of month."""
+    minute, hour, _dom, _month, dow = expr.split()
+    days = {(d - 1) % 7 for d in cron_field(dow, 0, 6)}
+    return sorted((d, h * 60 + m) for d in days for h in cron_field(hour, 0, 23) for m in cron_field(minute, 0, 59))
+
+
+def rrule_starts(rule):
+    parts = dict(p.split("=", 1) for p in rule.split(";") if "=" in p)
+    days = range(7) if parts.get("FREQ") == "DAILY" else [RRULE_DAYS[d] for d in parts.get("BYDAY", "").split(",") if d]
+    hours = [int(h) for h in parts.get("BYHOUR", "0").split(",")]
+    minutes = [int(m) for m in parts.get("BYMINUTE", "0").split(",")]
+    if parts.get("FREQ") not in ("DAILY", "WEEKLY"):
+        return []
+    return sorted((d, h * 60 + m) for d in days for h in hours for m in minutes)
+
+
+def claude_jobs(pattern=CLAUDE_TASKS):
+    newest = {}
+    for path in sorted(glob.glob(str(pattern)), key=lambda p: Path(p).stat().st_mtime):
+        for task in json.loads(Path(path).read_text()).get("scheduledTasks", []):
+            if task.get("enabled") and task.get("cronExpression"):
+                newest[task["id"]] = ("claude", task["id"], cron_starts(task["cronExpression"]))
+    return list(newest.values())
+
+
+def codex_jobs(root=CODEX_AUTOMATIONS):
+    jobs = []
+    for path in sorted(Path(root).glob("*/automation.toml")):
+        text = path.read_text()
+        status = re.search(r'(?m)^status = "(.*)"$', text)
+        rule = re.search(r'(?m)^rrule = "(.*)"$', text)
+        local = 'execution_environment = "local"' in text or "target_thread_id" in text
+        if status and status.group(1) == "ACTIVE" and rule and local:
+            jobs.append(("codex", path.parent.name, rrule_starts(rule.group(1))))
+    return jobs
+
+
+def findings(jobs, window=WINDOW, gap=GAP_MINUTES):
+    out = []
+    starts = sorted((day, minute, f"{engine}:{name}") for engine, name, times in jobs for day, minute in times)
+    for day, minute, job in starts:
+        if not window[0] * 60 <= minute < window[1] * 60:
+            out.append(f"outside window: {job} starts {DAYS[day]} {minute // 60:02d}:{minute % 60:02d}")
+    for (d1, m1, a), (d2, m2, b) in zip(starts, starts[1:]):
+        if d1 == d2 and m2 - m1 < gap and a != b:
+            out.append(f"too close: {a} and {b} start {m2 - m1} min apart on {DAYS[d1]}")
+    return out
+
+
+def pressure_hours(samples=SAMPLES, days=7):
+    """{(weekday, hour): (samples under pressure, samples)} for the past `days` days."""
+    since = datetime.datetime.now().astimezone() - datetime.timedelta(days=days)
+    counts = collections.defaultdict(lambda: [0, 0])
+    for path in sorted(Path(samples).glob("*.jsonl"))[-days - 1:]:
+        for line in path.read_text().splitlines():
+            try:
+                sample = json.loads(line)
+                when = datetime.datetime.fromisoformat(sample["local_time"])
+            except (ValueError, KeyError):
+                continue
+            if when >= since:
+                cell = counts[(when.weekday(), when.hour)]
+                cell[0] += sample.get("pressure") in ("warning", "critical")
+                cell[1] += 1
+    return counts
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--no-pressure", action="store_true", help="Skip the memory-pressure summary")
+    args = parser.parse_args()
+    jobs = claude_jobs() + codex_jobs()
+    for day in range(7):
+        row = sorted((m, f"{e}:{n}") for e, n, times in jobs for d, m in times if d == day)
+        print(f"{DAYS[day]}: " + ", ".join(f"{m // 60:02d}:{m % 60:02d} {job}" for m, job in row))
+    if not args.no_pressure and SAMPLES.exists():
+        busy = sorted(((p / n, d, h) for (d, h), (p, n) in pressure_hours().items() if n and p / n >= 0.5),
+                      reverse=True)
+        print("Hours under memory pressure half the time or more, past 7 days: "
+              + (", ".join(f"{DAYS[d]} {h:02d}:00" for _, d, h in sorted(busy, key=lambda x: (x[1], x[2])))
+                 or "none"))
+    problems = findings(jobs)
+    for line in problems:
+        print(line)
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

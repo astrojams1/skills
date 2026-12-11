@@ -21,6 +21,20 @@ LANES = 2
 MAX_LANES = 4
 BACKOFF = 3600
 BUNDLED = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+# macOS memory pressure (kern.memorystatus_vm_pressure_level) to most lanes running at once.
+# Running lanes finish; only new starts wait. The Mac has 16 GB and is shared with the owner's own sessions.
+PRESSURE_LANES = {2: 1, 4: 0}
+
+
+def memory_pressure():
+    """1 normal, 2 warning, 4 critical; None when unreadable. Tests set MARKETING_MEMORY_PRESSURE."""
+    try:
+        value = os.environ.get("MARKETING_MEMORY_PRESSURE") or subprocess.run(
+            ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"],
+            capture_output=True, text=True, timeout=5).stdout
+        return int(value.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
 
 
 def check_login(codex):
@@ -305,9 +319,11 @@ class Supervisor:
             target = 0
         elif policy.get("weekly") and policy["weekly"]["remaining_percent"] <= 3:
             target = 1
+        pressure = memory_pressure()
+        target = min(target, PRESSURE_LANES.get(pressure, target))
         save(self.runtime / "heartbeat.json",
              {"at": int(time.time()), "pid": os.getpid(), "interval": self.cfg.interval,
-              "target_lanes": target, "pacing": policy})
+              "target_lanes": target, "memory_pressure": pressure, "pacing": policy})
         occupied = set()
         available = []
         # The CLI inherits this OS lock. A restarted supervisor leaves a surviving
