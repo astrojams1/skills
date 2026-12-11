@@ -60,7 +60,7 @@ All three need Chrome signed in to the channel. Never sign in.
 
 Each app gets one regular video (guideline 23): 16:9 so YouTube does not class it as a Short (a Short is up to 3
 minutes and square or vertical), 60 to 120 s of the real app, plain captions beside a phone, and a description whose
-first line is the attributed store link (`shorts.mjs link <app> yt-walkthrough-01`), then the search phrase, then
+first line is the store link `shorts.mjs link <app> yt-walkthrough-01` prints, then the search phrase, then
 what the app is. Record it with `kind: "walkthrough"`. After upload, `https://www.youtube.com/shorts/<id>` must
 redirect (303) to `/watch`: that is the proof it is a regular video. Then set it as the Related video on every
 public Short of the app and `mark --related` each one.

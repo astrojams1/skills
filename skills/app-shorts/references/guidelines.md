@@ -73,7 +73,7 @@ Every line under "Make it" goes on each Short's rules checklist (`shorts.mjs rul
 15. **Title:** the product's name in the first 40 characters, then what it does in the searcher's words. _Our own
     measurement (the player shows about 40). Enforced by `record`._
 16. **Description, line 1:** the product, what it does for the viewer, and how to find it: "Search 'Pipsqueak' on the App Store."
-    (a web product: its address). **Line 2:** the attributed store link (`shorts.mjs link`), which clicks on
+    (a web product: its address). **Line 2:** the store link `shorts.mjs link` prints, which clicks on
     desktop pages that show it. A walkthrough (a regular 16:9 video, guideline 23) swaps the two: its line 1 is the
     store link, which clicks there, and line 2 the search phrase. _Owner's rule (2026-11-12). Enforced by `record`._
     **No production notes, caution lines, disclaimers or disclosures** in a title, description, comment, TikTok
