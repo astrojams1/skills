@@ -26,7 +26,8 @@ agent. Cloud routines don't run here, so they are not covered.
 | Mon 03:45 | Nametag weekly little hellos | Codex | Xcode |
 | Tue 02:45 | Abandoned PRs | Claude | |
 | Wed 03:30 | School Scout data | Claude | browser |
-| Sat 03:30 | Uncommitted work | Claude | |
+| Sat 02:30 | Weekly skill improvement (Predictions `skill-improver`, runs this audit) | Claude | |
+| Sat 03:45 | Uncommitted work | Claude | |
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
 | Sun 03:50 | PH Clone Scout | Codex | |
 | Daily 04:30 | Recover @astronautio on X | Codex | |
