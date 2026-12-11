@@ -139,8 +139,8 @@ and `vi` ([App Store localizations](https://developer.apple.com/help/app-store-c
   so no language needs its own. Deleting a language reverts its storefronts to the primary language.
 - **Check the public store** with `https://itunes.apple.com/lookup?id=<id>&country=<cc>&lang=<lang>` (Hebrew needs
   `country=il&lang=he`). The web pages for `id` and `th` open in English unless the URL ends `?l=id` or `?l=th`.
-  Compare against the text that was submitted: a change merged after submission waits for the next version. Not yet
-  seen: whether the next version keeps API-made languages; check on each app's next release and record it here.
+  Compare against the text that was submitted: a change merged after submission waits for the next version. The
+  next version keeps languages made through the API (Importron 1.0.2, all nine, 2026-12-11).
 
 ## Screenshots per language
 
