@@ -3,7 +3,7 @@ name: code-red
 description: Get past a block the agent put in its own way. Use when the owner says "code red" after the agent said it can't, won't or isn't allowed to do something, or handed the owner a step it could do itself. Looks up how the same block was solved before, solves it now, and records new solutions for next time.
 internal: true
 metadata:
-  version: "1.0.2"
+  version: "1.0.3"
 ---
 
 # Code red
