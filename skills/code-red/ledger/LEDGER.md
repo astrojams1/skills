@@ -12,12 +12,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A website's guideline discourages something the owner has chosen for his own account | Self-made once he has decided | State the risk once, before acting. When he decides, do it and don't raise it again | 2026-12-11 |
 | The Chrome upload tool says it can't read the file's folder | Self-made if you stop there | If the session made the file, upload the original from its scratch folder. Otherwise ask for the folder with `mcp__ccd_directory__request_directory` | 2026-12-11 |
 | A form drops the first text typed into a box | Self-made if you stop there | Click the box, wait a second, type, then take a screenshot before moving to the next one | 2026-12-11 |
-| A site's “Continue with Google” (or another provider) opens a sign-in window outside the Chrome tab group | Self-made to say you can't see it; real that you can't click it: computer use grants a browser at the view-only “read” tier | Request computer-use access to Google Chrome (view-only), list its windows and screenshot the new small one. Tell the owner the exact account or button on screen, and check the original tab once he has clicked | 2026-12-11 |
+| A site's “Continue with Google” (or another provider) opens a sign-in window outside the Chrome tab group | Self-made: the window can be brought into reach | In the site's tab, run `const f=document.createElement('iframe');f.style.display='none';document.body.appendChild(f);const o=f.contentWindow.open;window.open=(u)=>o.call(window,u,'_blank')` with the Claude in Chrome JavaScript tool, then click the provider button with a real click (a scripted click gets the tab blocked). The sign-in opens as a tab in the group, still linked to the site; pick the account there. Moving the sign-in address into the site's own tab fails: it ends on a blank page. Computer use only sees Chrome (view-only), so use it to look, never to click | 2026-12-11 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.0.2 | 2026-12-11 | The sign-in window fix: open it as a tab in the group | Third code red: the owner was right that the agent could do it itself |
 | 1.0.1 | 2026-12-11 | Solution for a provider sign-in window outside the tab group | Second code red: the agent said it couldn't see the window; computer use could |
 | 1.0.0 | 2026-12-11 | New skill, with four solutions from its first case | The owner, 2026-12-11: a skill he can invoke with “code red” “to help you unblock yourself when you have given yourself an unnecessary block”, with a ledger of past solutions that grows with each new one |
 
