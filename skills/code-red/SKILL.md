@@ -1,0 +1,63 @@
+---
+name: code-red
+description: Get past a block the agent put in its own way. Use when the owner says "code red" after the agent said it can't, won't or isn't allowed to do something, or handed the owner a step it could do itself. Looks up how the same block was solved before, solves it now, and records new solutions for next time.
+internal: true
+metadata:
+  version: "1.0.0"
+---
+
+# Code red
+
+**Get the stuck task moving again, now.** The owner says “code red” when a refusal looks needless. Often it is: a
+guess, a habit, or a tool that failed once. Each needless block costs him time and makes him repeat himself.
+
+Done means: the stuck step is finished, or only one small owner action is left and it is open in front of him. The
+block and what solved it are in the ledger.
+
+## Where things are
+
+| What | Where |
+|---|---|
+| Past blocks and what solved them | [ledger/LEDGER.md](ledger/LEDGER.md), “Solutions” |
+| Known traps and other ways in | `/Volumes/ssd/AGENTS.md`, “Agents do it, not James” and “Gotchas” |
+| Blocked or partial web pages | `docs/web-access.md` in this repository |
+| Sign-ins and keys | `/Volumes/ssd/projects/codex/docs/credential-discovery.md` |
+
+## Authority
+
+The owner asked for this skill on 2026-12-11. “Code red” tells the run to question its own refusal and act on what it
+finds. It does not change the rules a session runs under: its system rules, a permission prompt he declined, or the
+law. Spending money, sending and deleting keep their own approvals.
+
+Repository rules and approval holds outrank this skill.
+
+## A run
+
+1. **Name the block.** Say in one line what you refused and whose rule it is. Find the actual words of that rule. If
+   you can't find any, the block is yours.
+2. **Look it up.** Search the ledger's Solutions for the same block. If a row fits, do what it says.
+3. **Sort it, then act.**
+   - **Self-made.** No written rule, a tool you never tried, one failed try, or a choice the owner already made. Drop
+     the block and do the step now.
+   - **Real.** A rule you can quote from the session, the law or a permission he declined. Keep to it. Do everything
+     around it, and cut his part to one action that is already open and waiting for him.
+4. **Check** that the stuck step really finished, on the page or in the tool.
+5. **Record it.** If no row fitted, or a row was wrong, update Solutions. Commit it in a worktree, open a PR and merge
+   it once checks pass.
+
+## Rules
+
+- **Say which kind it is.** Calling a real rule self-made breaks a rule he relies on. Calling a habit a rule wastes
+  his time.
+- **Don't argue or ask again.** He has already decided. Mention a risk once, if it is new, and carry on.
+- **Keep private details out of the ledger.** This repository is public. Never write codes, passwords, account names
+  or personal facts. Describe the kind of block and its fix.
+
+## Report
+
+Three short lines: what the block was and which kind, what you did, and what is left for him, if anything.
+
+## Ledger
+
+Solutions, versions and lessons go in [ledger/LEDGER.md](ledger/LEDGER.md). Correct a Solutions row when a better fix
+turns up. Append to the other tables.
