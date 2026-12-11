@@ -191,3 +191,8 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    When it is due, read `<folder>/skills/vegas-microworks-marketing/SKILL.md` from this pass's export and follow
    "A run". Give it the run id `vmw-weekly-<UTC time>`, such as `vmw-weekly-20261118T143000Z`. It reports in its own
    format, after the app pass's report.
+3. **Vegas Microworks on Upwork.** Due every day: only the Mac has James's signed-in Chrome, which Upwork needs
+   (James, 2026-12-11: "finding new Upwork jobs should be a daily task, part of our normal Vegas MicroWorks marketing
+   efforts"). Read `docs/upwork.md` in `/Volumes/ssd/code/vegas-microworks` (from `origin/main`) and follow "A run".
+   Give it the run id `vmw-upwork-<UTC time>` and skill `vegas-microworks-upwork` in the activity ledger. Its one-line
+   report follows the app pass's report.
