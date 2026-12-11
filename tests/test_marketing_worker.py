@@ -80,6 +80,7 @@ else:
 
     def launch(self, option="--once", mode="done", login="Logged in using ChatGPT"):
         env = dict(os.environ, TEST_BEHAVIOR=mode, TEST_GATE=str(BIN / "marketing_gate.py"), TEST_LOGIN=login,
+                   MARKETING_MEMORY_PRESSURE="1",
                    OPENAI_BASE_URL="https://fixture.invalid", OPENAI_API_KEY="fixture", CODEX_API_KEY="fixture")
         p = subprocess.run(self.cmd+[option], env=env, text=True, capture_output=True, timeout=WORKER_TIMEOUT)
         self.assertNotIn("sensitive stderr", p.stderr)
@@ -142,7 +143,7 @@ else:
         self.launch(mode="done")
         self.assertEqual((self.runtime / "stub-calls").read_text().splitlines(), ["a"])
 
-    def run_with_policy(self, policy, mode="done"):
+    def run_with_policy(self, policy, mode="done", pressure="1"):
         cfg = SimpleNamespace(catalog=self.catalog, runtime=self.runtime, codex=str(self.stub),
                               template=self.template, interval=120)
         self.runtime.mkdir(mode=0o700, exist_ok=True)
@@ -151,7 +152,8 @@ else:
         self.catalog.write_text(json.dumps(catalog))
         supervisor = worker.Supervisor(cfg)
         with patch.object(worker.pacing, "plan", return_value=policy), patch.dict(
-                os.environ, {"TEST_BEHAVIOR": mode, "TEST_GATE": str(due.GATE)}):
+                os.environ, {"TEST_BEHAVIOR": mode, "TEST_GATE": str(due.GATE),
+                             "MARKETING_MEMORY_PRESSURE": pressure}):
             supervisor.wake()
             for thread in supervisor.threads.values():
                 thread.join()
@@ -165,6 +167,15 @@ else:
         policy.update(included_exhausted=False, level=2, interval_minutes=15)
         self.assertEqual(self.run_with_policy(policy)["target_lanes"], 4)
         self.assertEqual(set((self.runtime / "stub-calls").read_text().splitlines()), {j["group"] for j in jobs})
+
+    def test_memory_pressure_limits_new_lanes(self):
+        jobs = self.setup_jobs([(x, x) for x in ["one", "two", "three"]])
+        policy = {"included_exhausted": False, "level": 2, "interval_minutes": 15}
+        self.assertEqual(self.run_with_policy(policy, pressure="4")["target_lanes"], 0)
+        self.assertFalse((self.runtime / "stub-calls").exists())
+        health = self.run_with_policy(policy, pressure="2")
+        self.assertEqual(health["target_lanes"], 1)
+        self.assertEqual(len((self.runtime / "stub-calls").read_text().splitlines()), 1)
 
     def test_exhaustion_releases_dead_extra_without_starting_model(self):
         job, = self.setup_jobs([("daily", "business")])

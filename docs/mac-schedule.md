@@ -1,0 +1,41 @@
+# Agent jobs on the Mac mini
+
+The Mac mini has 16 GB of memory and 10 cores. James uses it all day, and it also hosts 17 GitHub runners. When
+several agents start together, it swaps to disk until it barely works (James, 2026-12-11). These rules cover agents
+that start on the Mac itself: Claude Desktop scheduled tasks, Codex automations, and LaunchAgents that start an
+agent. Cloud routines don't run here, so they are not covered.
+
+## Rules
+
+- **Start overnight.** A local agent job starts between 01:00 and 05:59 Pacific. Daytime is James's.
+- **One at a time.** Start times are at least 30 minutes apart. A job that builds with Xcode, renders video or
+  drives a browser gets enough room for its usual run first (`list_task_runs` for Claude, `automation_runs` in
+  `/Volumes/ssd/.codex/sqlite/codex.db` for Codex).
+- **Check before you add or move a job.** Run `python3 bin/mac_schedule_audit.py` from this repository. It lists
+  every local job by start time, the past week's hours under memory pressure, and anything that breaks these rules.
+- **The Codex marketing worker waits under pressure.** `bin/marketing_worker.py` starts at most one lane while macOS
+  reports memory pressure as warning, and none while it is critical. Running lanes finish. The work waits, and
+  nothing is dropped.
+
+## Timetable (Pacific)
+
+| Start | Job | Engine | Heavy |
+| --- | --- | --- | --- |
+| Daily 01:30 | App Store review submissions | Claude | Xcode |
+| Mon 02:45 | Shrinking Theory weekly research | Codex | |
+| Mon 03:45 | Nametag weekly little hellos | Codex | Xcode |
+| Tue 02:45 | Abandoned PRs | Claude | |
+| Wed 03:30 | School Scout data | Claude | browser |
+| Sat 03:30 | Uncommitted work | Claude | |
+| Sun 02:45 | Voice-check detector audit | Claude | browser |
+| Sun 03:50 | PH Clone Scout | Codex | |
+| Daily 04:30 | Recover @astronautio on X | Codex | |
+| Daily 05:30 | App marketing Mac pass | Claude | video, browser |
+
+These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its
+hourly recovery check at minute 23 (a short Codex agent run), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute resource
+sampler and the 5-minute Codex config health check. The App marketing Mac pass keeps 05:30 because the marketing
+gate's catalog holds that slot. Move it only together with the catalog
+(`/Volumes/ssd/projects/skills/marketing-orchestration/README.md`).
+
+When a job changes, update this table in the same change.

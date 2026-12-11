@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.7.0"
+  version: "1.8.0"
 ---
 
 # Skill writing
@@ -62,6 +62,9 @@ These were written for older models. Current models follow the text closely, so 
 ## Run rules
 
 For a scheduled skill, copy this block word for word under **Rules**. If the repo has a shared rules file, link to it instead.
+
+A scheduled task or automation that runs on the Mac gets its start time from [the Mac schedule](../../docs/mac-schedule.md):
+overnight, one at a time. Run its audit before you save the time.
 
 ```markdown
 **Run rules (James, 2026-11-10).**
