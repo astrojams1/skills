@@ -56,8 +56,14 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.
-   When an experiment waits on a page's search queries, read them in Search Console with the question link in
-   `docs/marketing-system.md`, "Where to read the current state", and record them on the experiment.
+   When an experiment waits on a page's search queries, read them in Search Console as
+   `docs/marketing-system.md`, "Where to read the current state", says, and record them on the experiment. On the
+   first pass of each month, read every property there the same way and add each family of searches no page answers
+   to its business's register as an idea. Clean
+   Streets' cloud runs can't open Search Console, so judge its experiments marked `read=search-console` here too: in
+   `/Volumes/ssd/code/cleanstreets`, `git fetch`, then in a worktree off `origin/master` run
+   `python3 scripts/ledger.py due --skill site-refresh`, and for each one due add the verdict line its `experiment:`
+   line asks for with `ledger.py add --skill site-refresh`, through a merged PR.
    Then `marketing.mjs lifetime --write`: first-time downloads since launch, the count the owner's goal uses
    (2026-11-18: 1,000 lifetime across Ouro and astrojams). It says "a floor" while Apple's snapshot is not ready.
    Apple publishes the instances app by app over minutes, so rerun before writing a floor. An app released in the last
