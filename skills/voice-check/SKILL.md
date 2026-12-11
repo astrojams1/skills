@@ -2,7 +2,7 @@
 name: voice-check
 description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Voice check
@@ -55,6 +55,11 @@ Once a week, take up to five marketing emails sent that week from different send
 body on <https://solvely.ai/ai-detector> in the built-in browser (free, no sign-in; read the headline "AI
 possibility"). Add a row per email to the audit log. Any email above 50% that passed its lineup means the judge has
 drifted: lower `FAIL_AT` in `scripts/lineup.mjs` by 5, note it in the ledger, and say so in the report.
+
+Then score the rest of the week's published copy (X posts, Shorts, App Store listings) with our own detector:
+`cd /Volumes/ssd/code/ai-detector && git pull --ff-only && nice /Volumes/ssd/builds/venvs/ai-detect/bin/python scripts/weekly.py`.
+It prints the counts and the path of the full table. Report the counts beside last week's. They block nothing, and
+"human" on short copy means the model may have missed it (that repository's `results/REPORT.md`).
 
 ## Rules
 
