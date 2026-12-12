@@ -14,7 +14,7 @@ const daysAgo = (n) => new Date(NOW - n * 86400000).toISOString();
 
 function pr(over = {}) {
   return {
-    number: 1, title: 'Fix it', url: 'https://github.com/astrojams1/app/pull/1', isDraft: false,
+    number: 1, state: 'OPEN', title: 'Fix it', url: 'https://github.com/astrojams1/app/pull/1', isDraft: false,
     createdAt: daysAgo(20), updatedAt: daysAgo(1), headRefName: 'fix/it', baseRefName: 'main',
     isCrossRepository: false, mergeable: 'MERGEABLE', mergeStateStatus: 'CLEAN', reviewDecision: null,
     author: { login: 'astrojams1', __typename: 'User' },
@@ -135,7 +135,7 @@ test('the weekly work list preserves decisions and the private snapshot preserve
   const saved = { decision: 'blocked', reason: 'upstream review', head: 'abc', recordedAt: fresh };
   writeFileSync(join(dir, 'state'), JSON.stringify({ 'astrojams1/app#5': saved }));
   writeFileSync(join(dir, 'scope'), JSON.stringify({ ...scope, maxWorkedPerRun: 1 }));
-  const page = (nodes, pageInfo) => JSON.stringify({ data: { search: { nodes, pageInfo } } });
+  const page = (nodes, pageInfo, issueCount = nodes.length) => JSON.stringify({ data: { search: { issueCount, nodes, pageInfo } } });
   writeFileSync(join(dir, 'page'), page(nodes, { hasNextPage: false }));
   writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncat "$PR_PAGE"\n', { mode: 0o700 });
   const env = { ...process.env, PATH: `${dir}:${process.env.PATH}`, PR_PAGE: join(dir, 'page') };
@@ -161,6 +161,23 @@ test('the weekly work list preserves decisions and the private snapshot preserve
   const quiet = JSON.parse(run('--snapshot', join(dir, 'quiet.json')));
   assert.deepEqual(quiet.candidate, []);
   assert.deepEqual(quiet.stacked, []);
+  const finalPage = { hasNextPage: false };
+  const incomplete = join(dir, 'incomplete.json');
+  for (const bad of [page(nodes, finalPage, nodes.length + 1), page([nodes[0], nodes[0]], finalPage),
+    page([row(9, { state: 'MERGED' })], finalPage), page(nodes, { hasNextPage: true })]) {
+    writeFileSync(join(dir, 'page'), bad);
+    assert.throws(() => run('--snapshot', incomplete), /Incomplete GitHub search/);
+    assert.equal(existsSync(incomplete), false);
+  }
+  // An open PR disappears between pages. Restart at the first page and keep the recovered set.
+  writeFileSync(join(dir, 'page'), page(nodes, finalPage));
+  writeFileSync(join(dir, 'page.first'), page([nodes[0]], { hasNextPage: true, endCursor: 'page-2' }, nodes.length + 1));
+  writeFileSync(join(dir, 'gh'), `#!/bin/sh
+case "$*" in *after=page-2*) cat "$PR_PAGE"; exit;; esac
+if [ -f "$PR_PAGE.first" ]; then cat "$PR_PAGE.first"; rm "$PR_PAGE.first"; else cat "$PR_PAGE"; fi
+`);
+  const recovered = JSON.parse(run('--snapshot', join(dir, 'recovered.json')));
+  assert.deepEqual(recovered, list);
   writeFileSync(join(dir, 'page'), page(nodes, { hasNextPage: true, endCursor: 'page-2' }));
   writeFileSync(join(dir, 'gh'), '#!/bin/sh\ncase "$*" in *after=page-2*) exit 1;; esac\ncat "$PR_PAGE"\n');
   const partial = join(dir, 'partial.json');
