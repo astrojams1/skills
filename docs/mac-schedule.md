@@ -17,10 +17,16 @@ agent. Cloud routines don't run here, so they are not covered.
   reports memory pressure as warning, and none while it is critical. Running lanes finish. The work waits, and
   nothing is dropped.
 
+Read the exit status for recurring jobs. Exit 1 lists starts outside the window or too close together.
+The audit shows dated tasks separately so a one-off deadline cannot turn into a weekly job.
+Check its date before moving it. The hours under memory pressure are observations from the last seven days.
+Match them to actual run times before moving a job.
+
 ## Timetable (Pacific)
 
 | Start | Job | Engine | Heavy |
 | --- | --- | --- | --- |
+| Tue–Sat 01:00 | IRA monitor recovery, only for an uncovered cloud date | Codex | |
 | Daily 01:30 | App Store review submissions | Claude | Xcode |
 | Mon 02:45 | Shrinking Theory weekly research | Codex | |
 | Mon 03:45 | Nametag weekly little hellos | Codex | Xcode |

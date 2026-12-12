@@ -2,7 +2,7 @@
 name: voice-check
 description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
 ---
 
 # Voice check
@@ -10,7 +10,7 @@ metadata:
 **Every email signed by James should read like he typed it.** James runs our drafts through AI detectors. A note that
 reads as AI-written costs him the reader's trust before they get to what it says.
 
-Done means: the draft passed a blind lineup (no judge picked it out with confidence of 60 or more), and the pass is
+Done means: the draft passed a blind lineup (no judge picked it out at or above `FAIL_AT`), and the pass is
 recorded where the sender looks for it. A failed lineup is a step, never a result: the check ends only with a pass.
 
 ## Where things are
@@ -20,7 +20,7 @@ recorded where the sender looks for it. A failed lineup is a step, never a resul
 | James's real emails (private) | `docs/voice-samples.json` in the business repository; master copy on the Mac at `/Volumes/ssd/projects/marketing-voice/voice-samples.json` |
 | Lineup builder and scorer | [scripts/lineup.mjs](scripts/lineup.mjs) |
 | Judge prompt | [assets/judge-prompt.md](assets/judge-prompt.md) |
-| Why 60, and how the judge compares with a detector | [references/calibration.md](references/calibration.md) |
+| How the cutoff was set, and how the judge compares with a detector | [references/calibration.md](references/calibration.md) |
 | Weekly detector audit log (Mac) | `/Volumes/ssd/projects/marketing-voice/audit.md` |
 
 ## Authority
@@ -51,10 +51,13 @@ one plain thing.
 
 ## Weekly detector audit (Mac only)
 
-Once a week, take up to five marketing emails sent that week from different senders, remove names, and score each
-body on <https://solvely.ai/ai-detector> in the built-in browser (free, no sign-in; read the headline "AI
-possibility"). Add a row per email to the audit log. Any email above 50% that passed its lineup means the judge has
-drifted: lower `FAIL_AT` in `scripts/lineup.mjs` by 5, note it in the ledger, and say so in the report.
+Read this week's rows in the audit log first. Reuse them on a rerun. Sample up to five marketing emails sent
+this week from different senders. Check the sent text against its saved lineup. Strip names, addresses, signatures
+and links before you score each body on <https://solvely.ai/ai-detector> in the browser. Read “AI possibility”.
+Record one row per sample, including missing scores. A blank result is no score.
+
+If any email above 50% passed its lineup, lower `FAIL_AT` in `scripts/lineup.mjs` by 5 once for that week.
+Record the week and the change in the ledger and the report. On a retry, check the ledger before changing it.
 
 Then score the rest of the week's published copy (X posts, Shorts, App Store listings) with our own detector:
 `cd /Volumes/ssd/code/ai-detector && git pull --ff-only && nice /Volumes/ssd/builds/venvs/ai-detect/bin/python scripts/weekly.py`.

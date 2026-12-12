@@ -41,11 +41,9 @@ Every scheduled skill carries the run rules block from `skills/skill-writing/SKI
 
 ## Scheduled tasks
 
-Mac tasks (Cowork or Codex) don't show in the routine list, so every scheduled task is listed here. Each stored prompt
-only points at a section of its skill in the main checkout `/Volumes/ssd/code/skills`, and each start section exports
-`origin/main`. A skill that finds a stale prompt follows itself and quotes the stale words in its report. Change a
-prompt in its stored task file (`~/.claude/scheduled-tasks/<task>/SKILL.md`); if only James can edit it, give him
-the exact pointer to paste. `tests/test_agents_md.py` checks that every pointer below resolves.
+See [the Mac schedule](docs/mac-schedule.md) for all local starts. The table below gives the entry points this
+repository maintains or checks. Check the live registry for enabled tasks. A prompt file can outlive its registration.
+Marketing tasks claim their slot before entering the skill. Keep that gate when updating a pointer.
 
 A Mac task with no permission mode stalls on its first prompt, and only James can set a task's mode in the Claude
 app, so new Mac work rides inside `app-marketing-mac` (Auto mode). Only a cron run or the app's own Run now button
@@ -53,13 +51,15 @@ shows whether a task's mode works; a run started from another session borrows th
 
 | Task | When | Stored prompt points to |
 |---|---|---|
-| `app-marketing-mac` | Daily, about 05:35 Pacific, Auto permission mode | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then makes Shorts last |
+| `app-marketing-mac` | Daily 05:30 Pacific, Auto permission mode | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then makes Shorts last |
 | `app-marketing-show-hn` | Paused; `app-marketing-mac` carries it | `skills/app-marketing/references/hacker-news.md`, "Start the Show HN task", which stops at once |
-| `abandoned-prs-weekly` | Weekly | `skills/abandoned-prs/SKILL.md`, "Start the weekly task" |
-| `uncommitted-work-weekly` | Weekly | `skills/uncommitted-work/SKILL.md`, "Start the weekly task" |
-| `app-store-review-submissions-daily` | Daily 09:05 Pacific | `skills/app-release/references/daily-review-run.md`, "Start the daily task" |
+| `abandoned-prs-weekly` | Tue 02:45 Pacific | `skills/abandoned-prs/SKILL.md`, "Start the weekly task" |
+| `uncommitted-work-weekly` | Sat 03:45 Pacific | `skills/uncommitted-work/SKILL.md`, "Start the weekly task" |
+| `app-store-review-submissions-daily` | Daily 01:30 Pacific | `skills/app-release/references/daily-review-run.md`, "Start the daily task" |
 | `vegas-microworks-marketing` | Paused; `app-marketing-mac` carries it on Wednesdays, or when the last weekly pass is over 7 days old | `skills/vegas-microworks-marketing/SKILL.md`, "The old weekly task is paused" |
 | Cloud routine "Marketing research (weekly)" | Mondays 03:17 Pacific | `skills/marketing-research/SKILL.md`, "A run" (Claude only; it takes no outward action, so it has no Codex gate) |
 | Cloud routine "Vegas Microworks outreach (daily)" | Weekdays 04:55, 12:55 and 16:55 Pacific | `astrojams1/vegas-microworks` `docs/outreach.md`, "Each daily run" |
-| `mac-memory-maintenance` | Daily 03:00 Pacific | Codex invokes `$mac-memory-maintenance` through its symlink into `/Volumes/ssd/code/skills-mac-maintenance`; keep that checkout while the symlink points there |
-| `money-coaching-lead-gen` | Paused; the cloud routine "Money coaching lead gen (daily)" replaced it | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md`, "The Mac task's prompt" |
+| `mac-memory-maintenance` | No current local registration | Codex can invoke `$mac-memory-maintenance` through its symlink into `/Volumes/ssd/code/skills-mac-maintenance`; keep that checkout while the symlink points there |
+| `money-coaching-lead-gen` | Unregistered prompt only. The cloud routine "Money coaching lead gen (daily)" replaced it | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md`, "The Mac task's prompt" |
+| `weekly-skill-improvement` | Sat 02:30 Pacific | `astrojams1/Predictions` `.claude/skills/skill-improver/SKILL.md`, "A run" |
+| `school-scout-weekly-data` | Wed 03:30 Pacific | The weekly task limits the work in `astrojams1/home` `.agents/skills/refresh-school-scout/SKILL.md`, "Prepare" |

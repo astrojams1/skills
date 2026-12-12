@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Uncommitted work
@@ -60,7 +60,8 @@ before working in it. Record the run in the activity ledger (see [Records](#reco
 `python3 scripts/scan.py`.
 
 1. **Scan.** Run `list`. It covers every checkout under the roots in `assets/scope.json`, plus every worktree those
-   repositories know of:
+   repositories know of. A failed Git read exits 1 and lists each path in `errors`.
+   Retry those paths and report any gaps.
 
    | Bucket | Meaning | Do |
    |---|---|---|

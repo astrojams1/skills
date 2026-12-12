@@ -14,8 +14,9 @@ The same drafts were scored on solvely.ai's free detector (headline AI possibili
 | Cold note with a career line ("I was a designer and PM in silicon valley for 15 years...") | 99.8% | the draft, twice | 60, 55 |
 | Same facts, looser ("Me and my wife came from tech, I was a designer/PM in the bay area...") | 2% | the draft once, a real email once | 55, (missed) |
 
-So a pick at 60 or more matches the detector's fails, and 55 is the judge's guessing level. A public-domain Lincoln
-letter scored 0.2% on the detector, so it does tell people from AI on short text. The open model
+These examples set the first cutoff at 60. The weekly audit can change it. Read the current value from
+`FAIL_AT` in the lineup script. One control letter scored 0.2%. That single result cannot establish accuracy
+on short notes. The open model
 `fakespot-ai/roberta-base-ai-text-detection-v1` rated every draft human and is no use here.
 
 Lineups now share one layout (hard wraps removed, 1.1.0): a judge named Gmail's hard wrapping as a tell before that.
