@@ -168,6 +168,22 @@
       ]
     },
     {
+      "key": "shorts-test-session-required",
+      "title": "A Short needs a signed-in test session to record a real response",
+      "channels": [
+        "youtube-shorts"
+      ],
+      "text": [
+        "the web build requires an account before it can return the scripted reply",
+        "a signed-in test session or a released synthetic fixture"
+      ],
+      "history": [
+        "2026-12-12 app-sites#474: Moment to Meaning opened at its account prompt in the web build"
+      ],
+      "cause": "The Short needs a real app response to a fictional input. The web app requires an account, and there was no released fixture or eligible test session.",
+      "fix": "Check for an existing signed-in test session or a released synthetic fixture. Keep the episode due until one can return the real response."
+    },
+    {
       "key": "cloud-cannot-read-apple",
       "title": "The cloud run reports that it cannot read Apple's download numbers",
       "text": [
