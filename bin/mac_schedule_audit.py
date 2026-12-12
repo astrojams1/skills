@@ -4,7 +4,7 @@
 Lists every Claude Desktop scheduled task and Codex automation by local start time, then prints a
 finding for each start outside the overnight window and for each pair of starts closer than the gap.
 With samples, it also prints the hours of the past week when macOS reported memory pressure.
-Exit status 1 means at least one finding. Changes nothing.
+Exit 1 flags timing problems. Exit 2 flags missing launch paths. Changes nothing.
 
 Run: python3 bin/mac_schedule_audit.py
 """
@@ -68,6 +68,18 @@ def claude_tasks(pattern=CLAUDE_TASKS):
             # A newer disabled record must replace a previously active one.
             newest[task["id"]] = task
     return [task for task in newest.values() if task.get("enabled")]
+
+
+def launch_problems(tasks):
+    """Check active registrations. A recorded dispatch time can also be a skip."""
+    out = []
+    for task in tasks:
+        for key, label, check in (("cwd", "working directory", Path.is_dir),
+                                  ("filePath", "task file", Path.is_file)):
+            value = task.get(key)
+            if value is not None and (not value or not check(Path(value).expanduser())):
+                out.append(f"Missing {label} for claude:{task['id']}. Repair {key} in the task settings.")
+    return out
 
 
 def claude_jobs(pattern=CLAUDE_TASKS, *, tasks=None):
@@ -156,8 +168,11 @@ def main():
               + (", ".join(f"{DAYS[d]} {h:02d}:00" for _, d, h in sorted(busy, key=lambda x: (x[1], x[2])))
                  or "none"))
     problems = findings(jobs)
-    for line in problems:
+    missing = launch_problems(tasks)
+    for line in problems + missing:
         print(line)
+    if missing:
+        return 2
     return 1 if problems else 0
 
 

@@ -15,6 +15,29 @@ import mac_schedule_audit as audit  # noqa: E402
 
 
 class ScheduleAudit(unittest.TestCase):
+    def test_recorded_dispatch_does_not_hide_missing_launch_paths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = dict(id="cleanup", enabled=True, lastRunAt="2026-12-12T11:49:39Z",
+                        cwd=str(root / "old"), filePath=str(root / "SKILL.md"))
+            reg = root / "tasks.json"
+            reg.write_text(json.dumps({"scheduledTasks": [task, dict(task, id="paused", enabled=False)]}))
+            active = audit.claude_tasks(reg)
+            self.assertEqual(len(audit.launch_problems(active)), 2)
+            (root / "old").mkdir()
+            (root / "SKILL.md").write_text("entry")
+            self.assertEqual(audit.launch_problems(active), [])
+
+    def test_missing_folder_exit_is_distinct_from_clock_clash(self):
+        import contextlib
+        import io
+        from unittest.mock import patch
+        tasks = [dict(id="missing", cwd="/never/old-scratch", cronExpression="45 2 * * 2")]
+        with patch.object(audit, "claude_tasks", return_value=tasks), patch.object(audit, "codex_jobs", return_value=[]), \
+                patch.object(sys, "argv", ["audit", "--no-pressure"]), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(audit.main(), 2)
+            self.assertIn("Missing working directory for claude:missing", out.getvalue())
+
     def test_cron_weekdays_put_sunday_last(self):
         self.assertEqual(audit.cron_starts("30 1 * * 0"), [(6, 90)])
         self.assertEqual(audit.cron_starts("0 3 * * 7"), [(6, 180)])

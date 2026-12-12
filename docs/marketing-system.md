@@ -49,6 +49,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email".
 
 | Part | Where | What it does for marketing |
 |---|---|---|
+| Sender schedule evidence | `bin/marketing_sender_health.py` | The Mac hourly recovery report compares each shared-mailbox GitHub schedule with actual successful runs. It reads the Money Coaching queue for pending imports. This check cannot send mail. |
 | `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:` and reads results back. Both local skill copies carry the [practice register](../skills/marketing-research/ledger/practices.md). |
 | `voice-check` | this repo `skills/voice-check/` | Gates every James-signed marketing email: hides the draft among his real emails (private `docs/voice-samples.json` in each business repo) and asks a fresh judge to spot it; rewrite until it can't. The Mac audits sent copy Sundays at 02:45 Pacific. The weekly check applies at most one five-point change per sample week. Sends nothing |
 | `growth-retro` | `astrojams1/growth-okrs` `.claude/skills/growth-retro/` (private) | The goals arm: reads every key metric, judges each effort against its bar (kill early, crown late), adds at least one new effort per business each week, gives new businesses and apps their metric, and writes `OKR.md` into each business repository. It sends and posts nothing and never changes a mailbox gate |
@@ -130,6 +131,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-12 | Codex | Added a read-only check for gaps in the three shared-mailbox workflow schedules and pending Money Coaching imports. Missing data is reported separately from zero activity. | [Sender evidence](../bin/marketing_sender_health.py) |
 | 2026-12-12 | Codex | Voice check 1.3.1 lowered the lineup cutoff to 55 and reuses weekly evidence. Clean Streets batches ledger history reads by skill. |
 | 2026-12-12 | Codex | Matched the voice audit and Pipsqueak issue coverage to the live schedules. The Mac audit shows one-off deadlines separately and honors the newest enabled state. |
 | 2026-12-12 | Codex | Registered Rhythm’s public offline-groove Short and its December 15 download check. App Marketing 1.49.2 records when the Mac runner cannot reach the signed-in Chrome session for Shorts follow-up. | [December 12 Shorts experiment](../skills/app-shorts/ledger/experiments.md#the-mac-pass-of-2026-12-12) |
