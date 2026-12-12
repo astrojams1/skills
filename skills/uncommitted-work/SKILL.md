@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # Uncommitted work
@@ -75,7 +75,8 @@ before working in it. Record the run in the activity ledger (see [Records](#reco
    | `stashes` | Stash counts per repository | Triage, see [references/triage.md](references/triage.md) |
 
 2. **Back up first.** Run `archive PATH` on each `work` checkout, and `archive-stashes PATH` on
-   any repository with stashes.
+   any repository with stashes. If the checkout changes during backup, check for live work before retrying.
+   When present, `index.patch` preserves staged changes separately from the working files.
 3. **Decide** for each file group, using [references/triage.md](references/triage.md): merge, close or leave.
 4. **Act.** Ship what's worth keeping, then close the checkout with `close PATH`.
 5. **Verify.** Run `list` again and confirm each closed checkout has gone. Remove the worktrees you made.

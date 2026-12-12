@@ -1,6 +1,6 @@
 # The daily review-submission run
 
-The Mac task `app-store-review-submissions-daily` (daily, about 09:05 Pacific) follows this file. It takes every live
+The Mac task `app-store-review-submissions-daily` (daily, see the [Mac schedule](../../../docs/mac-schedule.md)) follows this file. It takes every live
 iOS app with a shipped product change, or a merged listing change, since its public version to Apple's
 `WAITING_FOR_REVIEW`, set to release on approval. Its mechanics are in [iOS](ios.md), "Unattended review submissions".
 
