@@ -2417,9 +2417,13 @@ export const NOMINATION_TYPES = ['APP_LAUNCH', 'APP_ENHANCEMENTS', 'NEW_CONTENT'
 const NOMINATION_FIELDS = ['name', 'type', 'description', 'publishStartDate', 'publishEndDate', 'deviceFamilies', 'locales', 'notes',
   'supplementalMaterialsUris', 'hasInAppEvents', 'launchInSelectMarketsFirst', 'preOrderEnabled'];
 
+// NOMINATION_NAME_MAX is Apple's limit on a nomination's name (POST /v1/nominations answers 400 over it, 2026-12-12).
+export const NOMINATION_NAME_MAX = 60;
+
 // nominationProblem checks one store-data `nominations` entry, returning what is wrong or null.
 export function nominationProblem(entry) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim()) return 'a nomination has no name';
+  if (entry.name.length > NOMINATION_NAME_MAX) return entry.name + ': name is ' + entry.name.length + ' characters; Apple takes at most ' + NOMINATION_NAME_MAX;
   if (!NOMINATION_TYPES.includes(entry.type)) return entry.name + ': type is one of ' + NOMINATION_TYPES.join(', ');
   if (typeof entry.description !== 'string' || !entry.description.trim()) return entry.name + ': no description';
   const start = Date.parse(entry.publishStartDate);
