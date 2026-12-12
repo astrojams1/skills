@@ -2,7 +2,7 @@
 name: abandoned-prs
 description: Find abandoned GitHub pull requests in the owner's repositories, decide whether each should merge, close or wait, and see that through. Use for the weekly PR cleanup, or when asked to triage, clean up, finish or close stale, abandoned or forgotten PRs.
 metadata:
-  version: "1.5.1"
+  version: "1.5.2"
 ---
 
 # Abandoned PRs
@@ -63,7 +63,8 @@ in the activity ledger (see [Records](#records)).
 1. **Discover.** From the weekly export, run `node scripts/discover.mjs --snapshot ../../open-prs.json`.
    For a manual run, make a folder under `/Volumes/ssd/projects/abandoned-prs/run/` and pass its
    `open-prs.json` path. The command prints the work list and saves the full rows. Look up extra fields in
-   that file by PR URL. If a page fails, recover it or report the scan as incomplete.
+   that file by PR URL. Discovery retries a shifting result set and saves only a complete list of open PRs.
+   If a page fails, recover it or report the scan as incomplete.
 
    | Bucket | Meaning | Do |
    |---|---|---|

@@ -17,9 +17,10 @@ const WRITE_ROLES = new Set(['ADMIN', 'MAINTAIN', 'WRITE']);
 
 const QUERY = `query($q: String!, $after: String) {
   search(query: $q, type: ISSUE, first: 25, after: $after) {
+    issueCount
     pageInfo { hasNextPage endCursor }
     nodes { ... on PullRequest {
-      number title url isDraft createdAt updatedAt headRefName baseRefName
+      number state title url isDraft createdAt updatedAt headRefName baseRefName
       baseRef { target { oid } }
       isCrossRepository mergeable mergeStateStatus reviewDecision
       author { login __typename }
@@ -115,17 +116,32 @@ export function searchQuery(owner, windowDays, now) {
   return `${base} updated:>=${new Date(now - windowDays * DAY).toISOString().slice(0, 10)}`;
 }
 
-function fetchOpen(owner, q) {
-  const prs = [];
+function readPages(q) {
+  const prs = new Map();
   let after = null;
+  let expected;
   do {
     const args = ['api', 'graphql', '-f', `query=${QUERY}`, '-f', `q=${q}`];
     if (after) args.push('-f', `after=${after}`);
     const res = JSON.parse(execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
-    prs.push(...res.data.search.nodes.filter((n) => n.number));
-    after = res.data.search.pageInfo.hasNextPage ? res.data.search.pageInfo.endCursor : null;
+    const { issueCount, nodes, pageInfo } = res.data.search;
+    expected ??= issueCount;
+    if (expected !== issueCount) return null;
+    for (const pr of nodes) {
+      if (pr?.state !== 'OPEN' || !pr.url || prs.has(pr.url)) return null;
+      prs.set(pr.url, pr);
+    }
+    if (pageInfo.hasNextPage && (!pageInfo.endCursor || !nodes.length)) return null;
+    after = pageInfo.hasNextPage ? pageInfo.endCursor : null;
   } while (after);
-  return prs;
+  return prs.size === expected ? [...prs.values()] : null;
+}
+
+function fetchOpen(owner, q) {
+  // A merge during pagination can drop an unrelated PR at a page boundary.
+  const rows = readPages(q) ?? readPages(q);
+  if (!rows) throw new Error(`Incomplete GitHub search for ${owner} after retry. No snapshot saved.`);
+  return rows;
 }
 
 const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
