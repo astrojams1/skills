@@ -61,13 +61,34 @@ def rrule_starts(rule):
     return sorted((d, h * 60 + m) for d in days for h in hours for m in minutes)
 
 
-def claude_jobs(pattern=CLAUDE_TASKS):
+def claude_tasks(pattern=CLAUDE_TASKS):
     newest = {}
     for path in sorted(glob.glob(str(pattern)), key=lambda p: Path(p).stat().st_mtime):
         for task in json.loads(Path(path).read_text()).get("scheduledTasks", []):
-            if task.get("enabled") and task.get("cronExpression"):
-                newest[task["id"]] = ("claude", task["id"], cron_starts(task["cronExpression"]))
-    return list(newest.values())
+            # A newer disabled record must replace a previously active one.
+            newest[task["id"]] = task
+    return [task for task in newest.values() if task.get("enabled")]
+
+
+def claude_jobs(pattern=CLAUDE_TASKS, *, tasks=None):
+    rows = claude_tasks(pattern) if tasks is None else tasks
+    return [("claude", t["id"], cron_starts(t["cronExpression"])) for t in rows if t.get("cronExpression")]
+
+
+def dated_jobs(tasks, now):
+    """One-off deadlines are shown separately. Never repeat them each week."""
+    out = []
+    for t in tasks:
+        value = t.get("fireAt")
+        if value is None or t.get("cronExpression"):
+            continue
+        if isinstance(value, (int, float)):
+            when = datetime.datetime.fromtimestamp(value / 1000, datetime.timezone.utc)
+        else:
+            when = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+        if when >= now:
+            out.append((when.astimezone(), "claude:" + t["id"]))
+    return sorted(out)
 
 
 def codex_jobs(root=CODEX_AUTOMATIONS):
@@ -88,15 +109,19 @@ def findings(jobs, window=WINDOW, gap=GAP_MINUTES):
     for day, minute, job in starts:
         if not window[0] * 60 <= minute < window[1] * 60:
             out.append(f"outside window: {job} starts {DAYS[day]} {minute // 60:02d}:{minute % 60:02d}")
-    for (d1, m1, a), (d2, m2, b) in zip(starts, starts[1:]):
-        if d1 == d2 and m2 - m1 < gap and a != b:
-            out.append(f"too close: {a} and {b} start {m2 - m1} min apart on {DAYS[d1]}")
+    for i, (d1, m1, a) in enumerate(starts):
+        for d2, m2, b in starts[i + 1:]:
+            if d1 != d2 or m2 - m1 >= gap:
+                break
+            if a != b:
+                out.append(f"too close: {a} and {b} start {m2 - m1} min apart on {DAYS[d1]}")
     return out
 
 
 def pressure_hours(samples=SAMPLES, days=7):
     """{(weekday, hour): (samples under pressure, samples)} for the past `days` days."""
-    since = datetime.datetime.now().astimezone() - datetime.timedelta(days=days)
+    end = datetime.datetime.now().astimezone()
+    since = end - datetime.timedelta(days=days)
     counts = collections.defaultdict(lambda: [0, 0])
     for path in sorted(Path(samples).glob("*.jsonl"))[-days - 1:]:
         for line in path.read_text().splitlines():
@@ -105,7 +130,7 @@ def pressure_hours(samples=SAMPLES, days=7):
                 when = datetime.datetime.fromisoformat(sample["local_time"])
             except (ValueError, KeyError):
                 continue
-            if when >= since:
+            if since <= when <= end:
                 cell = counts[(when.weekday(), when.hour)]
                 cell[0] += sample.get("pressure") in ("warning", "critical")
                 cell[1] += 1
@@ -116,10 +141,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--no-pressure", action="store_true", help="Skip the memory-pressure summary")
     args = parser.parse_args()
-    jobs = claude_jobs() + codex_jobs()
+    tasks = claude_tasks()
+    jobs = claude_jobs(tasks=tasks) + codex_jobs()
     for day in range(7):
         row = sorted((m, f"{e}:{n}") for e, n, times in jobs for d, m in times if d == day)
         print(f"{DAYS[day]}: " + ", ".join(f"{m // 60:02d}:{m % 60:02d} {job}" for m, job in row))
+    for when, name in dated_jobs(tasks, datetime.datetime.now().astimezone()):
+        note = " (outside overnight hours)" if not WINDOW[0] <= when.hour < WINDOW[1] else ""
+        print(f"One-off: {when:%Y-%m-%d %H:%M} {name}{note}")
     if not args.no_pressure and SAMPLES.exists():
         busy = sorted(((p / n, d, h) for (d, h), (p, n) in pressure_hours().items() if n and p / n >= 0.5),
                       reverse=True)

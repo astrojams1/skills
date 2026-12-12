@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("scan", ROOT / "skills/uncommitted-work/scripts/scan.py")
@@ -42,6 +43,27 @@ class Repo(unittest.TestCase):
         found = scan.find_checkouts([self.repo.parent], 3)
         self.assertIn(str(self.repo), found)
         self.assertIn(str(outside.resolve()), [os.path.realpath(p) for p in found])
+
+    def test_shared_queries_run_once_but_each_status_is_checked(self):
+        other = self.repo.parent / "other"
+        sh(self.repo, "worktree", "add", "-q", str(other))
+        self.dirty()
+        sh(self.repo, "stash", "push", "-qu")
+        (other / "a.txt").write_text("changed")
+        scope = dict(SCOPE, roots=[self.repo.parent], maxDepth=3)
+        with mock.patch.object(scan, "git", wraps=scan.git) as call:
+            result = scan.scan(scope, {}, NOW, set())
+        cmds = [c.args[1] for c in call.call_args_list]
+        self.assertEqual(cmds.count("worktree"), 1)
+        self.assertEqual(cmds.count("stash"), 1)
+        self.assertEqual(list(result["stashes"].values()), [1])
+        self.assertEqual(len(result["work"]) + len(result["noRemote"]) + len(result["live"]), 1)
+
+    def test_failed_status_is_never_a_clean_result(self):
+        scope = dict(SCOPE, roots=[], maxDepth=3)
+        with mock.patch.object(scan, "find_checkouts", return_value=[self.tmp.name, str(self.repo)]):
+            result = scan.scan(scope, {}, NOW, set())
+        self.assertEqual([r["command"] for r in result["errors"]], ["status"])
 
     def test_close_refuses_without_a_backup(self):
         self.dirty()

@@ -41,10 +41,14 @@ def find_checkouts(roots, depth):
             if ".git" in dirs or ".git" in files:
                 found.add(current)
             dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
-    for path in list(found):
+    listed = set()
+    for path in sorted(found):
+        if os.path.realpath(path) in listed:
+            continue
         for line in git(path, "worktree", "list", "--porcelain").splitlines():
             if line.startswith("worktree ") and os.path.isdir(line[9:]):
                 found.add(line[9:])
+                listed.add(os.path.realpath(line[9:]))
     return sorted(found)
 
 
@@ -52,7 +56,7 @@ def status_entries(path, every_file=False):
     """(code, file) pairs from git status. Submodule pointers show as plain modified files."""
     entries = []
     args = ["--untracked-files=all"] if every_file else []
-    raw = git(path, "status", "--porcelain", "-z", *args).split("\0")
+    raw = git(path, "status", "--porcelain", "-z", *args, check=True).split("\0")
     index = 0
     while index < len(raw):
         item = raw[index]
@@ -195,17 +199,27 @@ def load(path, fallback):
 def scan(scope, state, now, cwds):
     out = {k: [] for k in ("work", "unchanged", "live", "noRemote", "foreign", "junk")}
     out["stashes"] = {}
+    seen = set()
+    errors = []
     for path in find_checkouts(scope["roots"], scope["maxDepth"]):
-        entries = status_entries(path)
-        stashes = len(git(path, "stash", "list").splitlines())
-        if stashes:  # shared by all of a repository's worktrees, so count it once
-            common = os.path.realpath(os.path.join(path, git(path, "rev-parse", "--git-common-dir").strip()))
-            out["stashes"][os.path.dirname(common)] = stashes
+        try:
+            entries = status_entries(path)
+            common = os.path.realpath(os.path.join(path, git(path, "rev-parse", "--git-common-dir", check=True).strip()))
+            if common not in seen:
+                stashes = len(git(path, "stash", "list", check=True).splitlines())
+                seen.add(common)
+                if stashes:
+                    out["stashes"][os.path.dirname(common)] = stashes
+        except subprocess.CalledProcessError as exc:
+            errors.append({"path": path, "command": exc.cmd[3], "exit": exc.returncode})
+            continue
         if not entries:
             continue
         item = {"path": path, "entries": entries, "owner": repo_owner(path), "changed": newest_change(path, entries),
                 "fingerprint": fingerprint(path, scope["junk"]), "branch": git(path, "branch", "--show-current").strip()}
         out[bucket_for(item, scope, state.get(path), now, cwds)].append(item)
+    if errors:
+        out["errors"] = errors
     out["work"].sort(key=lambda i: i["changed"])
     return out
 
@@ -238,6 +252,8 @@ def main():
         cap(out, scope.get("maxWorkedPerRun"))
         out["junk"] = len(out["junk"])
         print(json.dumps(out, indent=1))
+        if out.get("errors"):
+            raise SystemExit(1)
     elif args.command == "archive":
         print(archive(args.path, args.home, scope["junk"]))
     elif args.command == "archive-stashes":

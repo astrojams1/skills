@@ -2,6 +2,8 @@
 
 Run: python3 tests/test_mac_schedule_audit.py
 """
+import datetime
+import os
 import json
 import sys
 import tempfile
@@ -30,6 +32,24 @@ class ScheduleAudit(unittest.TestCase):
         self.assertIn("too close: codex:hello and claude:build start 5 min apart on Mon", found)
         self.assertTrue(any("outside window: claude:build starts Tue 09:05" == f for f in found))
         self.assertFalse(any("night" in f for f in found))
+
+    def test_latest_disable_wins_and_dated_starts_are_separate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            old = {"id": "a", "enabled": True, "cronExpression": "0 3 * * *"}
+            for i, task in enumerate([old, dict(old, enabled=False)]):
+                p = Path(tmp) / str(i)
+                p.write_text(json.dumps({"scheduledTasks": [task]}))
+                os.utime(p, (100 + i, 100 + i))
+            self.assertEqual(audit.claude_jobs(Path(tmp) / "*"), [])
+        now = datetime.datetime(2026, 12, 12, tzinfo=datetime.timezone.utc)
+        tasks = [{"id": "later", "fireAt": 1797613200000}, {"id": "past", "fireAt": 1},
+                 {"id": "iso", "fireAt": "2026-12-19T17:00:00Z"}]
+        self.assertEqual([n for _, n in audit.dated_jobs(tasks, now)], ["claude:later", "claude:iso"])
+        self.assertEqual(audit.claude_jobs(tasks=tasks), [])
+
+    def test_three_starts_report_all_three_pairs(self):
+        jobs = [("codex", name, [(0, 120 + i)]) for i, name in enumerate("abc")]
+        self.assertEqual(len(audit.findings(jobs)), 3)
 
     def test_reads_only_enabled_local_jobs(self):
         with tempfile.TemporaryDirectory() as tmp:
