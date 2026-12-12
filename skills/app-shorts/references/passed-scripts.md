@@ -26,6 +26,17 @@ named as a mechanic (a defence, a placement, a cost readout). Each rewrite answe
 it swung between explaining play and cutting play for a result montage. Nothing in the gate pointed the writer at a
 script that had passed.
 
+## Rhythm — The cabin lost its signal (2026-12-12, 8 to 10, mean 9.00)
+
+The dancer stops at a streaming interruption. One tap starts a fresh groove offline, and the dancer picks up the same step. The story judge scored benefit 9. The second judge found zero disclaimers.
+
+| Time | Picture | On-screen words |
+| --- | --- | --- |
+| 0.0–1.8 | A sneaker slides into the lantern light. The last beat stutters and the shoe stops. The phone shows no service. | The cabin lost its signal. |
+| 1.8–3.6 | The same person taps Play in Rhythm. On the first kick the shoe moves back into the light. | Fresh drum grooves, even offline. |
+| 3.6–8.5 | The iPhone stays open. The dancer picks up the same step and lands it on the real kick. | |
+| 8.5–12.8 | The same shoe crosses the lantern light over the search line while the groove keeps going. | Search “Rhythm: Endless Beats” · App Store |
+
 ## Plenty — Do I hit Retry again? (2026-12-09, 8 to 10, mean 9.00)
 
 The previous round used a second AI service for the payoff. This one lets the buyer check the allowance
@@ -90,19 +101,6 @@ the phone out of the way buys them."
 | 1.7–3.0 | Close on Füd's shared meal entry, two profiles selected. One tap on save. | One save in Füd. | A soft tap. |
 | 3.0–6.1 | Match cut from the meal under one name to the same meal in the other's journal. | Dinner in both journals. | Partner: "Oh, you got mine." |
 | 6.1–9.3 | Phone face down; both forks take the first bite. | Search Füd family · App Store | "Log dinner once for both of you." |
-
-## Importron: The keyboard goes quiet (2026-12-06; 8 to 10, mean 9.00)
-
-Judge: benefit 9, "Two results under their original collection dates and a finger moving between them show exactly
-what the buyer gains."
-
-| Time | Picture | Screen words and sound |
-|---|---|---|
-| 0.0–1.7 | One key click. A thumb starts typing into Apple Health; the other hand unrolls a page of lab rows. | "Another lab report to type?" |
-| 1.7–4.0 | Match cut from one result and its date in the report to the same result in Importron's review. | "Function Health to Apple Health" |
-| 4.0–5.4 | Health confirms the add; the hand folds the report. | A soft paper snap. |
-| 5.4–10.3 | Later, Health's lab history shows the new and previous results under their dates. The finger points from one to the other. | "Last time. This time." |
-| 10.3–15.0 | The two results hold; the report folds shut. | "New report just came in?" / "Search 'Importron' on the App Store." |
 
 ## Add a pass
 
