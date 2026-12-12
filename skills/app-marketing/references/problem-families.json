@@ -184,6 +184,22 @@
       "fix": "Check for an existing signed-in test session or a released synthetic fixture. Keep the episode due until one can return the real response."
     },
     {
+      "key": "shorts-signed-browser-unavailable",
+      "title": "The Mac session cannot reach the signed-in Shorts posting browser",
+      "channels": [
+        "youtube-shorts",
+        "tiktok"
+      ],
+      "text": [
+        "signed-in Chrome access is unavailable in this session"
+      ],
+      "history": [
+        "2026-12-12 mkt-mac-shorts-20261212T140344Z: YouTube API upload and comment worked, but the runner had no native browser or computer-use tool and macOS did not grant this process capture or input access"
+      ],
+      "cause": "Studio pinning, Related video, and the TikTok upload use the signed-in browser. The runner cannot read or control that session.",
+      "fix": "Use the signed-in Mac browser when the runner exposes it. Keep server-side YouTube work on the API and leave browser-only items visible in the Shorts registry until verified."
+    },
+    {
       "key": "cloud-cannot-read-apple",
       "title": "The cloud run reports that it cannot read Apple's download numbers",
       "text": [
