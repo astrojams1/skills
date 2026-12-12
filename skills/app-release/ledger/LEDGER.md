@@ -1,6 +1,6 @@
 # App release skill ledger
 
-Skill version **2.39.4**. This index preserves sanitized outcomes and lessons across
+See [the skill](../SKILL.md) for its current version. This index preserves sanitized outcomes and lessons across
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
@@ -1035,3 +1035,4 @@ second screenshot was not sent; the app's correction and submission do not depen
 | 2026-12-09 | 2.40.1 | references/maintaining.md: the skills PR no longer waits on "the owner's approval to push"; it merges once checks pass, as both AGENTS.md files say. | Harness anti-pattern audit (unsourced approval gate contradicting James's PR rule). |
 | 2026-12-11 | 2.40.2 | references/ios.md: a new version keeps the listing languages made through the API. | Importron 1.0.2: `listing` updated all nine languages of 1.0.1, created none, and `status` matched store data. |
 | 2026-12-12 | 2.40.3 | `asc.mjs`: `nominationProblem` refuses a nomination name over 60 characters, so the dry run catches it before Apple does. | Pipsqueak 1.3: `nominate --confirm` got 400 "The maximum allowable limit is '60'" on an 84-character name; the dry run had said it would create it. |
+| 2026-12-12 | 2.40.4 | Read the daily start time from the shared Mac schedule and the version from the skill. | An old start time and version persisted in two copies. |

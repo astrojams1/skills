@@ -65,6 +65,52 @@ class Repo(unittest.TestCase):
             result = scan.scan(scope, {}, NOW, set())
         self.assertEqual([r["command"] for r in result["errors"]], ["status"])
 
+    def test_deletion_uses_nearest_surviving_directory(self):
+        (self.repo / "a.txt").unlink()
+        self.assertEqual(scan.newest_change(self.repo, [("D", "gone/a.txt")]), self.repo.stat().st_mtime)
+        self.assertEqual(scan.newest_change(str(self.repo), scan.status_entries(self.repo)), self.repo.stat().st_mtime)
+
+    def test_empty_export_is_not_a_checkout(self):
+        (self.repo.parent / "empty" / ".git").mkdir(parents=True)
+        self.assertEqual(scan.find_checkouts([self.repo.parent], 3), [str(self.repo)])
+
+    def test_scan_does_not_read_unsaved_builds(self):
+        self.dirty()
+        sh(self.repo, "remote", "add", "origin", "https://github.com/astrojams1/example")
+        scope = dict(SCOPE, roots=[self.repo.parent], maxDepth=3)
+        with mock.patch.object(scan, "fingerprint", side_effect=AssertionError):
+            self.assertEqual(len(scan.scan(scope, {}, NOW + 10**9, set())["work"]), 1)
+
+    def test_changed_during_backup_creates_no_receipt(self):
+        self.dirty()
+        with mock.patch.object(scan, "fingerprint", side_effect=["before", "after"]):
+            with self.assertRaises(SystemExit):
+                scan.archive(self.repo, self.home, JUNK)
+        self.assertIsNone(scan.latest_archive(self.repo, self.home))
+
+    def test_staged_edit_is_preserved_even_when_worktree_matches_head(self):
+        (self.repo / "a.txt").write_text("staged only")
+        sh(self.repo, "add", "a.txt")
+        (self.repo / "a.txt").write_text("one\n")
+        target = scan.archive(self.repo, self.home, JUNK)
+        self.assertIn("staged only", (target / "index.patch").read_text())
+        sh(self.repo, "add", "a.txt")
+        with self.assertRaises(SystemExit):
+            scan.close(self.repo, self.home, JUNK)
+
+    def test_close_preserves_untracked_files_when_linked_index_is_locked(self):
+        other = self.repo.parent / "other"
+        sh(self.repo, "worktree", "add", "-q", str(other))
+        loose = other / "untracked"
+        loose.write_text("keep")
+        scan.archive(other, self.home, JUNK)
+        lock = Path(other, scan.git(other, "rev-parse", "--git-path", "index.lock").strip())
+        lock.touch()
+        with self.assertRaisesRegex(SystemExit, "index locked"):
+            scan.close(other, self.home, JUNK)
+        self.assertEqual(loose.read_text(), "keep")
+        self.assertTrue(lock.exists())
+
     def test_close_refuses_without_a_backup(self):
         self.dirty()
         with self.assertRaises(SystemExit):

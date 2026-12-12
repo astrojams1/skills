@@ -11,11 +11,11 @@ little method, C raises a question only.
 ## Top three
 
 1. **Gmail's own policy bans unsolicited commercial mail sent from Gmail, and a long run of zero replies is not
-   just bad luck.** Grade A (Google's rules, last updated Oct 20, 2026). Google's policy says not to use Gmail for
-   "spam or unsolicited commercial mail". At the benchmark rate of 0.45% human replies (Belkins, B), zero replies in
-   a few hundred sends is unlikely by chance, and a bounce rate past the 2% danger line (Smartlead, B) points at
-   placement or the list. Zero in a few dozen sends means nothing on its own: at 0.45%, zero in 40 happens about 84%
-   of the time. Each business's own counts are in its private register. P-049.
+   enough to diagnose a delivery problem on its own.** Grade A (Google's rules, last updated Oct 20, 2026). Google's policy says not to use Gmail for
+   "spam or unsolicited commercial mail". Belkins (B) counted replies per email sent. At its
+   0.45% rate, independent sends would give zero replies about 84% of the time in 40 attempts and **26% in 300**
+   (0.9955 raised to the number sent). The same person can get several emails. Check delivery and placement
+   directly before drawing conclusions about a list or an opening line. Keep each business's counts private. P-049.
    [Gmail policy](https://support.google.com/mail/answer/16734397),
    [Belkins](https://belkins.io/blog/cold-email-response-rates),
    [Smartlead](https://www.smartlead.ai/benchmarks/state-of-cold-email)
@@ -235,6 +235,18 @@ little method, C raises a question only.
   a hook naming the problem it solved: 12 accounts, about 35x.
   [Volume](https://tryvolume.app/working.md)
 
+### December 12 evidence check
+
+- **Apps.** A. Google's [December core update notice](https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X)
+  still says preannounced. The [December 8 spam update](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history)
+  is separate. Keep the core-update comparison open. P-028.
+- **Money coaching.** A. The [CFPB evaluation](https://www.consumerfinance.gov/data-research/research-reports/financial-coaching-strategy-improve-financial-well-being/)
+  randomized access to two coaching programs. It studied clients' outcomes. To assess a partner's
+  ability to bring people in, count actual applications from that partner separately. P-037.
+- **Clean Streets.** A. [GivingTuesday](https://www.givingtuesday.org/blog/givingtuesday-2026-results/)
+  estimates that 19.9 million of 43 million US participants gave money. The larger figure includes volunteers.
+  Keep monthly gifts separate from other participation when reading the year-end effort. P-029.
+
 ## What changes for our agents
 
 Made in this run (in this repository, in this brief's PR):
@@ -411,12 +423,14 @@ Weakest number this week: active SLPs and human replies, both still none ([OKR](
   - `faq-search-questions` (P-028) shipped and is judged 2026-12-14.
   - `year-end-giver-note` (P-029) is new under `okr:cleanstreets/year-end-patrons`.
   - `patreon-gift-link` (P-018) is an option waiting on James to create the link.
-  - `x-short` (P-042) is judged 2026-12-09.
+  - The [field updates ledger](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/field-updates/LEDGER.md)
+    records an inconclusive Dec 9 read of `x-short` (P-042). Both groups were below the sample goal. Read again Dec 16.
   - [ledger](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/patreon-growth/LEDGER.md)
 - **Pipsqueak:**
   - GTM-001's preset cut (P-034) fired with no human reply. That is the practice working as written: the cut
     was set before sending. At these counts it says nothing about the angle (P-049).
-  - GTM-006 (P-021) and GTM-007 (P-038) run to 2026-12-18.
+  - GTM-006 (P-021) is due Dec 18. GTM-007 (P-038) stopped Dec 9 because it repeated a first line.
+    It ended before the test could establish the effect of the offer.
   - [register](https://github.com/astrojams1/pipsqueak/blob/main/marketing/gtm/experiments.json)
 - No practice is kept or retired yet.
 
