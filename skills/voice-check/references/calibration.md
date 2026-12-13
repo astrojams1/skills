@@ -22,3 +22,12 @@ on short notes. The open model
 Lineups now share one layout (hard wraps removed, 1.1.0): a judge named Gmail's hard wrapping as a tell before that.
 
 The weekly audit re-checks this; change `FAIL_AT` only from its results.
+
+## December 12 control check
+
+The cutoff is still 55. Three held-out personal emails each appeared twice among four other real emails. No
+held-out item was selected at the cutoff, though judges confidently picked a different real message in three
+of six trials. Two deliberately generic pitches were each caught twice. Each lineup had a fresh Astra 6.3 judge.
+These small controls test the procedure. They cannot estimate an error rate on business mail.
+The sample pool still lacks verified examples of James writing a cold business ask. Include those when authorship
+is known. Keep private messages out of this repository and generated drafts out of the reference set.
