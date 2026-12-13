@@ -132,6 +132,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-13 | Claude | The Shorts maker gets the panel's designer lens before handoff and revises until it passes (8 or more on every score). Eleven Mac panel rounds on three apps that day failed that same gate on faults the maker could see. | [Make one Short](../skills/app-marketing/references/create-short.md) |
 | 2026-12-12 | Codex | Clean Streets tracks each first ask through rewrites and resumes after interruptions. Blind judges cite wording, and the local email detector reports uncertainty separately. | [Voice check](../skills/voice-check/SKILL.md) |
 | 2026-12-12 | Codex | Check model pins and remove unsourced stops. Resume partial Vegas work, cover inbox gaps and judge research by evidence. | [Weekly audit](../skills/scheduled-skill-audit/references/discovery.md) |
 | 2026-12-12 | Codex | Weekly audit 1.1.0 finds new skills and jobs, checks fresh proof per task and counts daily sender starts. | [Discovery](../skills/scheduled-skill-audit/references/discovery.md) |
