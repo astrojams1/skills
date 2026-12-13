@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scheduled Skill Audit"
+  short_description: "Run, repair and verify Claude Code schedules in Codex"
+  default_prompt: "Use $scheduled-skill-audit to check all Claude Code schedules in Codex and verify any repairs."

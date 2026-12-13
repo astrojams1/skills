@@ -141,3 +141,4 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.49.0 | 2026-12-11 | The Mac pass carries a daily Vegas Microworks Upwork job (`docs/upwork.md` in vegas-microworks) | James, 2026-12-11: "finding new Upwork jobs should be a daily task, part of our normal Vegas MicroWorks marketing efforts"; only the Mac has his signed-in Chrome |
 | 1.49.1 | 2026-12-12 | Record a missing test session as its own Shorts capture problem. | Moment to Meaning’s web app opened at sign-in, and an independent Rhythm capture worked in the same unattended run. |
 | 1.49.2 | 2026-12-12 | Record when the Mac runner cannot reach the signed-in browser for Shorts follow-up. | The YouTube API worked. The runner had no native browser tools, and macOS did not grant it capture or input access. |
+| 1.50.0 | 2026-12-12 | Route cuts and revisions to Astra 6.3. Keep the current reviewers and publisher. | James gave Codex creation only. |
