@@ -1,8 +1,9 @@
 """Check delivery gaps and repeated follow-ups, without reading mail or starting workflows."""
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import json
 from pathlib import Path
+from urllib.parse import urlencode
 import statistics
 import subprocess
 import sys
@@ -32,6 +33,23 @@ def cadence(runs):
                 longest_minutes=round(max(gaps), 1) if gaps else None)
 
 
+def recent(repo, workflow, now, fetch=read):
+    # A median over the latest 100 runs can hide a stalled clock. Query a full day by event.
+    end = now.astimezone(timezone.utc).replace(microsecond=0) - timedelta(minutes=10)
+    start = end - timedelta(days=1)
+    query = urlencode(dict(event='schedule', per_page=1,
+                           created=start.strftime('%Y-%m-%dT%H:%M:%SZ') + '..' +
+                           (end-timedelta(seconds=1)).strftime('%Y-%m-%dT%H:%M:%SZ')))
+    url = f'repos/astrojams1/{repo}/actions/workflows/{workflow}.yml/runs?{query}'
+    def count(suffix):
+        n = fetch(['gh','api','--method','GET',url+suffix])['total_count']
+        if type(n) != int or n < 0:
+            raise ValueError('Invalid workflow count')
+        return n
+    return dict(start=start.isoformat(), end=end.isoformat(), scheduled_starts=count(''),
+                successful=count('&status=success'))
+
+
 def main():
     report = dict(at=datetime.now(timezone.utc).isoformat(), workflows={}, issues=[])
     errors = (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError)
@@ -40,6 +58,7 @@ def main():
             path = f'repos/astrojams1/{repo}/actions/workflows/{workflow}.yml/runs?per_page=100'
             rows = read(['gh','api','--method','GET',path])['workflow_runs']
             report['workflows'][repo] = cadence(rows)
+            report['workflows'][repo]['day'] = recent(repo, workflow, datetime.fromisoformat(report['at']))
         except errors as exc:
             report['issues'].append(repo+' '+type(exc).__name__)
     try:

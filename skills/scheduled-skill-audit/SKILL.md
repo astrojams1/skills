@@ -1,8 +1,8 @@
 ---
 name: scheduled-skill-audit
-description: Run and repair Claude Code schedules in Codex, with deep tests of marketing work and its results. Use when auditing scheduled skills, missed jobs, wasted effort, or a weekly run.
+description: Run and repair Claude Code schedules in Codex, with deep tests of marketing work and its results. Use for a weekly audit, new tasks or skills, missed jobs or wasted effort.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -37,12 +37,11 @@ Repository rules and approval holds outrank this skill.
 1. **Start the log.** Read `/Users/astro/AGENTS.md`. Use the ledger below. Check the latest main branch,
    read the last report and retest the issues it left open. Make a fresh private run folder.
    Keep each attempt. In these steps, `S` is this skill's full path and `R` is that folder.
-2. **Find every job.** Run `python3.12 "$S/scripts/audit.py" inventory > "$R/before.json"` and
-   `python3.12 bin/mac_schedule_audit.py` from the code root. Check each page of cloud jobs and hooks.
-   Read their live briefs in memory via the cloud helper's `pages('triggers')` and match by the key hash.
-   Read local task files, app grants and Codex prompts. Trace linked skills, queues, webhooks,
-   timers, workers and retries to the files and accounts they share. List paused jobs, old prompts
-   and jobs with no clock apart. Check for new or lost jobs. Retry gaps and flag any missing source.
+2. **Find every job and skill.** Follow [discovery](references/discovery.md) at the start and end.
+   Run `python3.12 "$S/scripts/audit.py" inventory --refresh > "$R/before.json"` and
+   `python3.12 bin/mac_schedule_audit.py` from the code root. Build the work list from the new scan.
+   Read the live briefs. Trace skills, queues, hooks, clocks, workers and retries to the files and
+   accounts they share. List paused jobs and skills with no task apart. Retry any missing source.
 3. **Test marketing first.** Follow the [test guide](references/marketing.md) for every sales or growth job,
    even those outside the shared gate. Compare each step with its business goal. A lock or receipt
    can show why a job stopped. It cannot show that the work was good.
@@ -55,12 +54,9 @@ Repository rules and approval holds outrank this skill.
    Remove the cause. Test the same case on both versions. Run every changed task and each user of a
    shared fix again in Codex. Check the deployed version. Keep failed runs too. Compare the cost
    and value of joining, splitting, adding or dropping jobs. Preserve active work and past receipts.
-6. **Prove coverage.** Run inventory again into `after.json`. Check changes to names, hashes, clocks,
-   hooks, models and status. Cover each new task. Write `notes.json` as a list with one row per live key.
-   Include `key`, `role` and links with other jobs, `mode` (live, replay, no-op or blocked), `result`,
-   `evidence`, `runs` (ledger IDs), `changed`, `after` for fixes, and `next`. Add the marketing fields
-   from the guide. Run `python3.12 "$S/scripts/audit.py" verify "$R/after.json" "$R/notes.json"`.
-   Check the proof behind each row. A missing source or a failed test keeps the report partial.
+6. **Prove coverage.** Scan again. Reconcile the changes, test new jobs and check the proof behind
+   each note. Follow the [closing steps](references/discovery.md#close-the-run). A missing source
+   or a failed test keeps the report partial.
 
 ## Rules
 
@@ -89,4 +85,4 @@ Separate test results from real outcomes. Include any failed start, lost access 
 
 Use `/Users/astro/.codex/skills/mac-memory-maintenance/scripts/ledger.py` to log each skill and rerun
 to `/Users/astro/Library/Application Support/AgentActivityLedger/events.jsonl`. Give each its own
-run ID, start, actions, checks and end. Keep lessons in [the version log](ledger/LEDGER.md).
+run ID, start, actions, checks and end. Put its task key in `targets` on each event. Keep lessons in [the version log](ledger/LEDGER.md).

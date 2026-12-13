@@ -49,7 +49,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email".
 
 | Part | Where | What it does for marketing |
 |---|---|---|
-| `scheduled-skill-audit` | [Weekly test guide](../skills/scheduled-skill-audit/references/marketing.md) | Codex Astra 6.3, Thursday 02:45 Pacific. Follow work from clock to business result. Test beyond owner caps in isolated copies. No live sends or posts from tests. |
+| `scheduled-skill-audit` | [Weekly test guide](../skills/scheduled-skill-audit/references/marketing.md) | Codex Astra 6.3, Thursday 02:45 Pacific. Find new skills and jobs each run. Follow work from clock to business result. Test beyond owner caps in isolated copies. No live sends or posts from tests. |
 | Sender schedule evidence | `bin/marketing_sender_health.py` | The Mac hourly recovery report compares each shared-mailbox GitHub schedule with actual successful runs. It reads the Money Coaching queue for pending imports. This check cannot send mail. |
 | `marketing-research` | `skills/marketing-research/` | Weekly research arm: grades case studies, papers and talks on agents in marketing, writes `ledger/briefs/latest.md`, hands every business ideas tagged `research:` and reads results back. Both local skill copies carry the [practice register](../skills/marketing-research/ledger/practices.md). |
 | `voice-check` | this repo `skills/voice-check/` | Gates every James-signed marketing email: hides the draft among his real emails (private `docs/voice-samples.json` in each business repo) and asks a fresh judge to spot it; rewrite until it can't. The Mac audits sent copy Sundays at 02:45 Pacific. The weekly check applies at most one five-point change per sample week. Sends nothing |
@@ -132,6 +132,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-12 | Codex | Weekly audit 1.1.0 finds new skills and jobs, checks fresh proof per task and counts daily sender starts. | [Discovery](../skills/scheduled-skill-audit/references/discovery.md) |
 | 2026-12-12 | Codex | Added weekly tests of scheduled work against growth goals. The Mac pass hands creation and revisions to Astra 6.3. It keeps the channel. Aligned the Pipsqueak profile with the game brief. Money Coaching checks both follow-ups for reused copy before voice review. | [Mac pass](../skills/app-marketing/references/mac-pass.md) |
 | 2026-12-12 | Codex | Growth retro 1.0.2 locates the primary checkout from linked worktrees and refreshes experiment lists before reading them. | `growth-okrs/scripts/okr.py` |
 | 2026-12-12 | Codex | Added a read-only check for gaps in the three shared-mailbox workflow schedules and pending Money Coaching imports. Missing data is reported separately from zero activity. | [Sender evidence](../bin/marketing_sender_health.py) |
