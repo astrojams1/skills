@@ -80,7 +80,7 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    phrase finds the app, `phrase` returns the exact store name with `rank: null`; write that. Then run
    `shorts.mjs check` on every `scheduled` Short in the registry, with or without a marketing profile (a Short with no
    profile, such as Vegas Microworks', is checked against its business's rules and name). Fix one that fails: make or
-   top up its checklist (`app-shorts`, A run, step 6), re-title it with `yt-api.mjs update --title`, re-render and
+   top up its checklist (`app-shorts`, A run, step 6), re-title it with `yt-api.mjs update --title`, send the cut to step 9 for a new render and
    replace the upload, or hold it (`yt-api.mjs unschedule --hold`) until it is fixed. Make every Short that passes
    public now (`yt-api.mjs publish --episode ID --confirm`): Shorts are never scheduled (James, 2026-11-12). Never let
    one go public unchecked.
@@ -130,13 +130,26 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    - **Formats.** Start from the Newsworthy format (`app-shorts/ledger/verdicts.md`, "What worked"). Give
      `evaluate.mjs`'s `double-down` formats first place; apps with no Short yet come next. Skip a format whose content
      would be stale by the time it is public.
-   - **One maker at a time.** Make the due Shorts one after another, the carried jobs' due Shorts included (Vegas
-     Microworks names them in its report; the stage makes them under app id `vegas-microworks`). A maker that is a
-     helper runs its reviewers one after another (the helper count above). Each maker claims its music beds at plan
-     time (`shorts.mjs claim`), so two Shorts never share a loop.
-   - **Rules first, then review.** Each Short's rules checklist passes before the reviewer panel starts. An
-     independent reviewer subagent checks the hook and payoff frames and each caption against the take
-     (`app-shorts`, A run, step 6).
+   - **Send creation to Codex Astra 6.3 only** (James, 2026-12-12). This applies to the first cut, fixes in
+     step 2, recovery runs and carried jobs, including `vegas-microworks`. Keep one maker at a time.
+     Check `/Volumes/ssd/projects/app-shorts/work/astra/APP/` for an unfinished cut or a candidate first.
+     Resume that episode ID. Never remake a posted episode. Use the same ID through retries and review.
+     Run the following from the current export, with the app slug, episode ID and live profiles folder.
+     Keep the lease and checkpoints going while it runs. Count the maker and its judges in the helper limit.
+
+     ```sh
+     python3.12 "$folder/skills/app-marketing/scripts/create-short.py" "$app" "$episode" --profiles "$profiles"
+     ```
+
+     The [maker brief](create-short.md) ends at a private cut. If it needs a take, supply a verified capture
+     with test data as below. Put the path in the episode's `brief.md` and resume. Use the product audio.
+     Handle the required source claim in the parent. If Astra fails, keep its work, retry on Astra and
+     log the failed step. Never switch the maker to Claude or mark that item done.
+   - **Run the existing checks and panel.** Require `candidate.json`, a matching SHA-256 and a still due app.
+     Read the evidence and run `app-shorts` step 6, including the independent frame and caption checks.
+     Put changes in `feedback.md` and repeat the command with `--revise`. Check the new master. The Mac
+     pass owns the final package, all account and channel work and the rest of `app-shorts` steps 7 to 10.
+     Keep every live effect under the gate. A candidate is never proof of a post.
    - **Upload and record.** Upload with `yt-api.mjs upload --confirm` and record the episode at once. Name the episode
      id in the item's `ok` action, so `next` can tell when that Short is pulled.
    - **Record without the Simulator tool when it refuses** (it refuses scheduled sessions). Before deferring a Short,

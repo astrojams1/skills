@@ -34,13 +34,14 @@ Match them to actual run times before moving a job.
 | Mon 02:45 | Shrinking Theory weekly research | Codex | |
 | Mon 03:45 | Nametag weekly little hellos | Codex | Xcode |
 | Tue 02:45 | Abandoned PRs | Claude | |
+| Thu 02:45 | Scheduled skill audit | Codex Astra 6.3 | |
 | Wed 03:30 | School Scout data | Claude | browser |
 | Sat 02:30 | Weekly skill improvement (Predictions `skill-improver`, runs this audit) | Claude | |
 | Sat 03:45 | Uncommitted work | Claude | |
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
 | Sun 03:50 | PH Clone Scout | Codex | |
 | Daily 04:30 | Recover @astronautio on X | Codex | |
-| Daily 05:30 | App marketing Mac pass | Claude | video, browser |
+| Daily 05:30 | App marketing Mac pass | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
 
 These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its
 hourly recovery check at minute 23 (a short Codex agent run), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute resource

@@ -51,8 +51,9 @@ shows whether a task's mode works; a run started from another session borrows th
 
 | Task | When | Stored prompt points to |
 |---|---|---|
-| `app-marketing-mac` | Daily 05:30 Pacific, Auto permission mode | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then makes Shorts last |
+| `app-marketing-mac` | Daily 05:30 Pacific, Auto permission mode | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then hands Shorts creation to Codex Astra 6.3 and handles review and posting |
 | `app-marketing-show-hn` | Paused; `app-marketing-mac` carries it | `skills/app-marketing/references/hacker-news.md`, "Start the Show HN task", which stops at once |
+| `scheduled-skill-audit` | Thu 02:45 Pacific on Codex Astra 6.3 | `skills/scheduled-skill-audit/SKILL.md`, "A run" |
 | `abandoned-prs-weekly` | Tue 02:45 Pacific | `skills/abandoned-prs/SKILL.md`, "Start the weekly task" |
 | `uncommitted-work-weekly` | Sat 03:45 Pacific | `skills/uncommitted-work/SKILL.md`, "Start the weekly task" |
 | `app-store-review-submissions-daily` | Daily 01:30 Pacific | `skills/app-release/references/daily-review-run.md`, "Start the daily task" |

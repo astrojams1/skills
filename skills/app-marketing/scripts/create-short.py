@@ -1,0 +1,108 @@
+"""Run the local, creation-only Shorts step. The caller holds the Mac lease and handles review."""
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+MODEL = 'gpt-6.3-astra'
+CLI = '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex'
+ROOT = Path('/Volumes/ssd/projects/app-shorts/work/astra')
+SKILLS = Path(__file__).resolve().parents[2]
+
+
+def command(folder, reply):
+    return [CLI, '-c', 'model_provider="openai"', '-c', 'forced_login_method="chatgpt"',
+            '-c', 'model_reasoning_effort="high"', 'exec', '--model', MODEL, '--ephemeral',
+            '--sandbox', 'workspace-write', '--skip-git-repo-check', '--cd', str(folder),
+            '--add-dir', '/Users/astro/Library/Application Support/AgentActivityLedger',
+            '--add-dir', '/Volumes/ssd/projects/codex/health',
+            '--output-last-message', str(reply), '-']
+
+
+def check(folder):
+    paths = [folder / n for n in ('cut.mp4', 'script.md', 'script-review.json', 'checklist.md', 'evidence.md')]
+    for p in paths:
+        if p.is_symlink() or not p.is_file() or not p.stat().st_size:
+            raise ValueError('Missing local ' + p.name)
+    video = subprocess.check_output(['ffprobe', '-v', 'error', '-select_streams', 'v:0',
+                                     '-show_entries', 'stream=width,height:format=duration',
+                                     '-of', 'json', str(paths[0])], text=True)
+    props = json.loads(video)
+    if (props['streams'] != [{'width': 1080, 'height': 1920}]
+            or float(props['format']['duration']) <= 0):
+        raise ValueError('Check vertical master')
+    return hashlib.sha256(paths[0].read_bytes()).hexdigest()
+
+
+def confirm_captions(folder, digest):
+    # Vision can return success with zero words in the restricted maker process.
+    path = folder / 'parent-legibility.json'
+    path.unlink(missing_ok=True)
+    subprocess.run(['swift', str(SKILLS / 'youtube-shorts/scripts/legibility.swift'),
+                    str(folder / 'cut.mp4'), '--every', '0.5', '--json', str(path)], check=True)
+    words = json.loads(path.read_text())
+    if not words or not all(w.get('ratio', 0) >= 4.5 for w in words):
+        raise ValueError('Missing or low-contrast text. Check captions on the master.')
+    if check(folder) != digest:
+        raise ValueError('Master changed during the caption check')
+    return dict(readings=len(words), minimum=min(w['ratio'] for w in words))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('app')
+    parser.add_argument('episode')
+    parser.add_argument('--profiles', required=True, type=Path)
+    parser.add_argument('--revise', action='store_true', help='Read reviewer notes from feedback.md')
+    args = parser.parse_args()
+    if not all(re.fullmatch('[a-z0-9][a-z0-9-]*', s) for s in (args.app, args.episode)):
+        parser.error('Use the app slug and stable episode ID')
+    os.umask(0o077)
+    folder = ROOT / args.app / args.episode
+    folder.mkdir(parents=True, exist_ok=True)
+    with (ROOT / 'maker.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        receipt = folder / 'candidate.json'
+        if args.revise:
+            if not (folder / 'feedback.md').is_file():
+                parser.error('Give the maker feedback.md')
+            receipt.unlink(missing_ok=True)
+        if receipt.exists():
+            data = json.loads(receipt.read_text())
+            if data['sha256'] != check(folder) or data['model'] != MODEL:
+                raise ValueError('Changed master or model. Recheck this cut before review.')
+            if data.get('captions', {}).get('readings'):
+                print(receipt)
+                return
+            receipt.unlink()
+        else:
+            brief = SKILLS / 'app-marketing/references/create-short.md'
+            prompt = (f'Read /Users/astro/AGENTS.md and follow {brief} for creation only. '
+                      f'App {args.app}, episode {args.episode}. Skills root {SKILLS}. '
+                      f'Profiles folder {args.profiles.resolve(strict=True)}. Use the current folder for all work.')
+            env = {k: os.environ[k] for k in ('HOME', 'USER', 'LOGNAME', 'LANG', 'TMPDIR') if k in os.environ}
+            env.update(CODEX_HOME='/Volumes/ssd/.codex',
+                       PATH='/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin')
+            reply = folder / 'result.txt'
+            reply.unlink(missing_ok=True)
+            print(folder, flush=True)
+            with (folder / 'maker.log').open('w') as log:
+                proc = subprocess.run(command(folder, reply), input=prompt, env=env, cwd=folder,
+                                      text=True, stderr=log, stdout=subprocess.DEVNULL)
+            if proc.returncode or not reply.exists() or reply.read_text().strip() != 'READY_FOR_REVIEW':
+                sys.exit('No handoff. Read result.txt or maker.log in the episode folder. Resume the same ID.')
+            data = dict(model=MODEL, app=args.app, episode=args.episode, sha256=check(folder), status='needs-review')
+        data['captions'] = confirm_captions(folder, data['sha256'])
+        tmp = receipt.with_suffix('.tmp')
+        tmp.write_text(json.dumps(data, indent=2)+'\n')
+        tmp.replace(receipt)
+        print(receipt)
+
+
+if __name__ == '__main__':
+    main()
