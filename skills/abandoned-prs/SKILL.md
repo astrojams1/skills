@@ -2,7 +2,7 @@
 name: abandoned-prs
 description: Find abandoned GitHub pull requests in the owner's repositories, decide whether each should merge, close or wait, and see that through. Use for the weekly PR cleanup, or when asked to triage, clean up, finish or close stale, abandoned or forgotten PRs.
 metadata:
-  version: "1.5.2"
+  version: "1.5.3"
 ---
 
 # Abandoned PRs
@@ -51,7 +51,8 @@ else
 fi
 ```
 
-Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
+If you read the main checkout above and see “Skill matches”, use "A run" below.
 Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run

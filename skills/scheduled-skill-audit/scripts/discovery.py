@@ -7,6 +7,8 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+from schedule_rules import hints
+
 SALES = re.compile(r'marketing|outreach|lead[- ]?gen|growth|youtube|prospecting|sales|upwork|go.to.market|patreon', re.I)
 ROOTS = ('.claude/skills', '.claude/commands', '.codex/skills', '.agents/skills')
 SKIP = {'.git', '.trash', '.system', 'node_modules', '__pycache__', '.venv'}
@@ -80,7 +82,8 @@ def project(repo, refresh):
             key, kind, size = stream.readline().split()
             if key != oid or kind != b'blob':
                 raise ValueError('Expected a skill file')
-            upstream[path] = digest(stream.read(int(size)))
+            blob = stream.read(int(size))
+            upstream[path] = (digest(blob), hints(blob.decode(errors='replace')))
             if stream.read(1) != b'\n':
                 raise ValueError('Short read')
     return paths, upstream
@@ -112,13 +115,14 @@ def skills(home, code, issues, refresh=False):
             target = path.resolve(strict=path in files)
             key = str(target)
             if key not in rows:
-                sha = digest(target.read_bytes()) if path in files else None
+                content = target.read_bytes() if path in files else None
+                sha = digest(content) if content is not None else None
                 rows[key] = dict(key=key, name=path.parent.name if path.name == 'SKILL.md' else path.stem,
-                                 sha=sha, aliases=[])
+                                 sha=sha, aliases=[], review=hints((content or b'').decode(errors='replace')))
             if path != target:
                 rows[key]['aliases'].append(str(path))
             if path in upstream:
-                rows[key]['default_sha'] = upstream[path]
+                rows[key]['default_sha'], rows[key]['default_review'] = upstream[path]
         except (RuntimeError, OSError) as exc:
             issues.append('Check skill ' + str(path) + ' ' + type(exc).__name__)
     return list(rows.values())

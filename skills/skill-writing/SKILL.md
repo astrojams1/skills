@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.8.0"
+  version: "1.8.1"
 ---
 
 # Skill writing
@@ -59,6 +59,9 @@ These were written for older models. Current models follow the text closely, so 
 - **Early stops.** Name the stops to avoid: ending with work left, asking the owner when a rule already decides, or
   giving up after one failed try. Keep the approvals the owner requires.
 
+Pin the model for each scheduled job and
+check its helpers and fallbacks. James ruled out Fable 5.2 for scheduled work on 2026-12-12.
+
 ## Run rules
 
 For a scheduled skill, copy this block word for word under **Rules**. If the repo has a shared rules file, link to it instead.
@@ -97,8 +100,8 @@ block (James, 2026-11-30). A skill that may need James's signature or a business
 ## A rework
 
 1. **Read** the skill, its references and scripts, the repo's `AGENTS.md` and its shared rules.
-2. **List what must survive.** Include each step, command, path, check, limit, safety line and owner rule. Keep quoted
-   task prompts exact when editing the text around them.
+2. **List what must survive.** Keep the owner’s rules and the commands, paths and checks the work needs.
+   Trace limits to their source. Keep quoted task prompts exact when editing the text around them.
 3. **Edit.** Cut repeated advice, history and facts the model already knows. Cut what [What to leave out](#what-to-leave-out)
    names. Turn fixed steps for judgment work into the goal, the reasons and “Done means”. Move shared rules into
    the run rules block or the repo's shared file.

@@ -44,7 +44,7 @@ test('stored task prompts keep their exact words and commands', () => {
     'git -C /Volumes/ssd/code/skills fetch -q origin',
     'git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"',
     'git -C /Volumes/ssd/code/skills merge -q --ff-only origin/main || true',
-    'Stop and report if a setup command fails.',
+    'Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.',
     'Read `<folder>/skills/app-marketing/references/mac-pass.md` and follow "Steps" there.',
     'Log one `finding` that quotes the stale words and the stored prompt above'
   ], why);
@@ -52,6 +52,8 @@ test('stored task prompts keep their exact words and commands', () => {
     "home = '/Users/astro/Library/Application Support/AgentActivityLedger'",
     "sorted(glob.glob(home + '/events-*.jsonl.gz')) + [home + '/events.jsonl']",
     "startswith('vmw-weekly-')",
+    "if e['status'] == 'ok':",
+    'Resume a partial pass on the next daily run.',
     'read `<folder>/skills/vegas-microworks-marketing/SKILL.md` from this pass\'s export and follow "A run"'
   ], why);
   keeps('references/hacker-news.md', 'Start the Show HN task', [

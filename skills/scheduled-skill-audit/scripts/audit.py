@@ -10,6 +10,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+from schedule_rules import fable_sessions, hints, mac_model, model_issues
 from discovery import SALES, changes, digest, skills
 
 PRIVATE = Path('/Volumes/ssd/projects/skills')
@@ -45,7 +46,7 @@ def mac(base, issues):
     if grants:
         for key in tasks.keys() | grants.keys():
             if any(tasks.get(key, {}).get(k) != grants.get(key, {}).get(k)
-                   for k in ('enabled', 'cronExpression', 'fireAt', 'filePath', 'cwd')):
+                   for k in ('enabled', 'cronExpression', 'fireAt', 'filePath', 'cwd', 'model')):
                 issues.append('Check grant mirror for ' + key)
     for key, t in tasks.items():
         path = Path(t.get('filePath') or '').expanduser()
@@ -57,9 +58,12 @@ def mac(base, issues):
         if state == 'active' and (not path.is_file() or
                                   (t.get('cwd') is not None and not (t['cwd'] and Path(t['cwd']).expanduser().is_dir()))):
             issues.append('Missing launch path for ' + key)
+        text = path.read_text() if path.is_file() else ''
+        pin = mac_model(text)
         yield dict(key='mac-'+key, name=key, source='Mac', state=state, schedule=cron or when or '',
                    once=bool(when and not cron), job=None,
-                   sales=bool(path.is_file() and SALES.search(path.read_text())),
+                   sales=bool(SALES.search(text)), review=hints(text),
+                   model=t.get('model') or pin, other_models=[pin] if pin else [],
                    cwd_sha=digest((t.get('cwd') or '').encode()),
                    prompt_sha=digest(path.read_bytes()) if path.is_file() else None)
 
@@ -96,9 +100,11 @@ def inventory(refresh=False):
             item = {k: data.get(k) for k in ('name', 'status', 'rrule', 'model', 'execution_environment')}
             item.update(key=digest(str(data.get('id') or path.parent.relative_to(CODEX)).encode())[:20],
                         prompt_sha=digest(data['prompt'].encode()))
+            item['review'] = hints(data['prompt'])
             codex.append(item)
         except (KeyError, OSError, ValueError):
             issues.append('Unreadable automation ' + path.parent.name)
+    issues.extend(model_issues(records, codex))
     if not codex:
         issues.append('Codex inventory unavailable')
     known = {r['name'] for r in records if r['source'] == 'Mac'}
@@ -170,7 +176,7 @@ def verify(snapshot, notes, ledger, before):
         if n.get('mode') not in ('live', 'replay', 'no-op', 'blocked'):
             issues.append(key + ' missing execution mode')
         if key in initial and not n.get('changed') and any(
-                initial[key].get(f) != current[key].get(f) for f in ('schedule', 'prompt_sha', 'webhooks')):
+                initial[key].get(f) != current[key].get(f) for f in ('schedule', 'prompt_sha', 'webhooks', 'model', 'other_models')):
             issues.append(key + ' definition changed during testing. Rerun the new version.')
         if type(n.get('changed')) is not bool:
             issues.append(key + ' missing change decision')
@@ -237,6 +243,12 @@ if __name__ == '__main__':
         report = inventory(args.refresh)
         old = args.previous or BASELINE
         previous = json.loads(old.read_text()) if args.previous or old.exists() else {}
+        if previous.get('at'):
+            try:
+                base = SUPPORT / 'Claude/claude-code-sessions'
+                report['fable_sessions'] = list(fable_sessions(base, timestamp(previous['at'])))
+            except (OSError, ValueError, KeyError, TypeError) as e:
+                report['issues'].append('Check Mac session history ' + type(e).__name__)
         report['changes'] = changes(previous, report)
     elif args.cmd == 'template':
         print(json.dumps(template(json.loads(args.snapshot.read_text())), indent=2))

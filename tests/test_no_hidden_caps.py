@@ -47,6 +47,16 @@ class NoHiddenCaps(unittest.TestCase):
         found = scan_files({"p.json": '{"backlog": [{"id": "b", "repeat_days": 4, "pace_reason": "x"}]}'})
         self.assertEqual(len(found), 1)
 
+    def test_setup_stops_and_model_overrides(self):
+        hits = scan_files({
+            "SKILL.md": "Stop and report if a setup command fails.\nAlways ask James first.\n",
+            "run.sh": "run --fallback-model claude-fable-5-2\n",
+            "job.toml": 'model = "Fable 5.2"\n',
+            "worker.ts": 'const args = ["--model", "claude-fable-5-2"]\n',
+            "brief.md": "At most about 60 web searches in total.\nNever use Fable 5.2.\n",
+        })
+        self.assertEqual(len(hits), 6, hits)
+
     def test_a_script_default_that_trims_the_work(self):
         found = " ".join(scan_files({"scripts/pick.py": 'ap.add_argument("--limit", type=int, default=10)\n'
                                                         'ap.add_argument("--since-days", type=int, default=0)\n'}))

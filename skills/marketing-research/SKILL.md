@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.6.0"
+  version: "1.6.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -63,10 +63,10 @@ How you search, how deep you go and how you group findings is your call.
 4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
    studies with numbers. Follow each claim to its first source and grade it from that page. Summaries drop the
    caveats that change a number (see the ledger's lessons). When questions share a source already read this run,
-   reuse the finding. Reopen it if the page changed or a claim needs a fresh check. Read at least 12 distinct sources,
-   including 4 case studies with numbers, across at least 4 [kinds of source](references/sources.md).
-   `tests/test_marketing_research_docs.py` fails a brief below these floors. Keep going while each new source still
-   teaches something. A page that blocks automated reads does not end a question. Log it as unreadable in
+   reuse the finding. Reopen it if the page changed or a claim needs a fresh check.
+   Seek independent results and check the method behind each number. Cover each question with the
+   best [sources](references/sources.md) you can find. Name any gap and what would resolve it.
+   Count actual reads, excluding snippets and duplicate reports of the same page. A page that blocks automated reads does not end a question. Log it as unreadable in
    `sources.md` and look for the claim elsewhere.
 5. **Grade.** Give each finding a grade from [sources](references/sources.md#grades): A, B or C. Write down who said
    it, when, what they did, what happened, and the link. A C finding can raise a question. It never becomes an idea
@@ -74,9 +74,9 @@ How you search, how deep you go and how you group findings is your call.
 6. **Write the brief** for `WEEK` in the shape [references/brief.md](references/brief.md) gives. Copy it to
    `ledger/briefs/latest.md`. Add new practices to `practices.md` and update the ones you learned more about. Add any
    strong new source to `sources.md`, and mark one that proved weak.
-7. **Hand off.** In the brief, give every business at least two ideas from A or B findings. Write each in the
+7. **Hand off.** In the brief, give each business ideas backed by A or B findings that address its weakest number. Write each in the
    business's own idea shape (`reaches`, `size`, `effort`, `moves`, `pattern`), with a suggested measure, a bar it
-   must clear and a verdict date. Tag each `research:<WEEK>#<practice id>`. Its own Invent step scores it beside its
+   must clear and a first verdict within 7 days of launch. Tag each `research:<WEEK>#<practice id>`. Its own Invent step scores it beside its
    other ideas and decides.
 8. **Improve the agents.** A finding that changes how our agents should run marketing (how they test, measure, write,
    pick channels or check their work) is a skill change, not just a tactic. Make it in this run when the skill lives in

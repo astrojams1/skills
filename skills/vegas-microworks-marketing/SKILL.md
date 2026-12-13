@@ -3,7 +3,7 @@ name: vegas-microworks-marketing
 description: Start the Vegas Microworks weekly marketing pass from a fresh worktree. The app-marketing Mac pass starts it each week. Use when that pass carries it or when asked to run the weekly Vegas Microworks marketing pass.
 internal: true
 metadata:
-  version: "1.7.0"
+  version: "1.7.1"
 ---
 
 # Vegas Microworks marketing
@@ -53,7 +53,7 @@ Repository rules and approval holds outrank this skill.
    printf '%s\n' "$folder/vegas-microworks"
    ```
 
-   Stop and report if a setup command fails.
+   Fix setup errors and retry from the failed step. Use only a complete, current worktree.
 3. **Run the playbook.** Read `AGENTS.md` and `docs/marketing.md` in the new worktree. Follow "Each weekly run"
    and its "Never" list. Use the new folder from step 2 as the playbook's `<run>`. Its own checks say when a change
    is done. Log the outcome in the shared activity ledger. Then commit and push all work on a branch, unfinished

@@ -15,9 +15,15 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'skills/scheduled-skill-audit/scripts'))
+from schedule_rules import SELECTOR, GATES
+
 WORK = r"(?:items?|guides?|shorts?|posts?|repl(?:y|ies)|leads?|e-?mails?|letters?|contacts?|calls?|ideas?|findings?|edits?|skills?|prs?|pull requests?|threads?|tasks?|messages?|videos?|orgs?|organi[sz]ations?|outreach)"
 NUM = r"(?:one|two|three|four|five|six|ten|\d+)"
 PATTERNS = [
+    GATES['setup'].pattern,
+    r"\b(?:always ask (?:the )?(?:user|owner|James) (?:first|before)|wait for (?:manual|human|owner|user) approval)\b",
+    r"\b(?:at most|up to|only) (?:about )?\d+ (?:web searches|zip codes|projects) (?:per run|in total)\b",
     rf"\b(?:at most|up to|no more than|only) {NUM} (?:new |good |small )?{WORK}\b",
     rf"\b{NUM} (?:new |good |small )?{WORK} (?:a|per|each) (?:day|week|month|run)\b",
     rf"\b{WORK} (?:a|per) (?:week|month) per (?:app|skill)\b",
@@ -75,7 +81,7 @@ def scan(root, *folders):
     hits = []
     paths = sorted({p for folder in folders for p in (root / folder).rglob("*")})
     for path in paths:
-        if not path.is_file() or path.suffix not in {".md", ".json", ".mjs", ".js", ".py", ".sh", ".yml", ".yaml"}:
+        if not path.is_file() or path.suffix not in {".md", ".json", ".mjs", ".js", ".py", ".sh", ".toml", ".ts", ".yml", ".yaml"}:
             continue
         if SKIP_PARTS & set(path.relative_to(root).parts) or path.name in SKIP_NAMES:
             continue
@@ -84,7 +90,7 @@ def scan(root, *folders):
         if path.suffix == ".json":
             hits += json_hits(rel, text)
         for n, line in enumerate(text.splitlines(), 1):
-            if any(re.search(p, line, re.I) for p in PATTERNS):
+            if SELECTOR.search(line) or any(re.search(p, line, re.I) for p in PATTERNS):
                 hits.append((rel, n, line.strip()))
     return hits
 
@@ -97,12 +103,12 @@ def main(argv):
         print(f"check_caps: no such folder under {root}: {', '.join(missing)}")
         return 2
     allowed = allowlist(root)
-    bad = [h for h in scan(root, *folders) if not any(h[0] == p and t in h[2] for p, t, _ in allowed)]
+    bad = [h for h in scan(root, *folders) if SELECTOR.search(h[2]) or not any(h[0] == p and t in h[2] for p, t, _ in allowed)]
     for rel, n, line in bad:
         print(f"{rel}:{n}: {line[:160]}")
     if bad:
-        print(f"\n{len(bad)} possible cap(s) on scheduled work. Remove each, or add it to cap-allowlist.txt with the "
-              "reason James gave or the outside rule it follows. See AGENTS.md, 'Skills Run by Routines'.")
+        print(f"\n{len(bad)} possible limits or model overrides. Remove Fable selectors. For a real cap give the "
+              "reason James gave or the outside rule in cap-allowlist.txt. See AGENTS.md, 'Skills Run by Routines'.")
         return 1
     print("check_caps: no unlisted caps")
     return 0

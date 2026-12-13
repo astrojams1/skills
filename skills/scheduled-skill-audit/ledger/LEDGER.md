@@ -4,3 +4,4 @@
 |---|---|---|---|
 | 1.0.0 | 2026-12-12 | Match each schedule to its work and goal. Replay limits in copies. | A closed slot hid weak or missing work. |
 | 1.1.0 | 2026-12-12 | Find new skills, jobs and hooks each run. Match fresh proof to each task. Check a full day of sender starts. | Old notes passed twice and a broken install hid a skill. |
+| 1.2.0 | 2026-12-12 | Check models, fallbacks and limits in new and existing work. | An inherited model ran costly jobs. |
