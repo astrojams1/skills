@@ -1,0 +1,4 @@
+interface:
+  display_name: "App Voice"
+  short_description: "Record and test clear voices for apps and games"
+  default_prompt: "Use $app-voice to check this app's speech, compare takes, and verify the new voice in the app."
