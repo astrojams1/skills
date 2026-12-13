@@ -2,7 +2,7 @@
 name: voice-check
 description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Voice check
@@ -36,18 +36,21 @@ Write the draft first, from what you actually share with the reader (see `/Volum
 like a neighbor"). Read a few of James's samples before you write: his notes are short, a little rough, and ask for
 one plain thing.
 
-1. **Build the lineups.** Save the draft body (no signature block the sender adds) to a file, then
-   `node scripts/lineup.mjs make --samples <samples> --draft <file> --out <dir>`. The key stays in `<dir>/key.json`.
-2. **Judge each lineup blind.** Give each `lineup-N.txt` to a fresh judge that has seen nothing else: a new subagent
-   (Claude) or a new `codex exec` process (Codex), with the prompt in [assets/judge-prompt.md](assets/judge-prompt.md).
-   Never show a judge the key, the draft on its own, or this skill. Save each answer as `<dir>/judge-N.json`.
-3. **Score, and rewrite until it passes.** `node scripts/lineup.mjs score --out <dir>` exits 0 on a pass. On a fail,
-   rewrite using the phrases the judges named and go back to step 1 with new lineups and fresh judges. Keep going until
-   it passes; there is no round limit (James, 2026-12-10: "they should iterate until they pass, not just try once").
-   After three fails in a row, change the note itself, not its wording: much shorter, a different opening or a
-   different ask. Never queue, drop or report a draft as failed while you can still rewrite it.
-4. **Record the pass** where the sender reads it (each sender's own field, named in its repository), with the date
-   and the judges' picks and confidences.
+1. **Build two lineups.** Save just the body. Run
+   `node scripts/lineup.mjs make --samples <samples> --draft <file> --out <new directory>`.
+   The script matches question form, greeting and length. It uses separate controls when there are enough.
+   Keep the manifest, key and all five messages private. Never use generated mail as a real sample.
+2. **Judge blind.** Give only the [judge prompt](assets/judge-prompt.md) and one `lineup-N.txt` to a fresh
+   subagent on the scheduled runner or a fresh `codex exec` on Codex. Save the JSON in `judge-N.json`.
+   A confident pick needs an exact quote and a reason about the writing. A topic difference proves nothing.
+3. **Score and continue.** Run `node scripts/lineup.mjs score --out <dir>`. On exit 2, replace the missing or
+   invalid answer with a fresh judge on the same lineup. On exit 1, rewrite immediately, even if only the first
+   judge has answered. Change how the fact supports the ask. After repeated catches rethink the ask itself.
+   Test each changed body with two new lineups. Never redraw an unchanged miss. No round limit applies.
+4. **Record the pass.** Only exit 0 with two valid answers clears the body. Save the picks, confidences, date,
+   cutoff and body digest where the sender looks. An edit needs a new check. Use the business's batch reviewer
+   when available. For Clean Streets, `scripts/voice_check.py review` handles steps 1, 3 and 4.
+   Resume unfinished work after a real interruption. A caught draft stays in the build until it passes.
 
 ## Weekly detector audit (Mac only)
 
@@ -56,8 +59,13 @@ this week from different senders. Check the sent text against its saved lineup. 
 and links before you score each body on <https://solvely.ai/ai-detector> in the browser. Read “AI possibility”.
 Record one row per sample, including missing scores. A blank result is no score.
 
-If any email above 50% passed its lineup, lower `FAIL_AT` in `scripts/lineup.mjs` by 5 once for that week.
-Record the week and the change in the ledger and the report. On a retry, check the ledger before changing it.
+Check disagreements against known examples. Hold out real messages as the hidden item in all-real lineups.
+Also test known generated drafts in the same format. Report false alarms, misses and the number tested separately.
+Compare the old and proposed rules on the same controls before changing a cutoff. Keep the scorer and sender
+cutoffs in sync. A single external score cannot establish whether the wording was wrong.
+
+For short email, also run `detector/check.py --kind email` with the Python environment below. Keep its evidence
+separate from the voice decision. It measures similarity to training-domain mail and can flag James's own writing.
 
 Then score the rest of the week's published copy (X posts, Shorts, App Store listings) with our own detector:
 `cd /Volumes/ssd/code/ai-detector && git pull --ff-only && nice /Volumes/ssd/builds/venvs/ai-detect/bin/python scripts/weekly.py`.
@@ -66,7 +74,7 @@ It prints the counts and the path of the full table. Report the counts beside la
 
 ## Rules
 
-- **Don't fake a pass.** A missing judge answer is a fail. A pass recorded without lineups misleads every later
+- **Don't fake a pass.** A missing judge answer needs a new judge. A pass recorded without lineups misleads every later
   check.
 - **Keep samples private.** This repository is public. Samples live only in private business repositories and on
   the Mac.
