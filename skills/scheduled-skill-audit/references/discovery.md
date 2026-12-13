@@ -27,6 +27,22 @@ python3.12 "$S/scripts/audit.py" template "$R/before.json" > "$R/notes.json"
   as marketing and apply the full test guide. Add a test for a new business or route in the same run.
   A failed read makes the scan incomplete. Recover access and rescan before inferring a deletion.
 
+## Models and restrictions
+
+- James ruled out Fable 5.2 on 2026-12-12. Check every runner, helper, retry and fallback.
+  Read the Mac registration before the file header. Compare both copies of the registry.
+  Check all three cloud settings and the Codex model. Inspect `fable_sessions` since the last full scan and check cloud run records.
+  Fix a missing or forbidden pin at its source. Preserve the assigned model on other jobs.
+  Use Opus 5.5 for Claude tasks that inherit a default. Keep this audit and all YouTube production
+  on Codex Astra 6.3. Verify the saved choice and replay the work here.
+- Read the lines in `review` and `default_review` in context. Check task briefs, linked files,
+  code, tests and new limits even if the scan missed them. Group copies by hash. For each stop,
+  approval, quota or delay, name the owner's instruction, outside rule or real dependency it serves.
+  Delete unsupported limits and tests that enforce them. Recover the failed step and keep other
+  work moving. Record what stayed and why. Replay both the old failure and a normal run.
+- Run `python3 bin/check_caps.py` in the skills repo. Review new matches before adding an exception.
+  An example or old copy is not a source of authority.
+
 ## Close the run
 
 Record each task's `role` and ties to other tasks, `mode` (live, replay, no-op or blocked), `result`,

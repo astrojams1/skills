@@ -15,6 +15,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.5.0 | 2026-12-06 | Tightened; `tests/test_marketing_research_docs.py` checks each brief (dated Monday, `latest.md` is the newest, source minimums, two tagged ideas per business, practice ids, handoff headings), run in "A run" step 9. No behavior change | An audit of agent-facing text: rules a check can catch move into checks; history, quotes and rationale go to git history |
 | 1.5.1 | 2026-12-07 | Ship no longer runs `manage.sh link` or the discovery-copy test; it runs `tests/test_no_discovery_copies.py` | The skills repo keeps no discovery copies (agent text ablation); `link` writes none here |
 | 1.6.0 | 2026-12-09 | Harness anti-pattern audit: "A run" says which steps are fixed and which are judgment; step 4 drops "read it in full" for a reason (summaries drop caveats), names the test behind the source floors, and says a blocked page is logged, not a stop; step 10 says why the raw URL is checked | Anthropic's "Unhobbling agent harnesses" (2026-12-08): goal and reasons over fixed scripts for judgment work, no urging words, keep only checks with a named failure, name early stops to avoid |
+| 1.6.1 | 2026-12-12 | Use evidence per question and business. Give a first verdict within seven days. | Source quotas reward filler and a late read misses weak tactics. |
 
 ## Runs
 

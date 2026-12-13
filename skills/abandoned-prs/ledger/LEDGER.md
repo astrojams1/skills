@@ -17,6 +17,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.5.0 | 2026-12-06 | Agent text audit: drop the `windowDays` gotcha (`bin/check_caps.py` fails on a set window) and the duplicate Node line; the skills repo note now says `bin/test`. | Keep only what checks cannot catch. |
 | 1.5.1 | 2026-12-12 | Show which quiet PRs target another open PR in the same repository. Recheck a saved wait when the parent moves or closes. | Comparing a child only to the default branch can hide conflicts with its real base. |
 | 1.5.2 | 2026-12-12 | Check GitHub’s count, open state and unique URLs. Retry an inconsistent search before saving. | A merge during discovery displaced a different PR at a page boundary. |
+| 1.5.3 | 2026-12-12 | Retry a failed setup step. | A transient fetch could cancel the weekly pass. |
 
 ## Lessons
 

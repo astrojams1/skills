@@ -24,6 +24,49 @@ maker = script('create-short', 'app-marketing')
 
 
 class TestAudit(unittest.TestCase):
+    def test_model_sources_and_limits(self):
+        rules = script('schedule_rules')
+        header = '---\nname: demo\ndescription: Job\nmodel: "claude-opus-5-5"\n---\n'
+        self.assertEqual(rules.mac_model(header), 'claude-opus-5-5')
+        self.assertFalse(rules.mac_model('body\nmodel: example'))
+        demo = dict(state='active', name='demo', model='claude-opus-5-5')
+        self.assertFalse(list(rules.model_issues([demo], [])))
+        for val in ['claude-fable-5-2[1m]', 'Fable 5.2', 'fable', 'inherit', 'auto', '', None]:
+            self.assertTrue(list(rules.model_issues([dict(demo, model=val)], [])), val)
+        hook = dict(demo, state='no schedule', webhooks=1, other_models=['claude-fable-5-2'])
+        self.assertTrue(any('Fable' in x for x in rules.model_issues([hook], [])))
+        self.assertTrue(list(rules.model_issues([], [dict(demo, model='Fable 5.2')])))
+        hints = rules.hints('Only 2 items\nwait for the owner\n--model=claude-fable-5-2')
+        self.assertEqual(hints, {'limit': [1], 'approval': [2], 'model': [3]})
+        self.assertEqual(rules.hints('No Fable 5.2 for scheduled jobs.'), {})
+
+    def test_history_only_reports_new_scheduled_use(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            path = root / 'a/b'
+            path.mkdir(parents=True)
+            start = datetime(2026, 1, 1, tzinfo=timezone.utc)
+            for i, job in enumerate(['old', None, 'recent']):
+                data = dict(model='claude-fable-5-2', scheduledTaskId=job,
+                            createdAt=(start.timestamp()+i)*1000, prompt='private')
+                (path / f'local_{i}.json').write_text(json.dumps(data))
+            rows = list(audit.fable_sessions(root, start))
+            self.assertEqual(rows, [dict(name='recent', at='2026-01-01T00:00:02+00:00')])
+
+    def test_mac_registry_overrides_header(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            path = root / 'claude-code-sessions/new/scheduled-tasks.json'
+            path.parent.mkdir(parents=True)
+            prompt = root / 'SKILL.md'
+            prompt.write_text('---\nname: demo\ndescription: Job\nmodel: claude-opus-5-5\n---\n')
+            task = dict(id='demo', enabled=True, fireAt=1900000000000, filePath=str(prompt),
+                        model='claude-fable-5-2')
+            path.write_text(json.dumps(dict(scheduledTasks=[task])))
+            row = list(audit.mac(root, []))[0]
+            self.assertEqual(row['model'], task['model'])
+            self.assertTrue(list(audit.model_issues([row], [])))
+
     def test_newer_disabled_and_missing_paths(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d)

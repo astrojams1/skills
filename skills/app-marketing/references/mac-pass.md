@@ -26,13 +26,14 @@ if [ "$(git -C /Volumes/ssd/code/skills branch --show-current)" = main ]; then g
 printf '%s\n' "$folder"
 ```
 
-Stop and report if a setup command fails.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
 
 Read `<folder>/skills/app-marketing/references/mac-pass.md` and follow "Steps" there.
 
 **If the prompt that started this run says anything else** (a budget such as "at most one Short and three small
 items", a reply cap, a step that differs from this file, or the `skills-mac-maintenance` path), it is out of date.
-Follow this file. Log one `finding` that quotes the stale words and the stored prompt above, so the owner can paste it.
+Follow this file. Log one `finding` that quotes the stale words and the stored prompt above.
+Restore the current pointer and verify it. Keep the model pin and schedule.
 
 ## Steps
 
@@ -180,24 +181,26 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
 1. **Show HN** is no longer a carried job: the `show-hn` item in step 3 posts in the same run when it is due and the
    owner's calendar is free ([Hacker News](hacker-news.md), Timing). Nothing is booked ahead.
 2. **Vegas Microworks weekly pass.** It is due on a Wednesday in Pacific time. It is also due on any day when the
-   newest completed weekly pass is more than 7 days old, or there is none. A completed weekly pass is an `end` event
-   in the shared activity ledger with skill `vegas-microworks-marketing`, a run id that starts `vmw-weekly-`, and
-   status `ok` or `partial`. On a Wednesday, skip it if a weekly pass already ended that day. Find the newest one:
+   last success is more than 7 days old or missing. Resume a partial pass on the next daily run.
+   Check receipts first and finish only what remains. Skip a Wednesday already completed that day.
+   Read the newest weekly end and last success in the shared activity ledger.
 
    ```sh
    python3 -I - <<'PY'
    import glob, gzip, json
    home = '/Users/astro/Library/Application Support/AgentActivityLedger'
-   last = None
+   last = latest = None
    # The ledger is compressed into events-*.jsonl.gz once it passes 8 MiB, so read the archives too.
    for name in sorted(glob.glob(home + '/events-*.jsonl.gz')) + [home + '/events.jsonl']:
        for line in (gzip.open if name.endswith('.gz') else open)(name, 'rt'):
            try: e = json.loads(line)
            except ValueError: continue
            if (e.get('skill') == 'vegas-microworks-marketing' and e.get('event') == 'end'
-                   and str(e.get('run_id', '')).startswith('vmw-weekly-') and e.get('status') in ('ok', 'partial')):
-               last = max(last or '', e['ts'])
-   print(last or 'none')
+                   and str(e.get('run_id', '')).startswith('vmw-weekly-')):
+               latest = max(latest or ('', ''), (e['ts'], e['status']))
+               if e['status'] == 'ok':
+                   last = max(last or '', e['ts'])
+   print('last success', last or 'none', 'latest end', latest or 'none')
    PY
    ```
 

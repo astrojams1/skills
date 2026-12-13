@@ -4,6 +4,10 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## Lessons incorporated into v2.40.5 (2026-12-12)
+
+- Retry setup and use a fresh export. A transient setup error could skip the whole review sweep.
+
 ## Lessons incorporated into v2.39.4 (2026-11-24)
 
 - `submit` counted Rhythm's Winter Glow event among "purchase review versions" when it reported what the submission

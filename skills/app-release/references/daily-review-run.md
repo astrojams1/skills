@@ -187,6 +187,7 @@ git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"
 printf '%s\n' "$folder"
 ```
 
-Stop and report if a setup command fails. Read `<folder>/skills/app-release/references/daily-review-run.md`.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
+Read `<folder>/skills/app-release/references/daily-review-run.md`.
 Follow "Standing approval and rules" and "Steps" there using the same `RUN` and `folder`.
 If the stored prompt contains procedure steps, follow this file and report the stale words.

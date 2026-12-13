@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.4.2"
+  version: "1.4.3"
 ---
 
 # Uncommitted work
@@ -50,7 +50,8 @@ else
 fi
 ```
 
-Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
+If you read the main checkout above and see “Skill matches”, use "A run" below.
 Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run

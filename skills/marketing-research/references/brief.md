@@ -27,7 +27,8 @@ Each skill change made this run, with its PR, and each one handed to another rep
 
 ### Apps (app-marketing)
 - **Idea** (`research:YYYY-MM-DD#P-NNN`): what to build. reaches, size (with its basis), effort 1 to 5, moves,
-  pattern. Measure: the number and where it is read. Bar: what counts as working. Verdict: 14 days after it ships.
+  pattern. Measure: the number and where it is read. Bar: what counts as working. First verdict within 7 days of launch.
+  Give a later read date if results take longer.
   Rules it must respect, when any apply.
 
 ### Vegas Microworks

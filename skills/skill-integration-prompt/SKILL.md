@@ -8,7 +8,7 @@ description: >-
   submodule, runs manage.sh install, applies workflow-orchestration, and
   optionally applies the design-system skill.
 metadata:
-  version: "1.4.0"
+  version: "1.4.1"
 ---
 
 # Skill integration prompt
@@ -50,7 +50,7 @@ configures agent instructions, applies workflow practices, and verifies that eve
 1. Run every command from the **root of this project** unless told otherwise.
 2. Don't change any application logic. This prompt only sets up infrastructure and agent configuration.
 3. Commit after each phase, so progress is saved as you go.
-4. If a command fails, stop and report the error: each phase builds on the one before.
+4. Fix and retry a failed step. Continue independent checks. Report any steps still blocked and why.
 
 ---
 
@@ -260,3 +260,7 @@ Print a summary of what was done:
   discovery dirs or `.skillsexclude` exist only locally, and a fresh clone copies the excluded skill back.
 - **Fresh clones skip the submodule.** A `git clone` without `--recurse-submodules` leaves `skills/` empty. Check that
   the agent-instructions template, with its Codex session-start line, really landed in AGENTS.md.
+
+## Changes
+
+- 1.4.1 (2026-12-12) Recover setup steps and continue independent checks. One failure could hide unrelated issues.
