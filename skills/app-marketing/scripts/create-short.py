@@ -39,6 +39,25 @@ def check(folder):
     return hashlib.sha256(paths[0].read_bytes()).hexdigest()
 
 
+DESIGN_KEYS = ('typography', 'composition', 'colour', 'motion', 'polish', 'iphone')
+
+
+def design_problem(folder):
+    """What keeps the maker's own designer verdict (design-review.json) from passing, or None."""
+    path = folder / 'design-review.json'
+    if path.is_symlink() or not path.is_file():
+        return 'Missing design-review.json: get a fresh designer verdict before handoff'
+    try:
+        review = json.loads(path.read_text())
+        scores = review['scores']
+        low = [k for k in DESIGN_KEYS if not isinstance(scores.get(k), (int, float)) or scores[k] < 8]
+    except (ValueError, KeyError, TypeError, AttributeError):
+        return 'Unreadable design-review.json'
+    if review.get('verdict') != 'pass' or review.get('serif') is not False or low:
+        return 'Designer has not passed the cut' + (': ' + ', '.join(low) + ' under 8' if low else '')
+    return None
+
+
 def confirm_captions(folder, digest):
     # Vision can return success with zero words in the restricted maker process.
     path = folder / 'parent-legibility.json'
@@ -96,6 +115,9 @@ def main():
                                       text=True, stderr=log, stdout=subprocess.DEVNULL)
             if proc.returncode or not reply.exists() or reply.read_text().strip() != 'READY_FOR_REVIEW':
                 sys.exit('No handoff. Read result.txt or maker.log in the episode folder. Resume the same ID.')
+            problem = design_problem(folder)
+            if problem:
+                sys.exit(problem + '. Revise with --revise and the designer notes in feedback.md.')
             data = dict(model=MODEL, app=args.app, episode=args.episode, sha256=check(folder), status='needs-review')
         data['captions'] = confirm_captions(folder, data['sha256'])
         tmp = receipt.with_suffix('.tmp')
