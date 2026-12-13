@@ -17,7 +17,8 @@ node "$S/scripts/mail-test.mjs" > "$R/budget.json"
 ```
 
 Check every exit code. Fix an unmapped job. Compare gate slots with the business logs and provider receipts.
-Read the last batch and workflow gaps in `quality.json`. Its window is the latest page of runs, with
+Read the last batch and workflow gaps in `quality.json`. Compare each full day's starts and successes
+with the current workflow clock. The day ends ten minutes before the read. Check other callers too. Its window is the latest page of runs, with
 pushes and manual runs excluded from the gaps. A close can mean a newer run took over. A time match is a clue. Look for the exact receipt, including late
 and off-clock work. For a job with no start this week, replay its last real inputs and its next due case.
 

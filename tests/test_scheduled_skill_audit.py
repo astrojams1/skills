@@ -1,5 +1,6 @@
 import importlib.util
 import json
+import sys
 import tempfile
 import unittest
 from datetime import datetime, timezone
@@ -11,7 +12,8 @@ def script(name, skill='scheduled-skill-audit'):
     path = Path(__file__).resolve().parents[1] / 'skills' / skill / 'scripts' / (name+'.py')
     spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
+    with patch.object(sys, 'path', [str(path.parent)] + sys.path):
+        spec.loader.exec_module(module)
     return module
 
 
@@ -38,21 +40,82 @@ class TestAudit(unittest.TestCase):
             self.assertEqual([r['state'] for r in audit.mac(root, [])], ['disabled'])
 
     def test_receipt_is_insufficient_and_fix_must_rerun(self):
-        snap = dict(issues=[], records=[dict(key='a', state='active', job='marketing')])
+        snap = dict(at='2020-01-01T00:00:00+00:00', issues=[], records=[dict(key='a', state='active', job='marketing')])
         def events():
-            return [json.dumps(dict(agent='codex', run_id=i, event=e))
+            return [json.dumps(dict(agent='codex', run_id=i, event=e, targets=['a'], status='ok',
+                                    ts='2020-01-01T00:00:00+00:00'))
                     for i in ('before','after') for e in ('start','action','verify','end')]
         row = dict(key='a', role='lead', mode='no-op', result='done', evidence='receipt', runs=['before'],
                    changed=True, next='recheck')
-        self.assertIn('a missing replay', audit.verify(snap, [row], events())['issues'])
+        self.assertIn('a missing replay', audit.verify(snap, [row], events(), snap)['issues'])
         row.update(metric='sales', replay='sample', finding='miss', test_override='clock',
                    after='test link', mode='replay')
-        self.assertTrue(audit.verify(snap, [row], events())['issues'])
+        self.assertTrue(audit.verify(snap, [row], events(), snap)['issues'])
         row['runs'].append('after')
-        self.assertFalse(audit.verify(snap, [row], events())['issues'])
+        self.assertFalse(audit.verify(snap, [row], events(), snap)['issues'])
         for notes in ([], [row, row]):
-            self.assertTrue(audit.verify(snap, notes, events())['issues'])
-        self.assertTrue(audit.verify(snap, [row], [])['issues'])
+            self.assertTrue(audit.verify(snap, notes, events(), snap)['issues'])
+        self.assertTrue(audit.verify(snap, [row], [], snap)['issues'])
+
+        for field, value in [('targets', ['another']), ('ts', '2019-01-01T00:00:00Z'), ('status', 'failed')]:
+            bad = [json.dumps(dict(json.loads(e), **{field: value})) for e in events()]
+            self.assertTrue(audit.verify(snap, [row], bad, snap)['issues'])
+        row['runs'].append('after')
+        self.assertTrue(audit.verify(snap, [row], events(), snap)['issues'])
+
+    def test_inventory_deltas_and_mid_run_jobs(self):
+        original = dict(at='2020-01-01T00:00:00Z', issues=[], skills=[], prompt_files_only=[],
+                        records=[dict(key='a', name='old', state='active'), dict(key='gone', state='disabled')],
+                        codex=[dict(key='runner', name='one', status='ACTIVE', model='old')])
+        new = dict(original, records=[dict(key='a', name='new', state='disabled'),
+                                     dict(key='hook', name='New outreach', state='no schedule', webhooks=1),
+                                     dict(key='off', name='Paused', state='disabled', webhooks=1)],
+                   codex=[dict(key='runner', name='two', status='PAUSED', model='new')])
+        diff = audit.changes(original, new)
+        self.assertEqual(diff['records']['changed'], {'a': ['name', 'state']})
+        self.assertEqual(diff['records']['removed'], ['gone'])
+        self.assertEqual(diff['records']['added'], ['hook', 'off'])
+        self.assertEqual(diff['codex']['changed']['runner'], ['model','name','status'])
+        self.assertEqual([r['key'] for r in audit.template(new)], ['hook'])
+        self.assertTrue(audit.template(new)[0]['marketing'])
+        self.assertIn('hook missing', audit.verify(new, [], [], original)['issues'])
+        self.assertEqual(audit.changes(original, dict(new, issues=['gap'])), {'incomplete': True})
+
+    def test_discover_before_scheduling(self):
+        with tempfile.TemporaryDirectory() as d:
+            home = Path(d)
+            code = home/'code'
+            repo = code/'new'
+            src = repo/'.agents/skills/spare/SKILL.md'
+            src.parent.mkdir(parents=True)
+            src.write_text('one')
+            install = home/'.codex/skills/installed'
+            install.parent.mkdir(parents=True)
+            install.symlink_to(src.parent)
+            (src.parent/'loop').symlink_to(src.parent)
+            issues = []
+            first = audit.skills(home, code, issues)
+            self.assertEqual(len(first), 1)
+            self.assertEqual(len(first[0]['aliases']), 1)
+            cmd = home/'.claude/commands/sub/test.md'
+            cmd.parent.mkdir(parents=True)
+            cmd.write_text('old command')
+            src.write_text('two')
+            new = audit.skills(home, code, issues)
+            diff = audit.changes(dict(skills=first), dict(skills=new, records=[], codex=[], prompt_files_only=[]))
+            self.assertEqual(diff['skills']['added'], [str(cmd.resolve())])
+            self.assertEqual(diff['skills']['changed'][str(src.resolve())], ['sha'])
+            self.assertFalse(issues)
+
+    def test_new_marketing_project(self):
+        job = dict(id='future', repo='/project/brand')
+        log = 'skills/future/ledger.jsonl'
+        self.assertEqual(marketing.log_path(job, [log, 'runs.jsonl']), log)
+        self.assertEqual(marketing.log_path(job, ['runs.jsonl']), 'runs.jsonl')
+        with self.assertRaises(ValueError):
+            marketing.log_path(job, [log, '.claude/skills/future/LEDGER.md'])
+        self.assertEqual(marketing.log_path(dict(job, audit_log='other.jsonl'), ['other.jsonl']), 'other.jsonl')
+        self.assertFalse(list(marketing.rows('{"job":"other"}', 'future', 'brand')))
 
     def test_slots_are_not_interchangeable(self):
         config = dict(id='a', timezone='UTC', schedule=[dict(at='04:00', days=list(range(7)),
@@ -83,6 +146,17 @@ class TestAudit(unittest.TestCase):
                 for m,e in [('20','schedule'), ('12','push'), ('05','schedule')]]
         self.assertEqual(quality.cadence(runs)['longest_minutes'], 15)
         self.assertIsNone(quality.cadence([])['last'])
+
+    def test_delivery_day_uses_total_counts(self):
+        calls = []
+        def get(args):
+            calls.append(args[-1])
+            return dict(total_count=132 if 'status=success' in args[-1] else 143)
+        day = quality.recent('repo', 'clock', datetime(2026, 12, 10, 2, 10, tzinfo=timezone.utc), get)
+        self.assertEqual(day['scheduled_starts'], 143)
+        self.assertEqual(day['successful'], 132)
+        self.assertTrue(all('event=schedule' in x for x in calls))
+        self.assertEqual(day['start'], '2026-12-09T02:00:00+00:00')
 
     def test_empty_caption_read_is_not_success(self):
         with tempfile.TemporaryDirectory() as d:

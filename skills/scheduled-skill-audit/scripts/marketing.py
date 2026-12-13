@@ -33,8 +33,31 @@ def git(repo, *args):
                           timeout=90).stdout
 
 
+def log_path(job, files):
+    """Match the job before using a shared ledger. Never guess between two sources."""
+    name = job['id']
+    repo = Path(job['repo']).name
+    skill = name.removeprefix('cs-').removesuffix('-other')
+    if job.get('audit_log'):
+        path = job['audit_log']
+        if path not in files:
+            raise ValueError('Missing configured log')
+        return path
+    choices = [p for p in files if Path(p).name in ('LEDGER.md', 'ledger.jsonl', 'runs.jsonl')
+               and skill in Path(p).parts]
+    if len(choices) == 1:
+        return choices[0]
+    if not choices and repo in LOGS and LOGS[repo] in files:
+        return LOGS[repo]
+    if not choices and repo not in LOGS:
+        choices = [p for p in files if p in ('marketing/ledger.jsonl','ledger/runs.jsonl','runs.jsonl')]
+        if len(choices) == 1:
+            return choices[0]
+    raise ValueError('Check business ledger mapping')
+
+
 def rows(text, job, repo):
-    if repo == 'cleanstreets':
+    if repo == 'cleanstreets' or text.lstrip().startswith('#'):
         for section in re.split(r'^## ', text, flags=re.M):
             header = re.match(r'(\d{4}-\d\d-\d\dT\S+) \| run (\d+) \| ([\w-]+)', section)
             if not header:
@@ -53,6 +76,8 @@ def rows(text, job, repo):
             continue
         r = json.loads(line)
         if r.get('event') not in ('end', None):
+            continue
+        if repo not in LOGS and r.get('job', job) != job:
             continue
         if repo == 'app-sites' and r.get('runner') != job.split('-')[-1]:
             continue
@@ -132,21 +157,25 @@ def main():
         name = j['id']
         try:
             repo = Path(j['repo']).name
-            if Path(j['repo']) != CODE / repo or repo not in {*LOGS, 'cleanstreets'}:
-                raise ValueError('new repository needs mapping')
-            if j['group'] not in cache:
-                branch = 'master' if repo == 'cleanstreets' else 'main'
+            if not repo or Path(j['repo']).resolve().parent != CODE:
+                raise ValueError('Check project root')
+            key = (repo, j['group'])
+            if key not in cache:
+                ref = git(j['repo'], 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD').strip()
+                branch = ref.removeprefix('origin/')
                 git(j['repo'], 'fetch', '-q', 'origin', branch)
                 commit = git(j['repo'], 'rev-parse', 'origin/'+branch).strip()
                 store = gate.GitState(j['repo'], j['group'])
                 head = store.head()
                 if not head:
                     raise ValueError('no gate head')
-                cache[j['group']] = (commit, head, store.read(head))
-            commit, head, state = cache[j['group']]
-            skill = name.removeprefix('cs-').removesuffix('-other')
-            path = LOGS.get(repo, f'.claude/skills/{skill}/LEDGER.md')
-            data = git(j['repo'], 'show', commit+':'+path)
+                files = git(j['repo'], 'ls-tree', '-r', '--name-only', commit).splitlines()
+                cache[key] = (commit, head, store.read(head), files, {})
+            commit, head, state, files, logs = cache[key]
+            path = log_path(j, files)
+            if path not in logs:
+                logs[path] = git(j['repo'], 'show', commit+':'+path)
+            data = logs[path]
             events = list(rows(data, name, repo))
             if not events:
                 raise ValueError('no ledger rows')
