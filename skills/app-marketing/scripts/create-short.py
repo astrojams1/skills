@@ -55,6 +55,9 @@ def design_problem(folder):
         return 'Unreadable design-review.json'
     if review.get('verdict') != 'pass' or review.get('serif') is not False or low:
         return 'Designer has not passed the cut' + (': ' + ', '.join(low) + ' under 8' if low else '')
+    if review.get('device') is not False:
+        return ('Designer must answer "device": false: no frame shows the app inside a phone, bezel, notch, window '
+                'or other surround (app-shorts guideline 4); run the game or app full bleed')
     return None
 
 

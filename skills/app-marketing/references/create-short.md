@@ -14,8 +14,10 @@ take when it fits. Use the product's own speech and effects with no music. List 
 The parent handles any required claim. Never start a second maker or run the final review panel.
 Before handing off, give one fresh helper the contact sheet, full-size frames and cover, and ask for the designer
 lens in `app-shorts` `references/creative.md` ("The reviewer panel"). Hand off only when it says `pass` with every
-score 8 or more; otherwise fix what it names and ask a new helper. Save its last answer here as `design-review.json`
-(`{ "verdict", "serif", "fonts": [], "scores": { typography, composition, colour, motion, polish, iphone } }`).
+score 8 or more and no frame shows the product inside a phone, bezel, notch, window or other surround (guideline 4:
+run it full bleed); otherwise fix what it names and ask a new helper. Save its last answer here as `design-review.json`
+(`{ "verdict", "serif", "device", "fonts": [], "scores": { typography, composition, colour, motion, polish, iphone } }`,
+`device` false only when every frame is full bleed).
 
 Return a 1080 by 1920 `cut.mp4`, `script.md`, `script-review.json`, `checklist.md` and `evidence.md` here.
 Include source paths, time codes, rights, the safe-zone sheet, full-size key frames, audio and legibility
