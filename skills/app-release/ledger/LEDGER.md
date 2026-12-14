@@ -4,6 +4,12 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## Lessons incorporated into v2.40.6 (2026-12-13)
+
+- Importron 1.0.2 received another 2.1 request about Clinical Health Records despite detailed Notes.
+  Check access to each copy and the separate analytics payload. Match any attachment claims to this version.
+  `asc.mjs status` now points rejected clinical apps to the four questions without assuming the cause.
+
 ## Lessons incorporated into v2.40.5 (2026-12-12)
 
 - Retry setup and use a fresh export. A transient setup error could skip the whole review sweep.
