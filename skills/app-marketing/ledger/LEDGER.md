@@ -143,3 +143,4 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.49.2 | 2026-12-12 | Record when the Mac runner cannot reach the signed-in browser for Shorts follow-up. | The YouTube API worked. The runner had no native browser tools, and macOS did not grant it capture or input access. |
 | 1.50.0 | 2026-12-12 | Route cuts and revisions to Astra 6.3. Keep the current reviewers and publisher. | James gave Codex creation only. |
 | 1.50.1 | 2026-12-12 | Retry setup and resume partial Vegas work on the next daily pass. | A partial pass used to count as a full week. |
+| 1.50.2 | 2026-12-14 | Search guides open with a passage that answers the exact question, and AI-citation reads span weeks. `llms.txt` and schema count as no measured reach. | Marketing research 2026-12-14 (P-059, P-051): Ahrefs and AgentGEO found clearer answers get cited, and bots rarely fetch llms.txt. |

@@ -132,6 +132,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-14 | Claude | App Marketing 1.50.2: search guides open with a passage that answers the exact question, and AI-citation reads span weeks; `llms.txt` and schema count as no measured reach (marketing research 2026-12-14, P-059, P-051). | [Channels](../skills/app-marketing/references/channels.md) |
 | 2026-12-13 | Claude | `create-short.py` refuses a maker handoff without a passing `design-review.json` (verdict pass, no serif, every score 8 or more), so the designer gate from skills#481 is enforced in code. | [Make one Short](../skills/app-marketing/references/create-short.md) |
 | 2026-12-13 | Claude | The Shorts maker gets the panel's designer lens before handoff and revises until it passes (8 or more on every score). Eleven Mac panel rounds on three apps that day failed that same gate on faults the maker could see. | [Make one Short](../skills/app-marketing/references/create-short.md) |
 | 2026-12-12 | Codex | Clean Streets tracks each first ask through rewrites and resumes after interruptions. Blind judges cite wording, and the local email detector reports uncertainty separately. | [Voice check](../skills/voice-check/SKILL.md) |

@@ -85,3 +85,9 @@ Append a row each time.
 | 2026-12-07 | inte.asha.org survey mirror | Added | Reads ASHA survey PDFs that www.asha.org blocks (403) |
 | 2026-12-07 | Ahrefs and EZY Research llms.txt log studies | Added, strong | Server logs with counts per bot |
 | 2026-12-07 | searchengineland.com, sterlingsky.ca, mrbenchmarks.com key findings | Unreadable | 403, an empty page and a 404 on 2026-12-07 |
+| 2026-12-14 | Hunter seasonality and State of Email Outreach (hunter.io) | Added, B | Each sender against its own typical month over five years; the outreach report is correlational and Hunter sells the tool |
+| 2026-12-14 | Ahrefs ChatGPT citation study (2026-12-08) | Added, strong | Cited against skipped pages from the same answers, with nulls reported (schema) |
+| 2026-12-14 | GigRadar Upwork market report | Added, B at best | Large proposal dataset; agencies only, and it sells proposal tooling |
+| 2026-12-14 | Boston Youth Credit Building RCT and CFPB coaching report | Added, strong | Randomized recruitment of 18 to 29 year olds through named partner types |
+| 2026-12-14 | Volume app-marketing page (tryvolume.app/working/apps.md) | Added, C | Breakout posts only, as with its other niches |
+| 2026-12-14 | support.patreon.com, patreon.com/blog, globenewswire.com, thieme-connect.com, searchengineland.com, techrepublic.com | Unreadable | 403 or bot checks on 2026-12-14 (Patreon for the third week); read GivingTuesday through give.org |

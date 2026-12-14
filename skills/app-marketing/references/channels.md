@@ -127,8 +127,8 @@ store data (2026-11-19).
 | Custom product pages | mac | A page per audience, once a channel sends enough traffic to matter |
 | Review replies | mac | They show on the product page |
 | YouTube comment replies and channel settings | mac | The owner's own channel, by `youtube-growth` and `app-shorts`. A settings change logs the old value. Pinning a comment needs a Studio sign-in, so it is dropped, never left open |
-| Search guides | cloud | Compounding traffic from people already looking. Judged at 8 weeks, not 8 days |
-| llms.txt and structured data | cloud | What assistants read when someone asks what to play or install. Generated, so it stays true |
+| Search guides | cloud | Compounding traffic from people already looking. Judged at 8 weeks, not 8 days. Open each guide with one passage that answers the exact question searched, in plain words; a clearer answer beats added statistics or quotes for being cited in AI answers ([Ahrefs, 2026-12-08](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/); [AgentGEO](https://arxiv.org/abs/2603.09296)). ChatGPT first cites a new page after a median 76 days and drops most citations within a day, so an AI-citation read covers weeks of repeated checks, never one day |
+| llms.txt and structured data | cloud | Generated, so it stays true and costs nothing. Count it as no measured reach: AI bots almost never fetch `llms.txt`, and adding schema showed no significant lift in ChatGPT citations ([Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), [EZY](https://www.ezy.ai/research/do-ai-bots-read-llms-txt)). AI answers find pages through search indexes ([Google](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality)), so the page text is the lever |
 | Businesses in ChatGPT | cloud and mac | Runs keep the websites, `llms.txt` and schema.org data true, which ChatGPT cites. Claiming a profile is owner-only, so it is never open work ([the reference](chatgpt-business-hub.md)) |
 | Press page | cloud | Inbound: makes it easy for anyone who finds the app to write about it |
 | Directories and review sites | mac | [Below](#directories-and-review-sites) |
