@@ -37,6 +37,24 @@ def runs(mask):
     return list(zip(edges[::2].tolist(), edges[1::2].tolist()))
 
 
+def copied_audio(samples):
+    """Look for 20 ms of audible PCM copied within the next two seconds.
+
+    Normal pitch cycles vary slightly. A looped breath can repeat bit for bit
+    even when the lead-in hides it in the score for the whole file.
+    """
+    size = RATE // 50
+    pcm = np.rint(np.clip(samples * 32768, -32768, 32767)).astype("<i2").tobytes()
+    for start in range(0, len(samples) - 2 * size + 1, size // 2):
+        end = start + size
+        if np.max(abs(samples[start:end])) <= .01:
+            continue
+        hit = pcm.find(pcm[2*start:2*end], 2*end, 2*(end + 2*RATE))
+        if hit >= 0 and hit % 2 == 0:
+            return True
+    return False
+
+
 def stats(samples):
     db = envelope(samples)
     ref = np.percentile(db, 95)
@@ -65,6 +83,7 @@ def stats(samples):
         ("abrupt-edge", max(abs(samples[0]),abs(samples[-1])) > .005),
         ("late-start", first > 25), ("long-gap", gap > 55),
         ("long-tail", tail > 24), ("repeat", repeat > .24),
+        ("copied-audio", copied_audio(samples)),
         ("thin", low < -12), ("dull", high < -27), ("bright", high > 1),
     ] if issue]
     return dict(seconds=round(len(samples)/RATE, 4), lead_ms=10*first,

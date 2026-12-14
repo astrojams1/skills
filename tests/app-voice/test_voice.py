@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Offline tests for take safety and speech processing. No account or network required."""
+import base64
 import importlib.util
+import json
 import os
 from pathlib import Path
 import shutil
@@ -8,7 +10,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 SCRIPTS = Path(__file__).resolve().parents[2] / "skills" / "app-voice" / "scripts"
 sys.path.insert(0, str(SCRIPTS))
@@ -23,6 +25,26 @@ if HAS_AUDIO:
 
 
 class Takes(unittest.TestCase):
+    def test_reject_runaway_take_before_saving_any_audio(self):
+        request = dict(script="Ffff", instructions="Hold the sound", model="test", voice="sample")
+        client = MagicMock()
+        socket = client.connect.return_value.__enter__.return_value
+        delta = json.dumps(dict(type="response.output_audio.delta", delta=base64.b64encode(bytes(24000)).decode()))
+        ready = ['{"type":"session.created"}', '{"type":"session.updated"}']
+        done = '{"type":"response.done","response":{"status":"completed"}}'
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(sys.modules, {"websockets.sync.client": client}):
+            folder = Path(tmp)
+            socket.recv.side_effect = ready + [delta, delta, delta]
+            with self.assertRaisesRegex(RuntimeError, "exceeds"):
+                record.stage(folder, "f", request, "fake", max_seconds=1)
+            self.assertEqual(list(folder.iterdir()), [])
+            client.connect.return_value.__exit__.assert_called_once()
+            socket.recv.side_effect = ready + [delta, delta, done]
+            record.stage(folder, "f", request, "fake", max_seconds=1)
+            self.assertEqual(record.stage(folder, "f", request, "fake", max_seconds=1), "unchanged")
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                record.stage(folder, "f", request, "fake", max_seconds=.9)
+
     def test_cached_take_uses_request_and_bytes(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(record, "record") as fake:
             folder = Path(tmp)
@@ -67,6 +89,13 @@ class Audio(unittest.TestCase):
         stats = audit.stats(np.r_[self.gap, self.frames, self.gap])
         self.assertIn("late-start", stats["listen"])
         self.assertEqual(stats["lead_ms"], 300)
+
+    def test_copied_breath_with_a_loud_lead_in(self):
+        breath = self.frames[:720] / 4
+        middle = np.random.default_rng(11).normal(0, .02, 3001)
+        x = np.r_[self.frames, self.gap, breath, middle, breath]
+        self.assertIn("copied-audio", audit.stats(x)["listen"])
+        self.assertNotIn("copied-audio", audit.stats(np.r_[self.gap, self.frames, self.gap])["listen"])
 
     def test_cue_needs_one_clear_gap(self):
         word = np.r_[self.frames, self.gap, self.frames * .5]

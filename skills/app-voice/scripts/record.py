@@ -4,6 +4,7 @@ import argparse
 import base64
 import hashlib
 import json
+import math
 from pathlib import Path
 import sys
 from urllib.parse import urlencode
@@ -16,8 +17,9 @@ DEFAULT = ("Read the line in the user message exactly once, word for word. Do no
            "room reflections, music or background noise.")
 
 
-def record(key, request):
+def record(key, request, max_seconds=None):
     from websockets.sync.client import connect
+    limit = None if max_seconds is None else 2 * int(max_seconds * RATE)
     url = "wss://api.openai.com/v1/realtime?" + urlencode({"model": request["model"]})
     with connect(url, additional_headers={"Authorization": "Bearer " + key},
                  open_timeout=18, close_timeout=3) as socket:
@@ -45,7 +47,11 @@ def record(key, request):
         while True:
             event = receive()
             if event["type"] == "response.output_audio.delta":
-                pcm.extend(base64.b64decode(event["delta"], validate=True))
+                chunk = base64.b64decode(event["delta"], validate=True)
+                if limit is not None and len(pcm) + len(chunk) > limit:
+                    # Leave the socket context immediately. A partial word is never a take.
+                    raise RuntimeError(f"Take exceeds {max_seconds:g} seconds. Check the script and timing.")
+                pcm.extend(chunk)
             elif event["type"] == "response.output_audio_transcript.done":
                 transcript = event["transcript"]
             elif event["type"] == "response.done":
@@ -56,17 +62,21 @@ def record(key, request):
                 return pcm, transcript, result.get("usage")
 
 
-def stage(folder, name, request, key):
+def stage(folder, name, request, key, max_seconds=None):
     wav = folder / (name + ".wav")
     metadata = folder / (name + ".json")
     if wav.exists() or metadata.exists():
         if wav.is_file() and metadata.is_file():
             saved = json.loads(metadata.read_text())
             if saved.get("request") == request and saved.get("sha256") == digest(wav):
+                if max_seconds is not None:
+                    with wave.open(str(wav), "rb") as audio:
+                        if audio.getnframes() > max_seconds * audio.getframerate():
+                            raise ValueError(f"{name} exceeds {max_seconds:g} seconds. Use a fresh take folder.")
                 return "unchanged"
         raise ValueError(f"{name} exists with different or incomplete data. Use a fresh take folder")
 
-    pcm, heard, usage = record(key, request)
+    pcm, heard, usage = record(key, request, max_seconds)
     with wav.open("xb") as stream, wave.open(stream, "wb") as out:
         out.setparams((1, 2, RATE, 0, "NONE", "not compressed"))
         out.writeframes(pcm)
@@ -89,8 +99,11 @@ def main():
     p.add_argument("--model", default="gpt-realtime-2.1")
     p.add_argument("--instructions-file", type=Path)
     p.add_argument("--cue", default="", help="separate lead-in for short words, e.g. Listen.")
+    p.add_argument("--max-seconds", type=float, help="reject a take longer than its time slot, including any cue")
     p.add_argument("--only", nargs="+")
     args = p.parse_args()
+    if args.max_seconds is not None and (not math.isfinite(args.max_seconds) or args.max_seconds <= 0):
+        p.error("--max-seconds must be positive and finite")
     lines = json.loads(args.lines.read_text())
     if not isinstance(lines, dict) or not lines:
         p.error("need an object of lines")
@@ -109,7 +122,7 @@ def main():
     for name in names:
         script = (args.cue + " " + lines[name]).strip()
         request = dict(model=args.model, voice=args.voice, instructions=instructions, script=script)
-        print(name, stage(args.folder, name, request, key), flush=True)
+        print(name, stage(args.folder, name, request, key, args.max_seconds), flush=True)
 
 
 if __name__ == "__main__":
