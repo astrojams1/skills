@@ -46,13 +46,17 @@ python "$V/master.py" "$TAKE/bear.wav" "$CUTS/bear.m4a" --cut-cue
 
 Pass `--model`, `--voice` and `--instructions-file` to compare takes. Omit `--only` for a whole script. Clip IDs are filenames without the extension. Review any mismatch with the returned transcript. A short lead-in can give a single word a clean start. Listen for the gap, the word and any stray speech. The cutter requires one clear gap. If a gap is missing or a syllable went missing, record another take.
 
+For a timed cue, set `--max-seconds` to the longest usable take, including any lead-in and room to trim. A model can keep saying a single sound for minutes. The recorder closes the stream if the take runs over and saves no partial file. It also checks the length of any matching saved take. Without this option, the tool accepts speech of any length.
+
 ## Master the sound
 
 The preset expects the model's 24 kHz mono PCM WAV. For sources at other rates or in stereo, keep their native quality and adapt the preset. Choose Apple Lossless M4A or PCM WAV by file extension. For a platform with other needs, export from the clean master once and test that exact export. Check app size.
 
 The preset applies plain gain first. It limits peaks only if needed, then decodes the result to check timing, loudness and peak level. Giraffe Stretch uses −19 LUFS for mono speech with a tolerance of 0.4 LU and true peak at or below −1.2 dBTP. LUFS measures perceived loudness over time. True peak catches peaks between samples. These are working targets for one game. Set `--target` for the app's mix. Very short sounds still need a listening comparison.
 
-Use `--keep-timing` for aligned words and sounds. The ordinary trim adds space for quiet starts and ends. Check exact cue times again after editing. For a sustained sound keep a smooth middle. For a sound such as p or k, space out crisp releases. Keep each release in time with the screen.
+Use `--keep-timing` for aligned words and sounds. The ordinary trim adds space for quiet starts and ends. Check exact cue times again after editing. For a sound such as p or k, space out crisp releases. Keep each release in time with the screen.
+
+Aim for a single clean take of a held sound. A crossfade can soften a join and still leave a pulse. Listen to the sound on its own, then next to sounds a child could mix up, such as f and s. If the pulse is in the source, try another take. A hum has a pitch, so a repeat flag can be normal. The `copied-audio` flag points to the same 20 ms of audible samples within two seconds. Check for a loop or an intentional repeated cue.
 
 ## Check the delivered speech
 

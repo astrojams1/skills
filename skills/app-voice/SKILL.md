@@ -2,7 +2,7 @@
 name: app-voice
 description: Add or improve spoken audio in an app and test what people hear. Use when a user asks for narration, a new voice model, clearer speech, better volume, or a check for echo, thin sound or wrong words.
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # App voice
@@ -42,6 +42,8 @@ Keep a short sample of the old sound. Use the [voice guide](references/voice.md)
 Tell the owner what changed and share a short sample. Name the voice and the reason you chose it. Give the counts for file checks and listening checks. Say what you tested in the app, what remains untested and what got in the way. Link the work and the next run's notes.
 
 ## Gotchas
+
+- **Listen to held sounds alone (2026-12-13).** A clear question can hide a buzz in the sound that follows. Check the raw take and the final cut. Avoid looping a short breath.
 
 - **Check the first sound (2026-12-13).** A model can say a letter name in place of its sound. Listen to both the whole word and the sound alone.
 - **Check the end (2026-12-13).** A soft final f can look like room noise. Cutting it off can change a word.
