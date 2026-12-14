@@ -323,11 +323,11 @@ Weakest number this week: active SLPs, still none ([OKR](https://github.com/astr
   - reaches: Clark County SLPs. size: the queue. effort 1. moves: human replies. pattern: cold email.
   - Measure: human replies per delivered contact, pooled. Bar: 1 per 60. First verdict 7 days after it ships.
   - Rules: the sender rejects mail that mentions AI; no guessed addresses; the billing-code rules.
-- **Land first emails on Jan 5 and 6, weekday mornings** (`research:2026-12-14#P-040`):
+- **Keep sending on school days; skip only the break** (`research:2026-12-14#P-040`):
   - Background: Belkins found weekday mornings best; December is only slightly weaker, but CCSD is closed Dec 21 to
     Jan 1.
-  - What to build: queue nothing to land during winter break. Hold the next batch for the first school-day mornings
-    after it.
+  - What to build: keep sending every ready first email on school-day mornings through Dec 18. Only mail that would
+    land Dec 21 to Jan 1 moves, to the mornings of Jan 4 to 6. Nothing ready is held back before the break.
   - effort 1. moves: replies. Measure: human replies per delivered, January batch against December. Verdict: 2027-01-12.
 
 ## Results back
