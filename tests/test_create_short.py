@@ -2,6 +2,7 @@ import importlib.util
 import json
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -43,6 +44,31 @@ class DesignGate(unittest.TestCase):
 
     def test_unreadable(self):
         self.assertIn('Unreadable', create_short.design_problem(self.folder(raw='{')))
+
+    def test_resume_checks_design_before_reusing_caption_results(self):
+        with tempfile.TemporaryDirectory() as tmp, patch.object(create_short, 'ROOT', Path(tmp)), \
+                patch('sys.argv', ['create-short.py', 'app', 'episode', '--profiles', tmp]), \
+                patch.object(create_short, 'check', return_value='hash'), \
+                patch.object(create_short.subprocess, 'run') as maker, \
+                patch.object(create_short, 'confirm_captions', return_value={'readings': 4, 'minimum': 5}) as vision:
+            folder = Path(tmp) / 'app' / 'episode'
+            folder.mkdir(parents=True)
+            receipt = folder / 'candidate.json'
+            data = dict(model=create_short.MODEL, sha256='hash', captions={'readings': 3, 'minimum': 6})
+            receipt.write_text(json.dumps(data))
+            review = folder / 'design-review.json'
+            review.write_text(json.dumps({k: v for k, v in GOOD.items() if k != 'device'}))
+            with self.assertRaisesRegex(SystemExit, 'device'):
+                create_short.main()
+            review.write_text(json.dumps(GOOD))
+            create_short.main()
+            vision.assert_not_called()
+            data['captions']['minimum'] = 4.48
+            receipt.write_text(json.dumps(data))
+            create_short.main()
+            vision.assert_called_once_with(folder, 'hash')
+            self.assertEqual(json.loads(receipt.read_text())['captions']['minimum'], 5)
+            maker.assert_not_called()
 
 
 if __name__ == '__main__':

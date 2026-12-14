@@ -98,10 +98,6 @@ def main():
             data = json.loads(receipt.read_text())
             if data['sha256'] != check(folder) or data['model'] != MODEL:
                 raise ValueError('Changed master or model. Recheck this cut before review.')
-            if data.get('captions', {}).get('readings'):
-                print(receipt)
-                return
-            receipt.unlink()
         else:
             brief = SKILLS / 'app-marketing/references/create-short.md'
             prompt = (f'Read /Users/astro/AGENTS.md and follow {brief} for creation only. '
@@ -118,10 +114,15 @@ def main():
                                       text=True, stderr=log, stdout=subprocess.DEVNULL)
             if proc.returncode or not reply.exists() or reply.read_text().strip() != 'READY_FOR_REVIEW':
                 sys.exit('No handoff. Read result.txt or maker.log in the episode folder. Resume the same ID.')
-            problem = design_problem(folder)
-            if problem:
-                sys.exit(problem + '. Revise with --revise and the designer notes in feedback.md.')
             data = dict(model=MODEL, app=args.app, episode=args.episode, sha256=check(folder), status='needs-review')
+        # A saved master can predate the current designer questions.
+        problem = design_problem(folder)
+        if problem:
+            sys.exit(problem + '. Revise with --revise and the designer notes in feedback.md.')
+        captions = data.get('captions') or {}
+        if captions.get('readings', 0) > 0 and captions.get('minimum', 0) >= 4.5:
+            print(receipt)
+            return
         data['captions'] = confirm_captions(folder, data['sha256'])
         tmp = receipt.with_suffix('.tmp')
         tmp.write_text(json.dumps(data, indent=2)+'\n')
