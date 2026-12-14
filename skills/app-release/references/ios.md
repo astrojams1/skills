@@ -219,6 +219,8 @@ Only rows with `reviewVersionId` go to review: omit it for a product that does n
 
 By guideline:
 
+- **2.1, Clinical Health Records:** follow the [four questions](app-types.md#clinical-health-records).
+  Check the current message even if a previous build received the same request.
 - **2.1, per-use charges:** answer as [app types](app-types.md) "Per-use consumable purchases" says, in Notes and the
   reply. Keep earlier answers when fitting Notes in Apple's limit. When only the review package changes, keep the
   verified build.

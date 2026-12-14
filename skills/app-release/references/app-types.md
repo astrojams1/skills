@@ -13,6 +13,22 @@ Never copy another app's answers: derive each from the shipped app.
   so "Data Not Collected" is rarely right for an online app.
 - Content rights, encryption export compliance, age rating, target audience, ads declaration.
 
+## Clinical Health Records
+
+For an app with the `health-records` entitlement, check the submitted source, privacy disclosures and saved Review
+Notes against these questions. They come from two Guideline 2.1 requests for Importron (2026-10-26 and 2026-12-12).
+
+1. **What moves where and when?** Name the record types, reads, writes, triggers and upload destinations.
+   Explain any user-confirmed handoff and how the app verifies a save.
+2. **Which features need access?** Give the controls for consent, refusal and revocation. Say what works without it.
+3. **What else uses the information?** Trace derived data, counters and prompts. Check the fields and retry behavior
+   of any separate analytics request before describing it.
+4. **Who can access each copy?** Cover memory, files, local history, backups, Health, sync and servers as applicable.
+   Say what closing the document, revoking permission and deleting the app each do.
+
+Read back the saved notes and any named attachments for this version. A prior version's files may be missing.
+If Apple asks again, answer the current message directly with authorization, even if the notes already cover it.
+
 ## Per-use consumable purchases
 
 Some utilities charge per document, conversion or action. Before submitting one, and in answer to a 2.1 question about

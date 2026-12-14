@@ -455,6 +455,15 @@ export function rejectionAdvice(ageRating, state) {
       + 'before changing anything. ' + SPAM_REJECTION_ADVICE;
 }
 
+// The entitlement tells us which guidance may apply. Only the reviewer's message tells us why Apple rejected it.
+export function clinicalReviewAdvice(entitlements, state) {
+  const access = entitlements?.['com.apple.developer.healthkit.access'];
+  if (state !== 'REJECTED' || ![access].flat().includes('health-records')) return null;
+  return 'If Apple asks about Clinical Health Records under 2.1, verify the four answers against the submitted build '
+    + '(references/app-types.md). Explain who can access each data store and separate clinical transfers from analytics. '
+    + 'Apple may need a direct reply even when the answers are already in Review Notes.';
+}
+
 // IDENTITY_NAME_FILLER are words too common in app names to show two records are the same app.
 const IDENTITY_NAME_FILLER = new Set(['the', 'a', 'an', 'and', 'of', 'for', 'to', 'my', 'your', 'with', 'app', 'abc', 'abcs',
   'kids', 'learn', 'learning', 'game', 'games', 'lite', 'pro', 'free', 'legacy', 'ios']);
@@ -638,7 +647,11 @@ async function status() {
   for (const item of versions) {
     console.log('  version', item.attributes.versionString, versionState(item), 'id', item.id);
     const advice = item.attributes.versionString === STORE.version && rejectionAdvice(STORE.ageRating, versionState(item));
-    if (advice) console.log('    ' + advice);
+    if (advice) {
+      console.log('    ' + advice);
+      const clinical = clinicalReviewAdvice(IOS.requiredEntitlements, versionState(item));
+      if (clinical) console.log('    ' + clinical);
+    }
   }
   const builds = await api('/v1/builds?filter[app]=' + IOS.ascAppId + '&sort=-uploadedDate&limit=5&include=buildBetaDetail');
   for (const item of builds.data) {
