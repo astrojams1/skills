@@ -132,6 +132,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-14 | Claude | Shorts maker handoff: the maker's designer answers `device`, and `create-short.py` refuses a cut that shows the product inside a phone, bezel, notch or window (guideline 4); app-marketing 1.50.3 | this PR |
 | 2026-12-14 | Codex | Restored direct Pipsqueak clinician outreach alongside the pilot. The school passes now check the queue, reach new schools and measure unique replies and trial interest separately. | [Daily work](https://github.com/astrojams1/pipsqueak/blob/main/docs/go-to-market.md#each-daily-run), [outreach counts](https://github.com/astrojams1/pipsqueak/blob/main/marketing/gtm/measure.sql) |
 | 2026-12-14 | Codex | Pipsqueak’s three school passes now work replies, pilot setup and invited distribution. The app profile adds Mac inbox work, a release comparison and a parent resource test. School and Mac outreach share a rolling budget. | [School playbook](https://github.com/astrojams1/pipsqueak/blob/main/docs/go-to-market.md), [parent profile](https://github.com/astrojams1/app-sites/blob/main/marketing/apps/pipsqueak.json) |
 | 2026-12-14 | Claude | App Marketing 1.50.2: search guides open with a passage that answers the exact question, and AI-citation reads span weeks; `llms.txt` and schema count as no measured reach (marketing research 2026-12-14, P-059, P-051). | [Channels](../skills/app-marketing/references/channels.md) |

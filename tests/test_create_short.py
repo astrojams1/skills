@@ -9,7 +9,7 @@ spec = importlib.util.spec_from_file_location('create_short', ROOT / 'skills/app
 create_short = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(create_short)
 
-GOOD = {'verdict': 'pass', 'serif': False, 'fonts': ['Inter'],
+GOOD = {'verdict': 'pass', 'serif': False, 'device': False, 'fonts': ['Inter'],
         'scores': {k: 8 for k in create_short.DESIGN_KEYS}}
 
 
@@ -35,6 +35,11 @@ class DesignGate(unittest.TestCase):
     def test_not_yet_or_serif(self):
         self.assertIsNotNone(create_short.design_problem(self.folder(dict(GOOD, verdict='not yet'))))
         self.assertIsNotNone(create_short.design_problem(self.folder(dict(GOOD, serif=True))))
+
+    def test_device_frame_or_unanswered(self):
+        self.assertIn('device', create_short.design_problem(self.folder(dict(GOOD, device=True))))
+        review = dict(GOOD); del review['device']
+        self.assertIn('device', create_short.design_problem(self.folder(review)))
 
     def test_unreadable(self):
         self.assertIn('Unreadable', create_short.design_problem(self.folder(raw='{')))
