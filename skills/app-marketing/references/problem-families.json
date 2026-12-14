@@ -181,7 +181,7 @@
         "2026-12-12 app-sites#474: Moment to Meaning opened at its account prompt in the web build"
       ],
       "cause": "The Short needs a real app response to a fictional input. The web app requires an account, and there was no released fixture or eligible test session.",
-      "fix": "Check for an existing signed-in test session or a released synthetic fixture. Keep the episode due until one can return the real response."
+      "fix": "Use an existing test session or released sample. If the story needs a new reply and neither can supply it, change the story. Use a real example from the current listing, keeping its input and response together. Never invent a reply or open an account."
     },
     {
       "key": "shorts-signed-browser-unavailable",

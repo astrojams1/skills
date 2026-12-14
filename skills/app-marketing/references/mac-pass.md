@@ -143,7 +143,10 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      ```
 
      The [maker brief](create-short.md) ends at a private cut. If it needs a take, supply a verified capture
-     with test data as below. Put the path in the episode's `brief.md` and resume. Use the product audio.
+     with test data as below. Put the path in the episode's `brief.md` and resume.
+     If a sign-in blocks the take, check the app's published examples.
+     Match the example to the live listing. Keep its input and response together, and give Astra the
+     source in the same episode's `brief.md`. A new story needs fresh script reviews. Use the product audio.
      Handle the required source claim in the parent. If Astra fails, keep its work, retry on Astra and
      log the failed step. Never switch the maker to Claude or mark that item done.
    - **Run the existing checks and panel.** Require `candidate.json`, a matching SHA-256 and a still due app.
