@@ -70,6 +70,20 @@ class DesignGate(unittest.TestCase):
             self.assertEqual(json.loads(receipt.read_text())['captions']['minimum'], 5)
             maker.assert_not_called()
 
+    def test_contrast_rule_covers_captions_not_game_art(self):
+        lines = [['long', 'flight', 'no', 'wi', 'fi'], ['app', 'store']]
+        good = [dict(text=t, ratio=17, at=0) for t in ('Long', 'flight.', 'No', 'App', 'Store')]
+        art = dict(text='OBBBEERER', ratio=3.1, at=4)
+        self.assertIsNone(create_short.caption_problem(good + [art], lines))
+        self.assertIn('Store 4.4', create_short.caption_problem(good + [dict(text='Store', ratio=4.4, at=6)], lines))
+        # Without a caption file every word counts, as before.
+        self.assertIn('OBBBEERER', create_short.caption_problem(good + [art], []))
+
+    def test_unread_caption_fails(self):
+        seen = [dict(text='Long flight', ratio=17, at=0), dict(text='xqzz', ratio=2, at=5)]
+        self.assertIn('app store', create_short.caption_problem(seen, [['long', 'flight'], ['app', 'store']]))
+        self.assertIn('no text', create_short.caption_problem([], [['long']]))
+
 
 if __name__ == '__main__':
     unittest.main()
