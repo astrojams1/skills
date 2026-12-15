@@ -109,9 +109,9 @@ Judge every round against each line below. The weakest line is what to fix next;
 7. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
 8. **Honest about the product.** It shows what the product can do; staging and editing are fine.
 9. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
-10. **Obviously an iPhone app, and obviously easy.** A real iPhone is on screen, large, the way Apple shows apps,
-   not a flat rectangle of UI or a cartoon. The app's part is the shortest real path to the result, with the
-   cleanest screens; never linger on dense lists, forms or settings. If it looks complicated, it is wrong, however
+10. **Obviously an iPhone app, and obviously easy.** The app's own screens run full bleed, large and real
+   (guideline 4: no phone body, bezel or window), never a cartoon of them; a caption can say "on iPhone". The app's
+   part is the shortest real path to the result, with the cleanest screens; never linger on dense lists, forms or settings. If it looks complicated, it is wrong, however
    true it is.
 11. **Findable.** A viewer who wants the app knows what to type: the search phrase is on screen in the last beat,
    readable for 1.5 s or more, and on the description's first line (`posting.md`, "Find the app").
@@ -181,8 +181,8 @@ fresh every time. If `rules` reports a missing source, fix it before the panel r
    focal point a frame, intentional space, nothing under YouTube's controls), **colour** (a deliberate palette,
    strong contrast, nothing muddy or clashing), **motion** (cuts, moves and pacing feel deliberate, nothing janky),
    **polish** (no glitch, artifact, blurry or stretched frame; it looks professionally made, not like a template),
-   **iphone** (the app looks great and easy on a real iPhone). It lists every typeface it sees, says whether any is
-   a serif, and gives a verdict, `pass` or `not yet`, with the ugliest frame named. It never asks for a house style:
+   **iphone** (the app's own screens, full bleed, look great and easy; the missing phone body is never a fault).
+   It lists every typeface it sees, says whether any is a serif, and gives a verdict, `pass` or `not yet`, with the ugliest frame named. It never asks for a house style:
    a fresh look is welcome as long as it is beautiful.
 3. **The skeptic.** Truth, clarity, brand and selling: is every claim real, is the app on sale today (a "coming soon"
    Short fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything

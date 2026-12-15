@@ -49,7 +49,11 @@ def find_checkouts(roots, depth):
             if line.startswith("worktree ") and os.path.isdir(line[9:]):
                 found.add(line[9:])
                 listed.add(os.path.realpath(line[9:]))
-    return sorted(found)
+    # Git prints real paths, so a root reached through a symlink (macOS /var) names the same checkout twice.
+    unique = {}
+    for path in sorted(found, key=lambda p: (p.startswith("/private/"), p)):
+        unique.setdefault(os.path.realpath(path), path)
+    return sorted(unique.values())
 
 
 def status_entries(path, every_file=False):
