@@ -92,6 +92,10 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 Codex or any other registered engine takes it if Claude has not
 ([marketing-schedules.md](marketing-schedules.md)). Other scheduled tasks are listed in this repository's `AGENTS.md`.
 
+### Personal work outside the business schedules
+
+The personal board search uses the shared voice check for invited applications and replies. It has its own [Mac schedule](mac-schedule.md) slot. It shares no business queue or cold sender. Its source records and email history stay private.
+
 ## How the parts feed each other
 
 1. **Research (Monday).** `marketing-research` writes the brief, with at least two ideas for every business, each
@@ -132,6 +136,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-15 | Codex | Listed the separate personal board search. No change to business outreach or mailbox permissions. | [Mac schedule](mac-schedule.md) |
 | 2026-12-15 | Claude | App Shorts 2.24.3 and App Marketing 1.50.6: one designer prompt, sent word for word by the Shorts maker and the Mac pass. Added the Pipsqueak parent's-turn trial and retired the weak Rhythm Short. | [Prompt](../skills/app-shorts/assets/designer-prompt.md), [experiments](../skills/app-shorts/ledger/experiments.md) |
 | 2026-12-15 | Claude | App Marketing 1.50.5: the Shorts maker's contrast check covers the caption words, as the rule says, and fails a caption Vision cannot read. Game art and an app's own dimmed controls no longer fail a cut. | [create-short.py](../skills/app-marketing/scripts/create-short.py) |
 | 2026-12-15 | Claude | App Shorts 2.24.2: the review bar and the designer's `iphone` score ask for the app's own screens full bleed, no longer for a real iPhone on screen. The old lines contradicted guideline 4 and the maker's `device` gate. | [Bar](../skills/app-shorts/references/creative.md) |
