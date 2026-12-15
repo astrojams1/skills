@@ -206,7 +206,8 @@ class TestAudit(unittest.TestCase):
             folder = Path(d)
             result = folder / 'parent-legibility.json'
             for words in ([], [{'ratio': 3}], [{'ratio': 6}]):
-                with patch.object(maker.subprocess, 'run', side_effect=lambda *a, **kw: result.write_text(json.dumps(words))), \
+                with patch.object(maker.subprocess, 'run', side_effect=lambda *a, **kw: result.write_text(json.dumps(words)) and
+                                  maker.subprocess.CompletedProcess(a, 0)), \
                      patch.object(maker, 'check', return_value='hash'):
                     if not words or words[0]['ratio'] < 4.5:
                         with self.assertRaises(ValueError):
