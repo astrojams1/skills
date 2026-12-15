@@ -109,6 +109,12 @@ def skills(home, code, issues, refresh=False):
                 upstream.update(refs)
             except (OSError, RuntimeError, ValueError, subprocess.SubprocessError) as exc:
                 issues.append('Check project ' + repo.name + ' ' + type(exc).__name__)
+    # A symlink above home or code (macOS /var) is not a second name for the skill.
+    real = [(base, base.resolve()) for base in (code, home)]
+
+    def direct(path):
+        return next((to / path.relative_to(base) for base, to in real if path.is_relative_to(base)), path)
+
     rows = {}
     for path in sorted(files | upstream.keys()):
         try:
@@ -119,7 +125,7 @@ def skills(home, code, issues, refresh=False):
                 sha = digest(content) if content is not None else None
                 rows[key] = dict(key=key, name=path.parent.name if path.name == 'SKILL.md' else path.stem,
                                  sha=sha, aliases=[], review=hints((content or b'').decode(errors='replace')))
-            if path != target:
+            if direct(path) != target:
                 rows[key]['aliases'].append(str(path))
             if path in upstream:
                 rows[key]['default_sha'], rows[key]['default_review'] = upstream[path]

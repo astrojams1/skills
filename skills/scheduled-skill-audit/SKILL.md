@@ -2,7 +2,7 @@
 name: scheduled-skill-audit
 description: Run and repair Claude Code schedules in Codex, with deep tests of marketing work and its results. Use for a weekly audit, new tasks or skills, missed jobs or wasted effort.
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   ledger: ledger/LEDGER.md
 ---
 
