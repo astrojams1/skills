@@ -61,18 +61,57 @@ def design_problem(folder):
     return None
 
 
+def caption_lines(folder):
+    """Each caption's words from captions.srt, or [] when the maker left none."""
+    path = folder / 'captions.srt'
+    if path.is_symlink() or not path.is_file():
+        return []
+    lines = [re.findall(r'\w+', l.lower()) for l in path.read_text().splitlines()
+             if l.strip() and '-->' not in l and not l.strip().isdigit()]
+    return [l for l in lines if l]
+
+
+def caption_problem(words, lines):
+    """What fails in Vision's readings, or None. The contrast rule covers captions; without a caption file, every word.
+
+    Vision also reads game art and an app's own dimmed controls as text, so those never fail a cut. A caption it
+    cannot read at all does.
+    """
+    if not words:
+        return 'Vision read no text'
+    spoken = {w for line in lines for w in line}
+    seen, low = set(), []
+    for word in words:
+        parts = set(re.findall(r'\w+', word.get('text', '').lower()))
+        if lines and not parts & spoken:
+            continue
+        seen |= parts
+        if word.get('ratio', 0) < 4.5:
+            low.append(f"{word.get('text')} {word.get('ratio')}:1 at {word.get('at')} s")
+    if low:
+        return 'Low contrast: ' + '; '.join(low[:5])
+    unread = [' '.join(line) for line in lines if 2 * len(set(line) & seen) < len(set(line))]
+    return 'Vision cannot read: ' + '; '.join(unread) if unread else None
+
+
 def confirm_captions(folder, digest):
     # Vision can return success with zero words in the restricted maker process.
     path = folder / 'parent-legibility.json'
     path.unlink(missing_ok=True)
-    subprocess.run(['swift', str(SKILLS / 'youtube-shorts/scripts/legibility.swift'),
-                    str(folder / 'cut.mp4'), '--every', '0.5', '--json', str(path)], check=True)
-    words = json.loads(path.read_text())
-    if not words or not all(w.get('ratio', 0) >= 4.5 for w in words):
-        raise ValueError('Missing or low-contrast text. Check captions on the master.')
+    # Exit 1 means some word read low; caption_problem decides whether it is a caption.
+    done = subprocess.run(['swift', str(SKILLS / 'youtube-shorts/scripts/legibility.swift'),
+                           str(folder / 'cut.mp4'), '--every', '0.5', '--json', str(path)])
+    if done.returncode not in (0, 1) or not path.is_file():
+        raise ValueError('The caption check did not run')
+    words, lines = json.loads(path.read_text()), caption_lines(folder)
+    problem = caption_problem(words, lines)
+    if problem:
+        raise ValueError(problem + '. Check captions on the master.')
     if check(folder) != digest:
         raise ValueError('Master changed during the caption check')
-    return dict(readings=len(words), minimum=min(w['ratio'] for w in words))
+    spoken = {w for line in lines for w in line}
+    ratios = [w['ratio'] for w in words if not lines or set(re.findall(r'\w+', w['text'].lower())) & spoken]
+    return dict(readings=len(ratios), minimum=min(ratios))
 
 
 def main():
