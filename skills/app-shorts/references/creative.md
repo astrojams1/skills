@@ -175,7 +175,7 @@ fresh every time. If `rules` reports a missing source, fix it before the panel r
    Shorts on a phone. Would they stop? By 3 seconds, do they know what this is and that it is an iPhone app? Does it
    look easy? In their own words: what would this app do for them, and would they download it now? Anything that
    made them want it less (a disclaimer, a weird name, a mechanic they do not care about) is named.
-2. **The designer.** A senior visual designer who judges the picture alone: it gets the contact sheet, the full-size
+2. **The designer,** sent `../assets/designer-prompt.md` word for word. A senior visual designer who judges the picture alone: it gets the contact sheet, the full-size
    frames and the cover, and nothing about the story. It scores 1 to 10, each with one line of why:
    **typography** (simple, clear sans-serif; sized and placed so every word reads at a glance), **composition** (one
    focal point a frame, intentional space, nothing under YouTube's controls), **colour** (a deliberate palette,

@@ -12,8 +12,9 @@ Use the two fresh script judges in order. Run one helper at a time. Write the sc
 gate before a new capture or edit. Keep the tally. Use real product footage with test data. Reuse a verified
 take when it fits. Use the product's own speech and effects with no music. List the source and exact cues.
 The parent handles any required claim. Never start a second maker or run the final review panel.
-Before handing off, give one fresh helper the contact sheet, full-size frames and cover, and ask for the designer
-lens in `app-shorts` `references/creative.md` ("The reviewer panel"). Hand off only when it says `pass` with every
+Before handing off, give one fresh helper the contact sheet, full-size frames and cover, and send it
+`app-shorts` `assets/designer-prompt.md` word for word, with only its blanks filled: the Mac pass judges with the same
+prompt. Hand off only when it says `pass` with every
 score 8 or more and no frame shows the product inside a phone, bezel, notch, window or other surround (guideline 4:
 run it full bleed); otherwise fix what it names and ask a new helper. Save its last answer here as `design-review.json`
 (`{ "verdict", "serif", "device", "fonts": [], "scores": { typography, composition, colour, motion, polish, iphone } }`,
