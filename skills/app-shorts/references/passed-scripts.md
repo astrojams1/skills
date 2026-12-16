@@ -72,7 +72,7 @@ one beat over the lit halls. Both scores reached 9. The judges still scored prob
 | 0.0–2.0 | Dusk reaches the solar field on a real iPhone. Two server halls are still lit. | Will your servers survive sunset? |
 | 2.0–4.0 | The player places one wind turbine as the panels fall into shadow. | Tycoon game · iPhone and iPad |
 | 4.0–7.5 | The turbine turns. Both halls stay lit as night falls. | You kept them running. |
-| 7.5–12.0 | The App Store icon and the search cue hold over the halls. | Search “Data Center: AI Frontier” |
+| 7.5–12.0 | The search cue holds over the halls. | Search “Data Center: AI Frontier” |
 
 When a judge finds the ending hard to follow, try holding the search cue and verified name together over the payoff.
 A fresh review of the Hanzi Cards tea script also flagged a split cue. Its original passing score and later scores

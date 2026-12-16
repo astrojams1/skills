@@ -71,7 +71,8 @@ Every Short made public on YouTube goes to TikTok in the same run; `shorts.mjs d
 TikTok post (`followUp` … `tiktok`). Chrome on the Mac is signed in to TikTok as `astrojams`.
 
 1. Copy the rendered master (the episode's `file`, never a download from YouTube) into the session scratchpad;
-   `file_upload` refuses other paths and takes at most 10 MB.
+   `file_upload` refuses other paths and takes at most 10 MB. Re-encode a larger copy with
+   `ffmpeg -c:v libx264 -b:v 7500k -c:a copy`; the master stays as it is.
 2. In your own Chrome tab, open `https://www.tiktok.com/tiktokstudio/upload`, `find` the hidden `input[type=file]`
    and `file_upload` the MP4.
 3. Caption (at most 2,200 characters; links do not click): the hook line, then where to get it in words ("Search
