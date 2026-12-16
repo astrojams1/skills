@@ -51,11 +51,12 @@ Every line under "Make it" goes on each Short's rules checklist (`shorts.mjs rul
 
 ### Words on screen and captions
 
-10. **At most 6 words on screen at once, on one line, and at most 25 words in the whole Short,** the ending included.
+10. **At most 6 words on screen at once and at most 25 words in the whole Short,** the ending included. Break a long
+    name or caption over two lines at the same letter width; never narrow the letters to fit.
     _Common practice; the owner (2026-11-13): pro Shorts use "just simple subtitle captions"; our best Shorts carry
     almost none. Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._
-11. **Captions are plain:** one short line in a simple sans-serif, the same place and style throughout, inside the
+11. **Captions are plain:** a few words in one simple sans-serif at one width, the same place and style throughout, inside the
     safe box, every word at 4.5:1 contrast. No serif font anywhere in a Short or its cover (owner, 2026-12-02). No paragraphs, step pills, receipts or slides of text. _Owner (2026-11-13); contrast is the
     owner's rule (2026-11-11). Status: untested after E1.
     The 5pKpOSp6RBc, s03Gf93RJTg, E-wa59nTHi4 and EfJG_BiVFSY pairs split on retention and lacked control Studio rates._

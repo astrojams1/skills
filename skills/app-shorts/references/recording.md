@@ -35,7 +35,11 @@ The iOS Simulator tool refuses scheduled (unattended) sessions, so step 5 fails 
 blocked route, not a blocked Short. Try these, in order, before deferring, and name each one tried in the event:
 
 1. **A web build, if the app has one.** Space Worms records its real game from the web export in headless
-   Chromium; its developer arena can stage any scenario.
+   Chromium; its developer arena can stage any scenario. `/Volumes/ssd/projects/app-shorts/work/space-worms-recorder/`
+   holds a working recorder (`run.sh` says how). Save frames with Playwright's `page.screenshot({ scale: 'device' })`:
+   a CDP `captureScreenshot` with a `clip.scale` enlarges a small picture and looks soft. An 810x1440 view at 3x
+   keeps the food's shapes after the camera pulls out; a 540-wide view turns them to dots. Every worm turns through the
+   colours at one speed, so give the two that matter skins opposite on the wheel (Blaze and Tide).
 2. **The app's own UI test as the driver.** Keep steps 1 to 4 (Release build, leased device, status bar,
    `simctl io <udid> recordVideo`), and drive the take with the app's UI test instead of the tool. A bare
    `xcodebuild` cannot see a leased device in the SSD pool, so route it to the leased device's set through
