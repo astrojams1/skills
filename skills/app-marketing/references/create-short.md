@@ -9,8 +9,10 @@ Read the app profile in the supplied folder, plus any local brief or feedback. R
 Follow `app-shorts` steps 2 through 5 and the maker checks in step 6, using `youtube-shorts` for the craft.
 Read the app's rules, past verdicts and the released listing first. Follow the latest owner decisions.
 Use the two fresh script judges in order. Run one helper at a time. Write the script and pass the script
-gate before a new capture or edit. Keep the tally. Use real product footage with test data. Reuse a verified
-take when it fits. Use the product's own speech and effects with no music. List the source and exact cues.
+gate before a new capture or edit. Keep the tally. Use real product footage with test data: a recording, or the
+product's own view or engine drawing the frame. Never rebuild its screen from pieces, such as redrawn bubbles,
+buttons or lists. If no take fits, stop before editing and answer `NEEDS_TAKE` with the exact moments to record.
+Reuse a verified take when it fits. Use the product's own speech and effects with no music. List the source and exact cues.
 The parent handles any required claim. Never start a second maker or run the final review panel.
 Before handing off, give one fresh helper the contact sheet, full-size frames and cover, and send it
 `app-shorts` `assets/designer-prompt.md` word for word, with only its blanks filled: the Mac pass judges with the same
