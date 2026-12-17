@@ -70,6 +70,24 @@ class ScheduleAudit(unittest.TestCase):
         self.assertEqual([n for _, n in audit.dated_jobs(tasks, now)], ["claude:later", "claude:iso"])
         self.assertEqual(audit.claude_jobs(tasks=tasks), [])
 
+    def test_one_time_codex_deadline_is_visible_only_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task = root / "deadline"
+            task.mkdir()
+            path = task / "automation.toml"
+            text = ('status = "ACTIVE"\ntarget_thread_id = "thread"\n'
+                    'rrule = "FREQ=WEEKLY;BYDAY=TU;BYHOUR=10;BYMINUTE=0;COUNT=1"\n')
+            path.write_text(text)
+            once = []
+            self.assertEqual(audit.codex_jobs(root, once=once), [])
+            self.assertEqual(once, [("codex:deadline", [(1, 600)])])
+            path.write_text(text.replace("COUNT=1", "COUNT=10"))
+            self.assertEqual(len(audit.findings(audit.codex_jobs(root))), 1)
+            path.write_text(text.replace("ACTIVE", "PAUSED"))
+            self.assertEqual(audit.codex_jobs(root, once=once), [])
+            self.assertEqual(len(once), 1)
+
     def test_three_starts_report_all_three_pairs(self):
         jobs = [("codex", name, [(0, 120 + i)]) for i, name in enumerate("abc")]
         self.assertEqual(len(audit.findings(jobs)), 3)

@@ -21,7 +21,8 @@ Exit 1 lists recurring starts outside the window or too close together. Exit 2 m
 has a missing working directory or task file. Repair that path first, then rerun the audit. A dispatch
 timestamp can be recorded even when the task was skipped. Use the permanent project directory for cleanup
 jobs. Check the report and activity ledger to confirm that work actually ran.
-The audit shows dated tasks separately so a one-off deadline cannot turn into a weekly job.
+The audit lists Claude deadlines and Codex rules with `COUNT=1` separately from weekly jobs.
+For Codex the rule shows possible start times. Read the scheduled date in the app.
 Check its date before moving it. The hours under memory pressure are observations from the last seven days.
 Match them to actual run times before moving a job.
 

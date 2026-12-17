@@ -103,7 +103,7 @@ def dated_jobs(tasks, now):
     return sorted(out)
 
 
-def codex_jobs(root=CODEX_AUTOMATIONS):
+def codex_jobs(root=CODEX_AUTOMATIONS, *, once=None):
     jobs = []
     for path in sorted(Path(root).glob("*/automation.toml")):
         text = path.read_text()
@@ -111,7 +111,12 @@ def codex_jobs(root=CODEX_AUTOMATIONS):
         rule = re.search(r'(?m)^rrule = "(.*)"$', text)
         local = 'execution_environment = "local"' in text or "target_thread_id" in text
         if status and status.group(1) == "ACTIVE" and rule and local:
-            jobs.append(("codex", path.parent.name, rrule_starts(rule.group(1))))
+            starts = rrule_starts(rule.group(1))
+            if "COUNT=1" in rule.group(1).split(";"):
+                if once is not None:
+                    once.append(("codex:" + path.parent.name, starts))
+                continue
+            jobs.append(("codex", path.parent.name, starts))
     return jobs
 
 
@@ -154,13 +159,17 @@ def main():
     parser.add_argument("--no-pressure", action="store_true", help="Skip the memory-pressure summary")
     args = parser.parse_args()
     tasks = claude_tasks()
-    jobs = claude_jobs(tasks=tasks) + codex_jobs()
+    once = []
+    jobs = claude_jobs(tasks=tasks) + codex_jobs(once=once)
     for day in range(7):
         row = sorted((m, f"{e}:{n}") for e, n, times in jobs for d, m in times if d == day)
         print(f"{DAYS[day]}: " + ", ".join(f"{m // 60:02d}:{m % 60:02d} {job}" for m, job in row))
     for when, name in dated_jobs(tasks, datetime.datetime.now().astimezone()):
         note = " (outside overnight hours)" if not WINDOW[0] <= when.hour < WINDOW[1] else ""
         print(f"One-off: {when:%Y-%m-%d %H:%M} {name}{note}")
+    for name, starts in once:
+        options = ", ".join(f"{DAYS[d]} {m // 60:02d}:{m % 60:02d}" for d, m in starts)
+        print(f"One-off: {name} ({options or 'check scheduler for deadline'})")
     if not args.no_pressure and SAMPLES.exists():
         busy = sorted(((p / n, d, h) for (d, h), (p, n) in pressure_hours().items() if n and p / n >= 0.5),
                       reverse=True)
