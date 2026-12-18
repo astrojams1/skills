@@ -139,8 +139,8 @@ start is still ahead. Record the result in the app's release ledger.
 ## A listing change ships
 
 A merged store listing change is a reason to ship by itself (James, 2026-11-12). The sweep marks an app `listing`
-when the release branch's store data changes a name, subtitle, keywords, description, URL, listing language or a
-language's screenshots against the live version. Apple takes those only with a new version and a build chosen for it;
+when the release branch's store data changes a name, subtitle, keywords, description, URL, listing language or any
+language's screenshots (the primary one's included: files, order or bytes) against the live version. Apple takes those only with a new version and a build chosen for it;
 only promotional text changes "without requiring an updated submission"
 ([editable properties](https://developer.apple.com/help/app-store-connect/reference/app-information/required-localizable-and-editable-properties)).
 
