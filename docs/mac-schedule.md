@@ -43,6 +43,7 @@ Match them to actual run times before moving a job.
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
 | Sun 03:50 | PH Clone Scout | Codex | |
 | Daily 04:30 | Recover @astronautio on X | Codex | |
+| Daily 05:00 through 2027-01-10 | Las Vegas Upwork trial report in the owner’s chat | Codex Astra 6.3 | |
 | Daily 05:30 | App marketing Mac pass | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
 
 These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its

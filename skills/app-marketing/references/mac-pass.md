@@ -210,5 +210,5 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    When it is due, read `<folder>/skills/vegas-microworks-marketing/SKILL.md` from this pass's export and follow
    "A run". Give it the run id `vmw-weekly-<UTC time>`, such as `vmw-weekly-20261118T143000Z`. It reports in its own
    format, after the app pass's report.
-3. **Vegas Microworks on Upwork** stopped on 2026-12-18 (EXP-021: no client reply, and Upwork bans unapproved
-   automation, browser tools included). No run opens upwork.com.
+The separate [Upwork trial report](../../../docs/marketing-system.md#what-runs-and-when) handles Vegas proposals.
+Leave it to that job so a late app pass cannot delay or repeat a proposal.
