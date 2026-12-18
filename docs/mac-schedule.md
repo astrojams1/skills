@@ -32,6 +32,7 @@ Match them to actual run times before moving a job.
 | --- | --- | --- | --- |
 | Tue–Sat 01:00 | IRA monitor recovery, only for an uncovered cloud date | Codex | |
 | Daily 01:30 | App Store review submissions | Claude | Xcode |
+| Daily 02:00 | OURO public software RFP search | Codex Astra 6.3 | |
 | Wed, Fri 02:35 | Personal board search (private project) | Codex Astra 6.3 | |
 | Mon 02:45 | Shrinking Theory weekly research | Codex | |
 | Mon 03:45 | Nametag weekly little hellos | Codex | Xcode |
