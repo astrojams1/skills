@@ -339,8 +339,8 @@ async function pendingPrivacy(repo, app, head, readPublished = publishedLabelGap
 }
 
 // listingReason says why a listing ships: a primary field that differs, an extra language that is missing live or
-// differs in name, subtitle, keywords or description, or a language in localizedScreenshots whose listed screenshots
-// are missing live or differ. Empty when nothing does. A product candidate that is not
+// differs in name, subtitle, keywords or description, a language in localizedScreenshots whose listed screenshots
+// are missing live or differ, or the primary language's own listed screenshots. Empty when nothing does. A product candidate that is not
 // material reads the same (daily-review-run.md, step 2).
 export function listingReason(listing) {
   if (!listing || listing.problem) return '';
@@ -350,6 +350,7 @@ export function listingReason(listing) {
   if (languages) parts.push(languages);
   const screenshots = listing.screenshots && !listing.screenshots.problems?.length ? localizedScreenshotSummary(listing.screenshots) : '';
   if (screenshots) parts.push(screenshots);
+  if (listing.primaryScreenshots?.displayTypes?.length) parts.push(listing.locale + ' screenshots differ in ' + listing.primaryScreenshots.displayTypes.join(', '));
   return parts.join('; ');
 }
 
@@ -374,7 +375,9 @@ async function pendingListing(api, app, live, repo, head) {
     const localizations = localizationChanges(wanted, infoLocalizations, versionLocalizations);
     // Screenshots per language: missing or different ships the app, as a listing language does.
     const screenshots = await pendingScreenshots(api, store, versionLocalizations, locale, repo, head);
-    return { locale, fields, wanted: Object.fromEntries(fields.map(field => [field, wanted[field]])), localizations, ...(screenshots ? { screenshots } : {}) };
+    // The primary language's gallery: files absent, reordered or with other bytes ship the app too.
+    const primaryScreenshots = await pendingPrimaryScreenshots(api, store, versionText, repo, head);
+    return { locale, fields, wanted: Object.fromEntries(fields.map(field => [field, wanted[field]])), localizations, ...(screenshots ? { screenshots } : {}), ...(primaryScreenshots ? { primaryScreenshots } : {}) };
   } catch (error) {
     return { problem: error.message };
   }
@@ -406,6 +409,38 @@ export async function pendingScreenshots(api, store, versionLocalizations, prima
     return bytes ? md5(bytes) : null;
   };
   return { problems: [], ...localizedScreenshotChanges(languages, live, checksum) };
+}
+
+// pendingPrimaryScreenshots compares `screenshots` on the release branch with the live version's sets for the primary
+// language: { displayTypes } names the sets whose listed files are absent, out of order or have other bytes. Files live
+// but not listed are not a difference. Undefined when store data lists none; a listed file missing from the commit is a
+// problem, never a difference.
+export async function pendingPrimaryScreenshots(api, store, localization, repo, head, readBytes = gitBytes) {
+  if (!store.screenshots) return undefined;
+  const problems = [];
+  const checksums = new Map();
+  let groups;
+  try {
+    groups = resolveGroups(store.screenshots, file => {
+      const bytes = readBytes(repo.dir, head, file);
+      if (!bytes) throw new Error(file + ' is not at ' + head.slice(0, 8));
+      return JSON.parse(bytes.toString('utf8'));
+    });
+    if (!groups) throw new Error('not a list of { displayType, files } or { manifest, base }');
+  } catch (error) {
+    return { problems: ['screenshots: ' + error.message], displayTypes: [] };
+  }
+  for (const file of groups.flatMap(group => group.files)) {
+    const bytes = readBytes(repo.dir, head, file);
+    if (bytes) checksums.set(file, md5(bytes));
+    else problems.push('screenshots: ' + file + ' is not at ' + head.slice(0, 8));
+  }
+  if (problems.length) return { problems, displayTypes: [] };
+  const locale = localization.attributes.locale;
+  // readLiveScreenshots skips the locale it is told is primary, so it is told there is none.
+  const live = await readLiveScreenshots([localization], null, path => api.all(path));
+  const { changed } = localizedScreenshotChanges([{ locale, groups }], live, file => checksums.get(file));
+  return { problems: [], displayTypes: changed[0]?.displayTypes || [] };
 }
 
 async function sweep(options) {

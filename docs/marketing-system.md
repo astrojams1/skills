@@ -137,6 +137,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-18 | Claude | A merged change to an app's main App Store screenshots now ships by itself: the daily release sweep compares the primary gallery with the live one. First to ship this way is Newsworthy's score-first test. | skills `fix/sweep-primary-screenshots` PR |
 | 2026-12-17 | Codex | Clean Streets inbox 4.36 tracks confirmation and first-day emails separately. The daily limit on ordinary crew requests leaves both notices due. | [Crew notices](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/inbox-processor/references/job-emails.md) |
 | 2026-12-17 | Codex | Money Coaching now checks the trial verdict when choosing new first emails. Existing sequences continue. P-050 asks whether shorter emails improve positive replies with the same audience and offer. | [Lead generation](https://github.com/astrojams1/money-coaching/blob/main/skills/lead-gen/SKILL.md#message-standard) · [Practice register](../skills/marketing-research/ledger/practices.md) |
 | 2026-12-17 | Codex | Clean Streets inbox 4.35 groups new jobs by worker and includes a map with each summary. The existing crew thread and daily limit still apply to each worker. | [Crew requests](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/crew-requests.md) |
