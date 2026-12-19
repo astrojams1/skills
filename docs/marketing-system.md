@@ -139,6 +139,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-19 | Codex | Article intake added P-062 for Monday’s research. Do more visitors download an app when its listing leads with a benefit customers keep mentioning in reviews? | [Practice register](../skills/marketing-research/ledger/practices.md) |
 | 2026-12-19 | Codex | Vegas Microworks gives Las Vegas clients priority, considers jobs everywhere and reports each direct invitation separately. Use the confirmation Upwork requires at submission. | `marketing/upwork-invitations-dec19` in skills and vegas-microworks |
 | 2026-12-19 | Claude | The Shorts maker check fails a cut with captions under 60 px, before the review panel | app-marketing 1.50.10 |
 | 2026-12-19 | Claude | `shorts.mjs due` reports a live Short whose Related video was pulled, so the Mac pass sets a public one | app-shorts 2.24.5 |
