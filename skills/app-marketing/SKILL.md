@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.50.10"
+  version: "1.51.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -51,6 +51,8 @@ Each profile says who the audience is, why the app is different, and the loop th
 also holds the app's `rules` and the owner's `decisions`.
 
 - **Read the profile before touching an app.** Its rules beat anything here.
+  Read the app's private brief in app-sites too. Follow the handoff in `.campaigns/README.md`.
+  Answer people first. On any pass, record fresh feedback from the sources you touch.
 - **Read Newsworthy's messaging first.** Before writing Newsworthy copy, read `docs/product-messaging.md` in the public
   repository astrojams1/newsworthy.
 - **Fit the idea to the app.** A game sells by being watched. A paid utility sells by a founder story and a
@@ -152,6 +154,10 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
      before changing a listing, and record every change in `listingTests`. A `STALE` listing test is this run's to fix.
    - **The kill rule:** when `learn` stops a channel for an app, log a `finding` with the three results and move the
      effort to a channel that works or one not yet tried, in this run.
+   - **Campaigns.** Run `python3 .campaigns/brief.py --summary` in app-sites. The full cloud run owns the briefs.
+   Match needs to live copy and evidence. Check due results even when no new idea is due.
+   Update each live app's brief and use it for work in steps 4 to 6. Tie each piece to its trial.
+   Ship the private changes with the run and report the ID, gap, work done and next read.
 4. **Invent.** For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
    [Invent](references/invent.md) and do its step, starting from app-sites `OKR.md` (James, 2026-11-12: wild,
    creative ideas beyond email and Shorts, and keep improving the skills).

@@ -75,6 +75,10 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    `marketing.mjs site-visits --sql` with the Neon connector's `run_sql` on project `lucky-hat-15341181` (Vegas
    Microworks; counts only), save the rows to a file and run `marketing.mjs site-visits --rows FILE --write`. Run
    `evaluate.mjs` and read its decisions. Then `marketing.mjs learn --write` (SKILL.md, Learn).
+   In app-sites, read `.campaigns/README.md` and run `python3 .campaigns/brief.py --owner mac`.
+   Add new review and comment themes as you read them. Check each app's message against its current
+   listing. Use the brief for due store work and eligible cuts. Record receipts and include the private
+   changes in the run PR. Pass new findings to the full cloud run, which owns the shared verdict.
 2. **Check the search phrase, then publish every scheduled Short.** The `search-phrase` item runs
    `shorts.mjs phrase <app>` for every live app, web products included, and writes the result to the profile as
    `searchPhrase: { phrase, rank, checked }`. A web product's phrase is its address (`ending: "address"`). When no
@@ -135,6 +139,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      step 2, recovery runs and carried jobs, including `vegas-microworks`. Keep one maker at a time.
      Check `/Volumes/ssd/projects/app-shorts/work/astra/APP/` for an unfinished cut or a candidate first.
      Resume that episode ID. Never remake a posted episode. Use the same ID through retries and review.
+     Put the campaign ID, public proof, message, next step and video treatment in the episode's
+     `brief.md`. Use the Vegas checkout's own brief for Vegas. Keep capture paths and earlier review
+     notes. Exclude customer details. A new brief cannot reopen a stopped channel or replace a verdict.
      Run the following from the current export, with the app slug, episode ID and live profiles folder.
      Keep the lease and checkpoints going while it runs. Count the maker and its judges in the helper limit.
 
