@@ -28,3 +28,5 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 - 2026-11-07: A dirty patch can be the HEAD commit in reverse, when HEAD moved past a tree left behind. Never apply a backup to main as it stands: compare the checkout's files with main, by content.
 - 2026-11-07: Passing tests in a fresh worktree need its submodules initialized. Eight false failures came from `vendor/skills` being empty.
 - 2026-11-07: A worktree's branch can hold local-only commits. `close` leaves them, and the report should name them.
+- 2026-12-19: A checkout whose only changes are deletions, with HEAD pushed, has nothing to lose: `close` restores it. Ten appeared this way in one week, likely from interrupted worktree removals; the job was not found.
+- 2026-12-19: To settle copied skills, hash each changed file and look for that blob in the skills repository's pushed history (`git rev-list --objects --remotes=origin`). Every copy in four long-blocked checkouts matched, so they were safe to close.
