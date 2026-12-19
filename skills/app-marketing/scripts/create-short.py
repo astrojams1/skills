@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 import re
+import statistics
 import subprocess
 import sys
 from pathlib import Path
@@ -13,6 +14,8 @@ MODEL = 'gpt-6.3-astra'
 CLI = '/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex'
 ROOT = Path('/Volumes/ssd/projects/app-shorts/work/astra')
 SKILLS = Path(__file__).resolve().parents[2]
+# Vision's box height for a caption word. On 2026-12-19 captions shrunk to 53 and 59 px failed the panel; 65 px passed.
+MIN_CAPTION_PX = 60
 
 
 def command(folder, reply):
@@ -94,6 +97,28 @@ def caption_problem(words, lines):
     return 'Vision cannot read: ' + '; '.join(unread) if unread else None
 
 
+def small_caption(words, lines):
+    """The first caption set too small to match the rest, or None.
+
+    Each caption counts at its largest reading, so a word the app also shows in small type never fails a cut.
+    """
+    times = {}
+    for word in words:
+        if word.get('box'):
+            times.setdefault(word.get('at'), []).append(word)
+    for line in lines:
+        sizes = []
+        for seen in times.values():
+            mine = [w for w in seen if set(re.findall(r'\w+', w.get('text', '').lower())) & set(line)]
+            found = {p for w in mine for p in re.findall(r'\w+', w['text'].lower())} & set(line)
+            if 2 * len(found) >= len(set(line)):
+                sizes.append(statistics.median(w['box'][3] - w['box'][1] for w in mine))
+        if sizes and max(sizes) < MIN_CAPTION_PX:
+            return (f'Caption too small: {" ".join(line)} is {max(sizes):.0f} px tall, under {MIN_CAPTION_PX} px. '
+                    'Keep every caption one size (app-shorts guideline 11)')
+    return None
+
+
 def confirm_captions(folder, digest):
     # Vision can return success with zero words in the restricted maker process.
     path = folder / 'parent-legibility.json'
@@ -104,7 +129,7 @@ def confirm_captions(folder, digest):
     if done.returncode not in (0, 1) or not path.is_file():
         raise ValueError('The caption check did not run')
     words, lines = json.loads(path.read_text()), caption_lines(folder)
-    problem = caption_problem(words, lines)
+    problem = caption_problem(words, lines) or small_caption(words, lines)
     if problem:
         raise ValueError(problem + '. Check captions on the master.')
     if check(folder) != digest:
