@@ -518,3 +518,13 @@ test('scriptNotes tallies every script round so the writer fixes the score that 
   assert.deepEqual(scriptNotes({ rounds: [{ story: { scores: base, mechanic_beats: ['x'] } }] }).mechanicBeats.recent, ['x'], 'snake_case answers count too');
   assert.equal(scriptNotes({}).rounds, 0);
 });
+
+test('a Related video that was pulled after it was set is missing again', () => {
+  const e = { id: 'a', status: 'live', videoId: 'V1', comment: { id: 'c', pinnedAt: 't' }, relatedVideo: { videoId: 'V2' }, tiktok: { skip: 'x' } };
+  assert.deepEqual(followUpMissing(e, new Date(), [e, { id: 'b', status: 'live', videoId: 'V2' }]), []);
+  for (const status of ['pulled', 'held', 'superseded']) {
+    assert.deepEqual(followUpMissing(e, new Date(), [e, { id: 'b', status, videoId: 'V2' }]), ['related video']);
+  }
+  // A target the registry does not know (an older channel video) is left alone.
+  assert.deepEqual(followUpMissing(e, new Date(), [e]), []);
+});

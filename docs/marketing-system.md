@@ -139,6 +139,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-19 | Claude | `shorts.mjs due` reports a live Short whose Related video was pulled, so the Mac pass sets a public one | app-shorts 2.24.5 |
 | 2026-12-18 | Codex | Clean Streets crew pay 1.13 sends a private Monday breakdown from the same calculation as payroll. Job notices keep their own recipients. | [Pay emails](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/crew-pay/references/monday-email.md) |
 | 2026-12-18 | Codex | The Clean Streets inbox records paid one-time work and rate changes. Crew pay includes the full amount for the week of service. | [Crew pay](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/crew-requests.md#crew-pay) |
 | 2026-12-18 | Codex | Restore the full paid month of the Vegas Upwork test at the owner’s request. Use the official connection for reads. Report views, replies, earnings and drafts daily, even on a quiet day. Keep the renewal decision with the owner. | `marketing/upwork-plus-month` in skills and vegas-microworks |
