@@ -84,6 +84,17 @@ class DesignGate(unittest.TestCase):
         self.assertIn('app store', create_short.caption_problem(seen, [['long', 'flight'], ['app', 'store']]))
         self.assertIn('no text', create_short.caption_problem([], [['long']]))
 
+    def test_shrunken_caption_fails(self):
+        def word(text, height, at=0):
+            return dict(text=text, at=at, ratio=12, box=[100, 300, 300, 300 + height])
+        lines = [['speech', 'practice', 'on', 'iphone'], ['yes']]
+        small = [word(t, 53, 2) for t in ('Speech', 'practice', 'on', 'iPhone')] + [word('Yes', 150, 8)]
+        self.assertIn('speech practice on iphone is 53 px', create_short.small_caption(small, lines))
+        # A line that grows into place counts at its full size, and the app's own small text is not a caption.
+        grown = small + [word(t, 80, 3) for t in ('Speech', 'practice', 'on', 'iPhone')] + [word('Settings', 20, 3)]
+        self.assertIsNone(create_short.small_caption(grown, lines))
+        self.assertIsNone(create_short.small_caption(small, []))
+
 
 if __name__ == '__main__':
     unittest.main()
