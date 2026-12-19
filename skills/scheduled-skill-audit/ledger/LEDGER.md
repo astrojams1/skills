@@ -6,3 +6,4 @@
 | 1.1.0 | 2026-12-12 | Find new skills, jobs and hooks each run. Match fresh proof to each task. Check a full day of sender starts. | Old notes passed twice and a broken install hid a skill. |
 | 1.2.0 | 2026-12-12 | Check models, fallbacks and limits in new and existing work. | An inherited model ran costly jobs. |
 | 1.2.1 | 2026-12-15 | A symlink above the home or code folder no longer counts as a second name for a skill. | Its test failed on every Mac run, where the temp folder sits under /var, a symlink. |
+| 1.3.0 | 2026-12-19 | Trace a feedback source through each business’s channels and back to its goal. | A brief alone does not show that the work reached anyone. |

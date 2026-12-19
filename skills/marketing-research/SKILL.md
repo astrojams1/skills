@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.6.1"
+  version: "1.7.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -52,6 +52,9 @@ How you search, how deep you go and how you group findings is your call.
    ideas and experiments register on GitHub. Find every item tagged `research:` and copy its status and verdict into
    the practice's row in `practices.md`. Note each business's weakest number this week. It points the search.
    A register you cannot read goes in the report with the reason. It never stops the run.
+   Read each business's private `.campaigns/` records too. Follow the [campaign guide](references/campaigns.md).
+   Use new gaps, contrary views and channel results to frame questions. Keep all private findings,
+   counts and source keys out of public files. Search for the general question alone.
 3. **Set the questions.** In a new week, take the open questions from the last brief. From this skill's folder run
    `sed -n '/^## Questions for next week[[:space:]]*$/,$p' ledger/briefs/latest.md`.
    On a rerun, use the preceding dated brief for that read. If the excerpt is empty or lacks questions, check the
@@ -78,6 +81,8 @@ How you search, how deep you go and how you group findings is your call.
    business's own idea shape (`reaches`, `size`, `effort`, `moves`, `pattern`), with a suggested measure, a bar it
    must clear and a first verdict within 7 days of launch. Tag each `research:<WEEK>#<practice id>`. Its own Invent step scores it beside its
    other ideas and decides.
+   For a campaign idea, give the business a common message, proof and next step. Show how each
+   open channel could tell its part. The business fits this to its private brief and tests one outcome.
 8. **Improve the agents.** A finding that changes how our agents should run marketing (how they test, measure, write,
    pick channels or check their work) is a skill change, not just a tactic. Make it in this run when the skill lives in
    this repository, such as `app-marketing`, `app-shorts` or `youtube-growth`, and list it in the brief. For a skill in
