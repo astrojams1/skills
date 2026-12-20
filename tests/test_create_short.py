@@ -10,8 +10,9 @@ spec = importlib.util.spec_from_file_location('create_short', ROOT / 'skills/app
 create_short = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(create_short)
 
-GOOD = {'verdict': 'pass', 'serif': False, 'device': False, 'fonts': ['Inter'],
-        'scores': {k: 8 for k in create_short.DESIGN_KEYS}}
+ONE = {'verdict': 'pass', 'serif': False, 'device': False, 'fonts': ['Inter'],
+       'scores': {k: 8 for k in create_short.DESIGN_KEYS}}
+GOOD = dict(ONE, second=ONE)
 
 
 class DesignGate(unittest.TestCase):
@@ -41,6 +42,12 @@ class DesignGate(unittest.TestCase):
         self.assertIn('device', create_short.design_problem(self.folder(dict(GOOD, device=True))))
         review = dict(GOOD); del review['device']
         self.assertIn('device', create_short.design_problem(self.folder(review)))
+
+    def test_one_pass_is_not_enough(self):
+        self.assertIn('second', create_short.design_problem(self.folder(ONE)))
+        missed = dict(ONE, verdict='not yet')
+        self.assertIn('Second', create_short.design_problem(self.folder(dict(ONE, second=missed))))
+        self.assertIn('Second', create_short.design_problem(self.folder(dict(ONE, second=None))))
 
     def test_unreadable(self):
         self.assertIn('Unreadable', create_short.design_problem(self.folder(raw='{')))

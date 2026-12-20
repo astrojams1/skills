@@ -75,16 +75,12 @@ def confirm_voice(folder):
         sys.exit(f'Voice review failed. {proof.stderr.strip()} Resume with --revise.')
 
 
-def design_problem(folder):
-    """What keeps the maker's own designer verdict (design-review.json) from passing, or None."""
-    path = folder / 'design-review.json'
-    if path.is_symlink() or not path.is_file():
-        return 'Missing design-review.json: get a fresh designer verdict before handoff'
+def review_problem(review):
+    """What keeps one designer's answer from passing, or None."""
     try:
-        review = json.loads(path.read_text())
         scores = review['scores']
         low = [k for k in DESIGN_KEYS if not isinstance(scores.get(k), (int, float)) or scores[k] < 8]
-    except (ValueError, KeyError, TypeError, AttributeError):
+    except (KeyError, TypeError, AttributeError):
         return 'Unreadable design-review.json'
     if review.get('verdict') != 'pass' or review.get('serif') is not False or low:
         return 'Designer has not passed the cut' + (': ' + ', '.join(low) + ' under 8' if low else '')
@@ -92,6 +88,28 @@ def design_problem(folder):
         return ('Designer must answer "device": false: no frame shows the app inside a phone, bezel, notch, window '
                 'or other surround (app-shorts guideline 4); run the game or app full bleed')
     return None
+
+
+def design_problem(folder):
+    """What keeps the maker's own designer verdicts (design-review.json) from passing, or None.
+
+    Two fresh designers must pass the same file. On 2026-12-20 one cut missed five times, passed the sixth designer
+    and then failed the Mac pass's: asking until someone says yes is not a pass.
+    """
+    path = folder / 'design-review.json'
+    if path.is_symlink() or not path.is_file():
+        return 'Missing design-review.json: get two fresh designer verdicts before handoff'
+    try:
+        review = json.loads(path.read_text())
+    except ValueError:
+        return 'Unreadable design-review.json'
+    problem = review_problem(review)
+    if problem:
+        return problem
+    if 'second' not in review:
+        return 'One designer passed the cut: ask a second fresh designer about the same file and save it under "second"'
+    problem = review_problem(review['second'])
+    return 'Second: ' + problem if problem else None
 
 
 def caption_lines(folder):
