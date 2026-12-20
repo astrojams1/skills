@@ -71,9 +71,14 @@ class DesignGate(unittest.TestCase):
             self.addCleanup(patch.stopall)
             pictures = {'board.png': 'art', 'rough.mp4': 'draft'}
             dev = patch.object(create_short, 'development', return_value=pictures).start()
+            voice = patch.object(create_short, 'confirm_voice').start()
             create_short.main()
             self.assertEqual(json.loads(receipt.read_text())['development'], pictures)
             create_short.main()
+            voice.side_effect = SystemExit('Listen again')
+            with self.assertRaisesRegex(SystemExit, 'Listen again'):
+                create_short.main()
+            voice.side_effect = None
             dev.return_value = dict(pictures, **{'rough.mp4': 'changed'})
             with self.assertRaisesRegex(SystemExit, 'changed'):
                 create_short.main()

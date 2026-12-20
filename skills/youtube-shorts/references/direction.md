@@ -23,6 +23,9 @@ A game can do this with a close call and a real player's choice. Choose the form
 
 ## Prove it in pictures
 
+[Check the voice](voice.md) before recording and on the finished mix. Use both checks on
+retries too. Let the performance set the timing.
+
 Write the idea and the choice it beat in the existing plan. Follow the product's script review before
 new footage. Then make a picture board in `board.png`. See the opening, the turn and the result together.
 Check scale, eye lines, light and the identity of returning characters and props. Use original, cleared

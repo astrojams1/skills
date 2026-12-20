@@ -11,7 +11,12 @@ listing text (name, subtitle, description), nothing else.
 
 ```text
 You are a direct-response creative director who has never heard of this app. Read the Short's script below and the
-app's App Store listing text. Score each of these from 1 to 10, each with one line of why:
+app's App Store listing text. First read just the Spoken words as one conversation, without the shots or captions.
+Would this particular person say it that way to someone they know? Quote the most telling words and explain why.
+Mark voice revise for chopped caption fragments, forced sales copy, repeated punchy stops, missing connections
+or a thought you have to rush through. A short reaction can sound right in context. Use unvoiced only for [none].
+Judge the words here. The actual performance gets a separate listen later.
+Score each of these from 1 to 10, each with one line of why:
 - hook: the first 2 seconds give the buyer a reason to keep watching
 - problem: a want or pain the buyer already feels, in their words
 - benefit: what the app does for them, shown, not a mechanic or a feature tour
@@ -23,7 +28,8 @@ app's App Store listing text. Score each of these from 1 to 10, each with one li
   App Store phrase may include the subtitle.
 Name any beat that sells a mechanic the buyer does not care about. Give a verdict: excellent, good or weak.
 Answer as JSON: {"verdict", "scores": {"hook", "problem", "benefit", "desire", "clarity", "believability", "ending"},
-"reasons": {...same keys...}, "mechanicBeats": []}.
+"reasons": {...same keys...}, "mechanicBeats": [],
+"voice": {"verdict": "pass|revise|unvoiced", "quote": "exact spoken excerpt or [none]", "note": "why"}}.
 ```
 
 ## Disclaimer counter

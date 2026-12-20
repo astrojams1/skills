@@ -130,3 +130,7 @@ app's repository; each run in the owner's activity ledger.
 ## 2.25.0 · 2026-12-19
 
 Develop and test a visual story before finishing each film (James, 2026-12-19).
+
+## 2.26.0 · 2026-12-20
+
+Ask the story reader about speech. Check the actual mix before record and upload. James flagged clipped lines and rushed speech in One More Book.

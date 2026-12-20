@@ -3,6 +3,10 @@
 Posting publishes under the owner's channel. Every app on sale is already authorized (`SKILL.md`, Authority). Post
 without asking, and record every post in the registry the same minute.
 
+Before record or upload, including a retry in Studio, run [both voice checks](../../youtube-shorts/references/voice.md)
+on the file being sent. Keep `scriptReview` and `voiceReview` on the episode. Use absolute paths to
+`script-review.json` and `voice-review.json`. Keep the latter beside `script.md`.
+
 ## The channel
 
 One channel for every app: the owner's (James Thompson, `UC53mA8GZ4A4103xsTvuPn5w`). Check the signed-in channel on

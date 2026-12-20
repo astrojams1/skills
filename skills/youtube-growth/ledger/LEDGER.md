@@ -64,3 +64,7 @@ app-shorts registry; each run goes in the owner's activity ledger.
 ## 1.21.0 · 2026-12-19
 
 Return audience evidence to the next Astra brief (James, 2026-12-19).
+
+## 1.22.0 · 2026-12-20
+
+Pass voice notes into the brief and check the exact file on upload. James flagged clipped lines and rushed speech in One More Book.

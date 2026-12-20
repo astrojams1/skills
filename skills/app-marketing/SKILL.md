@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.52.1"
+  version: "1.53.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -24,7 +24,7 @@ is left open. Each channel's effect on downloads is measured.
 | Search content | `sites/<site>/src/data/guides/<app-slug>/<guide>.md`, built into `/<app-slug>/<guide>/` and `/llms.txt` |
 | Steps by area | [Channels](references/channels.md), [The Mac pass](references/mac-pass.md), [Pitch emails](references/pitches.md), [Hacker News](references/hacker-news.md), [Invent](references/invent.md), [content](references/content.md) |
 | ChatGPT business profiles | [Businesses in ChatGPT](references/chatgpt-business-hub.md). Re-read OpenAI's pages there on the first run of each month |
-| Video | Codex Astra 6.3 [directs](../youtube-shorts/references/direction.md) each film and revision, the Mac pass reviews and posts via `app-shorts`; `youtube-growth` reads and decides; registry at `/Volumes/ssd/projects/app-shorts/registry.json` |
+| Video | Codex Astra 6.3 [directs](../youtube-shorts/references/direction.md) each film and revision and [checks the voice](../youtube-shorts/references/voice.md) twice. The Mac pass reviews and posts via `app-shorts`; `youtube-growth` reads and decides; registry at `/Volumes/ssd/projects/app-shorts/registry.json` |
 | Store submissions | `app-release`. This skill changes promotional text and prepares store data; it never submits or releases |
 | Project home | `/Volumes/ssd/projects/app-marketing/` |
 

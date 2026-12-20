@@ -484,8 +484,8 @@ test('a new Short needs an excellent, disclaimer-free script and a passing sans-
   };
   const io = { read: p => files[p], exists: p => p in files };
   const ep = extra => ({ id: 'e', app: 'a', status: 'rendered', ...extra });
-  assert.deepEqual(reviewProblems(ep({ scriptReview: '/s.json', designReview: '/d.json' }), io), []);
-  assert.equal(reviewProblems(ep({}), io).length, 2, 'both reviews are required');
+  assert.match(reviewProblems(ep({ scriptReview: '/s.json', designReview: '/d.json' }), io).join(' '), /voiceReview/);
+  assert.equal(reviewProblems(ep({}), io).length, 3, 'script, voice and design are required');
   const weak = reviewProblems(ep({ scriptReview: '/weak.json', designReview: '/d.json' }), io).join('\n');
   assert.match(weak, /not find the script excellent/);
   assert.match(weak, /problem 6/);

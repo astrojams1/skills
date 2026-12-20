@@ -61,9 +61,11 @@ A well-made Short of a weak story still fails, and we cannot judge our own story
      description or comment ("computer-generated", "not medical advice", "results may vary", "staged", "demo data").
      Treat real product status and character dialogue as story content unless they disclaim a product claim.
      Casting, shot and editing directions count when the audience reads or hears them as a production note.
+   Use [the voice check](../../youtube-shorts/references/voice.md) for the spoken block, hash and
+   story judge’s voice answer. Require a pass on the words or a planned film with no speech.
 3. **Pass:** the verdict is `excellent`, every story score is 8 or more with a mean of 9 or more, and the disclaimer
    count is 0. Save both answers, round by round, in `qa/script-review.json`, with the last round as `final`:
-   `{ "story": { "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
+   `{ "story": { "voice": { "verdict", "quote", "note" }, "verdict", "scores": { hook, problem, benefit, desire, clarity, believability, ending } },
    "disclaimers": { "count", "found": [] } }`, and point the episode's `scriptReview` at it.
 4. **Not yet: loop until it passes (James, 2026-12-03).** A failed round is never the end of the app's Short. Save
    the round in `qa/script-review.json`, then hand the writer both judges' full answers (every score, its one line
@@ -135,7 +137,8 @@ Inspect a spectrogram with `-lavfi showspectrumpic=s=1024x512`.
 
 A contact sheet is not watching. Each round, also pull every frame of the first three seconds and of each
 transition at full size, and judge the cut as a viewer on a phone would: what is this, does it look easy, would I
-want it. You cannot hear it, so measure the sound and say what you measured. Write down the weakest moment and what
+want it. Listen to the exported mix at normal speed. Save [the voice review](../../youtube-shorts/references/voice.md).
+Retake a rushed or stiff read and fit the shots to it. Write down the weakest moment and what
 changes. A cut that reads as "fine" is not done.
 
 ## The reviewer panel (the posting gate)
@@ -143,7 +146,7 @@ changes. A cut that reads as "fine" is not done.
 The owner does not review Shorts (2026-11-12). Three independent reviewer subagents do, each round, and their notes guide changes under the review rules below. None of them sees the creative plan, the scores you gave, or another reviewer's answer.
 
 Give each the same pack: the 0.5 s contact sheet; every frame of the first three seconds and of each transition at
-full size; the cover; the title and description; the audio report (loudness, true peak, a spectrogram image, and a
+full size; the cover, title, description, playable master and audio report (loudness, true peak, a spectrogram image, and a
 plain list of what plays when); the bar above; and the output of `node ../scripts/shorts.mjs rules <app>`, loaded
 fresh every time. If `rules` reports a missing source, fix it before the panel runs. Each has one lens:
 

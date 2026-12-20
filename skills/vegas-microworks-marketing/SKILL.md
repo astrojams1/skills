@@ -3,7 +3,7 @@ name: vegas-microworks-marketing
 description: Start the Vegas Microworks weekly marketing pass from a fresh worktree. The app-marketing Mac pass starts it each week. Use when that pass carries it or when asked to run the weekly Vegas Microworks marketing pass.
 internal: true
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # Vegas Microworks marketing
@@ -61,7 +61,8 @@ Repository rules and approval holds outrank this skill.
    `git -C /Volumes/ssd/code/vegas-microworks worktree remove "$folder/vegas-microworks"`.
 4. **When the app-marketing Mac pass carries this run** (`app-marketing/references/mac-pass.md`), start no Short
    makers of your own: list each due Short (its folder, local customer problem, verified tool action and visible result) in your report, and the pass's Shorts stage makes
-   them one at a time. At most three subagents are alive on the Mac at once (James, 2026-11-12).
+   them one at a time. Each needs the [script and narration checks](../youtube-shorts/references/voice.md),
+   even on a retry. At most three subagents are alive on the Mac at once (James, 2026-11-12).
 
 ## Rules
 

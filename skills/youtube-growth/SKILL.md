@@ -2,7 +2,7 @@
 name: youtube-growth
 description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.21.0"
+  version: "1.22.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -49,7 +49,8 @@ path to `yt-api.mjs --profiles DIR`.
    - `make-next-episode`, `produce`, `point-to-the-app` or `format-iterate`: give the Mac pass one brief.
      Include the choice viewers faced, where attention fell if known, and the download or lead verdict.
      For an iteration, keep the format and name what to test. Follow [film direction](../youtube-shorts/references/direction.md).
-     Codex Astra 6.3 owns creation and fixes. Skip a second brief for the same episode.
+     Codex Astra 6.3 owns creation and fixes. Include any spoken line or time viewers found hard to follow.
+     Require [both voice checks](../youtube-shorts/references/voice.md) on the new cut. Skip a second brief for the same episode.
    - `format-double-down`: raise that app's cadence in the registry.
    - `format-drop`: mark its episodes' format retired in the app's `formats`. Try another shape from
      `app-shorts/references/formats.md`.

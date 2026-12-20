@@ -62,3 +62,7 @@ what each side loses.
 ## 1.6.0 · 2026-12-19
 
 Direct the film from the first idea through the final performance (James, 2026-12-19).
+
+## 1.7.0 · 2026-12-20
+
+Check the words before a take and listen to each finished mix. James flagged clipped lines and rushed speech in One More Book.
