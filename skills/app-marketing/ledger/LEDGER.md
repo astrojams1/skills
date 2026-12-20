@@ -157,3 +157,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 ## 1.52.0 · 2026-12-19
 
 Carry the visual brief through retries and check both development cuts at handoff (James, 2026-12-19).
+
+## 1.52.1 · 2026-12-19
+
+Check subtitle size and contrast on the matching row and cue. A journal repeated the same words below it.
