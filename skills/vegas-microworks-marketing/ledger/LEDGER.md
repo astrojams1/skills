@@ -21,3 +21,7 @@ Append versions and lessons here. The shared activity ledger holds the record of
 - 1.6.0 (2026-12-06): Agent text audit: cut restated text (when the Mac pass starts this pass, the cloud outreach routine's details, the autonomy quote, history of the paused task) and the Gotchas, which were history. The gambling rule, the paused task's bold lead and stored prompt, and "A run" stay.
 - 1.7.0 (2026-12-09): Harness anti-pattern audit: step 3's bare "Verify" now points at the playbook's own checks ("Each weekly run", step 3 Check) and says where the outcome is logged. Why: Anthropic's "Unhobbling agent harnesses" (2026-12-08): a generic verify step that names no check is a ritual; the playbook already holds the specific checks. Step 3 now commits and pushes all work, unfinished too, before removing the worktree, as `/Volumes/ssd/AGENTS.md` "Storage" requires; "push anything worth keeping" could discard work.
 - 1.7.1 (2026-12-12) Recover setup from the failed step. A failed fetch need not lose the week.
+
+## 1.8.0 · 2026-12-19
+
+Hand one customer story to the Mac pass per due episode (James, 2026-12-19).

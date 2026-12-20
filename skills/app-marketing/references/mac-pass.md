@@ -132,9 +132,11 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      An app whose profile stage is not `live` gets no Short, and any Short scheduled for it is held (`app-shorts`,
      Rules). An app whose profile `stopped` holds `youtube-shorts` gets none (the kill rule). Shorts of one app that
      go public within 72 hours share one verdict.
-   - **Formats.** Start from the Newsworthy format (`app-shorts/ledger/verdicts.md`, "What worked"). Give
-     `evaluate.mjs`'s `double-down` formats first place; apps with no Short yet come next. Skip a format whose content
-     would be stale by the time it is public.
+   - **Brief the story.** Favor formats that lifted results, then new apps. Give the maker the viewer's
+     problem, proof, business goal and last verdict. Ask what changed on screen for that viewer.
+     Use [Direct the film](../../youtube-shorts/references/direction.md) for each route, including carryover.
+     Skip stale topics. Route landscape walkthroughs to Astra in their own format per
+     [posting](../../app-shorts/references/posting.md#the-walkthrough-per-app-the-related-videos-target).
    - **Send creation to Codex Astra 6.3 only** (James, 2026-12-12). This applies to the first cut, fixes in
      step 2, recovery runs and carried jobs, including `vegas-microworks`. Keep one maker at a time.
      Check `/Volumes/ssd/projects/app-shorts/work/astra/APP/` for an unfinished cut or a candidate first.
@@ -153,11 +155,12 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      `NEEDS_TAKE`, supply a verified capture with test data as below. Put the path in the episode's `brief.md` and resume.
      If a sign-in blocks the take, check the app's published examples.
      Match the example to the live listing. Keep its input and response together, and give Astra the
-     source in the same episode's `brief.md`. A new story needs fresh script reviews. Use the product audio.
+     source in the same episode's `brief.md`. A new story needs fresh script reviews. Supply any source audio.
      Handle the required source claim in the parent. If Astra fails, keep its work, retry on Astra and
      log the failed step. Never switch the maker to Claude or mark that item done.
    - **Run the existing checks and panel.** Require `candidate.json`, a matching SHA-256 and a still due app.
-     Read the evidence and run `app-shorts` step 6, including the independent frame and caption checks.
+     Compare the board, muted rough cut and finished film. If a saved episode lacks development files,
+     resume with `--revise` and a note to test the story. Preserve earlier work. Read the evidence and run `app-shorts` step 6, including the independent frame and caption checks.
      Put changes in `feedback.md` and repeat the command with `--revise`. Check the new master. The Mac
      pass owns the final package, all account and channel work and the rest of `app-shorts` steps 7 to 10.
      Keep every live effect under the gate. A candidate is never proof of a post.

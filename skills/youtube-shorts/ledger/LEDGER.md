@@ -58,3 +58,7 @@ what each side loses.
 | 5 | 2026-11-03 | `--preview` needs a phone screenshot with its marks, and none is kept outside the owner's phone | Keep the measured screenshot (private, outside any public repository) at a stable SSD path, with its marks, so later runs can preview | open |
 | 6 | 2026-11-03 | `soundtrack.mjs` lands about -15.3 LUFS, not -14: the limiter eats the last dB on peaky effects | Fine for YouTube (it only turns loud uploads down); a gentler transient design or a compressor stage would get closer | open |
 | 7 | 2026-11-03 | No one has listened to the synthesised soundtrack; checked only by loudness and waveform | The owner listens before posting; record what they say here | open |
+
+## 1.6.0 · 2026-12-19
+
+Direct the film from the first idea through the final performance (James, 2026-12-19).

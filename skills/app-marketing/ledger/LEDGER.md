@@ -153,3 +153,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.50.9 | 2026-12-18 | The separate Vegas Upwork report uses the official connection. The app pass still skips this work. | The owner wants the full paid month. Upwork allows scheduled reads and requires confirmation to submit. |
 | 1.50.10 | 2026-12-19 | `create-short.py` fails a cut whose caption words are under 60 px tall. | Told to enlarge the game, the maker shrank two captions to 53 and 59 px. Its own designer passed the cut and the panel found the breach of guideline 11. Every caption of the four Shorts posted December 16 and 17 passes the check. |
 | 1.51.0 | 2026-12-19 | Cloud and Mac share each live app’s feedback and campaign brief. Pass the same idea to the maker. | Compare user needs with the listing and judge the channels on one outcome. |
+
+## 1.52.0 · 2026-12-19
+
+Carry the visual brief through retries and check both development cuts at handoff (James, 2026-12-19).

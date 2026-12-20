@@ -60,3 +60,7 @@ app-shorts registry; each run goes in the owner's activity ledger.
   EB6GGrACO10, re-uploaded. The registry marks them `sameVideoAs`, and `evaluate.mjs` now reads and judges such a
   re-upload once, under the original. They stay public.
 
+
+## 1.21.0 · 2026-12-19
+
+Return audience evidence to the next Astra brief (James, 2026-12-19).

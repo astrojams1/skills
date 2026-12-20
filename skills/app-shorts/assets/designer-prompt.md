@@ -8,6 +8,10 @@ Folder (read only images in it): <PACK FOLDER>
   three seconds, each cut (near <CUT FRAMES>) and the last frames.
 It is 1080x1920, <LENGTH> s; <ONE LINE ON WHAT IS ON SCREEN, no story or plan>.
 
+First read the pictures without relying on the captions. In the motion reason, name the visible change
+and when it happens. Look for acting, continuity, weight and a visual payoff. A pan over a still or a
+caption describing an unseen event is a reason to restage the shot. Judge against excellent commercial films.
+
 Score 1 to 10, each with one line of why:
 - typography: simple, clear sans-serif; sized and placed so every word reads at a glance on a phone
 - composition: one focal point a frame, intentional space, nothing under YouTube's controls (roughly the right 130 px

@@ -126,3 +126,7 @@ app's repository; each run in the owner's activity ledger.
   score for giving the verified App Store phrase. One counter also flagged the real widget's status. Judge the
   natural app name, readable search instruction and reason to act. Count audience-facing caveats about the
   product or ad. See [The script gate](../references/creative.md#the-script-gate-before-any-footage).
+
+## 2.25.0 · 2026-12-19
+
+Develop and test a visual story before finishing each film (James, 2026-12-19).

@@ -27,6 +27,28 @@ def command(folder, reply):
             '--output-last-message', str(reply), '-']
 
 
+def development(folder):
+    """Check the actual board and timed draft before handing them to the reviewer."""
+    files = {}
+    for name in ('board.png', 'rough.mp4'):
+        path = folder / name
+        if path.is_symlink() or not path.is_file() or not path.stat().st_size:
+            raise ValueError(f'Missing {name}. Resume story development with --revise')
+        result = subprocess.check_output([
+            'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+            'stream=codec_name,width,height:format=duration', '-of', 'json', str(path)], text=True)
+        info = json.loads(result)
+        tracks = info.get('streams', [])
+        if not tracks or not tracks[0].get('width') or not tracks[0].get('height'):
+            raise ValueError(f'No picture in {name}')
+        if name == 'board.png' and tracks[0].get('codec_name') != 'png':
+            raise ValueError('Expected a PNG picture board')
+        if name == 'rough.mp4' and not float(info['format'].get('duration', 0)) > 0:
+            raise ValueError('Expected a timed rough cut')
+        files[name] = hashlib.sha256(path.read_bytes()).hexdigest()
+    return files
+
+
 def check(folder):
     paths = [folder / n for n in ('cut.mp4', 'script.md', 'script-review.json', 'checklist.md', 'evidence.md')]
     for p in paths:
@@ -183,11 +205,19 @@ def main():
         problem = design_problem(folder)
         if problem:
             sys.exit(problem + '. Revise with --revise and the designer notes in feedback.md.')
+        pictures = development(folder)
+        if pictures['rough.mp4'] == data['sha256']:
+            sys.exit('The master is the rough cut. Finish the film and check the handoff.')
+        if data.get('development') and data['development'] != pictures:
+            sys.exit('The board or rough cut changed. Review this revision with --revise.')
         captions = data.get('captions') or {}
         if captions.get('readings', 0) > 0 and captions.get('minimum', 0) >= 4.5:
-            print(receipt)
-            return
-        data['captions'] = confirm_captions(folder, data['sha256'])
+            if data.get('development') == pictures:
+                print(receipt)
+                return
+        else:
+            data['captions'] = confirm_captions(folder, data['sha256'])
+        data['development'] = pictures
         tmp = receipt.with_suffix('.tmp')
         tmp.write_text(json.dumps(data, indent=2)+'\n')
         tmp.replace(receipt)
