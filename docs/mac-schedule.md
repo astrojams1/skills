@@ -40,6 +40,7 @@ Match them to actual run times before moving a job.
 | Tue 02:45 | Abandoned PRs | Claude | |
 | Thu 02:45 | Scheduled skill audit | Codex Astra 6.3 | |
 | Wed 03:30 | School Scout data | Claude | browser |
+| Fri 03:35 | [Orbit dashboard review](https://github.com/astrojams1/orbit/blob/main/skills/orbit-review/SKILL.md) | Codex Astra 6.3 | browser |
 | Sat 02:30 | Weekly skill improvement (Predictions `skill-improver`, runs this audit) | Claude | |
 | Sat 03:45 | Uncommitted work | Claude | |
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
