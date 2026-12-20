@@ -86,6 +86,26 @@ class DesignGate(unittest.TestCase):
             self.assertEqual(json.loads(receipt.read_text())['captions']['minimum'], 5)
             maker.assert_not_called()
 
+    def test_journal_words_are_not_subtitles(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d / 'captions.srt').write_text(
+                '1\n00:00:00,000 --> 00:00:01,000\nOne book.\n\n'
+                '2\n00:00:01,000 --> 00:00:02,000\nYour pick.\n')
+            def row(at, text, y, size, contrast):
+                return dict(at=at, text=text, box=[100, y, 400, y+size], ratio=contrast)
+            clear = row(0, 'One book', 310, 79, 12)
+            tiny = row(0, 'One book', 980, 49, 4)
+            second = row(1, 'Your pick', 308, 80, 15)
+            actual, _ = create_short.caption_readings(d, [tiny, second, clear])
+            self.assertEqual(actual, [clear, second])
+            with self.assertRaisesRegex(ValueError, 'Low contrast'):
+                create_short.caption_readings(d, [dict(clear, ratio=3), second, dict(tiny, ratio=15)])
+            with self.assertRaisesRegex(ValueError, 'too small'):
+                create_short.caption_readings(d, [dict(clear, box=[10,321,400,370]), second])
+            with self.assertRaisesRegex(ValueError, 'no text'):
+                create_short.caption_readings(d, [dict(clear, at=1), second])
+
     def test_contrast_rule_covers_captions_not_game_art(self):
         lines = [['long', 'flight', 'no', 'wi', 'fi'], ['app', 'store']]
         good = [dict(text=t, ratio=17, at=0) for t in ('Long', 'flight.', 'No', 'App', 'Store')]

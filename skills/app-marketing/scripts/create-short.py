@@ -141,6 +141,68 @@ def small_caption(words, lines):
     return None
 
 
+def caption_readings(folder, words):
+    """Match each SRT line to its own time and row before testing ink or size.
+
+    A journal can repeat every caption word on screen at once. Favor the row
+    shared across cues, regardless of its size or contrast. Untimed cuts use
+    the original whole-frame check.
+    """
+    lines = caption_lines(folder)
+    path = folder / 'captions.srt'
+    if not lines or not all(w.get('box') and 'at' in w for w in words):
+        return words, lines
+    cues = []
+    for part in re.split(r'\n\s*\n', path.read_text().strip()):
+        stamps = re.findall(r'(\d+):(\d+):(\d+)[,.](\d{3})', part)
+        if len(stamps) != 2 or '-->' not in part:
+            return words, lines
+        start, end = [int(h)*3600 + int(m)*60 + int(s) + int(ms)/1000 for h, m, s, ms in stamps]
+        for line in part.split('-->', 1)[1].splitlines()[1:]:
+            tokens = re.findall(r'\w+', line.lower())
+            if tokens and not line.strip().isdigit():
+                cues.append((start, end, tokens))
+    if [c[2] for c in cues] != lines:
+        return words, lines
+    def mid(w):
+        return (w['box'][1] + w['box'][3]) / 2
+
+    frames = {}
+    for w in sorted(words, key=mid):
+        rows = frames.setdefault(w['at'], [])
+        # Vision boxes in one printed row overlap at the centre of the line.
+        if not rows or not w['box'][1] <= mid(rows[-1][0]) <= w['box'][3]:
+            rows.append([])
+        rows[-1].append(w)
+
+    choices = []
+    for start, end, line in cues:
+        rows = []
+        for at, groups in frames.items():
+            if start <= at < end:
+                for group in groups:
+                    seen = set(re.findall(r'\w+', ' '.join(w['text'].lower() for w in group)))
+                    if 2 * len(seen.intersection(line)) >= len(set(line)):
+                        rows.append(group)
+        choices.append(rows)
+    # Use the typical caption position to resolve duplicate lines. Never
+    # discard a reading because it is faint or small.
+    centres = [mid(row[0]) for rows in choices for row in rows]
+    matched = []
+    for line, rows in zip(lines, choices):
+        by_time = {}
+        for row in rows:
+            by_time.setdefault(row[0]['at'], []).append(row)
+        def support(row):
+            return sum(row[0]['box'][1] <= y <= row[0]['box'][3] for y in centres)
+        active = [w for groups in by_time.values() for w in max(groups, key=support)]
+        problem = caption_problem(active, [line]) or small_caption(active, [line])
+        if problem:
+            raise ValueError(f'Caption {" ".join(line)}: {problem}')
+        matched.extend(active)
+    return matched, lines
+
+
 def confirm_captions(folder, digest):
     # Vision can return success with zero words in the restricted maker process.
     path = folder / 'parent-legibility.json'
@@ -150,7 +212,7 @@ def confirm_captions(folder, digest):
                            str(folder / 'cut.mp4'), '--every', '0.5', '--json', str(path)])
     if done.returncode not in (0, 1) or not path.is_file():
         raise ValueError('The caption check did not run')
-    words, lines = json.loads(path.read_text()), caption_lines(folder)
+    words, lines = caption_readings(folder, json.loads(path.read_text()))
     problem = caption_problem(words, lines) or small_caption(words, lines)
     if problem:
         raise ValueError(problem + '. Check captions on the master.')
