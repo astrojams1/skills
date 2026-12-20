@@ -1,0 +1,6 @@
+# Product Hunt scout changes
+
+| Version | Date | Change |
+|---|---|---|
+| 1.0.0 | 2026-11-08 | The original scout on the practical-newton branch began checking buyer pain, spend, reach and a gap one person could fill. |
+| 2.0.0 | 2026-12-19 | Bring the scout to main. Keep those checks, explain the best near-misses, and send partial lists. Use the owner's Mac mail script and verify Inbox delivery. The office reply address matched an archive filter on the last four reports. |
