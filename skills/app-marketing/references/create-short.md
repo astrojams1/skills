@@ -20,15 +20,8 @@ product's own view or engine drawing the frame. Never rebuild its screen from pi
 buttons or lists. If no take fits, stop before editing and answer `NEEDS_TAKE` with the exact moments to record.
 Reuse a verified take when it fits. Stage original scenes around the real take. Direct speech, effects and pauses to the action. List the source and exact cues.
 The parent handles any required claim. Never start a second maker or run the final review panel.
-Before handing off, give two fresh helpers, one after the other, the contact sheet, full-size frames and cover of the
-same finished file, and send each `app-shorts` `assets/designer-prompt.md` word for word, with only its blanks filled:
-the Mac pass judges with the same prompt. Hand off only when both say `pass` with every
-score 8 or more and no frame shows the product inside a phone, bezel, notch, window or other surround (guideline 4:
-run it full bleed). One pass after a string of misses is luck. After a miss, restage the weakest shot from its source;
-after three misses in a run, stop and answer `NEEDS_TAKE` with the moments a new recording must show. Save the first
-answer here as `design-review.json`
-(`{ "verdict", "serif", "device", "fonts": [], "scores": { typography, composition, colour, motion, polish, iphone } }`,
-`device` false only when every frame is full bleed), with the other helper's answer, the same shape, under `second`.
+Don't ask a designer to judge the cut: the Mac pass's panel does that, and its notes come back in `feedback.md`.
+Run the product full bleed, never inside a phone, bezel, notch, window or other surround (guideline 4).
 
 Return a 1080 by 1920 `cut.mp4`, `script.md`, `script-review.json`, `checklist.md` and `evidence.md` here.
 Include source paths, time codes, rights, the safe-zone sheet, full-size key frames, audio and legibility
