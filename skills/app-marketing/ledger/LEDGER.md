@@ -165,3 +165,7 @@ Check subtitle size and contrast on the matching row and cue. A journal repeated
 ## 1.53.0 · 2026-12-20
 
 Check the script and heard master even on saved candidates. James flagged clipped lines and rushed speech in One More Book.
+
+## 1.53.1 · 2026-12-20
+
+Two fresh designers must pass the same finished Short before handoff, and three misses in a run mean a new take. On December 20 a Pipsqueak cut missed five of the maker's designers, passed the sixth, and then failed the Mac pass's designer on motion and polish.
