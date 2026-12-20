@@ -30,6 +30,7 @@ Match them to actual run times before moving a job.
 
 | Start | Job | Engine | Heavy |
 | --- | --- | --- | --- |
+| Mon 01:00 | [Ouro weekly lead search](https://github.com/jinj-mu/ouro-ngem-proposals/blob/main/.agents/skills/ouro-rfp-leads/references/weekly.md) | Codex Astra 6.3 | |
 | Tue–Sat 01:00 | IRA monitor recovery, only for an uncovered cloud date | Codex | |
 | Daily 01:30 | App Store review submissions | Claude | Xcode |
 | Daily 02:00 | Ouro daily bid summary refresh (tracker only) | Codex Astra 6.3 | |
