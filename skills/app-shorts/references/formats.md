@@ -1,8 +1,9 @@
 # Series formats
 
-A format is a repeatable shape: the same hook pattern, a new real input each episode, one payoff. Pick one or two
-per app, record them in the registry (`apps.<slug>.formats`) and let `youtube-growth` keep or drop them on the
-numbers. Each line below is a starting point, not a script.
+A format is a story worth exploring again. Start from the viewer's choice and the result.
+Develop the pictures with [Direct the film](../../youtube-shorts/references/direction.md).
+Record the format in `apps.<slug>.formats` so `youtube-growth` can follow the results.
+The hooks below are starting points. A picture can ask the question.
 
 ## Shapes that work for apps
 

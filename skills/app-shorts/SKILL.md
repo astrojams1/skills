@@ -1,15 +1,15 @@
 ---
 name: app-shorts
-description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): real-app recordings cut to 10–20 s, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
+description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): original films with real product footage, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.24.5"
+  version: "2.25.0"
   ledger: ledger/LEDGER.md
 ---
 
 # App Shorts
 
-**Give every app a steady drip of Shorts on the owner's one channel.** Each Short is a moment from the real app that a
-parent, a player or a reader would stop scrolling for. A feature tour is an ad and gets swiped.
+**Make a film someone can retell.** Show what changes for the person using the product.
+Use Codex Astra 6.3 for all production. Keep channel work with its current owner.
 
 Done means: every due episode is recorded, checked, public and in the registry. A Short that passes the rule gate and
 review goes public at once, never scheduled. Every Short tells the viewer how to find the app and is judged on the
@@ -65,26 +65,19 @@ Repository rules and approval holds outrank this skill.
    Read this ledger and `youtube-growth`'s latest decisions (`evaluate.mjs`): make Shorts for the apps it lists to
    `produce`, never in a retired format. A `double-down` format goes first, as does any app whose Shorts `lifted`
    downloads. Run `node $S/shorts.mjs rules <app>` and read every line: they bind the plan, the cut and the review.
-2. **Start from what worked, then a blank page.** Read `references/guidelines.md` first: it is the checklist the cut
-   is held to. `ledger/experiments.md` says which arm this Short is in. Watch the channel's best Shorts
-   (`references/creative.md`, "Start from what already worked"). Read the app's listing and website, then write the
-   creative plan (`references/creative.md`) before touching footage: the pitch, the one-line idea, the experiment
-   and how we will know, the look, the sound, the type, the structure, and how the ending shows the search phrase.
-   Change at least three of those dimensions from every earlier Short on the channel. Never reuse a layout, a
-   caption style, a music bed or an ending; a `double-down` format keeps its idea, not its look. Claim the music
-   beds now: `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`.
+2. **Choose the story.** Read `references/guidelines.md`, the experiment ledger, the listing and the site.
+   Compare fresh ideas in the [plan](references/creative.md). Follow [Direct the film](../youtube-shorts/references/direction.md)
+   from concept through review. Claim any music source with `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`.
 3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
    must find the script excellent and a fresh disclaimer counter must find none. The writer reads the scripts that
    passed first (`references/passed-scripts.md`). A fail goes back to the writer with the judges' notes and the
    tally of every round (`node $S/shorts.mjs notes`), in a loop, until both pass; after three rounds on one idea the
    loop goes on with a new angle.
    A failed round never ends the app's Short for the run. Point `scriptReview` at the result.
-4. **Get the footage** (`references/recording.md`): record, stage, script or reuse, whatever gets the moment
-   fastest. Use synthetic data.
-5. **Build the cut with whatever tool the idea needs:** `app-preview.swift render`, ffmpeg, a Remotion or canvas
-   scene rendered frame by frame, props, or a 3D scene in Blender (`youtube-shorts/references/blender.md`). An E7
-   arm Short (`ledger/experiments.md`) is built in Blender. Score the sound from scratch for this Short
-   (`references/creative.md`, "Sound"). `soundtrack.mjs` is for sound effects only, never the music.
+4. **Test the staging.** Make the picture board and timed draft. Fix any unclear action before finishing.
+   Use real product footage with test data (`references/recording.md`). Keep the same episode folder.
+5. **Direct the cut.** Follow the action, sound and light in the plan. Choose the tools that fit the scene.
+   Use Blender for an E7 arm (`youtube-shorts/references/blender.md`). Check sound in `references/creative.md`.
 6. **Watch it, then fix it, round by round.** Each round:
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
@@ -100,6 +93,7 @@ Repository rules and approval holds outrank this skill.
    by the panel's feedback (James, 2026-11-12). Then fix every concrete fault it named and post. A
    breach of a written rule is a concrete fault, never a taste note. The owner does not review cuts, and the panel
    is not a pass mark.
+   Creation ends with a private master. Only the channel owner runs the remaining steps for an eligible post.
 7. **Package** the upload by guidelines 15 to 20: title, description's first two lines, three hashtags, tags, cover,
    not made for kids.
 8. **Post after the rounds, without asking.** Upload it public at once (`yt-api.mjs upload --episode ID --confirm`),

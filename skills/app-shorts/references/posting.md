@@ -58,8 +58,12 @@ All three need Chrome signed in to the channel. Never sign in.
 
 ## The walkthrough per app (the Related video's target)
 
+Use the same [film direction](../../youtube-shorts/references/direction.md) for walkthroughs and longer work.
+Astra 6.3 stages one real task through its outcome in landscape. Use its own wide master and review,
+outside the vertical maker. The channel team handles the link and upload.
+
 Each app gets one regular video (guideline 23): 16:9 so YouTube does not class it as a Short (a Short is up to 3
-minutes and square or vertical), 60 to 120 s of the real app, plain captions beside a phone, and a description whose
+minutes and square or vertical), 60 to 120 s of the real app, plain captions over the action, and a description whose
 first line is the store link `shorts.mjs link <app> yt-walkthrough-01` prints, then the search phrase, then
 what the app is. Record it with `kind: "walkthrough"`. After upload, `https://www.youtube.com/shorts/<id>` must
 redirect (303) to `/watch`: that is the proof it is a regular video. Then set it as the Related video on every

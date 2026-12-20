@@ -8,8 +8,7 @@ is good enough for the owner's body of work.
 
 Before any plan, watch the channel's best Shorts and rank every Short by views and average percentage viewed
 (`node ../../youtube-growth/scripts/yt-api.mjs pull`, then the registry). The best so far, what they share and what
-the owner rejected are in `../ledger/verdicts.md`. "Creative risk" means a fresh input and a fresh look inside the
-pattern that works, not a gimmick on top of the product.
+the owner rejected are in `../ledger/verdicts.md`. "Creative risk" means a fresh input and a fresh look that serves the story.
 
 Every plan names which best Short it learns from and how. Every reviewer pack includes frames from the three best
 Shorts as the reference: "is this at least as good as these?"
@@ -32,19 +31,9 @@ read. Measurements, frame times and QA notes go in `qa/`, never in the plan. Sho
   idea.
 - **The experiment.** One sentence: what this Short tests that no earlier one has, and the number that will say
   whether it worked (hook retention at 3 s, average percentage viewed, shares, comments, clicks to the App Store).
-- **The dimensions.** Fill each one, then check `../ledger/experiments.md`: at least three must differ from every
-  earlier Short on the channel, and the look and sound must differ from all of them.
-
-| Dimension | Some of the range (go beyond it) |
-|---|---|
-| Premise | demo, skit, parody (nature documentary, infomercial, true crime, sports commentary), confession, challenge, ASMR, time-lapse, tutorial, myth-buster, POV, unboxing, mock trailer, text-message drama |
-| Point of view | the app's mascot speaks, a parent's diary, a narrator, the data's own view, a rival, no one |
-| Footage | a 3D scene built in Blender from the product's own picture (`../../youtube-shorts/references/blender.md`), the real app full screen, the app inside a staged scene, split screen with the problem, the screen's elements pulled out and animated, macro of a device, photographed props |
-| Type | a typeface chosen for this Short, its size, case, weight, where it sits, how it moves (kinetic, typed, stamped, handwritten) |
-| Colour | a palette chosen for this Short; app colours, the opposite, monochrome, one accent |
-| Sound | music arranged from scratch in a genre chosen for this Short, the app's own sounds as the score, foley, a voice, silence and one hit |
-| Structure | hook → payoff, countdown, loop, escalation, reveal at the end, two halves, cold open |
-| Length | 7 to 15 s by default (`guidelines.md` 3); a 6 s loop; longer only when the story needs it |
+- **The direction.** Use [Direct the film](../../youtube-shorts/references/direction.md). Give the reason
+  for this story, how it looks and sounds, and how the final shot earns the search. Keep the owner's
+  fresh layouts, assets and endings. Judge originality by what we see happen.
 
 ## The script gate (before any footage)
 
@@ -106,7 +95,7 @@ Judge every round against each line below. The weakest line is what to fix next;
 5. **Legible.** Every word is readable on a phone at a glance: `legibility.swift` passes at 4.5:1, nothing sits
    under YouTube's controls, no line is on screen too briefly to read.
 6. **Sounds good.** Real instruments or real sound, mixed well, about -14 LUFS, the voice clear if there is one.
-7. **Crafted.** Timing, motion and cuts feel deliberate; no frame looks like a mistake.
+7. **Crafted.** The action reads without captions. Performance, framing, timing and sound carry the change.
 8. **Honest about the product.** It shows what the product can do; staging and editing are fine.
 9. **Earns an action.** A viewer would comment, share, rewatch or look the app up.
 10. **Obviously an iPhone app, and obviously easy.** The app's own screens run full bleed, large and real
@@ -124,23 +113,11 @@ standing rule. Read each business's own marketing skill rules before the plan.
 
 ## Sound
 
-Score each Short from scratch. Never reuse another Short's bed.
-
-- **Music from Apple Loops.** About 1,700 real-instrument loops live in `/Library/Audio/Apple Loops/Apple/` in many
-  genres. Choose a genre for the idea, then arrange: pick a drum loop, a bass and one or two melodic parts in the
-  same key and tempo, lay them out in ffmpeg (`amix`, `adelay`, `atrim`, `afade`), and build the arrangement so it
-  drops out, enters or hits where the picture does. Apple's licence lets us use the loops royalty-free in our own
-  compositions; never publish a loop on its own. Log the loops used in `experiments.md` and do not use the same loop
-  twice on the channel.
-- **The app's own audio,** recorded with the take, when the app has sound (games, Rhythm, Giraffe Stretch).
-- **Foley and effects** with `soundtrack.mjs` cues or recorded sound, cut to the picture.
-- **A voice** only as a deliberate character. The Mac's built-in voices are robotic: a robot mascot (Importron)
-  can own that; a parent narrator cannot. Otherwise the owner's voice, recorded by the owner.
-- **No sine-wave beds.** `soundtrack.mjs` music is retired.
-
-Measure every mix: `ffmpeg -i cut.mp4 -af ebur128=peak=true -f null -` (about -14 LUFS integrated, true peak under
--1 dBTP, no clipping, the music under any voice), and look at a spectrogram (`-lavfi showspectrumpic=s=1024x512`)
-for real instruments, not sine tones.
+Choose the sound for this scene. Use the app’s audio, character speech, room tone, silence and
+effects with clear cues. Record sources and rights. Never reuse a bed. Use `soundtrack.mjs` only
+for effects. Listen for clear speech and check the mix with
+`ffmpeg -i cut.mp4 -af ebur128=peak=true -f null -`. Aim for about -14 LUFS and peaks below -1 dBTP.
+Inspect a spectrogram with `-lavfi showspectrumpic=s=1024x512`.
 
 ## Type and colour
 
@@ -163,8 +140,7 @@ changes. A cut that reads as "fine" is not done.
 
 ## The reviewer panel (the posting gate)
 
-The owner does not review Shorts (2026-11-12). Three independent reviewer subagents do, each round, and a Short posts
-when all three are happy. None of them sees the creative plan, the scores you gave, or another reviewer's answer.
+The owner does not review Shorts (2026-11-12). Three independent reviewer subagents do, each round, and their notes guide changes under the review rules below. None of them sees the creative plan, the scores you gave, or another reviewer's answer.
 
 Give each the same pack: the 0.5 s contact sheet; every frame of the first three seconds and of each transition at
 full size; the cover; the title and description; the audio report (loudness, true peak, a spectrogram image, and a
@@ -172,7 +148,7 @@ plain list of what plays when); the bar above; and the output of `node ../script
 fresh every time. If `rules` reports a missing source, fix it before the panel runs. Each has one lens:
 
 1. **The buyer.** Someone the app is for (a Function Health member, a parent, a casual mobile gamer), scrolling
-   Shorts on a phone. Would they stop? By 3 seconds, do they know what this is and that it is an iPhone app? Does it
+   Shorts on a phone. First watch the pictures alone. What changed, when and why? Then watch with sound. Would they stop? By 3 seconds, do they know what this is and that it is an iPhone app? Does it
    look easy? In their own words: what would this app do for them, and would they download it now? Anything that
    made them want it less (a disclaimer, a weird name, a mechanic they do not care about) is named.
 2. **The designer,** sent `../assets/designer-prompt.md` word for word. A senior visual designer who judges the picture alone: it gets the contact sheet, the full-size

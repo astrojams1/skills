@@ -408,7 +408,9 @@ test('ruleItems reads numbered guidelines with their continuation lines', () => 
 
 test('the guidelines "Make it" section is on every rules pack, and "After it is public" is not', () => {
   const r = rules('vegas-microworks');
-  assert.match(r.text, /Open on the payoff, already moving/);
+  assert.match(r.text, /Open in the middle of a compelling action/);
+  assert.match(r.text, /Test the board and the timed draft without captions/);
+  assert.doesNotMatch(r.text, /at most 25 words|every one to two seconds/i);
   assert.doesNotMatch(r.text, /Post the channel's first comment and pin it/);
 });
 

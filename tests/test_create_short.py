@@ -61,7 +61,23 @@ class DesignGate(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, 'device'):
                 create_short.main()
             review.write_text(json.dumps(GOOD))
+            with self.assertRaisesRegex(ValueError, 'board.png'):
+                create_short.main()
+            (folder / 'board.png').write_bytes(b'art')
+            with patch.object(create_short.subprocess, 'check_output',
+                              return_value=json.dumps({'streams': [dict(codec_name='png',width=32,height=16)]})):
+                with self.assertRaisesRegex(ValueError, 'rough.mp4'):
+                    create_short.main()
+            self.addCleanup(patch.stopall)
+            pictures = {'board.png': 'art', 'rough.mp4': 'draft'}
+            dev = patch.object(create_short, 'development', return_value=pictures).start()
             create_short.main()
+            self.assertEqual(json.loads(receipt.read_text())['development'], pictures)
+            create_short.main()
+            dev.return_value = dict(pictures, **{'rough.mp4': 'changed'})
+            with self.assertRaisesRegex(SystemExit, 'changed'):
+                create_short.main()
+            dev.return_value = pictures
             vision.assert_not_called()
             data['captions']['minimum'] = 4.48
             receipt.write_text(json.dumps(data))
