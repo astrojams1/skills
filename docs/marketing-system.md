@@ -154,6 +154,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-20 | Claude | Shorts takes filmed by driving an app's engine must check each player action against the app's own screen rules. A Data Center take showed a removal the released game refuses. | App Shorts 2.26.1, [Recording](../skills/app-shorts/references/recording.md) |
 | 2026-12-20 | Claude | The Shorts maker's own designer check is gone (it replaces today's two-designer rule). Those designers run on the maker's model and passed nearly every cut the Mac pass's designer failed. The Mac pass's panel is unchanged and is the only design judge. | App Marketing 1.53.2, [Make one Short](../skills/app-marketing/references/create-short.md) |
 | 2026-12-20 | Claude | Python cache files are no longer tracked in the skills repository, two of them in marketing skills. Nothing about how marketing runs changes. | [skills#539](https://github.com/astrojams1/skills/pull/539) |
 | 2026-12-20 | Claude | The Shorts maker hands over only when two fresh designers pass the same file (`create-short.py` checks both); after three misses in a run it asks for a new take. One cut had asked six designers until one said yes, then failed the Mac pass's. | App Marketing 1.53.1, [Make one Short](../skills/app-marketing/references/create-short.md) |

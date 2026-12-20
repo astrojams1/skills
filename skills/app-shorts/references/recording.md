@@ -3,7 +3,9 @@
 Get the footage the idea needs, however is fastest: the shipped build, a dev build, a developer arena or debug
 mode, a scripted or staged scenario, seeded data, reused takes from earlier Shorts, composites, speed ramps and edits
 (the owner, 2026-11-12). The one line: never show the product doing something it can't do. Use synthetic data, never
-real people's.
+real people's. A driver that calls the engine's own functions skips the checks in the app's screens, so it can film a move
+the app refuses. Take each player action through the same code the app's button or tap runs, or check it against that
+code and name the check in `evidence.md`.
 
 ## The rig (iOS simulator)
 
