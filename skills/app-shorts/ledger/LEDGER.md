@@ -134,3 +134,7 @@ Develop and test a visual story before finishing each film (James, 2026-12-19).
 ## 2.26.0 · 2026-12-20
 
 Ask the story reader about speech. Check the actual mix before record and upload. James flagged clipped lines and rushed speech in One More Book.
+
+## 2.26.1 · 2026-12-20
+
+A capture driver checks each player action against the app's own rules. A Data Center take removed two road tiles at once by calling the engine directly; the released app refuses that removal, and the skeptic caught it before posting.
