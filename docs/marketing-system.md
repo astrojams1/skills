@@ -154,6 +154,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-20 | Claude | Voice check 1.4.1, the weekly audit: Money Coaching, Pipsqueak and app pitches now use the skill's cutoff of 55 (they were on 60); Money Coaching passes dated 2026-12-12 or earlier keep 60. Noted one reference sample that draws judges away from the draft. | [money-coaching#352](https://github.com/astrojams1/money-coaching/pull/352), [pipsqueak#235](https://github.com/astrojams1/pipsqueak/pull/235), [app-sites#540](https://github.com/astrojams1/app-sites/pull/540), [calibration](../skills/voice-check/references/calibration.md) |
 | 2026-12-19 | Codex | Separate timed subtitles from matching words in the journal when checking contrast and size. | App Marketing 1.52.1 |
 | 2026-12-19 | Codex | [Film direction](../skills/youtube-shorts/references/direction.md) connects concept, storyboards, timed drafts, production and review across the Mac pass, Vegas weekly work and Newsworthy. Keep the channel team and clocks. | App Marketing 1.52, App Shorts 2.25, YouTube Shorts 1.6, YouTube Growth 1.21, Vegas 1.8 |
 | 2026-12-19 | Codex | All five programs now compare feedback with live copy and coordinate channel work through one private brief per campaign. Research and the weekly audit follow outcomes. | [Campaign guide](../skills/marketing-research/references/campaigns.md) |

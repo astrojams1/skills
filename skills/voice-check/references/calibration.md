@@ -31,3 +31,20 @@ of six trials. Two deliberately generic pitches were each caught twice. Each lin
 These small controls test the procedure. They cannot estimate an error rate on business mail.
 The sample pool still lacks verified examples of James writing a cold business ask. Include those when authorship
 is known. Keep private messages out of this repository and generated drafts out of the reference set.
+
+## December 20 control check
+
+The cutoff stays 55. Fresh Astra 6.3 judges saw three held-out personal emails twice each among four other real
+emails, and two generic pitches twice each.
+
+| Control | Tested | Result at 55 | Result at 60 |
+|---|---|---|---|
+| Held-out real email picked (false alarm) | 6 | 0 | 0 |
+| Generated pitch not caught (miss) | 4 | 0 | 0 |
+
+The generic pitches are easy cases, so this says little about misses on careful drafts.
+
+One reference sample draws confident picks. Judges named it at 76 or more in three of the six all-real lineups. In the
+162 judged lineups saved on the Mac, it appeared in 73 and was picked at 55 or more in 31. The draft was caught in 24 of
+those 73 (33%) and in 60 of the 89 without it (67%). Lineups choose samples by form, so the two groups are not a
+controlled comparison, but a decoy can let a weak draft pass. Who typed that sample is not verified.
