@@ -25,3 +25,7 @@ Append versions and lessons here. The shared activity ledger holds the record of
 ## 1.8.0 · 2026-12-19
 
 Hand one customer story to the Mac pass per due episode (James, 2026-12-19).
+
+## 1.9.0 · 2026-12-20
+
+Keep both voice checks on weekly Shorts and retries. James flagged clipped lines and rushed speech in One More Book.

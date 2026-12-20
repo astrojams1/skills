@@ -160,7 +160,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      log the failed step. Never switch the maker to Claude or mark that item done.
    - **Run the existing checks and panel.** Require `candidate.json`, a matching SHA-256 and a still due app.
      Compare the board, muted rough cut and finished film. If a saved episode lacks development files,
-     resume with `--revise` and a note to test the story. Preserve earlier work. Read the evidence and run `app-shorts` step 6, including the independent frame and caption checks.
+     resume with `--revise` and a note to test the story. Preserve earlier work. Check [the script and actual voice](../../youtube-shorts/references/voice.md)
+     on this file, even on retries. Return missed words or rushed reads to Astra with times.
+     Read the evidence and run `app-shorts` step 6, including the independent frame and caption checks.
      Put changes in `feedback.md` and repeat the command with `--revise`. Check the new master. The Mac
      pass owns the final package, all account and channel work and the rest of `app-shorts` steps 7 to 10.
      Keep every live effect under the gate. A candidate is never proof of a post.

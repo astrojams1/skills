@@ -67,6 +67,14 @@ def check(folder):
 DESIGN_KEYS = ('typography', 'composition', 'colour', 'motion', 'polish', 'iphone')
 
 
+def confirm_voice(folder):
+    """A saved candidate may predate either listen or contain a different mix."""
+    proof = subprocess.run(['node', str(SKILLS / 'youtube-shorts/scripts/voice-review.mjs'),
+                            'check', str(folder)], capture_output=True, text=True)
+    if proof.returncode:
+        sys.exit(f'Voice review failed. {proof.stderr.strip()} Resume with --revise.')
+
+
 def design_problem(folder):
     """What keeps the maker's own designer verdict (design-review.json) from passing, or None."""
     path = folder / 'design-review.json'
@@ -272,6 +280,7 @@ def main():
             sys.exit('The master is the rough cut. Finish the film and check the handoff.')
         if data.get('development') and data['development'] != pictures:
             sys.exit('The board or rough cut changed. Review this revision with --revise.')
+        confirm_voice(folder)
         captions = data.get('captions') or {}
         if captions.get('readings', 0) > 0 and captions.get('minimum', 0) >= 4.5:
             if data.get('development') == pictures:

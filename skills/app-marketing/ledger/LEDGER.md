@@ -161,3 +161,7 @@ Carry the visual brief through retries and check both development cuts at handof
 ## 1.52.1 · 2026-12-19
 
 Check subtitle size and contrast on the matching row and cue. A journal repeated the same words below it.
+
+## 1.53.0 · 2026-12-20
+
+Check the script and heard master even on saved candidates. James flagged clipped lines and rushed speech in One More Book.

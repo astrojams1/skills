@@ -46,6 +46,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSy
 import { join, dirname, isAbsolute, resolve as absolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { checkVoice } from '../../youtube-shorts/scripts/voice-review.mjs';
 
 // Analytics settle 48–72 hours after the day they describe, so the first real read is at day 3.
 export const READS = [3, 7, 28];
@@ -264,13 +265,15 @@ export const STORY_MIN = 8, STORY_MEAN = 9, DESIGN_MIN = 8;
 export const SERIF = /\b(serif|times|georgia|garamond|baskerville|palatino|didot|bodoni|iowan|charter|cochin|hoefler|caslon|new york|merriweather|playfair|lora|cormorant|crimson|slab|rockwell|courier|typewriter|bookman|cambria|century schoolbook|constantia|minion|mrs eaves|sabon|athelas|clarendon|superclarendon|charis|literata|fraunces|spectral|domine|bitter|zilla|arvo)\b/i;
 export const isSerif = font => SERIF.test(String(font ?? '').replace(/sans[- ]?serif/gi, ''));
 export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p, 'utf8')), exists = existsSync } = {}) {
-  if (episode.legacy || episode.videoId) return [];
+  if (episode.videoId) return [];
   const out = [], id = episode.id;
   const load = (field, how) => {
     const file = episode[field];
     if (!file) { out.push(`${id} has no ${field}: ${how}`); return null; }
     if (!exists(file)) { out.push(`${id}: its ${field} ${file} is missing`); return null; }
-    return read(file).final ?? null;
+    const final = read(file)?.final;
+    if (!final) out.push(`${id}: missing final verdict in ${field}`);
+    return final;
   };
   const scored = (scores, names) => names.map(n => [n, Number(scores?.[n])]);
   const story = load('scriptReview', 'judge the script before any footage (references/creative.md, "The script gate") and point scriptReview at the result');
@@ -281,6 +284,12 @@ export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p,
     if (story.story?.verdict !== 'excellent' || low.length || !(mean >= STORY_MEAN)) out.push(`${id}: the story judge did not find the script excellent (verdict ${story.story?.verdict ?? 'none'}, mean ${Number.isFinite(mean) ? mean.toFixed(1) : 'none'} of ${STORY_MEAN} needed${low.length ? `, below ${STORY_MIN}: ${low.join(', ')}` : ''}). Rewrite it and judge again with fresh judges`);
     const found = story.disclaimers?.found ?? [];
     if (story.disclaimers?.count !== 0 || found.length) out.push(`${id}: the script carries ${story.disclaimers?.count ?? 'uncounted'} disclaimers, disclosures or caution lines (${found.join('; ') || 'not listed'}); the count must be 0`);
+  }
+  if (!episode.voiceReview || !episode.file || !episode.scriptReview) {
+    out.push(id + ': provide voiceReview, scriptReview and the master file for the voice checks');
+  } else {
+    try { checkVoice(dirname(episode.voiceReview), episode.file, episode.scriptReview, episode.voiceReview); }
+    catch (error) { out.push(id + ': voice review failed. ' + error.message); }
   }
   const design = load('designReview', 'have a fresh designer judge the cut (references/creative.md, "The reviewer panel") and point designReview at the result');
   if (design) {
@@ -351,7 +360,7 @@ export function record(registry, episode, { recent = 6, profile = null, checkRul
   const merged = index < 0 ? { status: 'idea', metrics: [], ...episode } : { ...registry.episodes[index], ...episode };
   const refused = findable(merged, { profile, app: registry.apps[merged.app] ?? null });
   if (refused) throw new Error(refused);
-  if (!merged.legacy && ['rendered', 'scheduled'].includes(merged.status)) {
+  if ((!merged.legacy || !merged.videoId) && ['rendered', 'scheduled'].includes(merged.status)) {
     if (merged.music && !merged.musicClaimedAt) throw new Error(`${merged.id}: claim its music first (node shorts.mjs claim ${merged.id} --app ${merged.app} --music "loop|loop")`);
     const missing = checkRules?.(merged) ?? [];
     if (missing.length) throw new Error(missing.join('\n'));

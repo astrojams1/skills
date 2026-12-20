@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): original films with real product footage, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.25.0"
+  version: "2.26.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -69,7 +69,7 @@ Repository rules and approval holds outrank this skill.
    Compare fresh ideas in the [plan](references/creative.md). Follow [Direct the film](../youtube-shorts/references/direction.md)
    from concept through review. Claim any music source with `node $S/shorts.mjs claim <episode> --app <app> --music "loop|loop"`.
 3. **Pass the script gate before any footage** (`references/creative.md`, "The script gate"): a fresh story judge
-   must find the script excellent and a fresh disclaimer counter must find none. The writer reads the scripts that
+   must find the script excellent and its speech natural and a fresh disclaimer counter must find none. The writer reads the scripts that
    passed first (`references/passed-scripts.md`). A fail goes back to the writer with the judges' notes and the
    tally of every round (`node $S/shorts.mjs notes`), in a loop, until both pass; after three rounds on one idea the
    loop goes on with a new angle.
@@ -82,7 +82,7 @@ Repository rules and approval holds outrank this skill.
    - Render, then look at every frame at 0.5 s (`safe-zone.mjs --every 0.5`) and the key frames full size.
    - Run `legibility.swift` on the cut. Every caption word must reach 4.5:1 against what is behind it. Fix any
      failure in the design, not by lowering the bar.
-   - Measure the audio as `references/creative.md`, "Sound" says.
+   - [Listen to the mix](../youtube-shorts/references/voice.md) at 1×. Redo any weak read. Measure the audio as `references/creative.md`, "Sound" says.
    - Judge it against `references/creative.md`, "The bar", and change its weakest line.
    - Fill the rules checklist before any review: `node $S/shorts.mjs rules <app> --checklist <file> --episode <id>`.
      Mark every rule `pass`, `n/a` or `fail`, each with the frame (in seconds) or caption that shows it. Fix and
