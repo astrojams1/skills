@@ -4,7 +4,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { checkVoice, scriptProof } from '../../skills/youtube-shorts/scripts/voice-review.mjs';
+import { checkVoice, scriptProof, listenerVerdict } from '../../skills/youtube-shorts/scripts/voice-review.mjs';
 import { reviewProblems } from '../../skills/app-shorts/scripts/shorts.mjs';
 
 const media = ['ffmpeg','ffprobe'].every(bin => spawnSync(bin, ['-version']).status === 0);
@@ -73,5 +73,14 @@ test('planned silence is distinct from a film with effects', { skip: !media }, t
       save('voice-review.json', { ...review, heard:true, speed:1, at:0 });
     }
     assert.equal(checkVoice(dir).verdict, 'unvoiced');
+  }
+});
+
+test('listener reads prose after a quote and refuses missing evidence', () => {
+  assert.equal(listenerVerdict('{"opening":"A book?"}\nThe next line is rushed.\nREVISE'), 'REVISE');
+  assert.equal(listenerVerdict('{"analysis":"I can hear the turn.\\nPASS"}'), 'PASS');
+  assert.equal(listenerVerdict('{"analysis":{"sound":"paper"},"verdict":"UNVOICED"}'), 'UNVOICED');
+  for (const raw of ['PASS', '{"verdict":"PASS"}', 'Could you play that?', 'PASS or REVISE?']) {
+    assert.throws(() => listenerVerdict(raw), /Inconclusive/);
   }
 });

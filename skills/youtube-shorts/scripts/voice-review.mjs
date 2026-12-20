@@ -22,6 +22,23 @@ function requireProof(ok, message) {
 const json = file => JSON.parse(readFileSync(file, 'utf8'));
 const nonempty = s => typeof s === 'string' && s.trim().length > 0;
 
+// Reports can be prose, a JSON quote followed by prose, or a single JSON object.
+// Keep the raw evidence. Do not treat a missing verdict as approval.
+export function listenerVerdict(raw) {
+  let text = raw.trim().replace(/^```(?:json)?\s*|\s*```$/g, '');
+  let report;
+  try { report = JSON.parse(text); } catch { /* prose */ }
+  if (typeof report === 'string') text = report;
+  if (report && typeof report === 'object') {
+    const { verdict, ...notes } = report;
+    text = [...Object.values(notes), verdict].filter(Boolean)
+      .map(value => typeof value === 'string' ? value : JSON.stringify(value)).join('\n');
+  }
+  const result = text.match(/\b(PASS|REVISE|UNVOICED)[*.!\s]*$/);
+  requireProof(result && text.slice(0, result.index).trim(), 'Inconclusive listening report');
+  return result[1];
+}
+
 export function scriptProof(dir, review = join(dir, 'script-review.json')) {
   const bytes = readFileSync(join(dir, 'script.md'));
   const scriptSha256 = createHash('sha256').update(bytes).digest('hex');

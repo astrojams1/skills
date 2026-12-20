@@ -1,6 +1,7 @@
 // Give a text-only maker a second set of ears. The listener never writes copy or edits the film.
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
+import { listenerVerdict } from './voice-review.mjs';
 import { resolve } from 'node:path';
 
 const [, , movie, start = '0', length = '45'] = process.argv;
@@ -30,13 +31,6 @@ const response = await fetch('https://api.openai.com/v1/chat/completions', {
 });
 const data = await response.json();
 if (!response.ok || !data.choices?.[0]?.message.content) throw new Error(data.error?.code || 'No listening report');
-let answer = data.choices[0].message.content.trim();
-if (answer.startsWith('{')) {
-  const report = JSON.parse(answer);
-  answer = [report.analysis ?? report, report.verdict].filter(Boolean)
-    .map(x => typeof x === 'string' ? x : JSON.stringify(x)).join('\n');
-}
-console.log(answer);
-const verdict = answer.match(/\b(PASS|REVISE|UNVOICED)[*.!\s]*$/)?.[1];
-if (!verdict || !answer.slice(0, answer.lastIndexOf(verdict)).trim()) throw new Error('Inconclusive listening report');
-if (verdict === 'REVISE') process.exitCode = 2;
+const raw = data.choices[0].message.content.trim();
+console.log(raw);
+if (listenerVerdict(raw) === 'REVISE') process.exitCode = 2;
