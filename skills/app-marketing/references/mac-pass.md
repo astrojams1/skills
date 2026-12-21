@@ -200,8 +200,8 @@ The pass runs only while the Claude app is open and the SSD is mounted. A missed
 
 ## Other Mac jobs this task carries
 
-The Vegas Microworks weekly pass runs here, in this task's Auto permission mode; its old Mac task and
-`app-marketing-show-hn` stay paused (2026-11-12). Start this part once the core stage has shipped and its `end` event
+The Vegas Microworks weekly pass runs here with the Mac task's Bypass Permissions setting.
+Its old Mac task and `app-marketing-show-hn` stay paused (2026-11-12). Start this part once the core stage has shipped and its `end` event
 is logged (step 8), before the Shorts stage. Each job is its own run, with its own run id, ledger events and report.
 A failure in a job never changes the app pass's result, and no job waits for Shorts.
 

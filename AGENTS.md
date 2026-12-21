@@ -45,13 +45,13 @@ See [the Mac schedule](docs/mac-schedule.md) for all local starts. The table bel
 repository maintains or checks. Check the live registry for enabled tasks. A prompt file can outlive its registration.
 Marketing tasks claim their slot before entering the skill. Keep that gate when updating a pointer.
 
-A Mac task with no permission mode stalls on its first prompt, and only James can set a task's mode in the Claude
-app, so new Mac work rides inside `app-marketing-mac` (Auto mode). Only a cron run or the app's own Run now button
-shows whether a task's mode works; a run started from another session borrows that session's mode.
+James chose Opus 5.6 for the scheduled Claude tasks and Bypass Permissions where available (2026-12-21).
+New Mac marketing work still runs inside `app-marketing-mac`. Check the task's own scheduled run to confirm its
+permission mode. A run started from another session borrows that session's mode.
 
 | Task | When | Stored prompt points to |
 |---|---|---|
-| `app-marketing-mac` | Daily 05:30 Pacific, Auto permission mode | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then hands Shorts creation to Codex Astra 6.3 and handles review and posting |
+| `app-marketing-mac` | Daily 05:30 Pacific, Bypass Permissions | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then hands Shorts creation to Codex Astra 6.3 and handles review and posting |
 | `app-marketing-show-hn` | Paused; `app-marketing-mac` carries it | `skills/app-marketing/references/hacker-news.md`, "Start the Show HN task", which stops at once |
 | `scheduled-skill-audit` | Thu 02:45 Pacific on Codex Astra 6.3 | `skills/scheduled-skill-audit/SKILL.md`, "A run" |
 | `abandoned-prs-weekly` | Tue 02:45 Pacific | `skills/abandoned-prs/SKILL.md`, "Start the weekly task" |
