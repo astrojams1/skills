@@ -40,6 +40,13 @@ The slot is the scheduled local date and time in the job's timezone, such as `20
 
 An action that stays uncertain after its owner stops becomes a **hold** on its named objects. Later passes of the same job see it in `reconcile` and `held`. They can work on everything else and finish their occurrence. The hold clears when a pass of that job verifies the provider outcome and runs `resolve` or `retry`. An action with no named object (`begin` without `--scope`) is a batch with unknown targets. It is allowed only while no other action in the group is open. Until its own job settles it, that job's next owner must reconcile it before doing anything else.
 
+### Retired app submissions
+
+The [receipt steps](../skills/app-marketing/references/receipts.md) distinguish the end of active work
+from proof of delivery. The gate still lists these objects in `held` and `reconcile` so both engines
+block duplicates. Match the retired record before any lookup. Leave the guard alone. A new daily edition
+requires the live dated publication and an updated reading. A new name or slot never creates a new edition.
+
 ## Storage and cloud access
 
 Each group uses an orphan branch named `marketing-coordination-v1-<group>` in its private business repository. The name is historical, and `state.json` carries the real version. Writers compare and swap the expected branch head, so concurrent claims settle to one winner. The branch also disables Git deployments. Leave it out of application PRs. Older finished slots and receipts remain available through ancestor commits, which keeps the active file small enough for a GitHub connector.

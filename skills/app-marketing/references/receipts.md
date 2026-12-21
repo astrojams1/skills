@@ -15,6 +15,20 @@ the published contact to get a copy. Use a changed feed, new mail, restored acce
 a due retry to decide when to check again. Never treat an unrelated receipt, HTTP 200 on a form, a generic
 response, an empty result, a timeout or a missing listing as the verdict.
 
+## Stop work on an old attempt
+
+The owner asked to end open-ended checks on 2026-12-21. Read the list from `marketing.mjs check`
+even on a short pass. Compare it with the gate. A retired attempt keeps its original duplicate protection
+and an unknown outcome. Skip the lookup, retry and repeated report. Never use it as a receipt or a win.
+A different job, slot, scope, active owner or later evidence calls for review. On a new provider decision,
+append the evidence. Only its owning job can settle delivery.
+
+Use a final `retired` line only after reviewing a once-per-site directory attempt or an obsolete daily
+edition. Keep the original identity, reason and digest of the previous lines. Set `acknowledged` to null
+and `retry` to false. Use `decision` of `once-per-directory` or `superseded-edition`. Set `evidenceSha256`
+to the SHA-256 of the exact prior bytes, including the last newline. Elapsed time alone proves nothing.
+Never apply this to mail, payments or active work.
+
 ## Capture one new action
 
 Confirm that the site offers a verifiable acknowledgment. For a new action, prepare the exact object and
@@ -25,7 +39,7 @@ Use `monitored`, `external` or `none` for the contact route. Keep addresses out 
 
 ```js
 import { captureSubmission } from './submission-evidence.mjs';
-const info = { job, slot, effect, scope, host, endpoint, contact };
+const info = { job, slot, effect, scope, host, endpoint, contact, object };
 const evidence = await captureSubmission(root, begin, info, originalRequest);
 ```
 
@@ -33,6 +47,14 @@ For a form, register the response listener before the click, match the exact POS
 set `endpoint` to the expected pathname without a query and return its Playwright response from `originalRequest`. For IndexNow return the single POST's fetch response.
 Use the API host as `host` and identify the notified site in `scope`. Keep the changed URLs and revision
 in the private ledger. Never combine hosts or infer one host's result from another.
+
+For a directory, `object` is the canonical app ID or destination. For IndexNow it is the notified host.
+For a daily feed whose old edition was retired, verify that a later dated page is live and that the
+current reading belongs to today in the publisher’s time zone. Use the verified feed and the original
+day path from the record. Before `begin`, call `dailyEdition(feed, host, originalDay)` from the recorder.
+Use its exact effect and scope across jobs and retries. Pass `{ ...edition, job, slot, editionFeed: feed }`
+as the recorder input. Send only the URL list passed to the callback. A run date, new key or older
+feed cannot establish a new edition. Never replay the old pair.
 
 The recorder saves the HTTP status before parsing, then the format and any recognized reference.
 For TapBook check the JSON `ok` and `ref` fields. For streamed form replies, read the action result

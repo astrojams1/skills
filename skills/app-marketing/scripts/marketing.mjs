@@ -69,6 +69,7 @@ import { gunzipSync } from 'node:zlib';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { retiredAttempts } from './submission-evidence.mjs';
 import { browserEnd } from './browser.mjs';
 import { ON_CHANNEL, views } from '../../app-shorts/scripts/shorts.mjs';
 import { SKILLS_GIT_ROOT, familyProblems, gitLandings, loadFamilies, logProblems, printRecurring, recurring, unmapped } from './problems.mjs';
@@ -806,6 +807,9 @@ export function appendEvent(root, input, { registry } = {}) {
 // ---- commands ----
 
 async function cmdCheck(root) {
+  for (const row of retiredAttempts(root)) {
+    console.log('Retired, delivery unknown. Skip lookup and retry: ' + row.effect + ' (' + row.scope + ')');
+  }
   const problems = [];
   const profiles = loadProfiles(root);
   profiles.forEach(p => problems.push(...profileProblems(p)));

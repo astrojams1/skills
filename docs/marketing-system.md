@@ -104,6 +104,8 @@ The personal board search uses the shared voice check for invited applications a
 
 The [submission recorder](../skills/app-marketing/references/receipts.md) gives both app runners
 one private record per effect in `marketing/submissions/`. Match the original contact route and host.
+Both engines read reviewed retirements in `marketing.mjs check`. The hourly queue report distinguishes
+them from active checks. They retain duplicate protection. Fresh daily editions use the verified day page.
 The release sweep checks private source leads for access and build changes without mapping a backup as a release.
 
 The owner asked for continuous feedback analysis and coordinated campaigns on December 19, 2026.
@@ -159,6 +161,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | End polling of reviewed attempts without a receipt. Keep their guards and check new daily editions by content date. | app-marketing 1.57.0 and hourly recovery |
 | 2026-12-21 | Codex | Save response evidence before parsing and check for new access to missing app source. | app-marketing 1.56.0 and app-release 2.42.0 |
 | 2026-12-21 | Codex | Skip legacy turn checks on independent lanes. Retry failed reads without replaying writes. Record the failed step and share provider evidence across passes. | [Worker](../bin/marketing_worker.py), [receipts](marketing-schedules.md), App Marketing 1.55.1 |
 | 2026-12-21 | Codex | Require separate proof for both engines and each worker. Reopen failed fixes across repos. Keep test attempts apart from live results. | [Scheduled Skill Audit 1.5](../skills/scheduled-skill-audit/references/repairs.md) |
