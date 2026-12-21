@@ -175,3 +175,10 @@ Two fresh designers must pass the same finished Short before handoff, and three 
 The Shorts maker no longer asks designers to judge its own cut, and `create-short.py` no longer checks for their verdict. They run on the maker's model and did not predict the gate: on December 15 they passed all 14 cuts and independent designers passed 1. Two of them passed a Pipsqueak cut under the 1.53.1 rule, and the Mac pass's designer then scored it motion 5 and polish 4. The Mac pass's panel is the only design judge.
 
 | 1.54.0 | 2026-12-20 | Expose rolling active installation totals in `launches --json` | Orbit needs measured use alongside first opens, with missing coverage explicit. |
+
+## 1.54.1 · 2026-12-21
+
+Search guide and site page reads now check Google's status dashboard and redo any read whose window overlaps a core
+update, a week after the rollout ends. The December 2026 core update ran from December 2 but was only announced as
+started on December 16, and finished December 18; the answer-first guide experiments shipped December 15 have before
+windows inside it. From the marketing-research brief of 2026-12-21 (P-039).

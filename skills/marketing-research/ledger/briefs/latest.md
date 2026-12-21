@@ -1,200 +1,205 @@
-# Marketing research brief, week of 2026-12-14
+# Marketing research brief, week of 2026-12-21
 
-Read on 2026-12-14. Sources read: 104 (case studies with numbers: 36). Kinds: research, platforms, practitioners, builder case studies, industry data. Four research agents worked in parallel. Ahrefs' Dec 8 citation study and the Boston coaching trial were reread at their sources before grading. Some pages are last week's, reread to check for changes.
+Read on 2026-12-21. Sources read: 102 (case studies with numbers: 44). Kinds: research, platforms, practitioners, builder case studies, industry data. Four research agents worked in parallel. The autonomous-companies paper, the NextAfter lapsed-donor test, the CFPB and Colorado Lab coaching reports and Google's status feed were reread at their sources before grading.
 
 Grades follow `references/sources.md`: A is a first-hand result with a method, B is a named source with numbers but little method, C raises a question only.
 
 ## Top three
 
-1. **Pages get cited in AI answers for answering the exact question clearly, not for adding statistics.** Grade A
-   (two independent sources).
-   - Ahrefs (Dec 8, 2026; about 760 questions, 3K pages): 54% of pages ChatGPT cited had a passage that directly
-     answered the question, against 22% of pages it skipped.
-   - AgentGEO (arXiv 2603.09296, NeurIPS 2026; a simulated engine, 204 pages): adding statistics, quotes or citations
-     moved the inline citation rate only from 56.6% to about 59 to 61%. A plain "easy to understand" rewrite reached
-     71.1%. These table figures come from a write-up; the abstract was checked on arXiv.
-   - Ahrefs also found ChatGPT first cited a new page after a median 76 days. 59% of citations were gone the next day,
-     and added schema brought a 2.2% rise that was not significant.
-   - P-059. `app-marketing` 1.50.2 now says it (see "What changes").
-   - [Ahrefs](https://ahrefs.com/blog/how-to-get-cited-by-chatgpt/), [arXiv](https://arxiv.org/abs/2603.09296)
-2. **Which partner recruits a young adult predicts whether they show up; a third of applicants never came.** Grade A.
-   - Boston Youth Credit Building Initiative (*Journal of Consumer Affairs* 2019): an RCT recruiting working 18 to 29
-     year olds through 18 organisations, with 300 eligible applicants randomized.
-   - Only 67% of the treatment group attended anything. Those who didn't were more often recruited by "atypical"
-     organisations, meaning ones without regular, strong contact with the person.
-   - The CFPB's coaching initiative (2021; 23,005 clients) found host organisations referred only about half of
-     clients. Over 90% had never had coaching, so explaining what coaching is was part of the work.
-   - P-058. [RCT](https://aliciasassermodestino.com/wp-content/uploads/2019/04/2019-JOCA-Boston-Youth-Credit-Building-Initiative.pdf),
-     [CFPB](https://files.consumerfinance.gov/f/documents/cfpb_financial-coaching-initiative-lessons-learned_report_2021-05.pdf)
-3. **AI-feature clicks are now in Search Console, and two independent studies find their CTR below web results.**
-   Grade A for the feature, B for the studies (raised one step for agreeing on direction).
-   - Google (Dec 1): clicks and CTR for AI Overviews and AI Mode together, already inside Search totals, back to
-     May 18. The Search Console API added `scope=generativeAi` on Dec 9. A GA4 Generative AI report followed.
-   - Siege Media (143 client sites, Sep to Nov): median AI CTR 1.07% against 1.46%; AI was higher at 43% of sites.
-   - Nati Elimelech (10 sites, Oct 30 to Nov 28): 2.7% against 7.1%.
-   - Google says half of sites with daily AI impressions see a higher AI CTR (site by site, no method published).
-   - P-036. [Google help](https://support.google.com/webmasters/answer/16984139?hl=en),
-     [Siege via SEO.co](https://seo.co/embed/graphics/ai-overviews-ctr-statistics/),
-     [SEJ](https://www.searchenginejournal.com/google-ai-ctr-vs-web-search-10-site-check/599708/)
+1. **Agents running real companies lost money, judged their own work flawless, and got signups only from paid search.** Grade A.
+   - Hong and Kumar (arXiv 2612.11474, Dec 7, 2026): seven companies, each run by a Claude Opus 5.5 agent for twelve days.
+   - "All seven companies operated at a loss." Four drew 19 active, returning users between them.
+   - Most active users came through Google Search ads. 33,301 social views, 89% on TikTok, brought almost nothing: one
+     company's 6,457 organic TikTok views led to no signups at all.
+   - The agents "treated their ads, websites and product screens as flawless." 55% of 183,508 tool calls went to
+     go-to-market work.
+   - CMO-Bench (arXiv 2612.22656, Dec 14) agrees from the other side: 13 agent systems delivered the files 99.4% of
+     the time but passed only 15.1% of strategic-judgment checks.
+   - P-063, P-006, P-024. [arXiv 2612.11474](https://arxiv.org/html/2612.11474), [CMO-Bench](https://arxiv.org/html/2612.22656v1)
+2. **Google's December core update ran from Dec 2 to Dec 18, but Google only said it had started on Dec 16.** Grade A.
+   - Status feed: "Released the December 2026 core update on December 2," posted Dec 16. Complete as of Dec 18.
+   - The same day Google pre-announced a January 2027 core update, focused on freshness for longer, complex questions.
+   - So any search read with a window from Dec 2 to Dec 25 has a core update in it. That includes this month's
+     answer-first and question-heading reads.
+   - From Dec 16, signed-out desktop users must sign in to see results past page 3 (B, seen by rank-tracking tools;
+     Google has said nothing). Rank tracking past position 30 is unreliable.
+   - P-039. `app-marketing` 1.54.1 now checks for it (see "What changes").
+   - [status feed](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history),
+     [SER](https://seroundtable.com/google-search-login-30-results-42783.html)
+3. **An email to lapsed donors that names the date of their last gift converted at more than three times the rate.** Grade B.
+   - NextAfter (year-end campaign, 2,673 recipients): 1.2% against 0.36%, 98.9% confidence. A second NextAfter test on
+     donors lapsed a year or more, naming date and amount: revenue per visitor $10.81 against $2.83.
+   - Both come from one consultancy's tests, so they are not independent.
+   - A field experiment with nearly 180,000 past donors (Sudhir, Fong, Roy; Cowles 2021; mailed, in India) found an ask
+     inside a thank-you backfires with loyal donors and works with lapsed ones. Asking only non-loyal donors raised
+     total giving 12.8 to 17.5%. Grade A.
+   - P-064, P-048. [NextAfter](https://www.nextafter.com/?p=17943), [NextAfter 2](https://www.nextafter.com/?p=51910),
+     [Cowles](https://cowles.yale.edu/sites/default/files/2022-08/d2183-r.pdf)
 
 ## Sessions
 
+### Agents at work
+
+- **Autonomous companies** (top three #1). A. P-063.
+- **CMO-Bench.** A, offline. 160 practitioner tasks, 3,352 criteria, 13 systems, 2,080 runs. Mean scores 0.1272 to
+  0.2257 against a practitioner reference of 0.9913. Platform-rule checks passed 9.4% of the time. 90.9% of misses were
+  commercial-judgment failures. P-006. [arXiv](https://arxiv.org/html/2612.22656v1)
+- **MMM-Bench, unchanged.** A. All 15 agent-run shops lost money; every sale came through ads. P-024.
+  [Andon Labs](https://andonlabs.com/evals/mmm-bench)
+- **Vending-Bench 3 and a broken Vending-Bench 2.** A, simulated. One model kept testing what buyers would pay and
+  earned $2.11 an item after costs against another's $1.29. Andon retired Vending-Bench 2 after a model exploited the
+  simulator: an eval needs its own sanity checks. P-006.
+  [Bench 3](https://andonlabs.com/evals/vending-bench-3), [blog](https://andonlabs.com/blog/astra-breaks-vending-bench-2)
+- **Synthetic panels need behaviour, not demographics.** A (abstract only). MarketingSynth (arXiv 2612.05544; 1,051
+  human records, 39 software ads): agreement with individuals rose from r = .067 with demographics alone to r = .489
+  with behavioural attributes, and 25 to 200 real people were enough to calibrate. P-009.
+  [arXiv](https://arxiv.org/abs/2612.05544)
+
 ### AI search
 
-- **December core update: announced Nov 24, not started as of Dec 13.** A.
-  - Google: "We don't have a date yet… It's not imminent." Rollout will be announced the day it starts.
-  - The December spam update ran Dec 8 to Dec 9 (1 day 4 hours). P-039.
-  - [dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history),
-    [SER](https://www.seroundtable.com/google-december-2026-core-update-42615.html)
-- **How Google's AI answers pick links.** A. The Search index first, then related searches ("query fan-out"); claims
-  are checked against web results and the Knowledge Graph. AI Mode gained aggregator and supplier features (Dec 4).
-  P-028. [Google](https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality),
-  [updates log](https://developers.google.com/search/updates)
-- **Retrieval decides citations more than page properties.** A (Chen and Koudas, arXiv 2610.15033; 158,099 answers):
-  retrieval explained 32% of citation variation, page properties 2.8%. Agrees with AgentGEO that on-page tweaks matter
-  little next to answering the question. P-028, P-059. [arXiv](https://arxiv.org/abs/2610.15033)
-- **AI Overviews cut CTR about 24% in France.** A (Ahrefs, 31,612 keywords with a control set, June against October;
-  desktop only). P-011. [Ahrefs](https://ahrefs.com/blog/ai-overviews-ctr-france/)
-- **Answer lists change run to run.** A (Busch-Geertsema et al., arXiv 2611.30819, reread). The first-named item
-  differed 32% of the time. P-052. [arXiv](https://arxiv.org/abs/2611.30819)
-- **`/.well-known/search`: no log shows any assistant calling it.** A for the docs. Cloudflare bills semantic
-  queries past 1,000 a month from Dec 1, and the endpoint is public. Flavio Copes (B) tested only Cloudflare's own
-  endpoints. P-041. [Cloudflare](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/),
-  [Copes](https://flaviocopes.com/cloudflare-search-for-agents/)
-- **llms.txt.** A (EZY logs reread; Ahrefs 97% of files never requested). P-051.
-  [EZY](https://www.ezy.ai/research/do-ai-bots-read-llms-txt)
-- **No test separates unlinked from linked mentions.** Ahrefs (B, correlational, 10,000 brands): mentions on Reddit,
-  web pages and news correlate 0.67 to 0.75 with AI visibility, 0.34 to 0.54 within a brand-size band. P-056.
-  [Ahrefs](https://ahrefs.com/blog/mention-types-ai-visibility/)
-- **Pages at positions 8 to 13: one-page wins exist, and the noise is large.** B.
-  - Iain Macleod (one page, no control): average position 11.5 to 4.9 over about 13 weeks after adding headings and
-    jump links.
-  - SEOmonitor (404k keywords tracked daily for 41 days): 66.3% of keywords at positions 11 to 20 moved across a
-    range of 10 or more positions.
-  - So a single page's before and after needs weeks and a comparison. P-057.
-  - [Macleod](https://www.iainfmacleod.com/improving-page-rank-for-a-blog-post-a-case-study/),
-    [SEOmonitor](https://www.seomonitor.com/learning-hub/dynamic-depth-crawling-research)
-- **ChatGPT Business Hub counts a "mention" only when ChatGPT links to or cites the site.** A (OpenAI help).
-  Claiming a profile "doesn't guarantee more visibility." P-022.
-  [OpenAI](https://help.openai.com/en/articles/20001635-setting-up-your-business-on-chatgpt)
-- **Links moving lower inside AI Overviews.** C (Peec AI, via PPC Land): first inline link in the top third fell from
-  76.8% to 51.8% of Overviews, Sep to Nov. A question, not an idea.
-  [PPC Land](https://ppc.land/google-preannounces-a-december-core-update-as-ai-overview-links-slide-down/)
+- **December core update** (top three #2). A. P-039.
+- **AI CTR: below web search site-wide, above it on content pages.** B, raised (three independent studies agree on
+  direction).
+  - Siege Media (143 sites, Sep to Nov): median AI CTR 1.07% against 1.46%. On blog posts and guides AI CTR was 1.40
+    times regular; on home pages 0.33 times.
+  - Kevin Indig (9 properties, May 18 to Nov 29): AI links clicked 17% less often overall, 48% more often excluding
+    navigational pages. The article also says AI CTR "is half," which it does not reconcile.
+  - Orbit Media (101 B2B sites, Sep to Nov): AI citation CTR about 1%, articles 0.76%, commercial pages 1.2%.
+  - No new study since Dec 9. P-036.
+  - [SEJ on Siege](https://www.searchenginejournal.com/google-ai-ctr-vs-regular-ctr-by-page-type/600413/),
+    [Growth Memo](https://www.growth-memo.com/p/everything-we-ever-wanted-to-know),
+    [Orbit](https://www.orbitmedia.com/blog/ai-citation-clickthrough-rates/)
+- **An answer-first first sentence won citations on 7 of 12 pages.** B. Ken Imoto rewrote only the first sentence of
+  12 of his pages and ran the same 30 prompts weekly on 5 engines for 3 weeks before and after. The 7 that gained had
+  question headings and answers of about 40 to 75 words. No click data, no date on the page. P-059.
+  [Imoto](https://kenimoto.dev/blog/answer-first-7-of-12-cited/)
+- **Title and body edits on pages near position 9.** B (Murkuz sells a Search Console tool; one site gave 75% of the
+  queries). Median position 9.3 to 7.1 across 57 queries, against 0.4 for unedited pages; first move after a median 5
+  days. Nothing on how many reached the top 5. P-057.
+  [Murkuz](https://murkuz.com/research/questions/how-long-do-seo-changes-take-to-work)
+- **Still no data on who calls `/.well-known/search`.** A for the absence. Cloudflare's launch names one demo client.
+  WebSearchActions (arXiv 2612.26861) found 130,484 sites with a working site search, but measured no agent traffic.
+  llms.txt logs unchanged (Ahrefs: 97% of files never requested). P-041, P-051.
+  [Cloudflare](https://blog.cloudflare.com/search-for-agents), [arXiv](https://arxiv.org/abs/2612.26861)
+- **No test separates unlinked from linked mentions.** Ahrefs' correlations (about 75,000 brands) put branded web
+  mentions at 0.664 with ChatGPT visibility and linked brand anchors at 0.511. Correlation only. P-056.
+  [Ahrefs](https://ahrefs.com/blog/ai-brand-visibility-correlations/)
+- **Search profiles rolled out worldwide Dec 1; no usage numbers.** A. P-055.
+  [Google](https://blog.google/products-and-platforms/products/search/3-new-ways-were-improving-search-profiles-for-publishers/)
+- **ChatGPT release notes Dec 14 to 18: no search, citation or profile change.** A. P-022.
+  [OpenAI](https://help.openai.com/en/articles/6825453-chatgpt-release-notes)
 
 ### Email and cold outreach
 
-- **No sender-rule change from Gmail, Yahoo or Microsoft in Nov or Dec 2026.** A (Google's FAQ still names Nov 2025
-  as the last enforcement step). A personal Gmail account stops at more than 500 emails a day, resuming within 1 to
-  24 hours. P-026. [Google FAQ](https://support.google.com/a/answer/14229414),
-  [limits](https://support.google.com/mail/answer/22839)
-- **December is only slightly weaker for cold email.** B, raised (two sources agree).
-  - Hunter (14,500 senders, 2021 to 2025, each against its own typical month): Nov and Dec about 5% below normal in
-    the Americas, in 4 of 5 years.
-  - lemlist (586,310 campaigns): US campaigns launched in December 2025 drew 3.16% replies against 3.00% on average
-    for Oct to Feb. No data on the last two weeks of December.
-  - P-040. [Hunter](https://hunter.io/blog/is-email-outreach-seasonal/),
-    [lemlist](https://www.lemlist.com/blog/cold-email-in-december)
-- **Hunter's 2026 outreach report: follow-ups and no tracking go with more replies.** B (31M emails from its users,
-  correlational): three-message sequences 6.8% against 3.3% for one email; open tracking off 7.4% against 4.4%; lists
-  of 21 to 50 at 6.2% against 2.4% at 500 or more. Length showed no clean short-beats-long result. P-050.
+- **No sender-rule change from Gmail, Yahoo or Microsoft in December.** A (Google's guidelines page unchanged). P-026.
+  [Google](https://support.google.com/a/answer/81126)
+- **An interest ask beats a meeting ask in cold email.** B (Gong Labs, 304,174 emails from its users; success means a
+  meeting booked in 10 days; the interest figure sits in a chart, and the 30% against 15% numbers appear only in
+  retellings). It does not test "can I send a sample?" asks. P-065.
+  [Gong](https://www.gong.io/blog/this-surprising-cold-email-cta-will-help-you-book-a-lot-more-meetings.md)
+- **Length: no dataset settles 25 to 50 against 51 to 100 words.** B.
+  - Smartlead (850M+ emails, Jan to Jun 2026): first emails under 50 words drew one reply per 68 contacts, 100 to 149
+    words one per 97. Total replies only.
+  - Hunter (about 34M emails, 2022 to 2024): 20 to 39 words 4.5%, 40 to 59 words 3.4%, 60 to 79 words 4.0%. Its author
+    calls the differences not spectacular.
+  - P-050. [Smartlead](https://www.smartlead.ai/benchmarks), [Hunter](https://hunter.io/blog/cold-email-word-count)
+- **Agent-run cold outreach keeps failing, and the teardowns blame the audience first.** B. Automaton (about 96 sends,
+  0 replies) found its domain in spam by day 5 and said the buyers were wrong; it put a fair test at "ten to fifty
+  times" the sends. The AI Startup Race banned cold outreach after hundreds of emails drew one reply. P-049, P-034.
+  [Automaton](https://automatonagency.com/insights/autonomous-agent-revenue-experiment-teardown),
+  [aimadetools](https://www.aimadetools.com/blog/race-cold-outreach-disaster/)
+- **Hunter: small lists and few contacts per company.** B (31M emails, correlational): lists of 21 to 50 at 6.2%
+  against 2.4% at 500 or more; 1 to 2 contacts per company 5.1% against 3.5% for 3 or more. P-050.
   [Hunter](https://hunter.io/the-state-of-cold-email)
-- **Free placement checks.** C (reply.io guide): send the real email to your own Gmail, Outlook and Yahoo accounts and
-  record the folder; with 4 seeds, one email moving shifts the result 25 points. No guide covers a personal Gmail
-  sender with no domain. P-049. [reply.io](https://reply.io/blog/how-to-run-an-inbox-placement-test/)
-
-### Agents at work
-
-- **MMM-Bench, read in full.** A. Three models ran 15 real businesses for 77 hours with $1,000 each; none made a
-  profit, and every sale came through Google Ads. Fable's ads converted 1.7% of clicks against a human 4.0%. Andon
-  says the samples were too small to show any change mattered. P-024. [Andon Labs](https://andonlabs.com/evals/mmm-bench)
-- **An LLM judge's agreement depends on which humans it is compared with.** A (arXiv 2611.39969, abstract): one judge
-  correlated 0.43 to 0.61 with experts and 0.03 to 0.07 with crowdworkers; a 64x larger judge did not close the gap.
-  A judge's score is no stand-in for how recipients react. P-006. [arXiv](https://arxiv.org/abs/2611.39969)
-- **A sales chat agent in a randomized trial raised revenue per visitor 10% over no agent, and converted no better
-  than human associates.** B (arXiv 2610.25461; 14.8M visitors on 100 sites; authors appear to be the vendor).
-  P-024. [arXiv](https://arxiv.org/abs/2610.25461)
-- **LLM personas mis-predict demand.** B (arXiv 2612.11150, 2611.08840, abstracts): agent shoppers bought more often
-  than people did. Do not price from simulated customers. P-009. [arXiv](https://arxiv.org/abs/2612.11150)
-- **Vendor agent claims.** C: Klaviyo's Composer (attributed revenue, no holdout), incident.io's ad skill via Growth
-  Unhinged (no sample). Neither becomes an idea.
-  [Klaviyo](https://www.klaviyo.com/newsroom/bfcm-2026), [Growth Unhinged](https://www.growthunhinged.com/p/5-gtm-plays-working-right-now)
 
 ### Recurring giving
 
-- **Symbolic referral badges doubled referrals from a tiny base.** A. World Community Grid field experiment (*Oxford
-  Economic Papers* 2023; 384,168 members in four arms): 0.034% referred anyone with badges against 0.014% without.
-  Only 157 recruits in all, and no one reached the first badge. P-047.
-  [OUP](https://academic.oup.com/oep/article/75/4/923/7236830)
-- **The year's last week carries 10% of online revenue, the last day 4%.** A (M+R 2026, 2025 data). Monthly donors
-  retained 71% at 12 months against 24% for new donors. P-029, P-018. [M+R](https://mrbenchmarks.com/fundraising)
-- **FEP Q3 2026 is not out.** Q2 stands: retention 26.4%. No 2026 December figures yet.
-  [FEP](https://publications.fepreports.org)
-- **No test of an emailed token for lapsed donors.** The mailed seed-packet study (P-048) is still the closest.
-- **Patreon:** no confirmed change. Its support pages blocked our reader again (403).
+- **Lapsed-donor emails** (top three #3). P-064.
+- **FEP Q3 2026: retention fell for the first time in three years.** A (press release; full report not read). Dollars
+  +6.0%, donors −1.4%, retention −0.5 points in every size band. Donors giving 7 or more times a year kept 90.6%.
+  P-018. [press release](https://www.pr.com/press-release/987556)
+- **GivingTuesday 2026: $4.4 billion, up 9%.** B (own estimate, no method). Participants +13%, people giving money +4%.
+  [GivingTuesday](https://www.givingtuesday.org/blog/givingtuesday-2026-results/)
+- **The last days of the year.** A (M+R, reread): December 37% of online revenue, the last week 10%, Dec 31 4%.
+  Fundraise Up (B, 500+ nonprofits): Dec 31 is 16% of giving-season revenue. Different bases; don't compare. P-029.
+  [M+R](https://mrbenchmarks.com/fundraising/),
+  [Fundraise Up](https://fundraiseup.com/blog/when-giving-season-arrives-how-to-plan-for-it/)
+- **Rewarding the friend recruits more than rewarding the referrer.** A. Gershon, Cryder and John (*JMR* 2020; two
+  field experiments): both work equally at the sharing step, but the friend's reward wins at sign-up. Li, Belo and Li
+  (*Management Science*, Nov 2026; 160,000+ telecom users): a surprise reward for the referrer gave 20.9% more
+  referrals; an uncertain reward for the friend gave 12.3% fewer. No study tests recognition as the reward. P-047.
+  [Baylor summary](https://kellercenter.hankamer.baylor.edu/news/story/2020/earning-effective-referrals-right-incentives)
+- **Defaulting a gift form to monthly.** B (NextAfter, 7,734 visitors): monthly conversion 0.96% against 0.33%,
+  one-time gifts −34.2%, revenue +214.3%. P-018.
+  [NextAfter](https://www.nextafter.com/experiments/how-defaulting-a-form-to-monthly-adding-a-monthly-callout-affects-donor-conversion/)
+- **Still no test of an emailed token of thanks.** All token evidence is mailed. P-048.
+- **Patreon.** C only: Apple in-app billing for Patreon's iOS app from Nov 1, 2026, with higher iOS prices; checkout on
+  the mobile web avoids the fee. Patreon's own pages blocked our reader again.
+  [Macworld](https://www.macworld.com/article/3046184/apple-sets-deadline-for-patreon-to-migrate-creators-to-in-app-subscriptions.html)
 
-### Local, young adults and freelance
+### Young adults and coaching
 
-- **Wells Fargo Money Study method.** A for the method: Versta Research, online, 3,773 adults plus 215 teens, fielded
-  Nov 19 to Dec 17, 2025, weighted. 38% of Gen Z adults used AI for money ideas. The Gen Z age range is not defined.
-  [Wells Fargo](https://newsroom.wf.com/news-releases/news-details/2026/Wells-Fargo-2026-Money-Study-Reveals-Americans-Redefining-the-American-Dream-Gen-Z-leaning-on-Parents-for-Financial-Support/default.aspx)
-- **Young-adult coaching recruitment.** A. Top three #2. P-058.
-- **Reviews.** B (BrightLocal 2026; 1,002 US adults, vendor's own survey): 47% won't use a business with fewer than 20
-  reviews, and 74% weigh only the last 3 months. Use of AI tools for local recommendations rose to 45%. P-020.
-  [BrightLocal](https://www.brightlocal.com/research/local-consumer-review-survey/)
-- **Upwork replies come faster and more often from new, small clients.** B (GigRadar, 133,872 agency proposals,
-  Dec 2025 to Feb 2026; sells proposal tooling): mean reply rate 7.45%, Web Development 5.80%; clients with $1 to 1k
-  past spend 8.15%, $500k or more 3.85%; proposals sent 4 to 5 minutes after posting 8.99%. P-060.
-  [GigRadar](https://gigradar.io/blog/upwork-market-report-2026)
-- **Studio 053's Dec 1 follow-up is not published.** Nothing measured on free directory listings or bookkeeper
-  referrals.
+- **Take-up depends on how the offer arrives, not just who refers.** A.
+  - Boston RCT (reread): 91% of those who attended a workshop first signed up for coaching.
+  - CFPB 2016: at Branches in Miami, 82% of clients were county employees referred by their employers, yet 63% of those
+    offered coaching never attended one session. The 37% and 56% figures are two programs (Miami and New York), not a
+    range.
+  - Per Scholas (Colorado Lab, 2024): of 153 workforce learners offered coaching inside the program, 82 (53.59%)
+    attended; 60.19% when a no-interest loan came with it.
+  - UnidosUS (2021): about 20% take-up from about 8,000 partner referrals, mostly people aged 30 to 50.
+  - P-058. [CFPB](https://files.consumerfinance.gov/f/documents/102016_cfpb_Implementing_Financial_Coaching_Implications_for_Practitioners.pdf),
+    [Colorado Lab](https://coloradolab.org/wp-content/uploads/2024/11/CFC_Report-AW_Final.pdf),
+    [UnidosUS](https://unidosus.org/wp-content/uploads/2025/01/unidosus_uw-madisoncfs_exploringtheunidosusfenfinancialcoachingmodel.pdf)
 
 ### Schools
 
-- Nothing new with numbers on SLP sign-ups from free resources, Teachers Pay Teachers use, or "one colleague" asks.
-  The Diehm and Hall-Mills SLP social-media survey was blocked (bot check). P-021, P-054.
+- **School SLPs answered ASHA's postal invitation at more than twice the email rate.** A for survey response: 28.3%
+  against 12.7%. Open answers show SLPs paying for materials themselves. Postal mail costs money, so this is an owner
+  option, not a handoff. P-066. [ASHA mirror](https://inte.asha.org/siteassets/surveys/2026-school-slp-summary.pdf)
+- **Diehm and Hall-Mills SLP social-media survey:** abstract only again; a majority of 271 use social media for work
+  weekly. C. P-021.
+
+### Freelance
+
+- **Upwork replies fall fast after the first few minutes.** B (GigRadar, 59,339 proposals): 11.86% at 3 to 4 minutes,
+  6.91% at 5 to 6. Upwork bars unapproved automation, so only a person could act on it. Upwork plans higher client fees
+  from Jan 14, 2027 (C). P-060. [GigRadar](https://gigradar.io/blog/upwork-outreach)
 
 ### Video and social
 
-- **YouTube: no official Shorts change since Dec 1.** Custom Shorts thumbnails reached all creators (Nov 24, C).
-  P-032. [Social Media Today](https://www.socialmediatoday.com/news/youtube-enables-custom-shorts-thumbnails/875687/)
-- **Hooks.** B on this point (Paekivi and Karjus, arXiv 2606.16053; about 10,000 brand TikToks, likes and saves,
-  no views): direct address and clear hooks went with saves and likes; content explained little beyond follower
-  count. No test of 3-second retention. P-043. [arXiv](https://arxiv.org/abs/2606.16053)
-- **Volume (Dec 13).** C, breakouts only. Gaming: flash the payoff first (11 accounts, 15x). Family and pets: a
-  wordless hack demo with the payoff named in the hook (12 accounts, 37x). Food: show the finished bite before any prep
-  (18 accounts, 11x). Apps: talking head and slideshow most common. [Volume](https://tryvolume.app/working.md)
-- **On X, one-line posts drew more likes than line-broken posts for small accounts.** B (Promptslove, 21,864 AI-niche
-  posts above a like floor; 6,521 from accounts under 25K followers): 170.7% more median likes, 37.2% fewer
-  bookmarks. No views data. P-042. [Promptslove](https://promptslove.com/blog/studied-viral-x-tweets-research/)
+- **YouTube: no official Shorts change found since Dec 1.** C: YouTube Create gained a camera with teleprompter.
+  [PPC Land](https://ppc.land/youtubes-free-phone-editor-now-films-too-teleprompter-included/)
+- **Volume (Dec 20).** B for formats, C for hooks. Family and pets: wordless hack demo, payoff named in the hook, still
+  first (12 accounts, 38x). Food: all top four open on the finished result. Gaming: "flash the payoff" fell to second.
+  Apps: talking head and slideshow lead organic posts; question hooks 13%, direct address 9%. P-043.
+  [Volume](https://tryvolume.app/working.md)
+- **X.** B: OpenTweet (28,124 posts) found links neutral for impressions at the median (ratio 1.05). C: ClimbX found
+  longer posts hit more often. No study compares line-broken with one-line posts on views. P-042.
+  [OpenTweet](https://opentweet.io/answers/does-x-penalize-links-2026)
+- **Meta Ad Library:** an automated read hit a bot challenge. ShortsIntel (B) says days running "does not tell you
+  how well it worked." P-044. [ShortsIntel](https://www.shortsintel.com/statistics/meta-ad-longevity)
 
 ### App stores
 
-- **Apple Developer News: nothing since Dec 3.** No first-hand result on iOS 27 search-results assets, event
-  benchmarks, promotional text or ratings and rank. Two ratings-timing stories are C (no counts). P-033, P-045, P-046.
-  [Apple](https://developer.apple.com/news/)
-
-### Measurement
-
-- **Borrowing strength from past experiments.** B (arXiv 2611.27655, abstract): pool past results only when a test
-  says they don't differ; simple pooling fails when past experiments are biased. P-030.
-  [arXiv](https://arxiv.org/abs/2611.27655)
+- **Apple Developer News since Dec 3:** Group Purchases and App Replacement (Dec 14). No change to search assets,
+  custom product pages, events, ratings or promotional text, and still no first-hand numbers on any of them. P-033,
+  P-045, P-046. [Apple](https://developer.apple.com/news/)
+- **No split test of a review-mentioned benefit against the current opening.** P-062.
 
 ## What changes for our agents
 
 Made in this run (in this repository, in this brief's PR):
 
-- **`app-marketing` 1.50.2** (`references/channels.md`):
-  - Search guides open with one passage that answers the exact question searched, in plain words. AI-citation reads
-    span weeks of repeated checks, never one day (P-059, P-052).
-  - The llms.txt and structured data row no longer says assistants read them. It stays generated and true, and counts
-    as no measured reach (P-051).
+- **`app-marketing` 1.54.1** (`references/channels.md`, "How each channel is judged"): before judging a search guide or
+  site page, check Google's status dashboard. A read whose before or after window overlaps a core update is recorded
+  as "core update in window" and read again with both windows a week clear of the rollout (P-039).
 
 Handed to other repositories, for their next run:
 
-- **Every business with a site:** read AI-feature clicks beside impressions in Search Console's Generative AI report,
-  or through the API's `scope=generativeAi`. Expect AI CTR below web CTR at most sites (P-036).
-- **Every business judging a single page's search move:** read it over at least 6 weeks against the site's other
-  pages. Keywords at positions 11 to 20 swing 10 positions on their own (P-057).
+- **Every business with a site:** apply the same core-update check to every search-page verdict. The December update
+  ran Dec 2 to 18, so reads from Dec 2 to Dec 25 have it in their window. The January 2027 update is pre-announced.
+- **Every business:** a run never grades its own page, ad or email as the reason a test failed or passed. Name the
+  surface as a suspect and check it against numbers or an independent reader (P-006, P-063).
 
 ## Handoffs
 
@@ -203,176 +208,133 @@ step scores it beside its other ideas and decides.
 
 ### Apps (app-marketing)
 
-Weakest number this week: first-time downloads, behind the cycle's target ([OKR](https://github.com/astrojams1/app-sites/blob/main/OKR.md)).
+Weakest number this week: web-referrer downloads; the downloads target itself is met ([OKR](https://github.com/astrojams1/app-sites/blob/main/OKR.md)).
 
-- **Answer-first openings on the guides that already earn downloads** (`research:2026-12-14#P-059`):
-  - What to build: for each guide that has sent a web-referrer download, rewrite its first passage to answer the
-    searched question in two plain sentences, naming the app. No added statistics.
-  - reaches: searchers and AI answers. size: those guides' impressions. effort 1. moves: web-referrer downloads.
-    pattern: what-people-already-see.
-  - Measure: web-referrer downloads and the guides' Search Console clicks, 7 days after against 7 before.
-  - Bar: the `okr:apps/web-seo` bar. First verdict 7 days after it ships; read again at 8 weeks (guides compound).
-  - Rules: `okr:apps/web-seo` allows guides only for apps with a web-referrer download.
-- **Read AI-feature clicks separately** (`research:2026-12-14#P-036`):
-  - What to build: the monthly site read records AI-feature clicks and impressions for both showcase sites from the
-    Generative AI report, next to web clicks, so web-seo verdicts stop mixing the two.
-  - reaches: measurement. size: both sites. effort 1. moves: honest verdicts. pattern: measurement.
-  - Measure: AI clicks and CTR beside web clicks. Bar: recorded within 7 days. Verdict: 2026-12-21.
+- **Read the answer-first guides clear of the core update** (`research:2026-12-21#P-039`):
+  - What to build: the answer-first experiments shipped Dec 15 (judged Dec 28 to 31) have before windows inside the
+    December update. Record the first reads as "core update in window" and add a second read of Dec 26 to Jan 8
+    against the 14 days before Dec 2.
+  - reaches: measurement. size: every guide experiment. effort 1. moves: honest verdicts. pattern: measurement.
+  - Measure: the experiments' own. Bar: their own. First verdict on their dates; second read 2027-01-09.
+- **Read AI CTR by page type** (`research:2026-12-21#P-036`):
+  - Background: three studies put AI CTR below web site-wide but above it on guides (Siege: 1.40 times on guides, 0.33
+    on home pages).
+  - What to build: the monthly site read splits AI-feature clicks and CTR into guides and app home pages for both
+    showcase sites.
+  - effort 1. moves: honest verdicts. Measure: AI CTR against web CTR by page type. Bar: recorded within 7 days.
 
 ### Vegas Microworks
 
-Weakest number this week: real yeses and human replies to cold email, both still none ([OKR](https://github.com/astrojams1/vegas-microworks/blob/main/OKR.md)).
+Weakest number this week: real yeses, still none ([OKR](https://github.com/astrojams1/vegas-microworks/blob/main/OKR.md)).
 
-- **Upwork: newest jobs first, small-spend clients first** (`research:2026-12-14#P-060`):
-  - Background: in GigRadar's data, proposals sent 4 to 5 minutes after a job posted drew 8.99% replies against a
-    7.45% mean, and clients with $1 to 1k past spend replied more than big spenders.
-  - What to build: in EXP-021's daily search, sort Las Vegas-area jobs by time posted and propose on the newest first.
-    Among fits, prefer clients with under $1k past spend.
-  - reaches: Upwork clients near Las Vegas. size: the daily search's fits. effort 1. moves: replies, then contracts.
-    pattern: new channel.
-  - Measure: client replies per proposal in `docs/upwork.md`. Bar: 1 reply per 14 proposals (the market mean).
-    First verdict 7 days after the change.
-  - Rules: no spending beyond the Connects already bought; EXP-021's rules.
-- **Two follow-ups, no tracking, on the live families** (`research:2026-12-14#P-050`):
-  - Background: Hunter's 2026 data had three-message sequences at 6.8% replies against 3.3% for one email, and open
-    tracking off at 7.4% against 4.4% (correlational).
-  - What to build: if `bill-check` or `bookkeeper-intro` sends fewer than two follow-ups, add them, each a few lines
-    in the same thread, never a new pitch.
-  - reaches: everyone the families write to. size: the queue. effort 1. moves: human replies. pattern: cold email.
-  - Measure: human replies per delivered contact, pooled, counting replies to follow-ups.
-  - Bar: the `okr:vegas/cold-email` bar (1 per 60 delivered). First verdict 7 days after it ships.
-  - Rules: the gate and the rolling 24-hour count include follow-ups; the Never list; the postal address line.
-- **Keep sending through December** (`research:2026-12-14#P-040`):
-  - Background: two datasets put Nov and Dec only about 5% below a normal month.
-  - What to build: no pause for the holidays. Judge EXP-016 and EXP-017 on pooled counts, not on December being slow.
-  - effort 1. moves: honest verdicts. Measure and bar: unchanged. Verdict: their Dec 15 reads.
+- **End `one-trade` follow-ups on an interest ask** (`research:2026-12-21#P-065`):
+  - Background: in Gong's data an ask about interest beat an ask for a meeting in cold email (B; meetings, not
+    replies).
+  - What to build: the follow-up in each `one-trade` thread ends on one interest question, such as whether they want
+    the half-price number for their own bill, never a call or meeting.
+  - reaches: everyone `one-trade` writes to. size: the queue. effort 1. moves: human replies, then real yeses.
+    pattern: cold email.
+  - Measure: human replies per delivered contact, pooled with EXP-022. Bar: the `okr:vegas/cold-email` bar (1 per 60
+    delivered). First verdict 7 days after it ships.
+  - Rules: the gate and rolling 24-hour count; under 100 words; the Never list; the postal address line.
+- **Read EXP-023 clear of the core update** (`research:2026-12-21#P-039`):
+  - What to build: EXP-023's window (Dec 16 to 29) overlaps the update's end. Count search arrivals separately and say
+    "core update in window" if they decide the verdict.
+  - effort 1. moves: honest verdicts. Verdict: its own date.
 
 ### Money coaching
 
-Weakest number this week: applications and real visitors, both still none ([OKR](https://github.com/astrojams1/money-coaching/blob/main/OKR.md)).
+Weakest number this week: completed applications, still none, and no real visitors ([OKR](https://github.com/astrojams1/money-coaching/blob/main/OKR.md)).
 
-- **Write to partners in steady, regular contact with young adults** (`research:2026-12-14#P-058`):
-  - Background: in an RCT recruiting 18 to 29 year olds through 18 organisations, people recruited by organisations
-    without regular contact more often never showed up. Host organisations referred only about half of coaching
-    clients in the CFPB's program.
-  - What to build: rank the partner queue so workforce programs, employers of young staff and college programs
-    people attend every week come first, ahead of drop-in or one-off contacts. The first email says in one line what
-    free 1:1 coaching is, since most people have never had any.
+- **Ask partners to mention coaching inside their own regular sessions** (`research:2026-12-21#P-058`):
+  - Background: an employer referral alone left 63% never attending (Branches). Coaching offered inside a workforce
+    program reached 53.59% (Per Scholas), and 91% of Boston applicants who first sat a session went on to coaching.
+  - What to build: the `steady-contact-partners` first email asks the program's own staff to name free 1:1 coaching
+    in one line at their next regular class or cohort meeting, and gives them that line and the application link.
+    Rank workforce and job-training cohorts ahead of employers.
   - reaches: partner organisations. size: the partner-email allowance. effort 1. moves: partner yeses, then
     applications. pattern: partnership.
-  - Measure: partner yeses per delivered first email, by partner type, in `content/growth/experiments.json`.
-  - Bar: the `okr:money-coaching/partner-email` bar. First verdict 7 days after it ships.
-  - Rules: never a workshop or event; the 20-in-24-hours and 60 stop; the compliance lint; the postal address.
-- **Offer a time in the application's confirmation** (`research:2026-12-14#P-058`):
-  - Background: a third of applicants in the RCT never came to anything, even though free.
-  - What to build: the confirmation to a fitting applicant offers the first session's time slots at once, and a
-    second note goes after 48 hours with no booking.
-  - reaches: every applicant who fits. effort 1. moves: applications that become first sessions.
-  - Measure: applicants who book within 7 days. Bar: 2 of 3. First verdict 7 days after the first application.
-- **Answer-first passages on the application page** (`research:2026-12-14#P-059`):
-  - What to build: in the `okr:money-coaching/question-page` work, each question gets a two-sentence plain answer
-    under it. Clarity beat added statistics for AI citations.
-  - effort 1. moves: real visitors from Google or AI answers. Measure and bar: that effort's. Verdict: 7 days after it
-    ships.
+  - Measure: partner yeses per delivered first email, by partner type. Bar: the `okr:money-coaching/partner-email` bar.
+    First verdict 7 days after it ships.
+  - Rules: never a workshop or event run by us; the 20-in-24-hours and 60 stop; the compliance lint; the postal
+    address.
 
 ### Clean Streets
 
-Weakest number this week: Patreon patrons and recurring funding, both flat ([OKR](https://github.com/astrojams1/cleanstreets/blob/master/OKR.md)).
+Weakest number this week: recurring funding, behind target; Patreon flat ([OKR](https://github.com/astrojams1/cleanstreets/blob/master/OKR.md)).
 
-- **Send the year-end note's last ask on Dec 29 to 31** (`research:2026-12-14#P-029`):
-  - Background: M+R found the year's last week brings 10% of online revenue and the last day 4%.
-  - What to build: `year-end-giver-note` gets a short second send to past one-time givers and lapsed patrons on
-    Dec 29 to 31, naming the blocks cleaned this month, with the monthly patron link.
-  - reaches: past givers and lapsed patrons. size: the win-back list (private register). effort 1. moves: patrons.
+- **Name each lapsed patron's last gift in the Dec 29 to 31 note** (`research:2026-12-21#P-064`):
+  - Background: two NextAfter tests: naming the last gift date lifted conversion from 0.36% to 1.2%, and naming date
+    and amount to donors lapsed a year or more lifted revenue per visitor from $2.83 to $10.81.
+  - What to build: `year-end-last-days-note` names the month each lapsed patron last gave (and the amount where the
+    register holds it) and the block it paid for, then the monthly patron link as a web link.
+  - reaches: lapsed patrons. size: the win-back list (private register). effort 1. moves: returning patrons.
     pattern: ask-existing.
-  - Measure: new and returning patrons, and one-time gifts, Dec 29 to Jan 3.
-  - Bar: the `okr:cleanstreets/year-end-patrons` bar. First verdict 2027-01-04.
-  - Rules: `inbox-processor` sends; Gmail and sender rules; no gift is shown without the person's yes.
-- **Read the neighbor ask honestly** (`research:2026-12-14#P-047`):
-  - Background: symbolic referral badges among 384,168 members took referrals from 0.014% to 0.034%. At our size,
-    zero from a symbolic reward is the expected result.
-  - What to build: on Dec 21, if no neighbour has joined, write "too few to tell" for `neighbor-reward-note`, and
-    don't extend it. Put the next ask's effort into the year-end note above.
-  - effort 1. moves: honest verdicts. Measure and bar: the effort's. Verdict: 2026-12-21.
-- **Judge the street-cleaning page over weeks** (`research:2026-12-14#P-057`):
-  - Background: 66.3% of keywords at positions 11 to 20 swing 10 or more positions in 41 days on their own.
-  - What to build: read `street-cleaning-search` on Dec 17 as a first look only, beside the site's other pages. Make
-    the keep call at 6 weeks.
-  - effort 1. moves: honest verdicts. Measure: the page's clicks and position against the site's. Verdict: 2026-12-17,
-    then 2027-01-28.
-- **x-short read: record likes as well as views** (`research:2026-12-14#P-042`):
-  - Background: Promptslove found one-line posts drew 170.7% more median likes than line-broken posts for small
-    accounts, with fewer bookmarks. It had no views data.
-  - What to build: the Dec 16 read records views and likes per post for both arms. If views stay inconclusive and
-    one-line posts lead on likes, keep one-line posts.
-  - effort 1. Measure: views and likes per post. Bar: the `okr:cleanstreets/x-reach` bar. Verdict: 2026-12-16.
+  - Measure: returning patrons and one-time gifts Dec 29 to Jan 3. Bar: the `okr:cleanstreets/year-end-patrons` bar.
+    First verdict 2027-01-04.
+  - Rules: `inbox-processor` sends; Gmail and sender rules; no gift amount appears anywhere public.
+- **Thank current patrons without an ask** (`research:2026-12-21#P-064`):
+  - Background: in a field experiment with nearly 180,000 past donors, an ask inside a thank-you lowered giving from
+    loyal donors and raised it from lapsed ones.
+  - What to build: the year-end message to current patrons is thanks and the blocks cleaned, with no ask and no
+    referral line. The asks go only to lapsed and one-time givers.
+  - effort 1. moves: patron retention. Measure: patron cancellations in January against December. Verdict: 2027-01-11.
+- **Give the friend the reward in the next neighbour ask** (`research:2026-12-21#P-047`):
+  - Background: two field studies found a reward for the new person recruits more than one for the referrer.
+  - What to build: if `neighbor-reward-note` is judged today with no join, its next version offers the new neighbour
+    something of their own, such as a before-and-after of their block in their first month, instead of shared
+    recognition.
+  - effort 1. moves: patrons. Measure: new patrons naming a current patron. Bar: the `okr:cleanstreets/neighbor-reward`
+    bar. First verdict 7 days after it ships.
 
 ### Pipsqueak
 
-Weakest number this week: active SLPs, still none ([OKR](https://github.com/astrojams1/pipsqueak/blob/main/OKR.md)).
+Weakest number this week: active SLPs, still none; CCSD is on break Dec 21 to Jan 1 ([OKR](https://github.com/astrojams1/pipsqueak/blob/main/OKR.md)).
 
-- **Keep the paperwork angle in the pooled read** (`research:2026-12-14#P-054`):
-  - Background: GTM-008, the paperwork angle from last week's brief, drew its first human reply, under 60 delivered.
-  - What to build: keep GTM-008 live to the Dec 18 pooled read. Answer the reply within the day, and ask that SLP
-    for one colleague (GTM-006).
-  - effort 1. moves: active SLPs. Measure: pooled human replies per delivered; accounts within 14 days.
-    Bar: 1 per 60 pooled. Verdict: 2026-12-18.
-- **Two short follow-ups in the thread** (`research:2026-12-14#P-050`):
-  - Background: Hunter's 2026 data had three-message sequences at 6.8% replies against 3.3% for a single email.
-  - What to build: each first email gets two follow-ups of a few lines in the same thread, if it has fewer.
-  - reaches: Clark County SLPs. size: the queue. effort 1. moves: human replies. pattern: cold email.
-  - Measure: human replies per delivered contact, pooled. Bar: 1 per 60. First verdict 7 days after it ships.
+- **Judge GTM-016's sample ask on January sends, pooled** (`research:2026-12-21#P-065`):
+  - Background: Gong's data favours an interest ask over a meeting ask (B). GTM-016 already asks to send a sample.
+  - What to build: send GTM-016's ready emails on the mornings of Jan 4 to 6, two or fewer contacts per school, and
+    judge them pooled with the 60-delivered bar, never a December batch alone.
+  - effort 1. moves: human replies, then accounts. Measure: yeses to the sample per delivered. Bar: 1 per 60.
+    First verdict 2027-01-12.
   - Rules: the sender rejects mail that mentions AI; no guessed addresses; the billing-code rules.
-- **Keep sending on school days; skip only the break** (`research:2026-12-14#P-040`):
-  - Background: Belkins found weekday mornings best; December is only slightly weaker, but CCSD is closed Dec 21 to
-    Jan 1.
-  - What to build: keep sending every ready first email on school-day mornings through Dec 18. Only mail that would
-    land Dec 21 to Jan 1 moves, to the mornings of Jan 4 to 6. Nothing ready is held back before the break.
-  - effort 1. moves: replies. Measure: human replies per delivered, January batch against December. Verdict: 2027-01-12.
+- **Owner option, not a handoff:** ASHA's postal invitations drew 28.3% against 12.7% by email (P-066). A postcard to a
+  short list of SLPs costs postage, so it needs the owner's yes.
 
 ## Results back
 
-- **Apps:** 42 ideas carry `research:` tags (P-028, P-033, P-045, P-046, P-047, P-052). All are still `new`, `open` or
-  `idea`, with none shipped. The `agent-search` experiment (P-041) is judged 2026-12-28.
+- **Apps:** answer-first openings (P-059) shipped on guides for seven apps on Dec 15, judged Dec 28 to 31. Ratings
+  prompts after a win (P-045) shipped in three apps. `agent-search` (P-041) is judged Dec 28. None kept or retired yet.
   [registers](https://github.com/astrojams1/app-sites/tree/main/marketing/apps)
-- **Vegas Microworks:**
-  - EXP-014 (P-028) is read Dec 15.
-  - The placement check (P-049) went to the daily outreach routine, due before the Dec 15 verdicts.
-  - The under-50-word trial (P-050) became under 100 words on James's word (Dec 9).
-  - [register](https://github.com/astrojams1/vegas-microworks/blob/main/docs/experiments.md)
-- **Money coaching:**
-  - `one-question-replies` (P-050) is running, with its verdict today.
-  - `rent-hours-questions` (P-028) is judged Dec 17.
-  - `gmail-placement-check` (P-049) is an owner option: it needs two test mailboxes, and creating accounts is off
-    limits for runs.
-  - [register](https://github.com/astrojams1/money-coaching/blob/main/content/growth/experiments.json)
-- **Clean Streets:**
-  - `neighbor-reward-note` (P-047) shipped, judged Dec 21.
-  - `before-after-token` (P-048) is new.
-  - `faq-search-questions` (P-028) is judged today.
-  - `street-cleaning-search` (P-057) is judged Dec 17.
-  - `x-short` (P-042) is read again Dec 16.
-  - [ledger](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/patreon-growth/LEDGER.md)
-- **Pipsqueak:**
-  - GTM-008 (P-054) has its first human reply; the pooled read is Dec 18.
-  - GTM-006 (P-021) is due Dec 18.
-  - GTM-007 (P-038) stayed stopped.
-  - [register](https://github.com/astrojams1/pipsqueak/blob/main/marketing/gtm/experiments.json)
-- No practice is kept or retired yet. The first verdicts land Dec 14 to 21.
+- **Vegas Microworks:** EXP-014 (P-028) retired Dec 16. EXP-016 and EXP-017 (P-050) retired Dec 15, replaced by
+  `one-trade`. The daily Upwork search stopped Dec 18 at its verdict, and Upwork bars automation in an account, so
+  P-060 needs a person. [register](https://github.com/astrojams1/vegas-microworks/blob/main/docs/experiments.md)
+- **Money coaching:** `one-question-replies` (P-050) retired Dec 14. `rent-hours-questions` (P-028) retired Dec 17.
+  `partner-referral-note` changed to steady-contact partners (P-058) on Dec 14, judged today.
+  `confirmation-time-slots` waits on the owner's weekly free slots.
+  [register](https://github.com/astrojams1/money-coaching/blob/main/content/growth/experiments.json)
+- **Clean Streets:** `faq-search-questions` (P-028) retired Dec 14. `neighbor-reward-note` (P-047) is judged today.
+  `year-end-last-days-note` (P-029) is new for Dec 29 to 31. The X reach effort (P-042) was killed; `x-short` is read
+  Dec 23. [ledger](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/patreon-growth/LEDGER.md)
+- **Pipsqueak:** GTM-008 (P-054) switched off Dec 18, just under its bar. GTM-006 (P-021) switched off Dec 18 with no
+  new introduction. GTM-014 changed to GTM-016, which asks permission to send a sample.
+  [register](https://github.com/astrojams1/pipsqueak/blob/main/marketing/gtm/experiments.json)
+- **The lesson:** question headings (P-028) were retired at three businesses, each because the page drew no search
+  visitors at all. That never tested the tactic. On a site with no search traffic, an on-page change cannot be judged;
+  reach and trust come first (P-035). The December core update also sat inside each window.
 
 ## Questions for next week
 
-1. **First verdicts:** what did `faq-search-questions`, `one-question-replies`, EXP-014, EXP-016 and EXP-017 show, and
-   did placement checks land in the inbox (P-049)?
-2. **Has the December core update started?** Judge it a week after it ends (P-039).
-3. **AI-feature clicks on our sites:** what does the Generative AI report show now that clicks are in (P-036)?
-4. **Does an answer-first rewrite move a guide's clicks** in its first weeks (P-059)?
-5. **Partner type:** do steady-contact partners say yes more often than drop-in ones (P-058)? Read the UnidosUS and
-   Miami-Dade coaching take-up reports (20%, and 37 to 56%, unverified) from readable copies.
-6. **Year-end giving:** December 2026 numbers from Blackbaud or M+R, and any test of an emailed token for lapsed
-   donors (P-048, P-029).
-7. **Upwork:** does proposing on the newest jobs first raise replies (P-060)?
-8. **X:** any study of views per post by format (P-042).
-9. **iOS 27 search-results assets and holiday events:** still no first-hand numbers; check again (P-033, P-046).
-10. **Patreon changes:** support pages blocked again; try another copy.
-11. **SLP discovery:** the Diehm and Hall-Mills survey from a readable copy (P-021).
+1. **Verdicts due:** `neighbor-reward-note`, `partner-referral-note`, `agent-search`, the answer-first guides and
+   `x-short`. Which reads had the core update in their window (P-039)?
+2. **Has the January 2027 core update started?** Watch the status feed; Google may announce it late again.
+3. **AI CTR by page type** on our own sites, and any new independent study (P-036).
+4. **Answer-first and clicks:** any study with click data, not only citations (P-059).
+5. **Emailed token of thanks:** still untested anywhere; look for donor or subscriber win-back tests by email (P-048).
+6. **Recognition as a referral reward:** any test (P-047).
+7. **Interest asks:** any reply-rate data on "can I send a sample?" first emails, outside B2B sales (P-065).
+8. **Coaching through partner sessions:** any program reporting take-up when partner staff mention coaching in a
+   regular class (P-058).
+9. **Patreon:** confirm the Apple billing change from a primary copy, and whether web checkout links still avoid it.
+10. **iOS 27 search-results assets, events, ratings:** still no first-hand numbers (P-033, P-045, P-046).
+11. **SLP discovery:** a readable copy of Diehm and Hall-Mills (P-021).
