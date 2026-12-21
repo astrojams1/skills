@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.41.1 (2026-12-21)
+
+Check missing source against provider IDs and release configs on accessible default branches.
+Save the evidence and retry on a change. A sibling listing can mention an unrelated bundle.
+
 ## 2.41.0 (2026-12-20)
 
 - Added the weekly-active standard for every app. A foreground check and one local date give rolling

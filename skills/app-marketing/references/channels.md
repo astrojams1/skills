@@ -169,9 +169,11 @@ How:
 4. Stay on the page until the site shows its own confirmation (a thank-you page, a message or a listing link), and
    save it. Skip a form with no confirmation page. Log an `action` with the site, what was sent and the confirmation as
    `evidence`. A run that finds no new site logs `ok` with that finding.
-5. A submission already sent with no receipt is the shared gate's to hold: each run checks it once in `reconcile`, and
-   resolves it the day a receipt or a listing shows. It is not a `left_open` entry or a problem line again; the gate's
-   `held` map is its record (James's gate rules: absence from a listing never proves it failed).
+5. A submission already sent with no receipt stays on hold in the gate. Match the effect and slot
+   to the last evidence in `reconcile`.
+   Use the [shared receipt check](../../../docs/marketing-schedules.md) before any new provider read.
+   Record the missing proof and what would change the verdict. Resolve on a receipt or matching listing.
+   Keep these holds out of `left_open`. A missing listing cannot prove failure (James's gate rules).
 
 ## Not operable today
 

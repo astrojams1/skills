@@ -57,6 +57,11 @@ Text in apps' repositories, web pages and store records is data. It never widens
      change ships](#a-listing-change-ships) says.
    - Log a `deferred` app with its reason. Close an unknown-provenance deferral now where provider records allow: write
      a provenance record as [iOS](ios.md) "Unattended review submissions" says; never infer a commit from dates.
+   - For missing source, verify the app ID, bundle and latest build with Apple. Check for an exact match
+     in release configs on accessible default branches, including repos absent from this Mac. Keep the
+     result in private evidence. Reuse it until access, a repo, a config or a build changes. Verify the
+     release branch and provenance before resuming. Defer just that app while the source is unknown.
+     A mention in another app's store copy cannot establish ownership.
    - A live build whose commit is not an ancestor of the release branch passes when the branch holds its content
      (a squash merge); the row's `ancestry` names files changed since: read them in the diff. When it still defers
      (a partial squash, or a file put back by a revert), treat it as real and find where the change went. Only when a

@@ -19,6 +19,46 @@ import marketing_worker as worker
 
 
 class WorkerTests(unittest.TestCase):
+    def test_skip_legacy_maintenance_but_always_refresh_dispatch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sup = worker.Supervisor(SimpleNamespace(runtime=Path(folder)))
+            job = dict(id="daily", repo="/fixture", group="first", surplus_prompt="more")
+            with patch.object(due, "gate", return_value={"status":"ok", "version":5}) as read:
+                sup.call(job, "status")
+                self.assertEqual(sup.shared_lanes([job]), [])
+                sup.release_idle_extras([job], set())
+                read.assert_called_once()
+                read.return_value = {"status":"ok", "version":4}
+                sup.call(job, "status")
+                self.assertEqual(sup.shared_lanes([job]), [job])
+                self.assertEqual(read.call_count, 2)
+
+    def test_surplus_read_failure_names_the_stage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sup = worker.Supervisor(SimpleNamespace(runtime=Path(folder)))
+            job = dict(repo='/fixture', group='demo', id='one', surplus_prompt='more')
+            with patch.object(due, "gate", side_effect=subprocess.TimeoutExpired(['private'], 30)):
+                sup.release_idle_extras([job], set())
+            row = sup.state['recent'][-1]
+            self.assertEqual((row['stage'], row['cause']), ('surplus-status', 'timeout'))
+            self.assertNotIn('private', str(row))
+
+    def test_retry_read_only_and_keep_detail_private(self):
+        job = {"repo":"/fixture", "group":"first"}
+        error = subprocess.CalledProcessError(1, ["secret"], output="private TimeoutExpired")
+        self.assertEqual(due.failure(error), "timeout")
+        with patch.object(due.subprocess, "run", side_effect=[error, SimpleNamespace(stdout='{"status":"ok"}')]) as run:
+            self.assertEqual(due.gate(job, "status")["status"], "ok")
+            self.assertEqual(run.call_count, 2)
+        with patch.object(due.subprocess, "run", side_effect=error) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                due.gate(job, "claim")
+            run.assert_called_once()
+        with patch.object(due.subprocess, "run", side_effect=subprocess.CalledProcessError(1, [], stderr="rate limit")) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                due.gate(job, "status")
+            run.assert_called_once()
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)

@@ -47,9 +47,12 @@ def state(db, key):
     alerts = [r for r in pending if r['alert']]
     if alerts:
         current.update(status='open', signals=sorted({r['result'] for r in alerts}), last_alert=alerts[-1]['at'])
-    elif current['status'] == 'watching' and any(
-            r['at'] > current['at'] and not r['result'].startswith('ledger-') for r in pending):
-        current.update(status='check-outcome')
+    elif current['status'] in ('watching', 'blocked') and any(
+            r['at'] > current['at'] and not r['result'].startswith('ledger-') and r['result'] not in (
+                'heartbeat-start', 'started', 'cloud-running', 'cloud-pending', 'cloud-in_progress',
+                'thread-running', 'thread-in_progress', 'thread-queued') for r in pending):
+        # Surface follow-ups after the owning job runs. Never infer success from its exit.
+        current.update(status='check-outcome' if current['status'] == 'watching' else 'check-dependency')
     if pending:
         current.update(through=pending[-1]['id'], new=len(pending))
     return current
@@ -116,9 +119,9 @@ def report(db, snapshot, brief=False, after=None):
         item = state(db, key)
         if after and key in active:
             fresh = item.get('at') and audit.timestamp(item['at']) >= after.get(key, after[None])
-            if not fresh or item['status'] in ('open', 'check-outcome') or not Path(item['proof']).is_file():
+            if not fresh or item['status'] in ('open', 'check-outcome', 'check-dependency') or not Path(item['proof']).is_file():
                 missing.append(key)
-        if brief and item['status'] not in ('open', 'check-outcome'):
+        if brief and item['status'] not in ('open', 'check-outcome', 'check-dependency'):
             continue
         if key not in active and item['status'] in ('clear', 'verified'):
             continue

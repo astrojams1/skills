@@ -64,7 +64,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email".
 | Reddit (closed) | none | No business, skill, routine or engine posts, comments or replies on Reddit, and none plans a Reddit post or drafts one for James to post (James, 2026-12-06: "no reddit posts. reddit sucks"; `/Volumes/ssd/AGENTS.md` "Marketing"). The `reddit-posting` skill is retired. Reading Reddit for research and counting it as a referrer are allowed. |
 | ChatGPT Business Hub | `skills/app-marketing/references/chatgpt-business-hub.md` | Profile claims, feature verification and the date range for insights. Check OpenAI’s guide on the first marketing run of each month |
 | The gate | `bin/marketing_gate.py`, `bin/marketing_mcp.py`; protocol in [marketing-schedules.md](marketing-schedules.md) | Version 5: one lane per job, so independent jobs never wait for each other and two engines never hold the same job. The newest occurrence of a job supersedes an idle older one and inherits its checkpoint. Every engine registers each outward action. An uncertain action holds only its own object. Engines are plain names, and each job's primary engine and head start are stored in its group. |
-| The shared worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Runs due marketing work on Codex by default, or on any agent CLI with `--engine NAME --agent-command`, when the primary has not started it. On Codex it also runs extra work paced by the weekly allowance. |
+| The shared worker | `bin/marketing_worker.py`, `bin/marketing_due.py`, `bin/marketing_pacing.py`; install on the Mac in `marketing-orchestration/` | Uses the pinned Codex worker. Checks for shared-lane handoffs only on older gates. Runs due marketing work on Codex by default, or on any agent CLI with `--engine NAME --agent-command`, when the primary has not started it. On Codex it also runs extra work paced by the weekly allowance. |
 
 ## What runs, and when
 
@@ -90,7 +90,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". First verdict within seven days. A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Growth OKR retro | Claude cloud only | Mondays 05:47 (full), Thursdays 05:47 (pulse) | none: it sends and posts nothing | growth-okrs `.claude/skills/growth-retro/SKILL.md`, "A run" |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace and the Mac is not under memory pressure ([Mac schedule](mac-schedule.md)) | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
+| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Shares evidence for outstanding actions with each owning job. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
 
 "Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
 Codex or any other registered engine takes it if Claude has not
@@ -155,6 +155,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Skip legacy turn checks on independent lanes. Retry failed reads without replaying writes. Record the failed step and share provider evidence across passes. | [Worker](../bin/marketing_worker.py), [receipts](marketing-schedules.md), App Marketing 1.55.1 |
 | 2026-12-21 | Codex | Require separate proof for both engines and each worker. Reopen failed fixes across repos. Keep test attempts apart from live results. | [Scheduled Skill Audit 1.5](../skills/scheduled-skill-audit/references/repairs.md) |
 | 2026-12-21 | Codex | Reuse the working tab through inspection, edit and proof. Count extra opens in both Mac stages and check them in the weekly audit. | [App Marketing 1.55](../skills/app-marketing/references/browser.md), App Shorts 2.26.2, app-sites Studio recovery guide, Scheduled Skill Audit 1.4, Skill Writing 1.8.2 |
 | 2026-12-21 | Codex | Clean Streets crew pay 1.14 adds an annual Christmas reminder. Bonuses stay separate from weekly pay and funded hours. | [Crew pay](https://github.com/astrojams1/cleanstreets/blob/master/.claude/skills/crew-pay/SKILL.md) |
