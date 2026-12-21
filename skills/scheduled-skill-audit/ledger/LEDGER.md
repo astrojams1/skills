@@ -11,3 +11,4 @@
 | 1.5.0 | 2026-12-21 | Test both engines, CLI workers and reminders. Share open repairs with Saturday and the hourly check. Require proof per job. | The work list skipped Codex. Saturday saw one repo. A green run could hide a failed fix. |
 | 1.5.1 | 2026-12-21 | Read the worker pin and the failed step. Check old blocks against later receipts. | A deadline and a finished review came back as active defects. |
 | 1.6.0 | 2026-12-21 | Check new replies and access for each blocked item. Verify both browser stages against the actual owner. | A blocked item could disappear from the hourly list. |
+| 1.7.0 | 2026-12-21 | Check original work and outcome proof in both weekly passes. Carry start targets through the run. | Audit events alone could pass and a failed end could lose its task. |

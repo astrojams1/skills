@@ -29,6 +29,32 @@ def git(path, *args, check=False, binary=False):
     return done.stdout if binary else done.stdout.decode("utf-8", "replace")
 
 
+def retired_copy(root):
+    """A dated backup can keep a worktree pointer after its Git metadata was retired."""
+    path = Path(root)
+    if not any(parent.parent.name == "archive" and
+               re.fullmatch(r"retired-worktrees-delete-after-\d{4}-\d{2}-\d{2}", parent.name)
+               for parent in path.parents):
+        return False
+    marker = path / ".git"
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    try:
+        pointer = marker.read_text().strip()
+        if not pointer.startswith("gitdir: "):
+            return False
+        dest = path / pointer[8:]
+        if dest.parent.name != "worktrees" or dest.parent.parent.name != ".git":
+            return False
+        try:
+            dest.stat()
+        except FileNotFoundError:
+            return True
+    except (UnicodeError, OSError):
+        pass
+    return False
+
+
 def find_checkouts(roots, depth):
     """Every checkout under the roots, plus every worktree those repositories know of, wherever it lives."""
     found = set()
@@ -39,7 +65,8 @@ def find_checkouts(roots, depth):
             if current.rstrip("/").count("/") - base >= depth:
                 dirs[:] = []
             if ".git" in files or (".git" in dirs and os.listdir(Path(current, ".git"))):
-                found.add(current)
+                if not retired_copy(current):
+                    found.add(current)
             dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
     listed = set()
     for path in sorted(found):

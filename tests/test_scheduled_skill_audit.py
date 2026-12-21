@@ -360,5 +360,70 @@ class TestAudit(unittest.TestCase):
                     maker.check(f)
 
 
+class TestOriginalWork(unittest.TestCase):
+    def test_weekly_review_needs_distinct_sources_and_active_job(self):
+        from hashlib import sha256
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            stamp = '2020-01-01T00:00:00+00:00'
+            snap = dict(at=stamp, issues=[], records=[dict(key='job', state='active')])
+            def proof(kind, **data):
+                path = root / (kind + '.json')
+                path.write_text(json.dumps(dict(kind=kind, task='job', checked_at=stamp, **data)))
+                return dict(file=path.name, sha256=sha256(path.read_bytes()).hexdigest())
+            history = proof('history', basis='job-ledger', record='source', observation='one result',
+                            source='campaign', window='this week')
+            outcome = proof('outcome', test='follow the handoff', expected='one', actual='one', reader='queue')
+            note = dict(key='job', runs=['audit'], mode='replay', changed=False)
+            def problems():
+                return list(audit.work_review.problems(audit.tasks(snap), [note], root, snap))
+            self.assertTrue(problems())
+            note['work_review'] = dict(history=history, outcome=outcome, decision='keep',
+                                       reason='confirmed', owner='code', comparison='unchanged', next='verify')
+            self.assertFalse(problems())
+            note.update(changed=True)
+            self.assertTrue(problems())
+            note.update(changed=False)
+            note['work_review']['history'] = outcome
+            self.assertTrue(problems())
+            note['work_review']['history'] = history
+            (root/'history.json').write_text('{}')
+            self.assertTrue(problems())
+            for basis, record in [('job-ledger', 'audit'), ('unavailable', ''), ('no-run', '')]:
+                note['work_review']['history'] = proof('history', basis=basis, record=record, gap='no primary',
+                                                       observation='quiet', source='log', window='this week')
+                self.assertTrue(problems())
+            note['work_review']['decision'] = 'watch'
+            self.assertFalse(problems())
+            self.assertTrue(list(audit.work_review.problems([dict(key='other')], [note], root, snap)))
+
+    def test_dispatch_with_no_session_cannot_disappear(self):
+        from datetime import timedelta
+        receipts = script('receipts')
+        at = datetime(2026, 12, 15, 10, 53, tzinfo=timezone.utc)
+        jobs = [dict(key='mac-demo', source='Mac', last_dispatch=at.isoformat())]
+        with tempfile.TemporaryDirectory() as tmp, patch.object(receipts, 'SUPPORT', Path(tmp)):
+            def signals(minutes):
+                return [i[2] for i in receipts.mac(at - timedelta(days=1), at + timedelta(minutes=minutes), jobs)]
+            self.assertEqual(signals(15), [])
+            self.assertEqual(signals(61), ['dispatch-without-session'])
+            path = Path(tmp)/'Claude/claude-code-sessions/a/b/local_test.json'
+            path.parent.mkdir(parents=True)
+            path.write_text(json.dumps(dict(scheduledTaskId='demo', createdAt=at.timestamp()*1000, completedTurns=1)))
+            self.assertEqual(signals(61), ['turn-recorded'])
+
+    def test_missing_target_on_end_is_recovered_from_same_start(self):
+        receipts = script('receipts')
+        rows = [dict(run_id='one', event='start', targets=['exact']),
+                dict(run_id='other', event='end', ts='other', status='failed'),
+                dict(run_id='one', event='finding', ts='flag', status='running'),
+                dict(run_id='one', event='end', ts='finish', status='partial')]
+        with patch.object(receipts, 'prior_reviews', return_value=[]), \
+             patch.object(receipts, 'events', return_value=map(json.dumps, rows)):
+            self.assertEqual(list(receipts.ledger([dict(key='exact', name='name')], None)),
+                             [('exact', 'flag', 'ledger-running', True),
+                              ('exact', 'finish', 'ledger-partial', True)])
+
+
 if __name__ == '__main__':
     unittest.main()

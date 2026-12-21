@@ -94,7 +94,7 @@ def collect(db, snapshot):
              else audit.timestamp(snapshot['at']) - timedelta(days=7))
     issues = list(snapshot['issues'])
     for source, observations in [('Cloud', receipts.cloud(snapshot)),
-                                 ('Mac', receipts.mac(since, audit.timestamp(snapshot['at']))),
+                                 ('Mac', receipts.mac(since, audit.timestamp(snapshot['at']), rows)),
                                  ('Codex', receipts.codex(since)), ('workers', receipts.workers()),
                                  ('browser', receipts.browser()),
                                  ('prior reviews', receipts.unresolved(since)), ('ledger', receipts.ledger(rows, since))]:
@@ -173,6 +173,11 @@ def main():
         issues = collect(db, snapshot)
         if args.cmd == 'check':
             before = json.loads(args.before.read_text())
+            try:
+                jobs = json.loads((args.before.parent / 'jobs.json').read_text())
+                issues.extend(audit.work_review.problems(audit.tasks(snapshot), jobs, args.before.parent, before))
+            except (ValueError, TypeError, KeyError, OSError):
+                issues.append('Unreadable weekly work reviews')
             result = check_reviews(db, before, snapshot, issues)
         else:
             result = report(db, snapshot, brief=args.brief)

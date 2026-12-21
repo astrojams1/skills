@@ -44,6 +44,22 @@ class Repo(unittest.TestCase):
         self.assertIn(str(self.repo), found)
         self.assertIn(str(outside.resolve()), [os.path.realpath(p) for p in found])
 
+    def test_retired_backup_is_not_a_live_checkout(self):
+        root = self.repo.parent
+        old = root / "archive" / "retired-worktrees-delete-after-2027-03-20" / "copy"
+        other = root / "active"
+        for path in (old, other):
+            path.mkdir(parents=True)
+            (path / ".git").write_text(f"gitdir: {self.repo}/.git/worktrees/retired\n")
+        found = scan.find_checkouts([root], 5)
+        self.assertNotIn(str(old), found)
+        self.assertIn(str(other), found)
+        self.assertTrue((old / ".git").exists())
+        (self.repo / ".git/worktrees/retired").mkdir(parents=True)
+        self.assertFalse(scan.retired_copy(old))
+        (old / ".git").write_text("broken")
+        self.assertFalse(scan.retired_copy(old))
+
     def test_shared_queries_run_once_but_each_status_is_checked(self):
         other = self.repo.parent / "other"
         sh(self.repo, "worktree", "add", "-q", str(other))
