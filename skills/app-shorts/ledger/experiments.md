@@ -391,3 +391,9 @@ Both new trials serve `okr:apps/shorts-tiktok`, with one additional weekly first
 | 2026-12-17 | [vmw-bill-answer-01](https://www.youtube.com/shorts/FLoe7pwMoEk), 15 s | Raise prices on regulars? A salon owner checks her booking bill before adding a fee to the menu. | EXP-019, okr: vegas/site-tools. Check 500 views, site visits and leads on December 21 at 07:00 UTC. Count first answers and accepted inquiries separately through December 22 Pacific. | A removable fee on a salon menu beside the live calculator. Deep teal Arial Rounded MT Bold above a peach counter. The QR stays still for 5 seconds. | Silent, as on the website. | Due December 25 at 07:00 UTC. |
 
 72-hour read, December 15: rhythm-no-bars-party-01 had 188 views, under the 500 floor, so it went back to private. It showed the app inside an iPhone bezel.
+
+### December 21 read of the December 17 Shorts
+
+The Space Worms escape (`space-worms-moment-20261214`) passed 500 views and viewers replayed it. Search and browse downloads fell short of the prior week's pace. The earlier freeze on the giant still has the stronger download result.
+
+The Moment to Meaning bedtime story (`moment-to-meaning-one-moment-01`) and both Vegas Microworks cuts (`vmw-job-day-sheet-01`, `vmw-bill-answer-01`) stayed below the 500-view threshold. The crew text loop held the people who watched. Its reach was too low to judge demand for the tool. Retire all four cuts. Keep the Vegas experiments on their own site measures.
