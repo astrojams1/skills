@@ -62,5 +62,5 @@ shows whether a task's mode works; a run started from another session borrows th
 | Cloud routine "Vegas Microworks outreach (daily)" | Weekdays 04:55, 12:55 and 16:55 Pacific | `astrojams1/vegas-microworks` `docs/outreach.md`, "Each daily run" |
 | `mac-memory-maintenance` | No current local registration | Codex can invoke `$mac-memory-maintenance` through its symlink into `/Volumes/ssd/code/skills-mac-maintenance`; keep that checkout while the symlink points there |
 | `money-coaching-lead-gen` | Unregistered prompt only. The cloud routine "Money coaching lead gen (daily)" replaced it | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md`, "The Mac task's prompt" |
-| `weekly-skill-improvement` | Sat 02:30 Pacific | `astrojams1/Predictions` `.claude/skills/skill-improver/SKILL.md`, "A run" |
+| `weekly-skill-improvement` | Sat 02:30 Pacific | `skills/scheduled-skill-audit/references/repairs.md`, "Saturday on Claude", including Predictions |
 | `school-scout-weekly-data` | Wed 03:30 Pacific | The weekly task limits the work in `astrojams1/home` `.agents/skills/refresh-school-scout/SKILL.md`, "Prepare" |

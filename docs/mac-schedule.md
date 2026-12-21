@@ -43,7 +43,7 @@ Match them to actual run times before moving a job.
 | Wed 04:00 | Orbit email counts | Codex Astra 6.3 | |
 | Wed 03:30 | School Scout data | Claude | browser |
 | Fri 03:35 | [Orbit dashboard review and email counts](https://github.com/astrojams1/orbit/blob/main/skills/orbit-review/SKILL.md) | Codex Astra 6.3 | browser |
-| Sat 02:30 | Weekly skill improvement (Predictions `skill-improver`, runs this audit) | Claude | |
+| Sat 02:30 | [Weekly repairs for both engines](../skills/scheduled-skill-audit/references/repairs.md), including Predictions and this audit | Claude | |
 | Sat 03:45 | Uncommitted work | Claude | |
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
 | Sun 03:50 | [PH Clone Scout](../skills/ph-clone-scout/SKILL.md) | Codex | |

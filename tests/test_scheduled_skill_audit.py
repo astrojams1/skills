@@ -124,6 +124,95 @@ class TestAudit(unittest.TestCase):
         self.assertIn('hook missing', audit.verify(new, [], [], original)['issues'])
         self.assertEqual(audit.changes(original, dict(new, issues=['gap'])), {'incomplete': True})
 
+    def test_both_engines_and_workers_need_distinct_proof(self):
+        snap = dict(at='2020-01-01T00:00:00Z', issues=[],
+                    records=[dict(key='mac-one', name='job', state='active')],
+                    codex=[dict(key='one', status='ACTIVE', name='job', rrule='daily'),
+                           dict(key='two', status='ACTIVE', name='job', kind='heartbeat'),
+                           dict(key='worker', source='Codex CLI', status='ACTIVE', name='fallback'),
+                           dict(key='off', status='PAUSED', name='off')])
+        rows = audit.template(snap)
+        self.assertEqual([r['key'] for r in rows], ['mac-one', 'codex-one', 'codex-two', 'codex-worker'])
+        events = []
+        for row in rows:
+            k = row['key']
+            row.update(role='review', mode='replay', result='ok', next='watch', evidence=['log'], runs=[k])
+            events.extend(json.dumps(dict(run_id=k, targets=[k], agent='codex', event=e,
+                                          ts=snap['at'], status='ok')) for e in ('start','action','verify','end'))
+        self.assertEqual(audit.verify(snap, rows, events, snap)['issues'], [])
+        for row in rows:
+            checked = audit.verify(snap, [n for n in rows if n != row], events, snap)
+            self.assertIn(row['key']+' missing', checked['issues'])
+        new = dict(snap, codex=[dict(snap['codex'][0], rrule='weekly'), *snap['codex'][1:]])
+        self.assertIn('definition changed', str(audit.verify(new, rows, events, snap)['issues']))
+        self.assertTrue(list(audit.model_issues([], [dict(name='cron', status='ACTIVE', model=None)])))
+
+    def test_repair_history_survives_success_reopens_and_fences_stale_review(self):
+        repairs = script('repairs')
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = Path(tmp)/'proof'
+            proof.write_text('replay')
+            db = repairs.connect(Path(tmp)/'history.sqlite')
+            self.addCleanup(db.close)
+            key = 'codex-task'
+            stamp = lambda n: f'2026-12-10T00:00:0{n}+00:00'
+            since = audit.timestamp(stamp(0))
+            snap = dict(records=[], codex=[dict(key='task', status='ACTIVE', name='a')],
+                        at=stamp(0), issues=[])
+            first = [(key, stamp(1), 'failed', True), (key, stamp(2), 'ok', False)]
+            repairs.add(db, first, since)
+            repairs.add(db, first, since)
+            self.assertEqual(repairs.state(db, key)['new'], 2)
+            self.assertEqual(repairs.state(db, key)['status'], 'open')
+            self.assertEqual(repairs.check_reviews(db, snap, snap, [])['missing'], [key])
+            with self.assertRaises(ValueError):
+                repairs.review(db, key, 2, 'verified', proof, 'check', stamp(3))
+            repairs.review(db, key, 2, 'watching', proof, 'next run', stamp(3))
+            self.assertFalse(repairs.report(db, snap, brief=True)['items'])
+            self.assertEqual(repairs.check_reviews(db, snap, snap, [])['missing'], [])
+            changed = dict(snap, at=stamp(4), codex=[dict(snap['codex'][0], rrule='other')])
+            self.assertEqual(repairs.check_reviews(db, snap, changed, [])['missing'], [key])
+            repairs.add(db, [(key, stamp(4), 'ok', False)], since)
+            self.assertEqual(repairs.state(db, key)['status'], 'check-outcome')
+            with self.assertRaises(ValueError):
+                repairs.review(db, key, 2, 'verified', proof, 'check', stamp(5))
+            repairs.review(db, key, 3, 'verified', proof, 'watch', stamp(5))
+            repairs.add(db, [(key, stamp(6), 'failed', True)], since)
+            self.assertEqual(repairs.state(db, key)['status'], 'open')
+            self.assertEqual(repairs.report(db, dict(snap,codex=[]), brief=True)['items'][0]['active'], False)
+
+    def test_real_waste_is_actionable_and_replays_are_separate(self):
+        receipts = script('receipts')
+        task = dict(key='mac-test', name='test')
+        rows = [dict(run_id=r, event='end', targets=['mac-test'], status=s, ts='2026-12-10T00:00:00Z')
+                for r, s in [('old-test', 'partial'), ('new-test', 'failed'), ('real', 'ok')]]
+        rows[-1]['metrics_after'] = {'waste': 2}
+        rows.insert(0, dict(run_id='new-test', event='start', operation='isolated-replay'))
+        with patch.object(receipts, 'prior_reviews', return_value=[(None, [dict(runs=['old-test'])])]), \
+             patch.object(receipts, 'events', return_value=map(json.dumps, rows)):
+            self.assertEqual(list(receipts.ledger([task], None)),
+                             [('mac-test', rows[-1]['ts'], 'ledger-waste', True)])
+
+    def test_one_off_departure_and_browser_outcome(self):
+        repairs = script('repairs')
+        receipts = script('receipts')
+        with tempfile.TemporaryDirectory() as tmp:
+            db = repairs.connect(Path(tmp)/'history.sqlite')
+            self.addCleanup(db.close)
+            repairs.reconcile(db, [dict(key='one')], '2026-12-10T00:00:00Z')
+            repairs.reconcile(db, [], '2026-12-11T00:00:00Z')
+            self.assertEqual(repairs.state(db, 'one')['signals'], ['left-schedule'])
+            path = Path(tmp)/'proof'
+            event = dict(runner='mac', run_id='a', ts='2026-12-11T00:00:00Z', browser=dict(waste=2),
+                         status='ok', agent='codex')
+            path.write_text(json.dumps(event))
+            self.assertEqual(list(receipts.browser(path)), [
+                ('codex-fallback-app-marketing-mac', event['ts'], 'browser-waste', True)])
+            path.write_text(json.dumps(event)+'\n'+json.dumps(dict(event, corrects=event['ts'],
+                                                                  ts='2026-12-11T01:00:00Z',
+                                                                  browser=dict(waste=0))))
+            self.assertFalse(list(receipts.browser(path)))
+
     def test_discover_before_scheduling(self):
         with tempfile.TemporaryDirectory() as d:
             home = Path(d)

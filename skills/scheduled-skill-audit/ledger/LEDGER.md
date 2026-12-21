@@ -8,3 +8,4 @@
 | 1.2.1 | 2026-12-15 | A symlink above the home or code folder no longer counts as a second name for a skill. | Its test failed on every Mac run, where the temp folder sits under /var, a symlink. |
 | 1.3.0 | 2026-12-19 | Trace a feedback source through each business’s channels and back to its goal. | A brief alone does not show that the work reached anyone. |
 | 1.4.0 | 2026-12-21 | Compare browser counts and verify the fix on a matching run. | Slot receipts hid repeated page loads. |
+| 1.5.0 | 2026-12-21 | Test both engines, CLI workers and reminders. Share open repairs with Saturday and the hourly check. Require proof per job. | The work list skipped Codex. Saturday saw one repo. A green run could hide a failed fix. |

@@ -45,7 +45,7 @@ def model_issues(records, codex):
         if (any(FABLE.search(str(v)) for v in [model] + configs) or
                 row.get('review', {}).get('model')):
             yield 'Remove Fable selection from ' + row['name']
-        if row.get('state') in ('active', 'no schedule'):
+        if row.get('state') in ('active', 'no schedule') or row.get('status') == 'ACTIVE':
             if model.strip().lower() in ('', 'auto', 'inherit', 'default'):
                 yield 'Pin scheduled model for ' + row['name']
             if any(m and m != model for m in configs):
