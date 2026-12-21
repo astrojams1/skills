@@ -193,3 +193,7 @@ already-shipped change in both (Codex review on skills#546).
 
 The Mac pass keeps a tab through a change. Both stage ends report browser counts. A successful
 update had hidden repeated first loads from the problem tracker.
+
+## 1.55.1 · 2026-12-21
+
+Match unresolved submissions to the last evidence before loading pages. Old holds caused the hourly check and the owning job to repeat the same searches. A new receipt, changed source or due retry can change the result.

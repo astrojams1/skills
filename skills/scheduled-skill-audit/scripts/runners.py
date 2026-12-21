@@ -4,6 +4,7 @@ import plistlib
 import re
 import sqlite3
 from contextlib import closing
+from pathlib import Path
 
 from discovery import SALES, digest
 from schedule_rules import hints
@@ -53,7 +54,6 @@ def automations(home, issues):
 
 
 def workers(root, home, agents, catalog):
-    import tomllib
     label = 'com.astro.marketing-handoff-recovery'
     launch = plistlib.loads((agents / (label + '.plist')).read_bytes())
     runner = root/'run-hourly-recovery.py'
@@ -65,7 +65,9 @@ def workers(root, home, agents, catalog):
                schedule=launch['StartCalendarInterval'], status='ACTIVE', sales=True,
                model=model[1] if model else None, prompt_sha=digest(brief.encode()), review=hints(brief))
     protocol = (root/'codex-worker-protocol.md').read_text()
-    model = tomllib.loads((home/'config.toml').read_text()).get('model')
+    worker = (Path(__file__).resolve().parents[3]/'bin/marketing_worker.py').read_text()
+    pin = re.search(r'"exec",\s*"--model",\s*"([^"]+)"', worker)
+    model = pin[1] if pin else None
     for job in catalog:
         for field, kind in [('prompt', 'fallback'), ('surplus_prompt', 'supplement')]:
             if field == 'surplus_prompt' and not job.get(field):

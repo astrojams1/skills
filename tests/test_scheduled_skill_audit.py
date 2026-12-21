@@ -24,6 +24,20 @@ maker = script('create-short', 'app-marketing')
 
 
 class TestAudit(unittest.TestCase):
+    def test_cli_inventory_reads_installed_worker_pin(self):
+        import plistlib
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            runner = root/'run-hourly-recovery.py'
+            runner.write_text('["--model", "test"]')
+            launch = dict(ProgramArguments=[str(runner)], StartCalendarInterval=dict(Minute=5))
+            (root/'com.astro.marketing-handoff-recovery.plist').write_bytes(plistlib.dumps(launch))
+            for name in ('hourly-recovery.md', 'native-standby.md', 'codex-worker-protocol.md'):
+                (root/name).write_text('test')
+            job = dict(id='example', prompt='run', surplus_prompt='extra', schedule=[])
+            rows = list(script('runners').workers(root, root, root, [job]))
+            self.assertEqual([r['model'] for r in rows], ['test', 'gpt-6.3-astra', 'gpt-6.3-astra'])
+
     def test_model_sources_and_limits(self):
         rules = script('schedule_rules')
         header = '---\nname: demo\ndescription: Job\nmodel: "claude-opus-5-5"\n---\n'
@@ -177,7 +191,15 @@ class TestAudit(unittest.TestCase):
             with self.assertRaises(ValueError):
                 repairs.review(db, key, 2, 'verified', proof, 'check', stamp(5))
             repairs.review(db, key, 3, 'verified', proof, 'watch', stamp(5))
-            repairs.add(db, [(key, stamp(6), 'failed', True)], since)
+            repairs.review(db, key, 3, 'blocked', proof, 'receipt', stamp(5))
+            repairs.add(db, [(key, stamp(6), 'cloud-running', False)], since)
+            self.assertFalse(repairs.report(db, snap, brief=True)['items'])
+            repairs.add(db, [(key, stamp(7), 'cloud-succeeded', False)], since)
+            self.assertEqual(repairs.report(db, snap, brief=True)['items'][0]['status'], 'check-dependency')
+            self.assertEqual(repairs.check_reviews(db, snap, snap, [])['missing'], [key])
+            repairs.review(db, key, 5, 'blocked', proof, 'receipt', stamp(8))
+            self.assertFalse(repairs.report(db, snap, brief=True)['items'])
+            repairs.add(db, [(key, stamp(9), 'failed', True)], since)
             self.assertEqual(repairs.state(db, key)['status'], 'open')
             self.assertEqual(repairs.report(db, dict(snap,codex=[]), brief=True)['items'][0]['active'], False)
 

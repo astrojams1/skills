@@ -9,3 +9,4 @@
 | 1.3.0 | 2026-12-19 | Trace a feedback source through each business’s channels and back to its goal. | A brief alone does not show that the work reached anyone. |
 | 1.4.0 | 2026-12-21 | Compare browser counts and verify the fix on a matching run. | Slot receipts hid repeated page loads. |
 | 1.5.0 | 2026-12-21 | Test both engines, CLI workers and reminders. Share open repairs with Saturday and the hourly check. Require proof per job. | The work list skipped Codex. Saturday saw one repo. A green run could hide a failed fix. |
+| 1.5.1 | 2026-12-21 | Read the worker pin and the failed step. Check old blocks against later receipts. | A deadline and a finished review came back as active defects. |

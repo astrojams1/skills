@@ -28,7 +28,7 @@ The slot is the scheduled local date and time in the job's timezone, such as `20
    - `not-yet`: the primary engine's head start runs until `until`.
    - `done`, `superseded` or `assigned`: exit without work.
    - `deferred`: the previous owner asked for a pause until `retry_at`.
-2. Read `checkpoint`, `carryover`, `reconcile` and `held` in the reply. Resume from the last verified result. Settle each action listed in `reconcile` first, by checking the provider and the business ledger.
+2. Read `checkpoint`, `carryover`, `reconcile` and `held` in the reply. Resume from the last verified result. Read each action in `reconcile` against its last provider evidence and the business ledger. Match the effect, job, object and original slot. Check a new receipt, changed listing or feed, a newly available account, a provider retry time or an untried source. Reuse an unchanged result. A public listing that is missing cannot prove a rejection. Only the owner settles the action.
 3. `checkpoint --token-file PRIVATE_PATH --note REFERENCE` after real progress, at least every 20 minutes. A lease lasts 45 minutes from the last new checkpoint. Repeating the same note does not extend it. A crashed or silent owner loses the job after at most 45 minutes. Honor `handoff_by` when a reply includes it: save, then yield before it.
 4. Before each outward action: `begin --token TOKEN --effect KEY --scope OBJECT --note REFERENCE`. Repeat `--scope` for each object the action touches. KEY identifies the intended action across engines, retries and occurrences. Only `started` permits the action.
    - `already-resolved`: reuse the receipt.

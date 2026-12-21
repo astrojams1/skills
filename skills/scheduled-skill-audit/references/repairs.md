@@ -47,6 +47,13 @@ Only the Thursday audit writes its own verified baseline.
 
 ## Repair steps
 
+**Check the date and the owner.** Compare a past block with the newest original result. Match a one-off
+to its verdict and check for a later instruction. A future deadline is a follow-up, not a failed job.
+For timed-out tools, check for interrupted permissions. Repair the work in the current pass where allowed.
+Leave permissions intact. Carry an unavailable dependency with its exact retry event. Keep provider holds
+separate from failed work. Use the [shared receipt check](../../../docs/marketing-schedules.md).
+Use the logged stage and error type for a worker alert. A failed lookup alone proves no lost handoff.
+
 **Read prior evidence first.** Use the row's key, last proof and next check. Compare the clock with the
 job's ledger, provider receipts and result. The cloud reader samples the latest firing. Read the full
 run history in Claude and each project's logs to cover gaps. Match Codex threads to their results,
@@ -73,6 +80,8 @@ python3.12 "$S/scripts/repairs.py" record "$task" "$through" "$status" "$proof" 
 - **verified** needs a later matching run and proof that the outcome improved. A new receipt gives
   `check-outcome`. Check the result yourself. Keep watching when the affected branch did not run.
 - **blocked** needs a real dependency, evidence and a concrete retry time or event. Retry when due.
+  A later result brings back `check-dependency`. Compare the new local evidence to that trigger.
+  Reuse the prior check when unchanged. Keep the block until evidence settles it. Skip repeat visits.
 - **open** needs repair now. A new alert reopens a prior verdict. A later green status never clears it.
 
 ## Hourly on Codex

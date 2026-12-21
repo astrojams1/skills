@@ -65,7 +65,8 @@ def workers():
             key = 'codex-supplement-'+job.removeprefix('supplement.')
         else:
             key = 'codex-fallback-'+job
-        yield key, utc(item['at']), status, status not in (
+        result = '-'.join([status] + [item[k] for k in ('stage', 'cause') if item.get(k)])
+        yield key, utc(item['at']), result, status not in (
             'started', 'completed', 'superseded', 'parked', 'yielded', 'deferred')
 
 
