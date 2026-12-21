@@ -72,10 +72,14 @@ All times Pacific. Claude cloud routines read their skill from the repository's 
 reaches the next run. The gate helpers are pinned to one commit in each gated routine's prompt; changing them needs
 the re-pin procedure in the private `marketing-orchestration/README.md`.
 
+The scheduled Claude tasks use Opus 5.6. Claude Desktop runs the Mac pass with Bypass Permissions.
+[Claude cloud manages permissions](https://code.claude.com/docs/en/routines#permission-prompts-during-a-run)
+for hosted tasks. Each job still follows its existing approval and sending rules.
+
 | Run | Engine | When | Group and job | Reads |
 |---|---|---|---|---|
 | App marketing (daily) | Claude cloud, then Codex | 07:10 full, 13:10 midday, 17:10 reply; also on new app-sites issues | `app-marketing` / `app-marketing-cloud` | `skills/app-marketing/SKILL.md`, "A run" |
-| App marketing Mac pass | Mac (Claude Desktop), then Codex | Daily 05:30. Checks published videos and replies. For eligible work, checks the script and read on fresh and saved cuts, checks captions at their cue and compares the board and rough cut against the finished story. Routes [Shorts creation](../skills/app-marketing/references/create-short.md) to Astra 6.3 inside the current lease. Carries Show HN and the Vegas weekly pass (Wednesdays, resume unfinished work daily) | `app-marketing` / `app-marketing-mac` | [Mac pass](../skills/app-marketing/references/mac-pass.md) and [provider check register](../skills/app-marketing/references/problem-families.json), which tracks test sessions, verified store examples, Simulator refusals and signed-in browser access. Saved cuts face the current design and caption checks [Browser work](../skills/app-marketing/references/browser.md) shares a session and records loads for each stage. |
+| App marketing Mac pass | Claude Desktop (Opus 5.6, Bypass Permissions), then Codex | Daily 05:30. Checks published videos and replies. For eligible work, checks the script and read on fresh and saved cuts, checks captions at their cue and compares the board and rough cut against the finished story. Routes [Shorts creation](../skills/app-marketing/references/create-short.md) to Astra 6.3 inside the current lease. Carries Show HN and the Vegas weekly pass (Wednesdays, resume unfinished work daily) | `app-marketing` / `app-marketing-mac` | [Mac pass](../skills/app-marketing/references/mac-pass.md) and [provider check register](../skills/app-marketing/references/problem-families.json), which tracks test sessions, verified store examples, Simulator refusals and signed-in browser access. Saved cuts face the current design and caption checks [Browser work](../skills/app-marketing/references/browser.md) shares a session and records loads for each stage. |
 | Vegas Microworks Upwork trial | Codex on the Mac | Daily 05:00 through January 10, 2027, after the 04:45 slot’s 15-minute head start | `vegas-microworks` / `vegas-upwork` | Vegas `docs/upwork.md`. Check results, prefer local clients while considering jobs anywhere and report each pending invitation and its next step in the owner’s chat. The app pass skips this job. |
 | Vegas Microworks outreach (daily) | Claude cloud, then Codex | Weekdays 04:55, 12:55, 16:55; also on new issues | `vegas-microworks` / `vegas-microworks-outreach` | `docs/outreach.md`, "Each daily run"; every pass works bid mail (`rfp_inbox`, `docs/rfps.md` "Bid mail") |
 | Money coaching lead gen (daily) | Claude cloud, then Codex | 04:40, 12:40, 16:40; also on new issues | `money-coaching` / `money-coaching-lead-gen` | `skills/lead-gen/SKILL.md` |
@@ -161,6 +165,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Set Claude schedules to Opus 5.6 and the Mac pass to Bypass Permissions at the owner's request. | [Mac pass](../skills/app-marketing/references/mac-pass.md#other-mac-jobs-this-task-carries) |
 | 2026-12-21 | Codex | Require task-specific history, an outcome test and an explicit skill decision for both weekly passes. | [Audit 1.7.0](../skills/scheduled-skill-audit/references/repairs.md#work-evidence) |
 | 2026-12-21 | Codex | Follow new evidence through each owning job and check actual browser loads by engine. | [Hourly recovery](../skills/scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac), app-marketing 1.58.0 and app-release 2.43.0 |
 | 2026-12-21 | Codex | End polling of reviewed attempts without a receipt. Keep their guards and check new daily editions by content date. | app-marketing 1.57.0 and hourly recovery |

@@ -211,3 +211,8 @@ Preserve their guards. Require a fresh reading and a new day page before a new e
 ## 1.58.0 · 2026-12-21
 
 Read new receipt evidence before looking up a held effect. Confirm settlement under the owning lease.
+
+## 1.58.1 · 2026-12-21
+
+James selected Opus 5.6 for the scheduled Claude tasks and Bypass Permissions on the Mac.
+The weekly Vegas pass still runs inside the daily Mac pass.
