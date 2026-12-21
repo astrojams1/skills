@@ -58,6 +58,10 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    `/Volumes/ssd/code/app-sites`, with `RUN_ID=mkt-mac-<UTC time>`. If that checkout is dirty, use a new worktree at
    `/Volumes/ssd/projects/app-sites/worktrees/$RUN_ID`, and remove it with `git worktree remove` at the end of the
    pass once its branch is pushed.
+   Read any new [private evidence](../../scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac)
+   for this job before a provider check. Under the current lease, match each receipt to the original
+   submission and held effect. Verify the provider outcome. Resolve once, read the gate back and
+   record the result with the submission. Leave an uncertain effect held. Never resubmit from a reply.
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.

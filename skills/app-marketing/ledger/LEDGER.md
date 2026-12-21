@@ -207,3 +207,7 @@ A browser timeout, an unrelated inbox and a clipped tool transcript each hid evi
 
 End routine checks for reviewed, one-time directory attempts and superseded daily notifications.
 Preserve their guards. Require a fresh reading and a new day page before a new edition can begin.
+
+## 1.58.0 · 2026-12-21
+
+Read new receipt evidence before looking up a held effect. Confirm settlement under the owning lease.
