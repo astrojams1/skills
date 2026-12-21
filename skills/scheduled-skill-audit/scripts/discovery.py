@@ -64,7 +64,7 @@ def project(repo, refresh):
             raise
     if refresh:
         url = git('remote', 'get-url', 'origin').decode().strip()
-        if re.fullmatch(r'(https://github.com/|git@github.com:)astrojams1/[\w.-]+', url, re.I):
+        if re.fullmatch(r'(https://github.com/|git@github.com:)[\w.-]+/[\w.-]+', url, re.I):
             git('fetch', '--quiet', '--no-tags', '--no-write-fetch-head', 'origin', head[len('origin/'):])
     blobs = []
     for entry in git('ls-tree', '-rz', head).split(b'\0'):
@@ -150,7 +150,7 @@ def changes(before, after):
         old, new = index(before), index(after)
         fields = {}
         for k in sorted(new.keys() & old.keys()):
-            keys = (old[k].keys() | new[k].keys()) - {'last'}
+            keys = (old[k].keys() | new[k].keys()) - {'last', 'last_at'}
             diff = sorted(f for f in keys if old[k].get(f) != new[k].get(f))
             if diff:
                 fields[k] = diff

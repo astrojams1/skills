@@ -3,6 +3,7 @@ import argparse
 import gzip
 import json
 import os
+import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from schedule_rules import fable_sessions, hints, mac_model, model_issues
+from runners import automations, workers
 from discovery import SALES, changes, digest, skills
 
 PRIVATE = Path('/Volumes/ssd/projects/skills')
@@ -26,6 +28,15 @@ CODE = Path('/Volumes/ssd/code')
 def active(rows):
     return [r for r in rows if r['state'] == 'active' or
             (r['state'] == 'no schedule' and r.get('webhooks'))]
+
+
+def tasks(snapshot):
+    """One work list for both engines, including pre-migration snapshots."""
+    rows = active(snapshot['records'])
+    for r in snapshot.get('codex', []):
+        if r['status'] == 'ACTIVE':
+            rows.append(dict(r, key='codex-'+r['key'], state='active', source=r.get('source', 'Codex')))
+    return rows
 
 
 def marketing(row):
@@ -68,8 +79,7 @@ def mac(base, issues):
                    prompt_sha=digest(path.read_bytes()) if path.is_file() else None)
 
 
-def inventory(refresh=False):
-    import tomllib
+def inventory(refresh=False, registrations_only=False):
     issues, records, codex = [], [], []
     try:
         result = subprocess.run([sys.executable, str(PRIVATE / 'scheduled-skill-audit/bin/cloud.py')],
@@ -80,6 +90,7 @@ def inventory(refresh=False):
         records.extend(cloud)
     except (OSError, ValueError, subprocess.SubprocessError) as e:
         issues.append('Cloud inventory unavailable. Check read access. ' + type(e).__name__)
+    catalog = []
     try:
         records.extend(mac(SUPPORT / 'Claude', issues))
         catalog = json.loads((PRIVATE / 'marketing-orchestration/catalog.json').read_text())['jobs']
@@ -94,19 +105,20 @@ def inventory(refresh=False):
                 issues.append('Reconcile marketing registration ' + job)
     except (OSError, ValueError, KeyError) as e:
         issues.append('Mac or marketing inventory incomplete. ' + type(e).__name__)
-    for path in sorted(CODEX.rglob('automation.toml')):
-        try:
-            data = tomllib.loads(path.read_text())
-            item = {k: data.get(k) for k in ('name', 'status', 'rrule', 'model', 'execution_environment')}
-            item.update(key=digest(str(data.get('id') or path.parent.relative_to(CODEX)).encode())[:20],
-                        prompt_sha=digest(data['prompt'].encode()))
-            item['review'] = hints(data['prompt'])
-            codex.append(item)
-        except (KeyError, OSError, ValueError):
-            issues.append('Unreadable automation ' + path.parent.name)
-    issues.extend(model_issues(records, codex))
+    try:
+        codex.extend(automations(CODEX.parent, issues))
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        issues.append('Codex registry unavailable ' + type(exc).__name__)
     if not codex:
         issues.append('Codex inventory unavailable')
+    try:
+        codex.extend(workers(PRIVATE/'marketing-orchestration', CODEX.parent,
+                             Path.home()/'Library/LaunchAgents', catalog))
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        issues.append('Worker inventory incomplete ' + type(exc).__name__)
+    issues.extend(model_issues(records, codex))
+    if registrations_only:
+        return dict(at=datetime.now(timezone.utc).isoformat(), records=records, codex=codex, issues=issues)
     known = {r['name'] for r in records if r['source'] == 'Mac'}
     orphans = sorted(p.parent.name for p in (Path.home()/'.claude/scheduled-tasks').glob('*/SKILL.md')
                      if p.parent.name not in known)
@@ -127,8 +139,8 @@ def inventory(refresh=False):
 
 
 def template(snapshot):
-    return [dict(key=r['key'], name=r['name'], marketing=marketing(r), role='', mode='', result='',
-                 evidence=[], runs=[], changed=False, next='') for r in active(snapshot['records'])]
+    return [dict(key=r['key'], name=r['name'], source=r.get('source'), marketing=marketing(r), role='', mode='', result='',
+                 evidence=[], runs=[], changed=False, next='') for r in tasks(snapshot)]
 
 
 def timestamp(text):
@@ -138,14 +150,20 @@ def timestamp(text):
     return value
 
 
+def definition_changed(before, after):
+    fields = ('schedule', 'rrule', 'kind', 'cwd_sha', 'execution_environment',
+              'prompt_sha', 'webhooks', 'model', 'other_models')
+    return any(before.get(f) != after.get(f) for f in fields)
+
+
 def verify(snapshot, notes, ledger, before):
     issues = list(snapshot['issues'])
     issues.extend(before['issues'])
     since = timestamp(before['at'])
     if since > timestamp(snapshot['at']):
         issues.append('Snapshots out of order')
-    initial = {r['key']: r for r in active(before['records'])}
-    entries = active(snapshot['records'])
+    initial = {r['key']: r for r in tasks(before)}
+    entries = tasks(snapshot)
     current = {r['key']: r for r in entries}
     for key in sorted(initial.keys()-current):
         issues.append(key + ' left the active set during testing. Reconcile and restart the scan.')
@@ -173,12 +191,11 @@ def verify(snapshot, notes, ledger, before):
             fields += ['metric', 'replay', 'finding', 'test_override']
             if n.get('mode') == 'no-op':
                 issues.append(key + ' gate alone is insufficient')
-        if key == 'mac-app-marketing-mac':
+        if key in ('mac-app-marketing-mac', 'codex-fallback-app-marketing-mac'):
             fields.append('browser_review')
         if n.get('mode') not in ('live', 'replay', 'no-op', 'blocked'):
             issues.append(key + ' missing execution mode')
-        if key in initial and not n.get('changed') and any(
-                initial[key].get(f) != current[key].get(f) for f in ('schedule', 'prompt_sha', 'webhooks', 'model', 'other_models')):
+        if key in initial and not n.get('changed') and definition_changed(initial[key], current[key]):
             issues.append(key + ' definition changed during testing. Rerun the new version.')
         if type(n.get('changed')) is not bool:
             issues.append(key + ' missing change decision')
@@ -260,6 +277,13 @@ if __name__ == '__main__':
         snapshot = json.loads(args.snapshot.read_text())
         report = verify(snapshot, json.loads(args.notes.read_text()), events(timestamp(before['at'])), before)
         if args.remember and not report['issues']:
-            remember(snapshot)
+            import repairs
+            os.umask(0o077)
+            with repairs.connect(repairs.ROOT/'repairs.sqlite') as db:
+                report['issues'].extend(repairs.collect(db, snapshot))
+                review = repairs.check_reviews(db, before, snapshot, report['issues'])
+                report['issues'].extend(k+' missing repair review' for k in review['missing'])
+            if not report['issues']:
+                remember(snapshot)
     print(json.dumps(report, indent=2))
     sys.exit(int(bool(report['issues'])))

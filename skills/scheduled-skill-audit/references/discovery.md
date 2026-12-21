@@ -9,6 +9,7 @@ After the first scan, run this once in the new folder.
 
 ```sh
 python3.12 "$S/scripts/audit.py" template "$R/before.json" > "$R/notes.json"
+python3.12 "$S/scripts/repairs.py" scan --snapshot "$R/before.json" > "$R/repairs.json"
 ```
 
 - Read `changes` against the last verified scan. Check names, clocks, enabled state, hooks, models,
@@ -18,7 +19,10 @@ python3.12 "$S/scripts/audit.py" template "$R/before.json" > "$R/notes.json"
   `pages('triggers')` and key hash. Read local task files and grants. Include one-time jobs and
   enabled hooks with no clock. List paused jobs, loose prompt files and jobs with no trigger separately.
 - Read the Codex prompts and check for shared writes, conflicts, duplicate runs and missing handoffs.
-  Do not run this audit from itself. Check any new clock or worker named in the briefs.
+  Match files to the app registry. Check thread models and run history. Include installed CLI recovery,
+  fallback and supplemental paths. Check cron, LaunchAgents and scheduled workflows for new agent jobs.
+  Trace each to its repo even if it has no skill. Add missing readers and tests before reporting coverage.
+  Test the audit and improver with saved inputs. Never start a nested pass.
 - Check personal and project skill folders, synced installs, local commands and the latest default
   branches. Compare paths and hashes. Group copies of the same text for reading. Check each different
   version and which path each runner uses. Trace new files to any jobs that use them. List loose
@@ -47,7 +51,7 @@ python3.12 "$S/scripts/audit.py" template "$R/before.json" > "$R/notes.json"
 
 Record each task's `role` and ties to other tasks, `mode` (live, replay, no-op or blocked), `result`,
 `next`, `evidence`, `runs` (ordered ledger IDs) and `changed` (true or false). Use a new Codex run
-for each attempt. Give the task key in `targets` on the start, actions, checks and end. For a fix
+for each attempt. Mark test starts with operation `isolated-replay`. Give the task key in `targets` on the start, actions, checks and end. For a fix
 give `after` and both runs. Add the [marketing fields](marketing.md) where they apply.
 
 ```sh
@@ -56,7 +60,12 @@ python3.12 "$S/scripts/audit.py" inventory --refresh --previous "$R/before.json"
 
 Read the new changes. Add rows for new tasks. Rerun changed work and its readers. Check new skills and
 Codex overlaps. If a task left the active set, explain why and start a fresh pass. Keep the earlier proof.
-Repeat the closing scan after changes. Check every exit code.
+Repeat the closing scan after changes. Check every exit code. Read the latest signals after saving the notes.
+[Record each verdict](repairs.md#repair-steps) before verification. Use new proof for each changed definition.
+
+```sh
+python3.12 "$S/scripts/repairs.py" scan --snapshot "$R/after.json" > "$R/current.json"
+```
 
 ```sh
 python3.12 "$S/scripts/audit.py" verify "$R/after.json" "$R/notes.json" --before "$R/before.json" --remember
