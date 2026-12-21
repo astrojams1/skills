@@ -90,7 +90,7 @@ the re-pin procedure in the private `marketing-orchestration/README.md`.
 | Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". First verdict within seven days. A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Growth OKR retro | Claude cloud only | Mondays 05:47 (full), Thursdays 05:47 (pulse) | none: it sends and posts nothing | growth-okrs `.claude/skills/growth-retro/SKILL.md`, "A run" |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace and the Mac is not under memory pressure ([Mac schedule](mac-schedule.md)) | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Shares evidence for outstanding actions with each owning job. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
+| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Checks for new replies and access. Routes each item to its owner for verification and checks the next live browser pass. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
 
 "Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
 Codex or any other registered engine takes it if Claude has not
@@ -161,6 +161,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Follow new evidence through each owning job and check actual browser loads by engine. | [Hourly recovery](../skills/scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac), app-marketing 1.58.0 and app-release 2.43.0 |
 | 2026-12-21 | Codex | End polling of reviewed attempts without a receipt. Keep their guards and check new daily editions by content date. | app-marketing 1.57.0 and hourly recovery |
 | 2026-12-21 | Codex | Save response evidence before parsing and check for new access to missing app source. | app-marketing 1.56.0 and app-release 2.42.0 |
 | 2026-12-21 | Codex | Skip legacy turn checks on independent lanes. Retry failed reads without replaying writes. Record the failed step and share provider evidence across passes. | [Worker](../bin/marketing_worker.py), [receipts](marketing-schedules.md), App Marketing 1.55.1 |
