@@ -11,6 +11,7 @@ from collections import Counter, defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 
+import work_review
 from schedule_rules import fable_sessions, hints, mac_model, model_issues
 from runners import automations, workers
 from discovery import SALES, changes, digest, skills
@@ -72,7 +73,7 @@ def mac(base, issues):
         text = path.read_text() if path.is_file() else ''
         pin = mac_model(text)
         yield dict(key='mac-'+key, name=key, source='Mac', state=state, schedule=cron or when or '',
-                   once=bool(when and not cron), job=None,
+                   once=bool(when and not cron), job=None, last_dispatch=t.get('lastRunAt'),
                    sales=bool(SALES.search(text)), review=hints(text),
                    model=t.get('model') or pin, other_models=[pin] if pin else [],
                    cwd_sha=digest((t.get('cwd') or '').encode()),
@@ -140,7 +141,7 @@ def inventory(refresh=False, registrations_only=False):
 
 def template(snapshot):
     return [dict(key=r['key'], name=r['name'], source=r.get('source'), marketing=marketing(r), role='', mode='', result='',
-                 evidence=[], runs=[], changed=False, next='') for r in tasks(snapshot)]
+                 evidence=[], runs=[], changed=False, next='', work_review={}) for r in tasks(snapshot)]
 
 
 def timestamp(text):
@@ -156,7 +157,7 @@ def definition_changed(before, after):
     return any(before.get(f) != after.get(f) for f in fields)
 
 
-def verify(snapshot, notes, ledger, before):
+def verify(snapshot, notes, ledger, before, *, folder=None):
     issues = list(snapshot['issues'])
     issues.extend(before['issues'])
     since = timestamp(before['at'])
@@ -164,6 +165,8 @@ def verify(snapshot, notes, ledger, before):
         issues.append('Snapshots out of order')
     initial = {r['key']: r for r in tasks(before)}
     entries = tasks(snapshot)
+    if folder is not None:
+        issues.extend(work_review.problems(entries, notes, folder, before))
     current = {r['key']: r for r in entries}
     for key in sorted(initial.keys()-current):
         issues.append(key + ' left the active set during testing. Reconcile and restart the scan.')
@@ -275,7 +278,7 @@ if __name__ == '__main__':
     else:
         before = json.loads(args.before.read_text())
         snapshot = json.loads(args.snapshot.read_text())
-        report = verify(snapshot, json.loads(args.notes.read_text()), events(timestamp(before['at'])), before)
+        report = verify(snapshot, json.loads(args.notes.read_text()), events(timestamp(before['at'])), before, folder=args.notes.parent)
         if args.remember and not report['issues']:
             import repairs
             os.umask(0o077)

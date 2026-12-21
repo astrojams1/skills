@@ -2,7 +2,7 @@
 name: scheduled-skill-audit
 description: Test and repair scheduled work across all repos on Claude and Codex. Use for a weekly audit, new tasks or skills, missed jobs or wasted effort.
 metadata:
-  version: "1.6.0"
+  version: "1.7.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -55,6 +55,7 @@ Repository rules and approval holds outrank this skill.
    Remove the cause. Test the same case on both versions. Run every changed task and each user of a
    shared fix again in Codex. Check the deployed version. Keep failed runs too. Compare the cost
    and value of changes. [Record each review](references/repairs.md#repair-steps) for both weekly runs.
+   Save [work evidence](references/repairs.md#work-evidence) for every task in notes.json.
 6. **Prove coverage.** Scan again. Reconcile the changes, test new jobs and check the proof behind
    each note. Follow the [closing steps](references/discovery.md#close-the-run). A missing source
    or a failed test keeps the report partial.

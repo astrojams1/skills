@@ -49,7 +49,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email".
 
 | Part | Where | What it does for marketing |
 |---|---|---|
-| `scheduled-skill-audit` | [Weekly test guide](../skills/scheduled-skill-audit/references/marketing.md) | Codex Astra 6.3, Thursday 02:45 Pacific. Test all Claude and Codex jobs, including recovery, fallback and extra work. [Share fixes](../skills/scheduled-skill-audit/references/repairs.md) with the hourly check and Saturday Claude pass. Follow work from clock to business result. Test beyond owner caps in isolated copies. No live sends or posts from tests. Check repeat loads even on successful runs. |
+| `scheduled-skill-audit` | [Weekly test guide](../skills/scheduled-skill-audit/references/marketing.md) | Codex Astra 6.3, Thursday 02:45 Pacific. Test all Claude and Codex jobs, including recovery, fallback and extra work. [Share fixes](../skills/scheduled-skill-audit/references/repairs.md) with the hourly check and Saturday Claude pass. Follow work from clock to business result. Test beyond owner caps in isolated copies. No live sends or posts from tests. Check repeat loads even on successful runs. Both weekly reviews verify separate job history and downstream results for every active path. |
 | Sender schedule evidence | `bin/marketing_sender_health.py` | The Mac hourly recovery report compares each shared-mailbox GitHub schedule with actual successful runs. It reads the Money Coaching queue for pending imports. This check cannot send mail. |
 | Customer feedback and campaigns | [Guide](../skills/marketing-research/references/campaigns.md) and [checker](../skills/marketing-research/scripts/brief.py) | Each private repo carries the guide as `.campaigns/README.md`, the checker as `.campaigns/brief.py` and a JSON file per audience or live app. The weekly audit checks the copies and follows channel receipts. |
 | `marketing-research` | `skills/marketing-research/` | Each week the research run reads open questions from the [practice register](../skills/marketing-research/ledger/practices.md), grades the evidence and writes `ledger/briefs/latest.md`. It gives each business ideas tagged `research:` and records the results in the same register. |
@@ -161,6 +161,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Require task-specific history, an outcome test and an explicit skill decision for both weekly passes. | [Audit 1.7.0](../skills/scheduled-skill-audit/references/repairs.md#work-evidence) |
 | 2026-12-21 | Codex | Follow new evidence through each owning job and check actual browser loads by engine. | [Hourly recovery](../skills/scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac), app-marketing 1.58.0 and app-release 2.43.0 |
 | 2026-12-21 | Codex | End polling of reviewed attempts without a receipt. Keep their guards and check new daily editions by content date. | app-marketing 1.57.0 and hourly recovery |
 | 2026-12-21 | Codex | Save response evidence before parsing and check for new access to missing app source. | app-marketing 1.56.0 and app-release 2.42.0 |

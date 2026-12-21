@@ -15,6 +15,7 @@ audit with Codex Astra 6.3. Work from its last report, new evidence and open fix
    Follow [discovery](discovery.md#open-the-run) across all repos. Check new agent clocks in LaunchAgents,
    cron and scheduled workflows against this list. Add missing sources to the reader and its tests.
    Include both engines, hooks, one-offs, thread reminders, workers and jobs with no skill.
+   Save [work evidence](#work-evidence) in jobs.json for every job, including each idle path.
    Reconcile each registration with its actual project, brief, code, tools and next reader.
 2. **Review every row.** Follow [the repair steps](#repair-steps). Look at runs since the last review,
    including green ones. Check the original goal against actual output. Compare time, retries, repeat page
@@ -117,3 +118,27 @@ For the next browser pass, match the owner and slot to both stage ends. Compare 
 with the job's own navigation records across stages. Check each extra load against its reason.
 Reopen the problem on waste. Record missing proof, fallback and idle runs separately.
 Keep checking until a real browser pass by the requested engine supplies that proof.
+
+## Work evidence
+
+Use the task key on all activity events, including the start. Both weekly checks need the job's own
+history and an independent outcome check. An audit trail proves who reviewed it. Inspect the actual
+ledger entries, outputs and the next reader, including on green days. Compare the last two weeks.
+Trace recurring costs, skipped steps, pending work and weak results. Check the effect of the last
+skill change. Fix the first wrong step or explain why keeping the current behavior serves the goal.
+
+Keep two sanitized JSON files per task in this run folder. Each has task (the key), checked_at (current
+UTC with zone) and kind. No message text, secrets or raw private prompts.
+
+- **history** has source, window, observation and basis. For job-ledger or run-log include record,
+  the original run or entry ID. A shared log needs the matching slot and actual engine. For no-run
+  or unavailable explain the gap in gap. Use a fixture for an idle path and keep it under watch.
+  An unavailable history stays blocked. Never credit one engine with another engine's work.
+- **outcome** has test, expected, actual and reader. Check a concrete artifact or business change.
+  For a fix set changed true in the note, and give before, change and after in this file.
+  Test both versions and check the deployed path.
+
+Set work_review in each note. Give owner (the skill or code path), comparison, decision (keep, fix,
+watch or blocked), reason and next. A block needs mode blocked. For both history and outcome supply
+an object with file (relative path) and sha256 (file digest). Use this same evidence for the repair
+record. Read the proof when judging the result. A matching digest only confirms file integrity.

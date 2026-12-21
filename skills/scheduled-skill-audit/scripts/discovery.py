@@ -9,7 +9,7 @@ from pathlib import Path
 
 from schedule_rules import hints
 
-SALES = re.compile(r'marketing|outreach|lead[- ]?gen|growth|youtube|prospecting|sales|upwork|go.to.market|patreon', re.I)
+SALES = re.compile(r'marketing|outreach|lead[- ]?gen|growth|youtube|prospecting|sales|upwork|go.to.market|patreon|rfp.lead|bid summary|email counts|2026 Wrapped|clone scout|CS skill-improver', re.I)
 ROOTS = ('.claude/skills', '.claude/commands', '.codex/skills', '.agents/skills')
 SKIP = {'.git', '.trash', '.system', 'node_modules', '__pycache__', '.venv'}
 

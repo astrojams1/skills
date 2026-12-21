@@ -20,7 +20,8 @@ def cloud(snapshot):
         yield row['key'], row['last_at'], 'cloud-'+result, alert
 
 
-def mac(since, now):
+def mac(since, now, jobs=()):
+    launches = defaultdict(list)
     for path in (SUPPORT/'Claude/claude-code-sessions').glob('*/*/local_*.json'):
         if path.stat().st_mtime < since.timestamp():
             continue
@@ -29,6 +30,7 @@ def mac(since, now):
             continue
         key = 'mac-'+item['scheduledTaskId']
         when = utc(item['createdAt']/1000)
+        launches[key].append(timestamp(when))
         if item.get('interruptedAwaitingPerson'):
             yield key, when, 'interrupted', True
         elif item.get('completedTurns'):
@@ -37,6 +39,16 @@ def mac(since, now):
             # After an hourly check with no finished turn, inspect the live session before any action.
             if now - timestamp(when) >= timedelta(hours=1):
                 yield key, when, 'check-unfinished-turn', True
+
+
+    # A dispatch stamp can exist even when no session was ever created.
+    for job in jobs:
+        if job.get('source') != 'Mac' or not job.get('last_dispatch'):
+            continue
+        dispatch = timestamp(job['last_dispatch'])
+        if dispatch >= since and now - dispatch >= timedelta(hours=1) and not any(
+                abs(when - dispatch) < timedelta(hours=1) for when in launches[job['key']]):
+            yield job['key'], dispatch.isoformat(), 'dispatch-without-session', True
 
 
 def codex(since):
@@ -103,20 +115,31 @@ def ledger(tasks, since):
     for row in tasks:
         for target in (row['key'], row['name']):
             names[target].add(row['key'])
+    run_targets = defaultdict(set)
     for line in events(since):
         if not line.strip():
             continue
         r = json.loads(line)
         if r.get('event') == 'start' and r.get('operation') == 'isolated-replay':
             tests.add(r['run_id'])
-        if r.get('run_id') in tests or r.get('event') not in ('end', 'finding') or not r.get('run_id'):
+        rid = r.get('run_id')
+        if not rid or rid in tests:
             continue
-        targets = {k for t in r.get('targets') or [] if isinstance(t, str) and len(names.get(t, ())) == 1
+        # End and finding rows often omit the job identifier carried on start.
+        matched = {k for t in r.get('targets') or [] if isinstance(t, str) and len(names.get(t, ())) == 1
                    for k in names[t]}
+        if r.get('event') == 'start':
+            run_targets[rid] = matched
+        if r.get('event') not in ('end', 'finding'):
+            continue
+        targets = matched or run_targets.get(rid, set())
+        if r.get('event') == 'end':
+            run_targets.pop(rid, None)
         if not targets:
             continue
         waste = any((r.get(k) or {}).get('waste', 0) for k in ('browser', 'metrics_after')
                     if isinstance(r.get(k), dict))
         for key in targets:
             status = 'waste' if waste else r.get('status')
-            yield key, r['ts'], 'ledger-'+str(status), status in ('waste', 'failed', 'partial', 'deferred')
+            finding = r['event'] == 'finding' and r.get('status') not in ('ok', 'skipped')
+            yield key, r['ts'], 'ledger-'+str(status), finding or status in ('waste', 'failed', 'partial', 'deferred')
