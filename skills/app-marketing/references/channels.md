@@ -29,8 +29,9 @@ Small numbers are honest numbers. Never round a result up, and never judge a win
 **Core updates.** A Google core update moves search numbers on its own, and Google can announce one only after it
 has run for days. Before judging a search guide or site page, check the dates on
 [Google's status dashboard](https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history). If the before or
-after window overlaps a rollout, record the read as "core update in window" and read it again with both windows
-starting a week after the rollout ended ([Google](https://developers.google.com/search/docs/ranking/stay-informed)).
+after window overlaps a rollout, record the read as "core update in window" and read it again: the after window starts
+a week after the rollout ended, and the before window, of the same length, ends before both the change and the
+rollout began, so it stays untreated ([Google](https://developers.google.com/search/docs/ranking/stay-informed)).
 Store text, Shorts and App Store search reads are not affected.
 
 ## The App Store funnel
