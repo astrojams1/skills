@@ -125,6 +125,6 @@ Give the delivery status, evidence path, source commit and any open issue with i
 
 ## Ledger
 
-Follow the [activity ledger](/Volumes/ssd/projects/codex/docs/activity-ledger.md) with a new run ID.
+Follow the activity ledger (`/Volumes/ssd/projects/codex/docs/activity-ledger.md`) with a new run ID.
 Record start, actions, checks and end. Keep message text and secrets out of it.
 Append skill changes to the [version log](ledger/LEDGER.md).

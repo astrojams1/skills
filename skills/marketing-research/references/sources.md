@@ -91,3 +91,7 @@ Append a row each time.
 | 2026-12-14 | Boston Youth Credit Building RCT and CFPB coaching report | Added, strong | Randomized recruitment of 18 to 29 year olds through named partner types |
 | 2026-12-14 | Volume app-marketing page (tryvolume.app/working/apps.md) | Added, C | Breakout posts only, as with its other niches |
 | 2026-12-14 | support.patreon.com, patreon.com/blog, globenewswire.com, thieme-connect.com, searchengineland.com, techrepublic.com | Unreadable | 403 or bot checks on 2026-12-14 (Patreon for the third week); read GivingTuesday through give.org |
+| 2026-12-21 | Google Search status feed (status.search.google.com/incidents.json) | Added, strong | Machine-readable rollout dates; the December core update's start was posted two weeks late |
+| 2026-12-21 | NextAfter experiment library (nextafter.com/experiments) | Added, B | Fundraising A/B tests with sample, confidence and conversion per arm; one consultancy's tests, so two of them never count as independent |
+| 2026-12-21 | CMO-Bench (arXiv 2612.22656) and Hong and Kumar (arXiv 2612.11474) | Added, strong | Agents doing marketing work, scored against practitioners and real markets |
+| 2026-12-21 | thieme-connect.com, support.upwork.com, papers.ssrn.com, uschamber.com, facebook.com/ads/library | Unreadable | Bot checks or 403 on 2026-12-21; Upwork's automation rules need a browser |
