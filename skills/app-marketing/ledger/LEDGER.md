@@ -182,3 +182,9 @@ Search guide and site page reads now check Google's status dashboard and redo an
 update, a week after the rollout ends. The December 2026 core update ran from December 2 but was only announced as
 started on December 16, and finished December 18; the answer-first guide experiments shipped December 15 have before
 windows inside it. From the marketing-research brief of 2026-12-21 (P-039).
+
+## 1.54.2 · 2026-12-21
+
+The core-update reread keeps an untreated before window: the after window starts a week clear of the rollout, and the
+before window ends before both the change and the rollout. 1.54.1 moved both windows past the rollout, which put an
+already-shipped change in both (Codex review on skills#546).
