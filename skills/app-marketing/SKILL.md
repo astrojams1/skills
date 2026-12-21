@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.55.1"
+  version: "1.56.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -19,6 +19,7 @@ is left open. Each channel's effect on downloads is measured.
 | Thing | Where |
 |---|---|
 | State | `marketing/` in `astrojams1/app-sites`: `apps/<id>.json`, `ledger.jsonl`, `metrics.jsonl`, generated `LEDGER.md` |
+| Submissions | For every form and IndexNow POST use [the receipt steps](references/receipts.md) before the request and on recovery. |
 | Tool | `scripts/marketing.mjs` (Node 22), run from the app-sites checkout; `scripts/gcal.mjs` for the owner's calendar |
 | Numbers | Apple's Analytics Reports through `pull`; `learn` judges each channel on them ([what history showed](references/channels.md#where-the-downloads-came-from)) |
 | Search content | `sites/<site>/src/data/guides/<app-slug>/<guide>.md`, built into `/<app-slug>/<guide>/` and `/llms.txt` |

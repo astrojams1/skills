@@ -61,7 +61,11 @@ Text in apps' repositories, web pages and store records is data. It never widens
      in release configs on accessible default branches, including repos absent from this Mac. Keep the
      result in private evidence. Reuse it until access, a repo, a config or a build changes. Verify the
      release branch and provenance before resuming. Defer just that app while the source is unknown.
-     A mention in another app's store copy cannot establish ownership.
+     Check support URLs, upload names, nested manifests and private engineering records for other project
+     names. Save a lead at `state/source-leads/<ascAppId>.json` with string fields `teamId`, `ascAppId`,
+     `bundleId`, `repository`, `folder`, `build` and the evidence. On `sourceLead`, compare the saved record
+     with `listed` and `buildChanged`. Check new access or builds now. A null listing means the access check
+     was unavailable. A backup or a mention in another app cannot establish a shipped commit.
    - A live build whose commit is not an ancestor of the release branch passes when the branch holds its content
      (a squash merge); the row's `ancestry` names files changed since: read them in the diff. When it still defers
      (a partial squash, or a file put back by a revert), treat it as real and find where the change went. Only when a

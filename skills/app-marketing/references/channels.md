@@ -163,7 +163,7 @@ How:
 
 1. Search for sites the audience reads that invite submissions. Read each site's submission page first.
 2. Skip any that asks for an account, a sign-in, a payment, a review swap or a link back. Skip anything aimed at children.
-3. Fill the form with facts from the live listing only: name, the App Store link, one or two plain lines, and the
+3. Set up [the receipt record](receipts.md) before the click. Fill the form with facts from the live listing only: name, the App Store link, one or two plain lines, and the
    contact the app's support page already publishes. Submit once per site per app; never resubmit a site the ledger
    already shows.
 4. Stay on the page until the site shows its own confirmation (a thank-you page, a message or a listing link), and

@@ -184,6 +184,37 @@ export function mapRepo(index, app, teamId) {
   return { problem: 'repository mapping is ambiguous or disagrees on identity: ' + matches.map(entry => entry.dir).join(', ') };
 }
 
+// A private pointer helps locate missing source. It never maps a repo or identifies a shipped commit.
+export function sourceLead(stateRoot, app, teamId, build, repositories) {
+  if (!/^\d+$/.test(app.id)) return null;
+  const path = join(stateRoot, 'source-leads', app.id + '.json');
+  if (!existsSync(path)) return null;
+  const data = JSON.parse(readFileSync(path, 'utf8'));
+  if (data.teamId !== teamId || data.ascAppId !== app.id || data.bundleId !== app.attributes.bundleId ||
+      !/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(data.repository || '') ||
+      !/^([a-z0-9_-]+\/)*[a-z0-9_-]+$/i.test(data.folder || '') || !data.build) {
+    return { problem: 'source lead needs identity or path review' };
+  }
+  const visible = repositories();
+  const listed = visible === null ? null : visible.has(data.repository.toLowerCase());
+  return { repository: data.repository, folder: data.folder, listed,
+    buildChanged: build ? build.attributes.version !== data.build : null,
+    evidence: path, releaseVerified: false };
+}
+
+// Read the names once per sweep, only on a saved lead. An unavailable list is a separate outcome.
+export function repositoryNames(run = spawnSync) {
+  let cached;
+  return () => {
+    if (cached !== undefined) return cached;
+    const result = run('gh', ['api', '--paginate', 'user/repos?per_page=100', '--jq', '.[].full_name'],
+      { encoding: 'utf8', timeout: 60000, maxBuffer: 8 * 1024 * 1024 });
+    cached = result.status === 0 && result.stdout.trim() ?
+      new Set(result.stdout.toLowerCase().trim().split(/\s+/)) : null;
+    return cached;
+  };
+}
+
 // readProvenance prefers the archive summary written when the build was made, then a recorded and evidenced override
 // in the sweep's state folder for builds made before summaries existed.
 function readProvenance(repo, app, version, build, stateRoot) {
@@ -275,7 +306,7 @@ export function storefrontCheck(published, live) {
 }
 
 // classify reads one app and returns its row; a failure is that app's deferral, never the end of the sweep.
-async function classify(api, app, team, index, stateRoot) {
+async function classify(api, app, team, index, stateRoot, repositories) {
   const row = { team: team.id, ascAppId: app.id, bundleId: app.attributes.bundleId, name: app.attributes.name };
   const versions = await api.all('/v1/apps/' + app.id + '/appStoreVersions?filter[platform]=IOS&limit=200');
   const submissions = await api.all('/v1/apps/' + app.id + '/reviewSubmissions?filter[platform]=IOS&limit=200');
@@ -286,6 +317,10 @@ async function classify(api, app, team, index, stateRoot) {
   row.live = { version: live.attributes.versionString, build: build ? build.attributes.version : null };
   row.occupied = occupancy(versions, submissions, { draftOk: true });
   const mapped = mapRepo(index, app, team.id);
+  if (!mapped.repo) {
+    const lead = sourceLead(stateRoot, app, team.id, build, repositories);
+    if (lead) row.sourceLead = lead;
+  }
   if (mapped.repo) {
     row.repo = mapped.repo.dir;
     row.releaseBranch = mapped.repo.config.releaseBranch ? 'origin/' + mapped.repo.config.releaseBranch : mapped.repo.ref;
@@ -447,6 +482,7 @@ async function sweep(options) {
   process.env.OP_SERVICE_ACCOUNT_TOKEN = serviceToken();
   const codeRoot = options['code-root'] || CODE_ROOT;
   const stateRoot = options.state || STATE_ROOT;
+  const repositories = options['no-fetch'] ? () => null : repositoryNames();
   let index = repoIndex(codeRoot);
   if (!options['no-fetch']) {
     for (const entry of index) git(entry.dir, 'fetch', '-q', 'origin');
@@ -460,7 +496,7 @@ async function sweep(options) {
       report.teams.push({ id: team.id, name: team.name, apps: apps.length, enumerated: true });
       for (const app of apps) {
         try {
-          report.apps.push(await classify(api, app, team, index, stateRoot));
+          report.apps.push(await classify(api, app, team, index, stateRoot, repositories));
         } catch (error) {
           report.apps.push({ team: team.id, ascAppId: app.id, name: app.attributes.name, status: 'deferred', reason: 'read failed: ' + error.message });
         }
