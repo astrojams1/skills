@@ -12,7 +12,7 @@
 // What is sent: the catalogue id, the app version, the platform (ios, ipados, macos, visionos) and the install
 // channel (store, testflight or debug). Nothing else: no IDFA, no IDFV, no device name or model, no locale and no
 // identifier of any kind, so the server cannot tell two installs apart. It keeps only a daily count per app, version,
-// platform and channel; the request's IP address is read by no code and stored nowhere. App Privacy: Usage Data >
+// platform and channel; address hashes are used only in memory to limit abuse. App Privacy: Usage Data >
 // Product Interaction, not linked to the user, not used for tracking, purpose Analytics (the privacy manifest
 // declares the same).
 //
@@ -26,6 +26,8 @@ import StoreKit
 #endif
 #if canImport(UIKit)
 import UIKit
+#elseif canImport(AppKit)
+import AppKit
 #endif
 
 /// A namespace: never made, only called.
@@ -75,6 +77,9 @@ enum FirstLaunch {
         #if DEBUG
         if !arguments.contains("-firstLaunchSend") { return }
         #endif
+        if !arguments.contains("-firstLaunchSend") {
+            Task { @MainActor in WeeklyActivity.start(app: app) }
+        }
         guard isDue(defaults) else { return }
         let suite = Defaults(defaults)
         // A forced send (checking the standard) is always debug, so it never counts as an install.
@@ -124,5 +129,79 @@ enum FirstLaunch {
         #endif
         return Bundle.main.appStoreReceiptURL?.lastPathComponent == "sandboxReceipt" ? "testflight" : "store"
         #endif
+    }
+}
+
+// app-standard: weekly-active
+// One app-local Pacific date. Never send the previous date, an identifier or a timestamp.
+@MainActor enum WeeklyActivity {
+    static let key = "app-standard.weekly-active.day"
+    private static var observing = false
+    private static var checking = false
+    private static let calendar: Calendar = {
+        var result = Calendar(identifier: .gregorian)
+        result.timeZone = TimeZone(identifier: "America/Los_Angeles")!
+        return result
+    }()
+
+    static func event(app: String, now: Date, previous: Date?) -> [String: Any]? {
+        let today = calendar.startOfDay(for: now)
+        let gap = previous.flatMap {
+            calendar.dateComponents([.day], from: calendar.startOfDay(for: $0), to: today).day
+        } ?? 7
+        guard gap > 0 else { return nil }
+        let date = calendar.dateComponents([.year, .month, .day], from: today)
+        return ["kind": "activity", "app": app, "gap": min(7, gap),
+                "day": String(format: "%04d-%02d-%02d", date.year!, date.month!, date.day!)]
+    }
+
+    static func start(app: String) {
+        #if !DEBUG && !targetEnvironment(simulator)
+        guard !observing else { return }
+        observing = true
+        #if canImport(UIKit)
+        let name = UIApplication.didBecomeActiveNotification
+        let active = UIApplication.shared.applicationState == .active
+        #elseif canImport(AppKit)
+        let name = NSApplication.didBecomeActiveNotification
+        let active = NSApplication.shared.isActive
+        #endif
+        #if canImport(UIKit) || canImport(AppKit)
+        // The notification center owns this single observer for the app's lifetime.
+        _ = NotificationCenter.default.addObserver(forName: name, object: nil, queue: .main) { _ in
+            Task { @MainActor in await record(app: app) }
+        }
+        if active { Task { await record(app: app) } }
+        #endif
+        #endif
+    }
+
+    private static func record(app: String) async {
+        guard !checking else { return }
+        checking = true
+        defer { checking = false }
+        let defaults = UserDefaults.standard
+        let previous = defaults.object(forKey: key) as? Date
+        let now = Date()
+        guard let payload = event(app: app, now: now, previous: previous),
+              await FirstLaunch.channel() == "store",
+              let data = try? JSONSerialization.data(withJSONObject: payload) else { return }
+        var request = URLRequest(url: FirstLaunch.endpoint, cachePolicy: .reloadIgnoringLocalCacheData, timeoutInterval: 12)
+        request.httpMethod = "POST"
+        request.httpShouldHandleCookies = false
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = data
+        // Reserve before sending. Retry only a definite refusal or a connection that never opened.
+        defaults.set(calendar.startOfDay(for: now), forKey: key)
+        do {
+            let (_, response) = try await URLSession.shared.data(for: request)
+            if let http = response as? HTTPURLResponse, [400, 429].contains(http.statusCode) {
+                defaults.set(previous, forKey: key)
+            }
+        } catch let error as URLError where [.notConnectedToInternet, .cannotFindHost, .cannotConnectToHost].contains(error.code) {
+            defaults.set(previous, forKey: key)
+        } catch {
+            // A lost response might already have incremented the anonymous counter.
+        }
     }
 }

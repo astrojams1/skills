@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.41.0 (2026-12-20)
+
+- Added the weekly-active standard for every app. A foreground check and one local date give rolling
+  seven-day active installation counts without sending an identifier. Check both a cold start and a return.
+
 ## Lessons incorporated into v2.40.6 (2026-12-13)
 
 - Importron 1.0.2 received another 2.1 request about Clinical Health Records despite detailed Notes.

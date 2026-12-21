@@ -137,6 +137,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | What changed lately, and who changed it | [Changes](#changes) below, then each repository's recent merged PRs |
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
+| Weekly active installs | Orbit reads `marketing.mjs launches --json` from the private app-sites report every 30 minutes. Each weekly total covers seven Pacific dates. A missing report gives no count. |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites and `marketing/LEDGER.md` there. Deep experiment pages combine views with and without the trailing slash on the same site |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
 | How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
@@ -154,6 +155,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-20 | Codex | Added anonymous weekly active installation totals to the launch report for Orbit. First opens and download goals stay separate. | app-release 2.41.0 and app-marketing 1.54.0, this PR |
 | 2026-12-20 | Claude | Shorts takes filmed by driving an app's engine must check each player action against the app's own screen rules. A Data Center take showed a removal the released game refuses. | App Shorts 2.26.1, [Recording](../skills/app-shorts/references/recording.md) |
 | 2026-12-20 | Claude | The Shorts maker's own designer check is gone (it replaces today's two-designer rule). Those designers run on the maker's model and passed nearly every cut the Mac pass's designer failed. The Mac pass's panel is unchanged and is the only design judge. | App Marketing 1.53.2, [Make one Short](../skills/app-marketing/references/create-short.md) |
 | 2026-12-20 | Claude | Python cache files are no longer tracked in the skills repository, two of them in marketing skills. Nothing about how marketing runs changes. | [skills#539](https://github.com/astrojams1/skills/pull/539) |
