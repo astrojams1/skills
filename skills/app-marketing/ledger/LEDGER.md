@@ -173,3 +173,5 @@ Two fresh designers must pass the same finished Short before handoff, and three 
 ## 1.53.2 · 2026-12-20
 
 The Shorts maker no longer asks designers to judge its own cut, and `create-short.py` no longer checks for their verdict. They run on the maker's model and did not predict the gate: on December 15 they passed all 14 cuts and independent designers passed 1. Two of them passed a Pipsqueak cut under the 1.53.1 rule, and the Mac pass's designer then scored it motion 5 and polish 4. The Mac pass's panel is the only design judge.
+
+| 1.54.0 | 2026-12-20 | Expose rolling active installation totals in `launches --json` | Orbit needs measured use alongside first opens, with missing coverage explicit. |

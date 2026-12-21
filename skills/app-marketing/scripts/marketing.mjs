@@ -1871,7 +1871,7 @@ async function cmdLaunches(root, args) {
   const entries = launchDays(report, loadProfiles(root), loadMetrics(root), days);
   const at = new Date().toISOString();
   if (args.write) for (const e of entries) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at, app: e.app, source: 'launches', through: report.today, countedSince: report.first, days: e.days, values: launchAgreement(e) }) + '\n');
-  if (args.json) return console.log(JSON.stringify({ through: report.today, countedSince: report.first, apps: entries.map(e => ({ ...e, agreement: launchAgreement(e) })) }, null, 2));
+  if (args.json) return console.log(JSON.stringify({ through: report.today, countedSince: report.first, activity: report.activity ?? null, apps: entries.map(e => ({ ...e, agreement: launchAgreement(e) })) }, null, 2));
   console.log(`first opens to ${report.today} (Pacific), counted since ${report.first || 'no event yet'}; store installs, with Apple's first-time downloads where a pull has read the day (apple -: not read yet)`);
   for (const e of entries) {
     const a = launchAgreement(e);

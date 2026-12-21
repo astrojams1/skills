@@ -6,6 +6,7 @@
 // nothing; the app passes the platform's calls. A Capacitor app calls FirstLaunch.swift from its native AppDelegate
 // instead, which can also tell a TestFlight install from a store one.
 //
+// Also call startWeeklyActivity at startup as shown in references/standards.md.
 // Expo (expo-application, expo-device, AsyncStorage or SecureStore); a simulator counts as debug:
 //   useEffect(() => { reportFirstLaunch('<catalogue id>', {
 //     version: Application.nativeApplicationVersion || '?', platform: Platform.OS, channel: __DEV__ || !Device.isDevice ? 'debug' : 'unknown',
@@ -18,8 +19,8 @@
 //
 // What is sent: the catalogue id, the app version, the platform and the install channel. Nothing else: no advertising
 // id, no vendor id, no device name or model, no locale and no identifier of any kind, so the server cannot tell two
-// installs apart. It keeps only a daily count per app, version, platform and channel; the request's IP address is read
-// by no code and stored nowhere. App Privacy: Usage Data > Product Interaction, not linked to the user, not used for
+// installs apart. It keeps only a daily count per app, version, platform and channel; address hashes are used only in memory
+// to limit abuse. App Privacy: Usage Data > Product Interaction, not linked to the user, not used for
 // tracking, purpose Analytics (declare the same in the privacy manifest).
 //
 // Never in the way: call it without awaiting, a failure is silent, and the flag that stops repeats is written only
@@ -69,4 +70,62 @@ export async function reportFirstLaunch(app: string, platform: FirstLaunchPlatfo
   } catch {
     return false;
   }
+}
+
+// app-standard: weekly-active
+// Keep just the last Pacific calendar date in this installation's iOS defaults.
+export const ACTIVITY_KEY = 'app-standard.weekly-active.day';
+
+type ActivityOptions = {
+  state: {
+    currentState: string | null;
+    addEventListener: (event: 'change', handler: (value: string) => void) => unknown;
+  };
+  settings: { get: (key: string) => unknown; set: (values: Record<string, string>) => void };
+  application: { getIosApplicationReleaseTypeAsync: () => Promise<number>; ApplicationReleaseType: { APP_STORE: number } };
+  platform: string;
+  dev: boolean;
+  post: (url: string, body: string) => Promise<number>;
+  now?: () => Date;
+};
+
+export function activityEvent(app: string, now: Date, previous: unknown) {
+  const parts = new Intl.DateTimeFormat('en-US', {
+    timeZone: 'America/Los_Angeles', year: 'numeric', month: '2-digit', day: '2-digit'
+  }).formatToParts(now);
+  const part = (name: string) => parts.find(p => p.type === name)!.value;
+  const day = [part('year'), part('month'), part('day')].join('-');
+  const last = typeof previous === 'string' ? Date.parse(previous) : NaN;
+  const gap = Number.isFinite(last) ? Math.min(7, (Date.parse(day) - last) / 86400000) : 7;
+  return gap > 0 ? { kind: 'activity', app, day, gap } : null;
+}
+
+let observingActivity = false;
+
+// Called once at native startup, independently of the first-open flag. No background or web launches.
+export function startWeeklyActivity(app: string, options: ActivityOptions): void {
+  const { state, settings, application } = options;
+  if (observingActivity || options.platform !== 'ios' || options.dev) return;
+  if (settings.get('uiTest') || settings.get('uiTestReset') || settings.get('firstLaunchSend')) return;
+  let checking = false;
+  async function record(value: string) {
+    if (value !== 'active' || checking) return;
+    checking = true;
+    try {
+      const previous = settings.get(ACTIVITY_KEY);
+      const event = activityEvent(app, options.now ? options.now() : new Date(), previous);
+      if (!event || (await application.getIosApplicationReleaseTypeAsync()) !== application.ApplicationReleaseType.APP_STORE) return;
+      // Reserve the day before posting. A lost response may already have been counted.
+      settings.set({ [ACTIVITY_KEY]: event.day });
+      const status = await options.post(FIRST_LAUNCH_ENDPOINT, JSON.stringify(event));
+      if (status === 400 || status === 429) settings.set({ [ACTIVITY_KEY]: typeof previous === 'string' ? previous : '' });
+    } catch {
+      // No retries on ambiguous failures. Activity must never interrupt an app.
+    } finally {
+      checking = false;
+    }
+  }
+  state.addEventListener('change', record);
+  observingActivity = true;
+  if (state.currentState === 'active') void record('active');
 }

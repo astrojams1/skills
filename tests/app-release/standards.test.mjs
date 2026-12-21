@@ -57,14 +57,14 @@ const status = (result, id) => result.standards.find(item => item.id === id);
 test('the Swift reference, placed on a screen, passes every standard', t => {
   const result = auditApp(repo(t, { files: native() }).config());
   assert.equal(result.ok, true, JSON.stringify(result.standards.flatMap(item => item.problems)));
-  assert.deepEqual(result.standards.map(item => item.status), ['pass', 'pass', 'pass', 'not-applicable', 'pass', 'pass', 'pass', 'pass']);
+  assert.deepEqual(result.standards.map(item => item.status), ['pass', 'pass', 'pass', 'not-applicable', 'pass', 'pass', 'pass', 'pass', 'pass']);
   assert.ok(status(result, 'rating').evidence.includes('App/RatingPrompt.swift'));
   assert.ok(status(result, 'feedback').evidence.includes('App/FeedbackButton.swift'));
 });
 
 test('the TypeScript reference passes once a screen labels and calls it', t => {
   const screen = 'import { sendFeedback } from "./feedback";\nimport { ratingGoodMoment } from "./rating";\n<Button title="Send Feedback" onPress={() => sendFeedback(info, platform)} />;\nconst privacyUrl = "/privacy"; const supportUrl = "/support";\n'
-    + 'const onSaved = () => ratingGoodMoment(version, ratingPlatform);\nconst apps = moreAppsFor(Platform.OS, bundleId);\nuseEffect(() => { reportFirstLaunch("example", launch); }, []);\n';
+    + 'const onSaved = () => ratingGoodMoment(version, ratingPlatform);\nconst apps = moreAppsFor(Platform.OS, bundleId);\nuseEffect(() => { startWeeklyActivity("example", options); reportFirstLaunch("example", launch); }, []);\n';
   const result = auditApp(repo(t, { files: { 'src/feedback.ts': readFileSync(tsReference, 'utf8'), 'src/rating.ts': readFileSync(tsRating, 'utf8'), 'src/Settings.tsx': screen,
     'src/moreApps.ts': readFileSync(tsMoreApps, 'utf8'), 'src/moreAppsCatalog.ts': renderTs(listed, { generated: today, source: 'a test' }),
     'src/firstLaunch.ts': readFileSync(tsFirstLaunch, 'utf8'), 'app.json': JSON.stringify({ expo: { ios: { privacyManifests: { NSPrivacyCollectedDataTypes: [{ NSPrivacyCollectedDataType: 'NSPrivacyCollectedDataTypeProductInteraction', NSPrivacyCollectedDataTypePurposes: ['NSPrivacyCollectedDataTypePurposeAnalytics'] }] } } } }) } }).config());
@@ -156,7 +156,7 @@ test('a Kids Category app needs the control behind its parental gate', t => {
 
 test('an opt-out needs a recorded reason, stays visible, and an unknown id is flagged', t => {
   const reason = 'A watch-only app has no screen to hold the control.';
-  const out = auditApp(repo(t, { config: { standards: { optOut: { feedback: reason, 'privacy-link': reason, 'support-link': reason, rating: reason, 'more-apps': reason, 'first-launch': reason, 'privacy-label': reason, feedbak: reason } } } }).config());
+  const out = auditApp(repo(t, { config: { standards: { optOut: { feedback: reason, 'privacy-link': reason, 'support-link': reason, rating: reason, 'more-apps': reason, 'first-launch': reason, 'weekly-active': reason, 'privacy-label': reason, feedbak: reason } } } }).config());
   assert.equal(out.ok, true);
   assert.equal(status(out, 'feedback').status, 'opted-out');
   assert.equal(status(out, 'feedback').reason, reason);
@@ -576,6 +576,12 @@ config.protocolClasses = [Stub.self]
 let session = URLSession(configuration: config)
 let defaults = UserDefaults(suiteName: "first-launch-probe-\\(UUID().uuidString)")!
 let event = FirstLaunch.Event(app: "example", version: "1.0", platform: "macos", channel: "store")
+let before = Date(timeIntervalSince1970: 1772956740)
+let after = before.addingTimeInterval(120)
+precondition(WeeklyActivity.event(app: "a", now: before, previous: before) == nil)
+let visit = WeeklyActivity.event(app: "a", now: after, previous: before)!
+precondition(visit["gap"] as? Int == 1 && visit.count == 4)
+precondition(WeeklyActivity.event(app: "a", now: after, previous: nil)!["gap"] as? Int == 7)
 let first = await FirstLaunch.send(event, session: session)
 if first { defaults.set(true, forKey: FirstLaunch.storageKey) }
 let body = try! JSONSerialization.jsonObject(with: Stub.bodies[0]) as! [String: String]
@@ -585,4 +591,50 @@ print(String(data: try! JSONSerialization.data(withJSONObject: ["sent": first, "
   assert.equal(built.status, 0, built.stderr);
   const out = JSON.parse(execFileSync(join(dir, 'probe'), { encoding: 'utf8' }));
   assert.deepEqual(out, { sent: true, due: false, keys: ['app', 'channel', 'platform', 'version'], count: 1 });
+});
+
+test('weekly activity requires a connected observer independent of first-open state', t => {
+  for (const remove of ['app-standard: weekly-active', 'didBecomeActiveNotification', 'WeeklyActivity.start(app:']) {
+    const files = native();
+    files['App/FirstLaunch.swift'] = files['App/FirstLaunch.swift'].replaceAll(remove, 'missing');
+    assert.equal(status(auditApp(repo(t, { files }).config()), 'weekly-active').status, 'missing');
+  }
+});
+
+test('weekly activity handles foreground, repeat, DST, release checks, refusal and ambiguous failure', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'activity-ts-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  writeFileSync(join(dir, 'client.mjs'), stripTypeScriptTypes(readFileSync(tsFirstLaunch, 'utf8')));
+  const m = await import(join(dir, 'client.mjs'));
+  let record, at = '2026-03-08T07:59:00Z', result = 204, release = 1;
+  const saved = { [m.FIRST_LAUNCH_STORAGE_KEY]: 'sent' }, sent = [];
+  const opts = { platform: 'ios', dev: false, now: () => new Date(at),
+    settings: { get: k => saved[k], set: o => Object.assign(saved, o) },
+    application: { getIosApplicationReleaseTypeAsync: async () => release, ApplicationReleaseType: { APP_STORE: 5 } },
+    state: { currentState: 'background', addEventListener: (_, handler) => { assert.ok(!record); record = handler; } },
+    post: async (url, body) => { assert.equal(url, m.FIRST_LAUNCH_ENDPOINT); sent.push(JSON.parse(body)); if (!result) throw new Error('lost'); return result; } };
+  m.startWeeklyActivity('example', { ...opts, dev: true });
+  m.startWeeklyActivity('example', { ...opts, platform: 'web' });
+  assert.equal(record, undefined);
+  m.startWeeklyActivity('example', opts);
+  m.startWeeklyActivity('example', opts);
+  await record('active');
+  release = 5;
+  await record('inactive');
+  assert.equal(sent.length, 0);
+  await Promise.all([record('active'), record('active')]);
+  await record('active');
+  assert.deepEqual(sent, [{ kind: 'activity', app: 'example', day: '2026-03-07', gap: 7 }]);
+  at = '2026-03-08T08:01:00Z';
+  result = 429;
+  await record('active');
+  result = 204;
+  await record('active');
+  at = '2026-03-09T07:01:00Z';
+  await record('active');
+  at = '2026-03-22T07:01:00Z';
+  result = 0;
+  await record('active');
+  await record('active');
+  assert.deepEqual(sent.map(e => e.gap), [7, 1, 1, 1, 7]);
 });

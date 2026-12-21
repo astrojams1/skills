@@ -149,6 +149,36 @@ bundle id, which `marketing.mjs pull` reads as `App referrer: <bundle id>`. Noth
 **What can be said truthfully.** App Privacy and Data safety don't change: the row sends nothing. Review notes need
 nothing; if asked: "The More apps row lists the developer's other apps and opens their App Store pages."
 
+## Weekly active installations
+
+Every new and existing app ships this alongside first opens (James, 2026-12-20). Register the app's live or
+prelaunch catalog id in app-sites. Swift uses the same `FirstLaunch.report` call, which registers the foreground
+observer even after the first-open flag is set. Expo apps also call the following once from native startup,
+before the first-open check. Use `AppState`, `Settings` and `Platform` from React Native and `Application`
+from expo-application. Replace the example id.
+
+```ts
+startWeeklyActivity('example', {
+  state: AppState, settings: Settings, application: Application, platform: Platform.OS, dev: __DEV__,
+  post: (url, body) => fetch(url, {
+    method: 'POST', credentials: 'omit', headers: { 'Content-Type': 'application/json' }, body
+  }).then(r => r.status)
+})
+```
+
+On a cold start or return to active, keep one Pacific date locally and POST only
+`{kind:"activity", app, day:"YYYY-MM-DD", gap:1..7}` to the launch endpoint. A first visit or a gap of
+at least seven days sends 7. A visit adds coverage only to the seven-day windows the prior one missed.
+The authenticated `marketing.mjs launches --json` report returns only rolling totals and the first report date
+per app. No identifier, precise timestamp, profile, advertising data or user content belongs in this count.
+
+Verify on a fake transport that background starts, same-day repeats, debug and simulator runs send nothing,
+and that reactivation the next day sends a gap of one. Check the first-open privacy answers below for both
+counts. Explain the local date, capped interval, anonymous analytics and server totals on the privacy page.
+Skip known test builds. Expo's APP_STORE category can include TestFlight. Reinstalls and multiple devices can
+raise counts. Offline use and lost responses can reduce them because an ambiguous send is never replayed.
+An app without reports has unknown coverage. The first six days are partial.
+
 ## First-launch count
 
 Every app reports one anonymous first open, so downloads show within minutes (James, 2026-11-19).
