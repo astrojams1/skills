@@ -1,10 +1,10 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
+import { repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
 import { md5 } from '../../skills/app-release/scripts/lib/screenshot-localizations.mjs';
 import { liveVersion, occupancy, releaseTypeRefusal, unattended, unattendedSubmitRefusal } from '../../skills/app-release/scripts/lib/review-state.mjs';
 
@@ -283,4 +283,29 @@ test('a listed file missing from the commit is a problem, never a reason to ship
   assert.match(primaryScreenshots.problems[0], /shots\/b\.png is not at/);
   assert.equal(listingReason({ locale: 'en-US', fields: [], primaryScreenshots }), '');
   assert.equal(await primaryGallery([], { store: {} }), undefined);
+});
+
+test('a private source pointer reports access and build changes without granting release authority', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'source-lead-'));
+  try {
+    mkdirSync(join(dir, 'source-leads'));
+    const app = { id: '123', attributes: { bundleId: 'com.example.demo' } };
+    const lead = { ascAppId: '123', bundleId: app.attributes.bundleId, teamId: 'team',
+      repository: 'Maker/Archive', folder: 'snapshot/product', build: '20' };
+    let reads = 0;
+    const names = repositoryNames(() => { reads++; return { status: 0, stdout: 'maker/archive\n' }; });
+    const get = (team, version, list = names) => sourceLead(dir, app, team, { attributes: { version } }, list);
+    assert.equal(get('team','20'), null);
+    writeFileSync(join(dir, 'source-leads/123.json'), JSON.stringify(lead));
+    assert.ok(get('other','20').problem);
+    assert.equal(reads, 0);
+    assert.equal(get('team','20').listed, true);
+    assert.equal(get('team','20').buildChanged, false);
+    assert.equal(get('team','21').buildChanged, true);
+    assert.equal(get('team','21').releaseVerified, false);
+    assert.equal(reads, 1);
+    assert.equal(get('team','20', () => new Set()).listed, false);
+    assert.equal(get('team','20', repositoryNames(() => ({ status: 1 }))).listed, null);
+    assert.equal(mapRepo([], app, 'team').repo, undefined);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

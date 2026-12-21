@@ -102,6 +102,10 @@ The personal board search uses the shared voice check for invited applications a
 
 ## How the parts feed each other
 
+The [submission recorder](../skills/app-marketing/references/receipts.md) gives both app runners
+one private record per effect in `marketing/submissions/`. Match the original contact route and host.
+The release sweep checks private source leads for access and build changes without mapping a backup as a release.
+
 The owner asked for continuous feedback analysis and coordinated campaigns on December 19, 2026.
 The runs that see reviews, replies and interviews record needs in the private business repo.
 The lead compares them with live copy, prepares one brief and reads the business outcome once.
@@ -155,6 +159,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Save response evidence before parsing and check for new access to missing app source. | app-marketing 1.56.0 and app-release 2.42.0 |
 | 2026-12-21 | Codex | Skip legacy turn checks on independent lanes. Retry failed reads without replaying writes. Record the failed step and share provider evidence across passes. | [Worker](../bin/marketing_worker.py), [receipts](marketing-schedules.md), App Marketing 1.55.1 |
 | 2026-12-21 | Codex | Require separate proof for both engines and each worker. Reopen failed fixes across repos. Keep test attempts apart from live results. | [Scheduled Skill Audit 1.5](../skills/scheduled-skill-audit/references/repairs.md) |
 | 2026-12-21 | Codex | Reuse the working tab through inspection, edit and proof. Count extra opens in both Mac stages and check them in the weekly audit. | [App Marketing 1.55](../skills/app-marketing/references/browser.md), App Shorts 2.26.2, app-sites Studio recovery guide, Scheduled Skill Audit 1.4, Skill Writing 1.8.2 |

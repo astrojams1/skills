@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.42.0 (2026-12-21)
+
+Keep private source leads for unmapped apps. Flag changes in repository access and uploaded builds.
+A restored backend and a release branch can differ. Preserve the exact app identity and provenance checks.
+
 ## 2.41.1 (2026-12-21)
 
 Check missing source against provider IDs and release configs on accessible default branches.

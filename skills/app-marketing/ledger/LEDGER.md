@@ -197,3 +197,8 @@ update had hidden repeated first loads from the problem tracker.
 ## 1.55.1 · 2026-12-21
 
 Match unresolved submissions to the last evidence before loading pages. Old holds caused the hourly check and the owning job to repeat the same searches. A new receipt, changed source or due retry can change the result.
+
+## 1.56.0 · 2026-12-21
+
+Keep the gate identity, contact route and response status before parsing a form reply or waiting on the page.
+A browser timeout, an unrelated inbox and a clipped tool transcript each hid evidence on earlier attempts.
