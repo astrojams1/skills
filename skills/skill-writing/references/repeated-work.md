@@ -48,6 +48,12 @@ Keep the verified URL, fact and date with the run's evidence. Show when to check
 claim needs current terms or a revised page. When comparing search approaches, measure the context sent to the
 model using the normal tool output. Raw HTTP bytes alone describe the response size.
 
+For browser work, keep the job's tab through inspection, edit and proof. A helper can return the
+tab or its result. Opening and closing it at each step makes every helper pay the page load again.
+On a repeat, check what changed and what the next load would prove. Test the quiet case, a change,
+and a lost tab. Count new loads separately from reads in place, including on successful runs.
+Feed needless loads to the skill's usual problem tracker and retest the next matching run.
+
 ## Write the scheduled prompt
 
 Point Codex or Claude Code to the skill or the project's task instructions. Include the checkout, unattended mode,

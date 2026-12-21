@@ -188,3 +188,8 @@ windows inside it. From the marketing-research brief of 2026-12-21 (P-039).
 The core-update reread keeps an untreated before window: the after window starts a week clear of the rollout, and the
 before window ends before both the change and the rollout. 1.54.1 moved both windows past the rollout, which put an
 already-shipped change in both (Codex review on skills#546).
+
+## 1.55.0 · 2026-12-21
+
+The Mac pass keeps a tab through a change. Both stage ends report browser counts. A successful
+update had hidden repeated first loads from the problem tracker.

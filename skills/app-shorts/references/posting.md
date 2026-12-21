@@ -55,8 +55,11 @@ description and keeps the old one in the registry as `wasDescription`.
    --confirm` posts the channel's comment (no URL) and records it.
 2. **Pin it** in Claude in Chrome: open `https://www.youtube.com/shorts/<videoId>`, open the comments, the comment's
    ⋮ menu → Pin → Pin. Then `shorts.mjs mark ID --pinned <commentId>`.
-3. **Related video:** Studio → Content → the Short → Related video (right column) → choose the video →
-   Save. The target is in guideline 23. Then `shorts.mjs mark ID --related <videoId>`.
+3. **Related video.** Use [one tab](../../app-marketing/references/browser.md) for
+   `https://studio.youtube.com/video/<videoId>/edit`. Check the channel, Short and current link.
+   If needed, choose the target in guideline 23 and save in that tab. A saved link to the right
+   public video is proof. If Save gave no clear result, reload there once and check the target.
+   Then `shorts.mjs mark ID --related <videoId>`.
 
 All three need Chrome signed in to the channel. Never sign in.
 

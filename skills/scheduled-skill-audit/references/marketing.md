@@ -22,6 +22,18 @@ with the current workflow clock. The day ends ten minutes before the read. Check
 pushes and manual runs excluded from the gaps. A close can mean a newer run took over. A time match is a clue. Look for the exact receipt, including late
 and off-clock work. For a job with no start this week, replay its last real inputs and its next due case.
 
+## Check browser use
+
+Give the Mac pass a `browser_review` in its audit note. Compare both weeks of `browser` in
+`marketing.json`. Count first opens, reuses, save checks, recoveries, repeats prevented and wasted
+loads. An unmeasured stage is unknown. Check the run's own tool calls or private helpers for missing
+counts, separate bridges, and repeated checks or recoveries. Use the same test for other browser jobs.
+Two reads from one tab cost no new load. Check what changed between loads.
+
+For waste, repair the caller and replay that case. Check the next real run for the same work.
+If it recurs, reopen `browser-reopens` in app marketing and fix the failed change. Keep an untested
+fix in the next report until a real run exercises it.
+
 ## Trace each campaign
 
 From the skills checkout, run the following for each business at the current default branch.

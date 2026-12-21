@@ -7,6 +7,12 @@
   ],
   "families": [
     {
+      "key": "browser-reopens",
+      "title": "A run loads the same page again without a change to check",
+      "cause": "Separate probes closed the working tab between inspection, selection and save. Success hid the extra loads.",
+      "fix": "Keep one session, reuse the page and fix the caller. Replay the same tasks and check the next pass for wasted opens."
+    },
+    {
       "key": "downloads-double-counted",
       "title": "Apple download totals counted a report instance or a date more than once",
       "text": [

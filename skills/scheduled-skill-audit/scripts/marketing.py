@@ -91,6 +91,34 @@ def local_time(ts, zone):
     return d.astimezone(zone)
 
 
+def browser_counts(events, start, now):
+    """Both stages can end hours after dispatch and may lack a slot. Use actual end times."""
+    counts = Counter()
+    fields = ('open', 'reuse', 'verify', 'recovery', 'prevented', 'waste')
+    corrections = {(e.get('run_id'), e['corrects']) for e in events if e.get('corrects')}
+    for e in events:
+        if (e.get('run_id'), e.get('ts')) in corrections:
+            continue
+        try:
+            if not start < local_time(e['ts'], timezone.utc) <= now:
+                continue
+        except (ValueError, KeyError, AttributeError, TypeError):
+            counts['invalid_dates'] += 1
+            continue
+        counts['stages'] += 1
+        row = e.get('browser')
+        if not isinstance(row, dict) or any(type(row.get(k)) is not int or row[k] < 0 for k in fields):
+            counts['unmeasured'] += 1
+            continue
+        counts.update({k: row[k] for k in fields})
+        counts['separate'] += int(bool(row.get('separate')))
+        engine = e.get('agent')
+        if engine not in ('claude', 'codex'):
+            engine = 'other'
+        counts[engine + '_bridge_stages'] += int(bool(row.get('bridge')))
+    return dict(counts)
+
+
 def measure(job, state, events, now):
     # Count older superseded scans too. Dispatch normally coalesces them.
     raw = dict(job, schedule=[dict(x, coalesce=False) for x in job['schedule']])
@@ -138,7 +166,10 @@ def measure(job, state, events, now):
                             metrics[k] = (ts, value)
     closed = slots.keys() & done.keys()
     holds = [v for v in state.get('effects', {}).values() if v.get('job') == name]
-    return dict(due=len(slots), closed=len(closed), missing=sorted(slots.keys()-closed),
+    extra = {}
+    if name == 'app-marketing-mac':
+        extra['browser'] = browser_counts(events, start, now)
+    return dict(**extra, due=len(slots), closed=len(closed), missing=sorted(slots.keys()-closed),
                 superseded=sorted(k for k in closed if 'supersed' in str(done[k]).lower()),
                 open_actions=len(holds), direct_slot_matches=len(closed & exact.keys()),
                 time_only_matches=len((closed - exact.keys()) & near.keys()),

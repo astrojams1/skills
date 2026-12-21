@@ -1,0 +1,43 @@
+# Use the working tab
+
+Check what the job still needs. Use the API or a saved result while it answers that question.
+On a handoff, pass on what you checked, the saved proof and the next missing fact. Check an
+uncertain write at the destination before trying it again. Keep the job's claim and action gates.
+
+## In Chrome
+
+Keep one connection for the work. Use a tab the run opened. Check the account, item and current
+page before an edit. Read the page, inspect controls, edit and check the result there. Wait for
+the field you need. A slow page, a new script or a different reading tool is no reason to load it
+again. If access fails, check the sign-in or permission once for that account. Keep other work moving.
+
+Use native browser tools when present. If using the Claude in Chrome command on the Mac, keep
+this Python session open in one terminal with input enabled. Run it from the private export.
+
+```sh
+python3 -i "$R/browser.py" "$RUN_ID"
+```
+
+- `tab = browser.page(url)` gets the same tab on a second call. Save the first useful result.
+  For example, `tree = text(browser.use(tab, "read_page", max_chars=95000))`.
+- `browser.use(tab, "computer", action="left_click", ref=ref)` acts on a checked tab. Read the
+  new state there. Call `browser.verify_save(tab)` only for an uncertain save that needs a reload.
+- If a click moved the tab, check `browser.context()` locally. Use `browser.follow(tab, expected_url)`
+  for the exact new page on the same site. Use `browser.page(url, recover=True)` only
+  after loss of the working tab or a change that makes the saved result stale. Check the account
+  again after a switch. Never copy a session or type a password.
+- `exit()` closes the tabs still on the pages this session opened. Keep the same export for both
+  stages. The helper keeps page hashes and counts locally. It never reads Chrome history.
+
+## At each Mac stage end
+
+Use the exported `marketing.mjs log`. It adds the helper's counts. For any other browser tools
+add their counts only, as `"browser":{"open":2,"reuse":4,"verify":1,"recovery":0,"waste":0}`.
+Count first loads, uses of an existing tab for another step, uncertain save checks that needed a
+reload, fresh loads after lost or changed state, and needless loads, in that order. With no browser
+use, set `"browser":"none"`. For checks, recoveries or a separate bridge, name the reason in
+`browser_reason`. Keep page contents, URLs and account details out.
+
+Even on success, log wasted loads as a `finding` with `problem` set to `browser-reopens`.
+Fix the caller, replay the case, and use [the closing rule](../SKILL.md#repeating-problems).
+Check the next matching live pass. The weekly audit compares both stages and both engines.

@@ -179,6 +179,22 @@ class TestAudit(unittest.TestCase):
         config['schedule'] = [dict(at='05:00', monthdays=[1,15], **{'pass':'site'})]
         self.assertEqual(marketing.measure(config, state, logs, now)['due'], 0)
 
+    def test_browser_counts_include_late_runs_and_show_missing_evidence(self):
+        now = datetime(2026,12,21,17,tzinfo=timezone.utc)
+        start = now.replace(day=14)
+        event = dict(ts='2026-12-21T16:59Z', run_id='core', status='ok',
+                     browser=dict(open=1, reuse=3, recovery=0, verify=1, waste=2, prevented=0, separate=True))
+        rows = [event, dict(event, ts='2026-12-12T14:00Z'),
+                dict(event, run_id='shorts', browser=None)]
+        counts = marketing.browser_counts(rows, start, now)
+        self.assertEqual((counts['stages'], counts['unmeasured'], counts['waste'], counts['separate']),
+                         (2, 1, 2, 1))
+        rows.append(dict(event, ts='2026-12-21T16:59:10Z', corrects=event['ts']))
+        self.assertEqual(marketing.browser_counts(rows, start, now), counts)
+        key = 'mac-app-marketing-mac'
+        snap = dict(at='2020-01-01T00:00:00+00:00', issues=[], records=[dict(key=key, state='active')])
+        self.assertIn(key+' missing browser_review', audit.verify(snap, [dict(key=key)], [], snap)['issues'])
+
     def test_copy_and_cadence(self):
         r = quality.summarize([dict(body='First', followUp='The note'),
                                dict(body='Second', followUp='the  NOTE ')])['fields']
