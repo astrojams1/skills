@@ -43,6 +43,10 @@ SKILL.md's Rules hold here, "Fix what you find" included.
 included, and only one heavy job runs at a time (a render, a browser or Simulator recording, a build). Count before
 each start.
 
+**Browser work (James, 2026-12-21).** Check the API, saved results and handoff first. Use
+[one session](browser.md) across inspection, action and proof. Keep its tab while you work.
+Both stage ends account for browser use, even when all changes succeeded.
+
 **Carried jobs' Shorts go to the Shorts stage.** A carried job's helper lists the Shorts it would make; the pass's own
 Shorts stage makes them one at a time. The final report still waits for every helper.
 
@@ -109,10 +113,14 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    in Claude in Chrome. Never sign in; a form that needs an account is skipped.
 6a. **Work that only looked like the owner's (James, 2026-12-03).** Each in the owner's signed-in Chrome profile, never
    typing a password. A page that asks to sign in waits for the next pass; it is never handed to him.
-   - **Provider token** (`downloads-not-attributable`): in App Store Connect, open Apps, any app of each team, Analytics,
-     Acquisition, Campaigns, and generate a campaign link. Copy the number after `pt=` into `campaign.providerToken`
-     in `sites/ouro/src/data/apps.json` (Ouro, AYCDG243RJ) and `sites/astrojams/src/data/apps.json` (James Thompson,
-     CWQ9AWJF8T), ship and verify one store link on each site carries it. Once both are in, this step is done.
+   - **Provider token** (`downloads-not-attributable`). Read `campaign.providerToken` in
+     `sites/{ouro,astrojams}/src/data/apps.json` first. Skip a team whose store links already carry it.
+     Restore a missing link from the saved number. Only a missing number needs Apple's link builder.
+     Open `https://appstoreconnect.apple.com/apps/<appId>/analytics/acquisition/campaigns?dateSpec=d90`
+     for one app on that team. Check team and app, then generate the link in place. Check the product and
+     campaign on the generated URL and copy its numeric `pt` to the matching file. Ouro is AYCDG243RJ.
+     James Thompson is CWQ9AWJF8T. Restore the original team if you switched. Ship and check one live
+     store link per changed site.
    - **TikTok** (`tiktok-post-refused`): open tiktok.com as `astrojams`: the notifications inbox, Settings > Account
      status, and the profile for private or draft copies of the three Füd posts of 2026-11-18. Record what each shows.
      A restriction the site lets you appeal or clear is cleared; a review hold is waited out and read again next pass.

@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.8.1"
+  version: "1.8.2"
 ---
 
 # Skill writing
@@ -38,7 +38,7 @@ Link to each reference where the run needs it. Don't repeat a reference's code o
 For repeated work, name the smallest check that can change the next action. If a run picks ideas or fixes, have it
 consult earlier verdicts before choosing another attempt. See [Design for repeated work](references/repeated-work.md).
 
-When a skill searches the web, show where to find and check sources. See [Design for repeated work](references/repeated-work.md#choose-the-web-read).
+When a skill searches the web, show where to find and check sources. Say when to reuse a tab. See [Design for repeated work](references/repeated-work.md#choose-the-web-read).
 
 ## What to leave out
 

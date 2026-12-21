@@ -69,6 +69,7 @@ import { gunzipSync } from 'node:zlib';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { browserEnd } from './browser.mjs';
 import { ON_CHANNEL, views } from '../../app-shorts/scripts/shorts.mjs';
 import { SKILLS_GIT_ROOT, familyProblems, gitLandings, loadFamilies, logProblems, printRecurring, recurring, unmapped } from './problems.mjs';
 
@@ -781,6 +782,9 @@ export function passProblems(event, profiles, events, { now = Date.now(), regist
 // appendEvent stamps, validates and appends one event.
 export function appendEvent(root, input, { registry } = {}) {
   const event = { v: 1, ts: new Date().toISOString(), skill: 'app-marketing', ...input };
+  if (event.event === 'end' && runnerOf(event) === 'mac' && !event.corrects) {
+    event.browser = browserEnd(event, loadEvents(root));
+  }
   const problems = eventProblems(event);
   if (event.event === 'end') problems.push(...endProblems(event, loadProfiles(root), loadEvents(root), { now: Date.parse(event.ts), registry, storeApps: loadStoreApps(root) }));
   // check refuses an app with no profile, so log refuses it first; name another business in targets instead.

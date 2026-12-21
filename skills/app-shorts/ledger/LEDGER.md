@@ -138,3 +138,7 @@ Ask the story reader about speech. Check the actual mix before record and upload
 ## 2.26.1 · 2026-12-20
 
 A capture driver checks each player action against the app's own rules. A Data Center take removed two road tiles at once by calling the engine directly; the released app refuses that removal, and the skeptic caught it before posting.
+
+## 2.26.2 · 2026-12-21
+
+Open the Short directly. Keep its editor through the save and check the target after an uncertain save.

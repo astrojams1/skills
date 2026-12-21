@@ -173,6 +173,8 @@ def verify(snapshot, notes, ledger, before):
             fields += ['metric', 'replay', 'finding', 'test_override']
             if n.get('mode') == 'no-op':
                 issues.append(key + ' gate alone is insufficient')
+        if key == 'mac-app-marketing-mac':
+            fields.append('browser_review')
         if n.get('mode') not in ('live', 'replay', 'no-op', 'blocked'):
             issues.append(key + ' missing execution mode')
         if key in initial and not n.get('changed') and any(
