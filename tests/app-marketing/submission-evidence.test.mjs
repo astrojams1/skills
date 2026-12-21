@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, writeFileSync, appendFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import test from 'node:test';
-import { captureSubmission } from '../../skills/app-marketing/scripts/submission-evidence.mjs';
+import { createHash } from 'node:crypto';
+import { retiredAttempts, dailyEdition, captureSubmission } from '../../skills/app-marketing/scripts/submission-evidence.mjs';
 
 const info = {job:'sample',slot:'2026-01-01.0000',effect:'sample-form',scope:'listing.example',
               host:'tapbookapps.com',contact:'external',endpoint:'/api/form'};
@@ -81,4 +82,87 @@ test('IndexNow records an empty 202 for exactly the notified host scope',async t
   assert.equal(rows()[1].status,202);
   assert.ok(rows().every(r=>r.scope==='indexnow.reader.example'));
   assert.equal(rows()[2].format,'empty');
+});
+
+function retired(t, daily=false) {
+  const root=mkdtempSync(join(tmpdir(),'past-'));
+  t.after(()=>rmSync(root,{recursive:true,force:true}));
+  const folder=join(root,'marketing/submissions');
+  mkdirSync(folder,{recursive:true});
+  const path=join(folder,'old.jsonl');
+  const identity={job:'cloud',slot:'2020-01-02.0710',effect:'old',acknowledged:null,
+    host:daily?'api.indexnow.org':'www.directory.example',object:daily?'reader.example':'123',
+    scope:daily?'indexnow.reader.example':'directory.listing.app'};
+  const before=JSON.stringify({...identity,stage:'historical-review',
+    urls:daily?['https://reader.example/today','https://reader.example/day/2020-01-01']:undefined})+'\n';
+  const after={...identity,stage:'retired',retry:false,reason:'reviewed',
+    decision:daily?'superseded-edition':'once-per-directory',
+    evidenceSha256:createHash('sha256').update(before).digest('hex')};
+  writeFileSync(path,before+JSON.stringify(after)+'\n');
+  const held={old:{job:identity.job,slot:identity.slot,scopes:[identity.scope],in_progress:false}};
+  return {root,path,held,identity,before,after};
+}
+
+test('retire pursuit only on matching inactive gate and unchanged evidence',t=>{
+  const {root,path,held,before,after}=retired(t);
+  assert.equal(retiredAttempts(root,held).length,1);
+  for(const patch of [{job:'other'},{slot:'later'},{scopes:['unrelated']},{in_progress:true}])
+    assert.equal(retiredAttempts(root,{old:{...held.old,...patch}}).length,0);
+  assert.equal(retiredAttempts(root,{}).length,0);
+  for(const patch of [{retry:true},{acknowledged:true},{object:'other'},{reason:''},{evidenceSha256:'stale'}]){
+    writeFileSync(path,before+JSON.stringify({...after,...patch})+'\n');
+    assert.equal(retiredAttempts(root,held).length,0);
+  }
+  writeFileSync(path,before+JSON.stringify(after)+'\n');
+  appendFileSync(path,'{"stage":"new-evidence"}\n');
+  assert.equal(retiredAttempts(root,held).length,0);
+});
+test('no repeat under a different directory action or job',async t=>{
+  const {root,identity}=retired(t);
+  const request=()=>assert.fail('made a request');
+  const renamed={...info,...identity,job:'mac',host:'directory.example',effect:'other'};
+  await assert.rejects(captureSubmission(root,started,renamed,request),/Retired/);
+  await assert.rejects(captureSubmission(root,started,{...renamed,scope:'other'},request),/Retired/);
+  await captureSubmission(root,started,{...renamed,scope:'other',object:'other'},()=>({
+    url:'https://directory.example/api/form',status:200,text:async()=>''
+  }));
+});
+test('only a genuinely new edition works, once across engines',async t=>{
+  const {root,identity}=retired(t,true);
+  const now=new Date();
+  const yesterday=new Date(+now-86400000).toISOString().slice(0,10);
+  const feed={time_zone:'UTC',current:{checked_at:now.toISOString(),url:'https://reader.example/today'},
+    days:[{date:yesterday,url:'https://reader.example/day/'+yesterday}]};
+  const edition=dailyEdition(feed,identity.object,'2020-01-01',now);
+  assert.throws(()=>dailyEdition(feed,identity.object,yesterday,now));
+  assert.throws(()=>dailyEdition({...feed,days:[]},identity.object,'2020-01-01',now));
+  assert.throws(()=>dailyEdition(feed,identity.object,'2020-01-01',new Date(+now+86400000)));
+  const input={job:'cloud',slot:'sample',...edition,editionFeed:feed};
+  let calls=0;
+  const run=urls=>{calls++;assert.deepEqual(urls,edition.urls);
+    return {url:'https://api.indexnow.org/indexnow',status:202,text:async()=>''};};
+  for(const patch of [{effect:'other'},{urls:['https://reader.example/day/2020-01-01']},
+    {scope:'renamed',editionFeed:undefined},{job:'wrong'},{object:undefined}])
+    await assert.rejects(captureSubmission(root,started,{...input,...patch},run));
+  assert.equal(calls,0);
+  await captureSubmission(root,started,input,run);
+  await assert.rejects(captureSubmission(root,started,{...input,slot:'later'},run),/EEXIST/);
+  assert.equal(calls,1);
+});
+test('preserve the public object and refuse private query strings',async t=>{
+  const {capture,rows}=setup(t);
+  await assert.rejects(capture(()=>assert.fail('request'),started,{...info,object:'https://reader.example/?private=value'}));
+  await capture(()=>response(''),started,{...info,object:'https://reader.example/'});
+  assert.equal(rows()[0].object,'https://reader.example');
+});
+test('a recognized receipt can never become unknown by adding a retirement',t=>{
+  const {root,path,held,before,after}=retired(t);
+  const record=JSON.parse(before);
+  const evidence=JSON.stringify({...record,stage:'prepared'})+'\n';
+  const mark=prior=>writeFileSync(path,prior+JSON.stringify({...after,
+    evidenceSha256:createHash('sha256').update(prior).digest('hex')})+'\n');
+  mark(evidence);
+  assert.equal(retiredAttempts(root,held).length,1);
+  mark(evidence+JSON.stringify({...record,stage:'body',providerOk:true})+'\n');
+  assert.deepEqual(retiredAttempts(root,held),[]);
 });

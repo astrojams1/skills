@@ -170,7 +170,7 @@ How:
    save it. Skip a form with no confirmation page. Log an `action` with the site, what was sent and the confirmation as
    `evidence`. A run that finds no new site logs `ok` with that finding.
 5. A submission already sent with no receipt stays on hold in the gate. Match the effect and slot
-   to the last evidence in `reconcile`.
+   to the last evidence in `reconcile`. For a [retired attempt](receipts.md#stop-work-on-an-old-attempt), keep the guard and skip the lookup.
    Use the [shared receipt check](../../../docs/marketing-schedules.md) before any new provider read.
    Record the missing proof and what would change the verdict. Resolve on a receipt or matching listing.
    Keep these holds out of `left_open`. A missing listing cannot prove failure (James's gate rules).

@@ -202,3 +202,8 @@ Match unresolved submissions to the last evidence before loading pages. Old hold
 
 Keep the gate identity, contact route and response status before parsing a form reply or waiting on the page.
 A browser timeout, an unrelated inbox and a clipped tool transcript each hid evidence on earlier attempts.
+
+## 1.57.0 · 2026-12-21
+
+End routine checks for reviewed, one-time directory attempts and superseded daily notifications.
+Preserve their guards. Require a fresh reading and a new day page before a new edition can begin.
