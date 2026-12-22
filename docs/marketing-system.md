@@ -167,6 +167,8 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-22 | Claude | App marketing: the visit counter lists every opened path (quiet Hanzi Cards word pages aside), and `visits` prints "at most" when a list was cut, so a quiet experiment page no longer reads as zero opens. | app-marketing 1.58.2; app-sites `packages/pitches/store.mjs` |
+| 2026-12-22 | Claude | App marketing: four invent patterns with no kept experiment (data stories, a page per item, printables, timely hooks) are cut for new app experiments; open trials run to their judge dates. | app-marketing 1.58.2, `references/invent.md` |
 | 2026-12-22 | Codex | Added a private report of optional iOS screenshot and view totals by screen. Counts do not measure sharing or downloads. | [App sites](https://github.com/astrojams1/app-sites/blob/main/packages/pitches/launches.mjs) |
 | 2026-12-22 | Claude | Money Coaching: the queue stores each text once, so follow-ups that reused wording were dropped without a count. The outbox now refuses reused text, the sync reports dropped rows, and `growth:outreach follow-up` gives a sent sequence a new voice-checked text. Limits, sender and schedule are unchanged. | [money-coaching#367](https://github.com/astrojams1/money-coaching/pull/367) |
 | 2026-12-22 | Codex | Flag a failed schedule or follow-up read on its own. Check the retry for missed events. | [Recovery checks](../skills/scheduled-skill-audit/references/repairs.md) |
