@@ -13,6 +13,26 @@ def read(command):
     return json.loads(subprocess.run(command, capture_output=True, check=True, timeout=20).stdout)
 
 
+def label_checks(now, fetch=read):
+    """Keep a failed daily sweep open across an in-progress run. Never call the labeling endpoint."""
+    result = {}
+    for repo in ("vegas-microworks", "money-coaching"):
+        endpoint = f"repos/astrojams1/{repo}/actions/workflows/labels-sweep.yml/runs?event=schedule&per_page=7"
+        try:
+            runs = fetch(["gh", "api", "--method", "GET", endpoint])["workflow_runs"]
+            latest = runs[0]
+            finished = next((r for r in runs if r["status"] == "completed"), None)
+            at = datetime.fromisoformat(latest["created_at"].replace("Z", "+00:00"))
+            age = (now - at).total_seconds()
+            state = "unknown" if not finished else "passed" if finished["conclusion"] == "success" else "unresolved"
+            result[repo] = {"last_result": state, "run": int(finished["run_number"]) if finished else None,
+                            "hours_since_start": round(age / 3600, 1), "in_progress": latest["status"] != "completed",
+                            "overdue": age > 36 * 3600}
+        except (OSError, subprocess.SubprocessError, ValueError, LookupError, TypeError, AttributeError):
+            result[repo] = {"last_result": "unavailable"}
+    return result
+
+
 def audit(now, fetch=read):
     # Exclude the current interval. A call can take several minutes to finish.
     end = now.astimezone(timezone.utc).replace(microsecond=0) - timedelta(minutes=10)
@@ -39,6 +59,7 @@ def audit(now, fetch=read):
         report["pending_import"]["money-coaching"] = len(queue["outbox"]["pending"])
     except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError):
         report["unavailable"].append("money-coaching queue")
+    report["daily_label_checks"] = label_checks(now, fetch)
     return report
 
 
