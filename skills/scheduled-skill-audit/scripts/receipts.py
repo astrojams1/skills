@@ -68,6 +68,15 @@ def workers():
         for line in stream:
             item = json.loads(line)
             yield 'codex-hourly-recovery', item['started_at'], item['status'], item['status'] != 'completed'
+            # A completed turn can have an incomplete read. Older receipts omit these fields.
+            scan = item.get('schedule_scan', 'ok')
+            if scan != 'ok':
+                result = scan if scan in ('partial', 'unavailable') else 'unknown'
+                yield 'codex-hourly-recovery', item['started_at'], 'schedule-' + result, True
+            followup = (item.get('followup') or '').partition(' ')[0]
+            if 'followup' in item and followup not in ('current', 'pending'):
+                result = followup if followup in ('partial', 'failed') else 'unknown'
+                yield 'codex-hourly-recovery', item['started_at'], 'followup-' + result, True
     for item in json.loads((folder/'scheduler.json').read_bytes())['recent']:
         status = item['status']
         job = item.get('job') or ''

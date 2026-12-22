@@ -95,7 +95,7 @@ for hosted tasks. Each job still follows its existing approval and sending rules
 | Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". First verdict within seven days. A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Growth OKR retro | Claude cloud only | Mondays 05:47 (full), Thursdays 05:47 (pulse) | none: it sends and posts nothing | growth-okrs `.claude/skills/growth-retro/SKILL.md`, "A run" |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace and the Mac is not under memory pressure ([Mac schedule](mac-schedule.md)) | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Checks for new replies and access. Routes each item to its owner for verification and checks the next live browser pass. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Writes its reports to the private Mac log. |
+| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Checks for new replies and access. Routes each item to its owner for verification and checks the next live browser pass. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Reports failed schedule and follow-up reads even when the turn finishes. Writes its reports to the private Mac log. |
 
 "Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
 Codex or any other registered engine takes it if Claude has not
@@ -166,6 +166,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-22 | Codex | Flag a failed schedule or follow-up read on its own. Check the retry for missed events. | [Recovery checks](../skills/scheduled-skill-audit/references/repairs.md) |
 | 2026-12-22 | Claude | Vegas Microworks: outreach pushes are written in words, because the push delivery replaces bare counts with "[redacted]". An email that unblocks a step (a help desk, a buyer, a state office) is sent by the run itself, ahead of other cold mail and inside the same limits (James, 2026-12-10). | [vegas-microworks#220](https://github.com/astrojams1/vegas-microworks/pull/220), [vegas-microworks#259](https://github.com/astrojams1/vegas-microworks/pull/259) |
 | 2026-12-21 | Codex | Give hourly recovery the last result of each daily label check. A new start leaves a previous failure open until the check passes. | `bin/marketing_sender_health.py` |
 | 2026-12-21 | Codex | Both label checks now wait for the endpoint to finish and reject incomplete results, including a hold with HTTP 200. | Money Coaching and Vegas Microworks, `labels-sweep.yml` |
