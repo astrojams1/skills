@@ -424,6 +424,27 @@ class TestOriginalWork(unittest.TestCase):
                              [('exact', 'flag', 'ledger-running', True),
                               ('exact', 'finish', 'ledger-partial', True)])
 
+    def test_hourly_subchecks_can_fail_after_the_worker_completes(self):
+        receipts = script('receipts')
+        rows = [dict(started_at='old', status='completed'),
+                dict(started_at='ok', status='completed', schedule_scan='ok', followup='current'),
+                dict(started_at='ready', status='completed', schedule_scan='ok', followup='pending source'),
+                dict(started_at='timeout', status='completed', schedule_scan='ok', followup='partial'),
+                dict(started_at='both', status='completed', schedule_scan='partial', followup='partial source'),
+                dict(started_at='error', status='failed', schedule_scan='unavailable', followup='failed')]
+        with tempfile.TemporaryDirectory() as root, patch.object(receipts, 'PRIVATE', Path(root)):
+            folder = Path(root)/'marketing-orchestration/worker-runtime'
+            folder.mkdir(parents=True)
+            (folder/'hourly-recovery.jsonl').write_text(''.join(json.dumps(r)+'\n' for r in rows))
+            (folder/'scheduler.json').write_text('{"recent":[]}')
+            actual = list(receipts.workers())
+        self.assertEqual([(at, status) for key, at, status, alert in actual if alert],
+                         [('timeout', 'followup-partial'), ('both', 'schedule-partial'),
+                          ('both', 'followup-partial'), ('error', 'failed'),
+                          ('error', 'schedule-unavailable'), ('error', 'followup-failed')])
+        self.assertEqual(sum(status == 'completed' for _, _, status, _ in actual), 5)
+        self.assertEqual({key for key, *_ in actual}, {'codex-hourly-recovery'})
+
 
 if __name__ == '__main__':
     unittest.main()

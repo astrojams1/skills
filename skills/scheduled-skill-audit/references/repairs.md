@@ -91,6 +91,8 @@ The existing recovery job reads new alerts and follow-ups. Use the same repair s
 Check earlier evidence before repeating an investigation. Keep the current marketing recovery first.
 Leave the full review of every job to the two weekly passes. If the read failed, fix it and run
 `python3.12 "$S/scripts/repairs.py" scan --brief` again. Keep errors visible in the checkpoint.
+For a schedule or follow-up alert, compare that read with its retry in the checkpoint. A turn can
+finish with a failed read. Check for missed events before closing the alert. Keep other holds intact.
 
 ## Predictions
 
