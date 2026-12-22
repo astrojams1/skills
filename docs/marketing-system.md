@@ -50,6 +50,7 @@ rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email".
 | Part | Where | What it does for marketing |
 |---|---|---|
 | `scheduled-skill-audit` | [Weekly test guide](../skills/scheduled-skill-audit/references/marketing.md) | Codex Astra 6.3, Thursday 02:45 Pacific. Test all Claude and Codex jobs, including recovery, fallback and extra work. [Share fixes](../skills/scheduled-skill-audit/references/repairs.md) with the hourly check and Saturday Claude pass. Follow work from clock to business result. Test beyond owner caps in isolated copies. No live sends or posts from tests. Check repeat loads even on successful runs. Both weekly reviews verify separate job history and downstream results for every active path. |
+| Mailbox label checks | Money Coaching and Vegas Microworks, each in `.github/workflows/labels-sweep.yml` | Daily at 15:39 UTC for Money Coaching and 15:35 UTC for Vegas Microworks. One request per run. Wait for the endpoint’s full five minutes and check the sent and bounce batch results. A held or partial sweep stays open. These checks send no mail. |
 | Sender schedule evidence | `bin/marketing_sender_health.py` | The Mac hourly recovery report compares each shared-mailbox GitHub schedule with actual successful runs. It reads the Money Coaching queue for pending imports. This check cannot send mail. |
 | Customer feedback and campaigns | [Guide](../skills/marketing-research/references/campaigns.md) and [checker](../skills/marketing-research/scripts/brief.py) | Each private repo carries the guide as `.campaigns/README.md`, the checker as `.campaigns/brief.py` and a JSON file per audience or live app. The weekly audit checks the copies and follows channel receipts. |
 | `marketing-research` | `skills/marketing-research/` | Each week the research run reads open questions from the [practice register](../skills/marketing-research/ledger/practices.md), grades the evidence and writes `ledger/briefs/latest.md`. It gives each business ideas tagged `research:` and records the results in the same register. |
@@ -165,6 +166,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-21 | Codex | Both label checks now wait for the endpoint to finish and reject incomplete results, including a hold with HTTP 200. | Money Coaching and Vegas Microworks, `labels-sweep.yml` |
 | 2026-12-21 | Codex | Both weekly reviews now set a stretch goal each time a project reaches its target. The original goal and each win stay on record. | `growth-okrs` growth-retro 1.1.0 and `scripts/okr.py` |
 | 2026-12-21 | Codex | Set Claude schedules to Opus 5.6 and the Mac pass to Bypass Permissions at the owner's request. | [Mac pass](../skills/app-marketing/references/mac-pass.md#other-mac-jobs-this-task-carries) |
 | 2026-12-21 | Codex | Require task-specific history, an outcome test and an explicit skill decision for both weekly passes. | [Audit 1.7.0](../skills/scheduled-skill-audit/references/repairs.md#work-evidence) |
