@@ -166,6 +166,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-22 | Claude | Vegas Microworks: outreach pushes are written in words, because the push delivery replaces bare counts with "[redacted]". An email that unblocks a step (a help desk, a buyer, a state office) is sent by the run itself, ahead of other cold mail and inside the same limits (James, 2026-12-10). | [vegas-microworks#220](https://github.com/astrojams1/vegas-microworks/pull/220), [vegas-microworks#259](https://github.com/astrojams1/vegas-microworks/pull/259) |
 | 2026-12-21 | Codex | Give hourly recovery the last result of each daily label check. A new start leaves a previous failure open until the check passes. | `bin/marketing_sender_health.py` |
 | 2026-12-21 | Codex | Both label checks now wait for the endpoint to finish and reject incomplete results, including a hold with HTTP 200. | Money Coaching and Vegas Microworks, `labels-sweep.yml` |
 | 2026-12-21 | Codex | Both weekly reviews now set a stretch goal each time a project reaches its target. The original goal and each win stay on record. | `growth-okrs` growth-retro 1.1.0 and `scripts/okr.py` |
