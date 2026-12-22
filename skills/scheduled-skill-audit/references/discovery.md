@@ -37,7 +37,7 @@ python3.12 "$S/scripts/repairs.py" scan --snapshot "$R/before.json" > "$R/repair
   Read the Mac registration before the file header. Compare both copies of the registry.
   Check all three cloud settings and the Codex model. Inspect `fable_sessions` since the last full scan and check cloud run records.
   Fix a missing or forbidden pin at its source. Preserve the assigned model on other jobs.
-  Use Opus 5.5 for Claude tasks that inherit a default. Keep this audit and all YouTube production
+  Use Opus 5.6 for Claude tasks that inherit a default. Keep this audit and all YouTube production
   on Codex Astra 6.3. Verify the saved choice and replay the work here.
 - Read the lines in `review` and `default_review` in context. Check task briefs, linked files,
   code, tests and new limits even if the scan missed them. Group copies by hash. For each stop,

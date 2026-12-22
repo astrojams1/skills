@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.43.1 (2026-12-22)
+
+The daily review run no longer hands its work to an Opus 5.5 subagent. James set the scheduled Claude tasks to Opus 5.6
+on 2026-12-21, and the older line would have stopped or rerouted the first run after that change.
+
 ## 2.43.0 (2026-12-21)
 
 Check new source evidence even when the known backup is unchanged. Recheck the app after a match.
