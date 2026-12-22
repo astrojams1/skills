@@ -28,7 +28,7 @@ The slot is the scheduled local date and time in the job's timezone, such as `20
    - `not-yet`: the primary engine's head start runs until `until`.
    - `done`, `superseded` or `assigned`: exit without work.
    - `deferred`: the previous owner asked for a pause until `retry_at`.
-2. Read `checkpoint`, `carryover`, `reconcile` and `held` in the reply. Resume from the last verified result. Settle each action listed in `reconcile` first, by checking the provider and the business ledger.
+2. Read `checkpoint`, `carryover`, `reconcile` and `held` in the reply. Resume from the last verified result. Read each action in `reconcile` against its last provider evidence and the business ledger. Match the effect, job, object and original slot. Check a new receipt, changed listing or feed, a newly available account, a provider retry time or an untried source. Reuse an unchanged result. A public listing that is missing cannot prove a rejection. Only the owner settles the action.
 3. `checkpoint --token-file PRIVATE_PATH --note REFERENCE` after real progress, at least every 20 minutes. A lease lasts 45 minutes from the last new checkpoint. Repeating the same note does not extend it. A crashed or silent owner loses the job after at most 45 minutes. Honor `handoff_by` when a reply includes it: save, then yield before it.
 4. Before each outward action: `begin --token TOKEN --effect KEY --scope OBJECT --note REFERENCE`. Repeat `--scope` for each object the action touches. KEY identifies the intended action across engines, retries and occurrences. Only `started` permits the action.
    - `already-resolved`: reuse the receipt.
@@ -39,6 +39,13 @@ The slot is the scheduled local date and time in the job's timezone, such as `20
 5. Finish with `done --token TOKEN --note RECEIPT`. Open actions must be settled first. To stop early, `yield --token TOKEN --note NEXT_STEP`. Add `--retry-minutes N` when the work must wait for a provider. A yield releases the lane at once, and any engine can continue from the checkpoint.
 
 An action that stays uncertain after its owner stops becomes a **hold** on its named objects. Later passes of the same job see it in `reconcile` and `held`. They can work on everything else and finish their occurrence. The hold clears when a pass of that job verifies the provider outcome and runs `resolve` or `retry`. An action with no named object (`begin` without `--scope`) is a batch with unknown targets. It is allowed only while no other action in the group is open. Until its own job settles it, that job's next owner must reconcile it before doing anything else.
+
+### Retired app submissions
+
+The [receipt steps](../skills/app-marketing/references/receipts.md) distinguish the end of active work
+from proof of delivery. The gate still lists these objects in `held` and `reconcile` so both engines
+block duplicates. Match the retired record before any lookup. Leave the guard alone. A new daily edition
+requires the live dated publication and an updated reading. A new name or slot never creates a new edition.
 
 ## Storage and cloud access
 

@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.3.3"
+  version: "1.4.5"
 ---
 
 # Uncommitted work
@@ -50,7 +50,8 @@ else
 fi
 ```
 
-Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
+If you read the main checkout above and see “Skill matches”, use "A run" below.
 Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run
@@ -60,7 +61,8 @@ before working in it. Record the run in the activity ledger (see [Records](#reco
 `python3 scripts/scan.py`.
 
 1. **Scan.** Run `list`. It covers every checkout under the roots in `assets/scope.json`, plus every worktree those
-   repositories know of:
+   repositories know of. A failed Git read exits 1 and lists each path in `errors`.
+   Retry those paths and report any gaps.
 
    | Bucket | Meaning | Do |
    |---|---|---|
@@ -74,7 +76,8 @@ before working in it. Record the run in the activity ledger (see [Records](#reco
    | `stashes` | Stash counts per repository | Triage, see [references/triage.md](references/triage.md) |
 
 2. **Back up first.** Run `archive PATH` on each `work` checkout, and `archive-stashes PATH` on
-   any repository with stashes.
+   any repository with stashes. If the checkout changes during backup, check for live work before retrying.
+   When present, `index.patch` preserves staged changes separately from the working files.
 3. **Decide** for each file group, using [references/triage.md](references/triage.md): merge, close or leave.
 4. **Act.** Ship what's worth keeping, then close the checkout with `close PATH`.
 5. **Verify.** Run `list` again and confirm each closed checkout has gone. Remove the worktrees you made.
@@ -104,7 +107,7 @@ For this skill:
 ### Protect what is here
 
 - Never hand-run `git reset`, `git clean` or `git checkout .` on someone's checkout. `close` is the only way to clear
-  one. It refuses unless the backup matches what's there now.
+  one.
 - Re-check `live` right before `close`.
 - Never commit in the dirty checkout itself. Build the PR from a new worktree under
   `/Volumes/ssd/projects/uncommitted-work/worktrees/`.
@@ -129,11 +132,11 @@ Say what you could not confirm. Own any mistake you made and corrected. If nothi
 
 - **HEAD is not the whole story (2026-11-07).** "HEAD is on main" says nothing about the uncommitted changes on top of
   it.
-- **Stash numbers shift (2026-11-07).** Stashes belong to the repository, not one worktree. Their numbers shift on
-  each drop, so find the number by SHA just before dropping.
+- **Stashes belong to the repository (2026-11-07),** not one worktree. Drop them as
+  [references/triage.md](references/triage.md#stashes) says.
 - **Detached HEAD is normal (2026-11-07)** in a worktree here. Check its contents, not its branch.
 - **Untracked files may be needed (2026-11-07)** by a tool. Confirm a directory's purpose before treating it as
-  scratch. `close` keeps ignored files.
+  scratch.
 
 ## Records
 

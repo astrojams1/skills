@@ -9,6 +9,9 @@ from pathlib import Path
 from unittest.mock import patch
 from types import SimpleNamespace
 
+# A hang guard, not a speed check: the worker CLI takes over 20 s when the Mac is busy (load 30-70).
+WORKER_TIMEOUT = float(os.environ.get("WORKER_TEST_TIMEOUT", "180"))
+
 BIN = Path(__file__).resolve().parents[1] / "bin"
 sys.path.insert(0, str(BIN))
 import marketing_due as due
@@ -16,6 +19,46 @@ import marketing_worker as worker
 
 
 class WorkerTests(unittest.TestCase):
+    def test_skip_legacy_maintenance_but_always_refresh_dispatch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sup = worker.Supervisor(SimpleNamespace(runtime=Path(folder)))
+            job = dict(id="daily", repo="/fixture", group="first", surplus_prompt="more")
+            with patch.object(due, "gate", return_value={"status":"ok", "version":5}) as read:
+                sup.call(job, "status")
+                self.assertEqual(sup.shared_lanes([job]), [])
+                sup.release_idle_extras([job], set())
+                read.assert_called_once()
+                read.return_value = {"status":"ok", "version":4}
+                sup.call(job, "status")
+                self.assertEqual(sup.shared_lanes([job]), [job])
+                self.assertEqual(read.call_count, 2)
+
+    def test_surplus_read_failure_names_the_stage(self):
+        with tempfile.TemporaryDirectory() as folder:
+            sup = worker.Supervisor(SimpleNamespace(runtime=Path(folder)))
+            job = dict(repo='/fixture', group='demo', id='one', surplus_prompt='more')
+            with patch.object(due, "gate", side_effect=subprocess.TimeoutExpired(['private'], 30)):
+                sup.release_idle_extras([job], set())
+            row = sup.state['recent'][-1]
+            self.assertEqual((row['stage'], row['cause']), ('surplus-status', 'timeout'))
+            self.assertNotIn('private', str(row))
+
+    def test_retry_read_only_and_keep_detail_private(self):
+        job = {"repo":"/fixture", "group":"first"}
+        error = subprocess.CalledProcessError(1, ["secret"], output="private TimeoutExpired")
+        self.assertEqual(due.failure(error), "timeout")
+        with patch.object(due.subprocess, "run", side_effect=[error, SimpleNamespace(stdout='{"status":"ok"}')]) as run:
+            self.assertEqual(due.gate(job, "status")["status"], "ok")
+            self.assertEqual(run.call_count, 2)
+        with patch.object(due.subprocess, "run", side_effect=error) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                due.gate(job, "claim")
+            run.assert_called_once()
+        with patch.object(due.subprocess, "run", side_effect=subprocess.CalledProcessError(1, [], stderr="rate limit")) as run:
+            with self.assertRaises(subprocess.CalledProcessError):
+                due.gate(job, "status")
+            run.assert_called_once()
+
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
@@ -77,8 +120,9 @@ else:
 
     def launch(self, option="--once", mode="done", login="Logged in using ChatGPT"):
         env = dict(os.environ, TEST_BEHAVIOR=mode, TEST_GATE=str(BIN / "marketing_gate.py"), TEST_LOGIN=login,
+                   MARKETING_MEMORY_PRESSURE="1",
                    OPENAI_BASE_URL="https://fixture.invalid", OPENAI_API_KEY="fixture", CODEX_API_KEY="fixture")
-        p = subprocess.run(self.cmd+[option], env=env, text=True, capture_output=True, timeout=20)
+        p = subprocess.run(self.cmd+[option], env=env, text=True, capture_output=True, timeout=WORKER_TIMEOUT)
         self.assertNotIn("sensitive stderr", p.stderr)
         self.assertNotIn("private contents", p.stdout+p.stderr)
         return p
@@ -139,7 +183,7 @@ else:
         self.launch(mode="done")
         self.assertEqual((self.runtime / "stub-calls").read_text().splitlines(), ["a"])
 
-    def run_with_policy(self, policy, mode="done"):
+    def run_with_policy(self, policy, mode="done", pressure="1"):
         cfg = SimpleNamespace(catalog=self.catalog, runtime=self.runtime, codex=str(self.stub),
                               template=self.template, interval=120)
         self.runtime.mkdir(mode=0o700, exist_ok=True)
@@ -148,7 +192,8 @@ else:
         self.catalog.write_text(json.dumps(catalog))
         supervisor = worker.Supervisor(cfg)
         with patch.object(worker.pacing, "plan", return_value=policy), patch.dict(
-                os.environ, {"TEST_BEHAVIOR": mode, "TEST_GATE": str(due.GATE)}):
+                os.environ, {"TEST_BEHAVIOR": mode, "TEST_GATE": str(due.GATE),
+                             "MARKETING_MEMORY_PRESSURE": pressure}):
             supervisor.wake()
             for thread in supervisor.threads.values():
                 thread.join()
@@ -162,6 +207,15 @@ else:
         policy.update(included_exhausted=False, level=2, interval_minutes=15)
         self.assertEqual(self.run_with_policy(policy)["target_lanes"], 4)
         self.assertEqual(set((self.runtime / "stub-calls").read_text().splitlines()), {j["group"] for j in jobs})
+
+    def test_memory_pressure_limits_new_lanes(self):
+        jobs = self.setup_jobs([(x, x) for x in ["one", "two", "three"]])
+        policy = {"included_exhausted": False, "level": 2, "interval_minutes": 15}
+        self.assertEqual(self.run_with_policy(policy, pressure="4")["target_lanes"], 0)
+        self.assertFalse((self.runtime / "stub-calls").exists())
+        health = self.run_with_policy(policy, pressure="2")
+        self.assertEqual(health["target_lanes"], 1)
+        self.assertEqual(len((self.runtime / "stub-calls").read_text().splitlines()), 1)
 
     def test_exhaustion_releases_dead_extra_without_starting_model(self):
         job, = self.setup_jobs([("daily", "business")])
@@ -191,9 +245,11 @@ else:
 
     def test_quota_survives_restart_and_yields(self):
         jobs = self.setup_jobs([("one", "a")])
+        started = int(datetime.now(timezone.utc).timestamp())
         self.launch(mode="quota")
         self.assertIsNone(due.gate(jobs[0], "status")["active"]["expires"])
-        self.assertGreaterEqual(self.state()["cooldowns"]["*"] - int(datetime.now(timezone.utc).timestamp()), 3597)
+        # The hour-long cooldown is set while the worker runs, so measure from launch (load can stretch the run).
+        self.assertGreaterEqual(self.state()["cooldowns"]["*"] - started, 3597)
         self.launch(mode="done")
         self.assertEqual((self.runtime / "stub-calls").read_text().splitlines(), ["a"])
 

@@ -21,6 +21,8 @@
 //                                                  phrase, rules checklist and the business's banned words. A Short
 //                                                  scheduled more than an hour ahead is a defect: make it public now
 //                                                  (yt-api.mjs publish) or hold it
+//   node shorts.mjs notes <script-review.json>     the script writer's notes: every round so far tallied by score,
+//                                                  the scores never at the mean the gate needs, the mechanic beats named
 //   node shorts.mjs views                          per app: Shorts views on public Shorts only, and whether a live or
 //                                                  scheduled Short exists (what app-marketing reads)
 //   node shorts.mjs rules <app> [--checklist FILE --episode ID]   the reviewer pack's rules: this skill's, the app's
@@ -44,6 +46,7 @@ import { readFileSync, writeFileSync, readdirSync, existsSync, statSync, mkdirSy
 import { join, dirname, isAbsolute, resolve as absolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { checkVoice } from '../../youtube-shorts/scripts/voice-review.mjs';
 
 // Analytics settle 48–72 hours after the day they describe, so the first real read is at day 3.
 export const READS = [3, 7, 28];
@@ -262,13 +265,15 @@ export const STORY_MIN = 8, STORY_MEAN = 9, DESIGN_MIN = 8;
 export const SERIF = /\b(serif|times|georgia|garamond|baskerville|palatino|didot|bodoni|iowan|charter|cochin|hoefler|caslon|new york|merriweather|playfair|lora|cormorant|crimson|slab|rockwell|courier|typewriter|bookman|cambria|century schoolbook|constantia|minion|mrs eaves|sabon|athelas|clarendon|superclarendon|charis|literata|fraunces|spectral|domine|bitter|zilla|arvo)\b/i;
 export const isSerif = font => SERIF.test(String(font ?? '').replace(/sans[- ]?serif/gi, ''));
 export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p, 'utf8')), exists = existsSync } = {}) {
-  if (episode.legacy || episode.videoId) return [];
+  if (episode.videoId) return [];
   const out = [], id = episode.id;
   const load = (field, how) => {
     const file = episode[field];
     if (!file) { out.push(`${id} has no ${field}: ${how}`); return null; }
     if (!exists(file)) { out.push(`${id}: its ${field} ${file} is missing`); return null; }
-    return read(file).final ?? null;
+    const final = read(file)?.final;
+    if (!final) out.push(`${id}: missing final verdict in ${field}`);
+    return final;
   };
   const scored = (scores, names) => names.map(n => [n, Number(scores?.[n])]);
   const story = load('scriptReview', 'judge the script before any footage (references/creative.md, "The script gate") and point scriptReview at the result');
@@ -280,6 +285,12 @@ export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p,
     const found = story.disclaimers?.found ?? [];
     if (story.disclaimers?.count !== 0 || found.length) out.push(`${id}: the script carries ${story.disclaimers?.count ?? 'uncounted'} disclaimers, disclosures or caution lines (${found.join('; ') || 'not listed'}); the count must be 0`);
   }
+  if (!episode.voiceReview || !episode.file || !episode.scriptReview) {
+    out.push(id + ': provide voiceReview, scriptReview and the master file for the voice checks');
+  } else {
+    try { checkVoice(dirname(episode.voiceReview), episode.file, episode.scriptReview, episode.voiceReview); }
+    catch (error) { out.push(id + ': voice review failed. ' + error.message); }
+  }
   const design = load('designReview', 'have a fresh designer judge the cut (references/creative.md, "The reviewer panel") and point designReview at the result');
   if (design) {
     const low = scored(design.scores, DESIGN_CRITERIA).filter(([, v]) => !(v >= DESIGN_MIN)).map(([n, v]) => `${n} ${Number.isFinite(v) ? v : 'unscored'}`);
@@ -290,6 +301,29 @@ export function reviewProblems(episode, { read = p => JSON.parse(readFileSync(p,
     if (serif.length || design.serif !== false) out.push(`${id} uses a serif font (${serif.join(', ') || 'the designer saw serif type'}); every word on screen and on the cover is a simple sans-serif (James, 2026-12-02)`);
   }
   return out;
+}
+
+// The writer's notes for the next script round (references/creative.md, "The script gate" step 4): every round so far,
+// tallied by score. A score that sits below the mean the gate needs, round after round, is what to fix; the last
+// round's notes alone sent Data Center's writer back and forth for 39 rounds (2026-12-08 and 09).
+export function scriptNotes(review) {
+  const rounds = (Array.isArray(review) ? review : review?.rounds ?? []).filter(r => r?.story?.scores);
+  const score = (r, n) => Number(r.story.scores[n]);
+  const means = rounds.map(r => STORY_CRITERIA.reduce((a, n) => a + score(r, n), 0) / STORY_CRITERIA.length);
+  const criteria = STORY_CRITERIA.map(name => {
+    const short = rounds.filter(r => !(score(r, name) >= STORY_MEAN));
+    const reasons = [...new Set(short.map(r => r.story.reasons?.[name]).filter(Boolean))];
+    return { name, best: rounds.length ? Math.max(...rounds.map(r => score(r, name))) : null, belowMean: short.length, last: rounds.length ? score(rounds.at(-1), name) : null, reasons: reasons.slice(-5) };
+  }).sort((a, b) => b.belowMean - a.belowMean || a.best - b.best);
+  const mechanicBeats = rounds.flatMap(r => r.story.mechanicBeats ?? r.story.mechanic_beats ?? []);
+  return {
+    rounds: rounds.length,
+    bestMean: means.length ? Math.round(Math.max(...means) * 100) / 100 : null,
+    neverReached: criteria.filter(c => rounds.length && c.best < STORY_MEAN).map(c => c.name),
+    criteria,
+    mechanicBeats: { rounds: rounds.filter(r => (r.story.mechanicBeats ?? r.story.mechanic_beats ?? []).length).length, recent: mechanicBeats.slice(-6) },
+    next: 'Read references/passed-scripts.md, then fix the scores in neverReached first. Answer a mechanic beat by making it the buyer\'s own choice with its payoff in the same shot, not by cutting to a result.',
+  };
 }
 
 // Music beds are claimed when the episode is started, so Shorts made in parallel never share one. A bed is taken
@@ -326,7 +360,7 @@ export function record(registry, episode, { recent = 6, profile = null, checkRul
   const merged = index < 0 ? { status: 'idea', metrics: [], ...episode } : { ...registry.episodes[index], ...episode };
   const refused = findable(merged, { profile, app: registry.apps[merged.app] ?? null });
   if (refused) throw new Error(refused);
-  if (!merged.legacy && ['rendered', 'scheduled'].includes(merged.status)) {
+  if ((!merged.legacy || !merged.videoId) && ['rendered', 'scheduled'].includes(merged.status)) {
     if (merged.music && !merged.musicClaimedAt) throw new Error(`${merged.id}: claim its music first (node shorts.mjs claim ${merged.id} --app ${merged.app} --music "loop|loop")`);
     const missing = checkRules?.(merged) ?? [];
     if (missing.length) throw new Error(missing.join('\n'));
@@ -353,7 +387,7 @@ export function due(registry, { now = new Date(), profiles = [] } = {}) {
   for (const e of registry.episodes) {
     if (e.status === 'held' && selling(e.app)) recheck.push({ episode: e.id, app: e.app, videoId: e.videoId ?? null });
     if (PUBLIC.includes(e.status) && e.videoId && selling(e.app)) {
-      const missing = followUpMissing(e, now);
+      const missing = followUpMissing(e, now, registry.episodes);
       if (missing.length) followUp.push({ episode: e.id, app: e.app, videoId: e.videoId, missing });
     }
     if (e.status === 'scheduled' && !e.legacy && !selling(e.app)) { hold.push({ episode: e.id, app: e.app, videoId: e.videoId ?? null, publishAt: e.publishAt ?? null }); continue; }
@@ -374,11 +408,14 @@ export function due(registry, { now = new Date(), profiles = [] } = {}) {
 // What a public Short still lacks from "After it is public" in references/guidelines.md: the channel's first comment,
 // pinned, and a Related video (the one link on a Short that clicks). `yt-api.mjs comment` records the comment;
 // `mark` records the pin and the Related video set in Studio.
-export function followUpMissing(e, now = new Date()) {
+// A Related video that was pulled after it was set shows viewers nothing, so it counts as missing.
+export function followUpMissing(e, now = new Date(), episodes = []) {
   if (e.kind === 'walkthrough') return [];
   // An experiment's control arm (E2 arm B) holds the comment and Related video until `followUpAfter`; TikTok still goes.
   if (e.followUpAfter && new Date(now) < new Date(e.followUpAfter)) return [!e.tiktok?.url && !e.tiktok?.skip && 'tiktok'].filter(Boolean);
-  return [!e.comment?.id && 'comment', !e.comment?.pinnedAt && 'pin', !e.relatedVideo?.videoId && 'related video',
+  const target = e.relatedVideo?.videoId && episodes.find(x => x.videoId === e.relatedVideo.videoId);
+  const relatedGone = !e.relatedVideo?.videoId || Boolean(target && !PUBLIC.includes(target.status));
+  return [!e.comment?.id && 'comment', !e.comment?.pinnedAt && 'pin', relatedGone && 'related video',
     // tiktok.skip names why a Short stays off TikTok (a duplicate upload, a stale launch date): `mark --tiktok-skip WHY`.
     !e.tiktok?.url && !e.tiktok?.skip && 'tiktok'].filter(Boolean);
 }
@@ -650,6 +687,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       break;
     }
     case 'phrase': print(await phrase(registry, rest[0], { profiles, tries })); break;
+    case 'notes': print(scriptNotes(JSON.parse(readFileSync(rest[0], 'utf8')))); break;
     case 'views': print(views(registry, { profiles })); break;
     case 'rules': {
       const r = rules(rest[0], { profiles });
@@ -669,7 +707,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     case 'link': print(link(registry, rest[0], rest[1] ?? 'youtube-shorts')); break;
     case 'status': print(status(registry, { now, profiles })); break;
     default:
-      console.error('usage: node shorts.mjs roster|sync|record <episode.json>|phrase <app> [--try "a|b"]|claim <episode> --app A --music "a|b"|check|views|rules <app> [--checklist FILE --episode ID]|due|mark <episode> [--pinned ID] [--related VIDEO] [--tiktok URL]|link <app> <campaign>|status [--registry PATH] [--profiles DIR] [--now ISO]');
+      console.error('usage: node shorts.mjs roster|sync|record <episode.json>|phrase <app> [--try "a|b"]|claim <episode> --app A --music "a|b"|check|views|notes <script-review.json>|rules <app> [--checklist FILE --episode ID]|due|mark <episode> [--pinned ID] [--related VIDEO] [--tiktok URL]|link <app> <campaign>|status [--registry PATH] [--profiles DIR] [--now ISO]');
       process.exitCode = 2;
   }
   } catch (error) {

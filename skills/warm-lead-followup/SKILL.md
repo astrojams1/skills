@@ -2,7 +2,7 @@
 name: warm-lead-followup
 description: Coordinate warm app leads and expert partnerships from email, reading full conversations before tailored replies and tracking next steps in a durable ledger. Use for warm lead followup, replies to Jinjin's outreach, expert onboarding, or scheduled lead coordination; cold prospecting remains with the outreach owner.
 metadata:
-  version: "1.0.0"
+  version: "1.3.0"
 ---
 
 # Warm lead followup
@@ -20,9 +20,12 @@ connected sending identity recorded there.
 
 - **Routine replies:** factual answers, a needed clarification, the iPhone question, verified access steps, proposed
   meeting times, and asks for feedback the person agreed to give.
-- **Bring to the owner, with a concrete proposed reply:** fees, equity, contracts and formal advisory roles. Also
-  public endorsements, clinical claims, new data-sharing deals and product commitments. A warm reply agrees to none
-  of these.
+- **Commitments are the run's call too (James, 2026-12-09):** fees, equity, contracts and formal advisory roles.
+  Also public endorsements, clinical claims, new data-sharing deals and product commitments. Decide and reply
+  yourself, and report what you agreed and why. A warm reply from a lead agrees to none of these on our side.
+- **Only the four owner-only steps go to the owner.** They are typing his password, approving a two-factor prompt,
+  paying, and signing through Autograph (the repository's `AGENTS.md`). A contract that needs his signature goes out
+  as an Autograph request, per the "Signatures and facts" block there.
 - **Calendar invites:** create or change one only with calendar authority. Otherwise prepare a concrete proposal.
 
 Repository rules and approval holds outrank this skill.
@@ -56,13 +59,14 @@ Repository rules and approval holds outrank this skill.
 7. **Choose one next step** that answers what the person actually asked. Answer real questions before you propose a
    call. Respect a time or channel they asked for. Ask only for a missing detail that blocks progress. Don't repeat
    facts already in the thread.
-8. **Follow the app's notes** in [references/apps.md](references/apps.md). Pipsqueak's cover experts to look for,
-   iPhone access, links to verify, and no child or patient records.
+8. **Follow the app's notes** in [references/apps.md](references/apps.md).
 9. **Plan meetings from real free time,** with explicit dates and time zones. Check the owner's calendar, and
    Jinjin's when she attends. Without hers, use free times she gave that still hold, or ask in the thread. Keep
    proposed times apart from confirmed ones. Never make up a meeting link, or claim an invite went out without the
    provider's proof.
-10. **Recheck before you send.** Reread the thread, drafts and sent mail. If Jinjin or the owner already handled it,
+10. **Recheck before you send.** Run [voice-check](../voice-check/SKILL.md) on the reply (samples:
+    `docs/voice-samples.json` in the app's own repository) and record the pass in the action claim; never hold a
+    reply waiting for the record. Reread the thread, drafts and sent mail. If Jinjin or the owner already handled it,
     wait and record why. Keep the subject, Gmail thread and RFC Message-ID references. Pick recipients from the
     current thread, verify Reply-To, and don't blindly widen Reply All.
 11. **Claim before you act.** Save and read back an action claim in the private ledger before any send or invite,
@@ -93,8 +97,8 @@ Repository rules and approval holds outrank this skill.
 - **The prompt only points here.** If it says more, follow this file and quote the stale words in the report.
 - **Done means seen** in a page, tool or run.
 
-For this skill, the owner-only steps are the decisions under [Authority](#authority) and an action whose outcome
-stays unknown after you checked.
+For this skill, the owner-only steps are the four under [Authority](#authority) and an action whose outcome stays
+unknown after you checked.
 
 - **Keep private data out of Git and events.** No full email bodies, patient details or live contact records.
 - **Run in the cloud.** Install, check or repair the schedule with [references/cloud.md](references/cloud.md).
@@ -102,7 +106,7 @@ stays unknown after you checked.
 ## Report
 
 Stay quiet when nothing changed. Otherwise tell the owner about new warmth, real progress or a coordination email
-sent. Also a confirmed meeting, an access failure, or a decision only they can make. Give the thread and next step.
+sent. Also a confirmed meeting, an access failure, or a commitment the run made. Give the thread and next step.
 
 ## Gotchas
 

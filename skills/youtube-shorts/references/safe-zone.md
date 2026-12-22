@@ -17,11 +17,9 @@ by its owner (frame pixels, 1080×1920):
 | Action rail | x > 898, y > 1061 | Like, comment, save, share, remix, then the sound thumbnail at the bottom |
 | Bottom stack | y > 1534, x < 898 | Channel row (with Subscribe, or Analytics for the owner), the title, "Public · N views" and a "Share your video" button for the owner, then the progress bar at y 1913 |
 
-The player is aspect-fill above the tab bar. The frame's full height shows
-(scale 1.238 on that screen, 2,377 of the screenshot's 2,622 rows), so the
-sides are what give. A taller phone (20:9 and up, common on Android) crops
-more from the sides; a 16:9 phone crops none. The overlay is not part of the
-video, so a browser preview, an editor or the rendered file never shows it.
+The player is aspect-fill above the tab bar, so the sides are what give. A
+taller phone (20:9 and up, common on Android) crops more from the sides; a
+16:9 phone crops none.
 
 ## Where information goes
 
@@ -44,25 +42,15 @@ title does not reach them.
   lines, and a Related video link adds a row above the title.
 - **Backgrounds, motion and devices may bleed.** Only information is
   confined; colour, texture and movement should fill the frame so the crop
-  never shows an edge. A phone running off the bottom edge under the title
-  reads as intended; one ending just under the title reads as a mistake.
-- **Proportion, not just position.** The box is nearly 2:3. A layout scaled
-  down into it leaves the product small and the type too big; recompose it
-  (SKILL.md, "Compose for it").
+  never shows an edge.
 
 ## Published figures
 
 No platform publishes margins for organic Shorts. The figures that circulate
-are for vertical ads, and disagree:
-
-- 288 px top, 672 px bottom, 48 px left, 192 px right (an 840×960 area),
-  attributed to Google's vertical-ads safe-zone image
-  ([Socialync](https://www.socialync.io/tools/safe-zones/youtube-shorts),
-  [Strike Social](https://strikesocial.com/blog/maximize-ad-visibility-and-cut-through-the-noise-with-safe-zone-guides)).
-  The large bottom margin leaves room for an ad's call-to-action card.
-- 241 px top, 381 px bottom, 60 px left, 201 px right, measured from ad
-  previews in March 2026 ([AdKit](https://adkit.so/tools/safe-zones/youtube)).
-  These agree with the 2026-10-21 measurement above to within 25 px.
+are for vertical ads: 288 px top, 672 px bottom, 48 px left and 192 px right,
+attributed to Google's vertical-ads image
+([Socialync](https://www.socialync.io/tools/safe-zones/youtube-shorts)). The
+large bottom margin leaves room for an ad's call-to-action card.
 
 Use `safe` for organic Shorts. For an ad, keep the bottom 672 px clear as
 well.
@@ -82,18 +70,11 @@ player, or the ledger has no measurement for a device that matters.
    `python3 scripts/fit-screenshot.py --frame frame.png --screenshot shot.png --diff diff.png`.
    YouTube's controls are white in `diff.png`.
 4. Read each control's box off the screenshot (in screenshot pixels) and pass
-   them as `--mark x0,y0,x1,y1`. The output gives each in frame pixels, and
-   `visible` gives the side crop. Keep the marks. With `--preview new.png`
-   the same call lays those controls over any new frame. That is how to see
-   a new cut as a viewer will before it is uploaded. Mark tightly; white video
-   inside a mark comes along, and avatars and YouTube's glass pills are not
-   carried over.
+   each as `--mark x0,y0,x1,y1`, marked tightly (the script's docstring says
+   what it prints). Keep the marks for `--preview`.
 5. Record the measurement in the ledger. If it moves a zone, change
-   `assets/zones.json` (keep `safe` at least `margin` px clear of every zone;
-   `tests/youtube-shorts/safe-zone.test.mjs` checks) and add a version row.
-
-Screenshots of the owner's own channel show their face, handle and analytics:
-record the numbers, not the image, in a public repository.
+   `assets/zones.json` and the numbers on this page, then run
+   `bin/test youtube-shorts`, and add a version row.
 
 ## Not yet measured
 

@@ -12,16 +12,16 @@ says "posting a few variations of a video is ok". Three strikes in 90 days can t
 
 For this pipeline:
 
-- **Vary the bed.** `soundtrack.mjs` derives tempo, key, progression, pattern and feel from a seed (default: the
-  output file's name). Record its printed signature as the episode's `music`. `shorts.mjs record` warns on a
-  repeat. The first Füd series shared one bed across three Shorts before this rule existed.
+- **Vary the bed.** Each Short's music is arranged fresh for it (`app-shorts/references/creative.md`, "Sound").
+  `shorts.mjs claim` refuses a bed used by a Short public within 14 days, and `record` warns on a repeat. The
+  first Füd series shared one bed across three Shorts before this rule existed.
 - **Vary the input and the hook,** not just the caption text. A series is the same shape with a different real
   moment each time.
-- **A human approves each concept and watches each final cut** before it is posted. Automate rendering, checks and
-  packaging, not taste.
+- **No person approves a concept or a cut (James, 2026-12-09).** Taste is still judged before posting, by fresh
+  reviewers rather than the run that made the Short: the script gate judges each concept and the reviewer panel each
+  final cut (`app-shorts/references/creative.md`, "The script gate" and "The reviewer panel").
 
-Enforcement is active. YouTube's CEO named low-quality AI content a 2026 priority. Such channels were
-terminated in late January 2026 (tubefilter.com/2026/01/29/youtube-ai-slop-channel-crackdown-bans).
+Enforcement is active (tubefilter.com/2026/01/29/youtube-ai-slop-channel-crackdown-bans).
 
 ## Inauthentic content (monetisation)
 
@@ -40,10 +40,9 @@ whenever a Short adds realistic generated imagery or voice. API: `status.contain
 
 ## Made for kids
 
-Set every Short "not made for kids" (`selfDeclaredMadeForKids: false`): the owner's rule, 2026-11-12, because "made
-for kids" turns off comments and Test & Compare. Pitch each Short to parents and players (titles, hashtags such as
-#parenting, descriptions). YouTube may override the setting on its own review; if it does, record it in the
-ledger. (support.google.com/youtube/answer/9528076)
+Every Short is "not made for kids" (James, 2026-11-12); "made for kids" turns off comments. `yt-api.mjs` sets it.
+Pitch each Short to parents and players (titles, hashtags such as #parenting, descriptions). If YouTube overrides
+the setting on its own review, record it in the ledger. (support.google.com/youtube/answer/9528076)
 
 ## One channel or several
 

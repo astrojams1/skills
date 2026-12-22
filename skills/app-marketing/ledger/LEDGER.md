@@ -126,3 +126,93 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.40.0 | 2026-12-03 | `marketing.mjs lifetime --write` also stores Apple's one-time snapshot days as an `asc-snapshot` row (only when it adds days), so `youtube-growth` can judge Shorts older than the daily pulls. The Mac pass takes every `retire-short` Short back to private and never skips an app; Shorts are judged as `youtube-growth` 1.16.0 says. | The owner (James, 2026-12-03), after 67 of 72 Shorts read "inconclusive" and none had been retired: "poor performing shorts should be retired. such a high inconclusive rate is unacceptable. retire-app is wrong. you are shit at making good shorts so trying 3 ideas has near certainty to have no effect. because you are so shit you need to keep trying new ideas forever." |
 | 1.40.1 | 2026-12-03 | Directory forms count only with the site's own confirmation page; a form with none is skipped. A submission already sent with no receipt stays in the shared gate's `held` map and `reconcile`, not in `left_open` or a problem line each run. A PR a cloud session cannot merge stays open and green, and the Mac pass merges it; no merge is ever the owner's step. | `submission-receipt-missing` was recorded on three days for the same three held actions (Base31, Indie App Catalog, a Newsworthy IndexNow ping), which the gate already tracks. The 2026-12-03 run then told James a merge needed him (James: "nothing ever needs my merge"). |
 | 1.41.0 | 2026-12-03 | Owner-only means a password, a two-factor prompt, a payment or a signature. The Mac pass reads the App Store Connect provider token, checks TikTok's account status and emails the Hacker News moderators itself. `log` refuses a standing problem line for any other step. | James, 2026-12-03, on five problems a run had labelled his: "The rest of them are all bullshit and you can do them yourself, and you should ... add instructions so that you don't get stuck on this bullshit in the future." |
+| 1.41.1 | 2026-12-04 | No email carries an opt-out line; any no is still honoured (SKILL.md Never, references/pitches.md) | James, 2026-12-04: "you don't need a opt-out message for a personal email. That is so stupid. You should always not have that." The senders in app-sites and ouro-apps drop it in their own PRs |
+| 1.42.0 | 2026-12-04 | Ouro pitches CC Jinjin at her +ouro address and may mention her as James's wife and business partner (references/pitches.md) | James, 2026-12-04, in chat. The sender change is in app-sites |
+| 1.43.0 | 2026-12-06 | Invent reads app-sites `OKR.md` first; each idea and experiment names its `okr` effort and expected downloads a week, and is read 7 days after it ships (a dead one retires then; no winner before its `judge` date) | Growth OKRs (James, 2026-12-06), skills#408. Row added with 1.44.0, which found it missing |
+| 1.44.0 | 2026-12-06 | Every marketing email that isn't a reply (cold first emails, follow-ups, newsletters) ends under the signature with the business's postal address, text and HTML; for app pitches James's home address, kept in app-sites `docs/facts.md` and added by the sender; answers to replies leave it out; still no opt-out line (SKILL.md Authority and Never, references/pitches.md, references/channels.md) | James, 2026-12-06, in chat, after being told US CAN-SPAM generally requires a postal address in commercial email. Replaces the 2026-11-12 "no address" decision. The sender change is in app-sites; app pitches stay off under the 2026-11-16 personal-Gmail rule |
+| 1.44.1 | 2026-12-06 | Reddit is closed: no post, comment or reply, and no draft for the owner to post. It moves from "Not operable today" to a declined channel, and Invent's resource-list family no longer names subreddit wikis (references/channels.md, references/invent.md). The `reddit-posting` skill is retired. Reading Reddit for research is still fine | James, 2026-12-06, in chat, on a Reddit draft he had been asked to post: "no reddit posts. reddit sucks" |
+| 1.45.0 | 2026-12-06 | SKILL.md and references pruned (141 to 106 KB): incident stories, owner quotes and restated `marketing.mjs` refusals cut to pointers; every rule keeps its source tag. `tests/app-marketing/docs.test.mjs` guards the stored-prompt sections, the cloud pass table, the blockers `log` accepts, the email rules and the Show HN limits; `tests/test_app_marketing_doc_links.py` guards links and quoted-heading pointers. No behavior change | An audit of agent-facing text: rules a check can catch move into checks; history, quotes and rationale go to git history |
+| 1.45.1 | 2026-12-07 | channels.md: promotional text leaves the App Store search row (Apple: it does not affect search rank; it stays a conversion surface); the holiday in-app events row says the search event card shows only to past downloaders and that Apple reports an event's own downloads only from 5 first-time downloads | marketing-research brief 2026-12-07, P-045 and P-046 (Apple's search page, read 2026-12-07) |
+| 1.46.0 | 2026-12-09 | Harness anti-pattern audit: "in full" dropped from the reads of channels, content and Invent; Invent's five-idea floor and three-beyond-email-and-Shorts floor now say why; pitches.md step 5 says when a helper per app pays off instead of mandating one, and why lines are checked before the merge (the merge sends); the Mac pass's Never list loses "exactly"; both reports name task and environment problems. Run rules, gates, caps and pointer headings unchanged | Anthropic's "Unhobbling agent harnesses" (2026-12-08): no urging words, no mandated delegation, reasons beside rules, and unattended runs need a place to report environment problems |
+| 1.47.0 | 2026-12-09 | Copy rules deleted: the pitch standard no longer prescribes a one-sentence "what the app is" plus "why their readers care", an "ask about their readers" question, a required offer, a 120-word cap, the no-link arm's "I'll send the link on a reply" line, the follow-ups' "one new concrete thing", or "plainly and briefly" for answers; the sign-off rule no longer forbids naming yourself in the body; content.md's "plain, specific and short" voice and channels.md's "factual and brief" review and comment replies are gone. Facts, laws, platform rules and every James-dated rule stay; each hole points to the neighbor test | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
+| 1.48.0 | 2026-12-09 | pitches.md: the Write and Answer steps run the voice-check skill on every text (samples in app-sites `docs/voice-samples.json`); the queue's pitch and `follow-up` lines carry its `voiceCheck` record; a follow-up the sender holds for it (`voiceHeld`) gets a checked `follow-up` line. No style rule added | James, 2026-12-09: "i want you to reliably write authentic sounding email across all marketing efforts"; the sender now refuses cold pitches without a recorded pass (astrojams1/app-sites#451) |
+| 1.48.1 | 2026-12-09 | The Mac pass's Measure step reads a page's Search Console queries (question filter link in the marketing map) when an experiment waits on them; every app showcase is now a Search Console property | X tip (Miracle Nnamdi, 2026-12-09) via article-intake: the P-028 experiments in eight app profiles waited on a Search Console read that had no property to read |
+| 1.48.2 | 2026-12-10 | The Mac pass judges Clean Streets experiments marked `read=search-console`, since its cloud runs cannot open Search Console; on the first pass of each month it reads every site's searches for ones no page answers; the read itself (whole query list first, filters second) lives in the marketing map | X tip (Tom Otto, 2026-12-10) via article-intake: cleanstreets#1029 ships a page whose only measure is Search Console clicks |
+| 1.49.0 | 2026-12-11 | The Mac pass carries a daily Vegas Microworks Upwork job (`docs/upwork.md` in vegas-microworks) | James, 2026-12-11: "finding new Upwork jobs should be a daily task, part of our normal Vegas MicroWorks marketing efforts"; only the Mac has his signed-in Chrome |
+| 1.49.1 | 2026-12-12 | Record a missing test session as its own Shorts capture problem. | Moment to Meaning’s web app opened at sign-in, and an independent Rhythm capture worked in the same unattended run. |
+| 1.49.2 | 2026-12-12 | Record when the Mac runner cannot reach the signed-in browser for Shorts follow-up. | The YouTube API worked. The runner had no native browser tools, and macOS did not grant it capture or input access. |
+| 1.50.0 | 2026-12-12 | Route cuts and revisions to Astra 6.3. Keep the current reviewers and publisher. | James gave Codex creation only. |
+| 1.50.1 | 2026-12-12 | Retry setup and resume partial Vegas work on the next daily pass. | A partial pass used to count as a full week. |
+| 1.50.2 | 2026-12-14 | Search guides open with a passage that answers the exact question, and AI-citation reads span weeks. `llms.txt` and schema count as no measured reach. | Marketing research 2026-12-14 (P-059, P-051): Ahrefs and AgentGEO found clearer answers get cited, and bots rarely fetch llms.txt. |
+| 1.50.3 | 2026-12-14 | The maker's designer answers `device`, and `create-short.py` refuses a handoff unless no frame shows the product inside a phone, bezel, notch, window or other surround. | On 2026-12-14 three of four Astra cuts (LOB, Giraffe Stretch, Data Center) came back framed in a phone or an airplane window, which guideline 4 bans, though the maker's designer had passed each; every one cost a revision round. |
+| 1.50.4 | 2026-12-14 | Match published examples to the live app when a test session is missing. Check saved candidates against today’s design and caption rules. | A new reply needed an account even though Moment to Meaning already shows a bedtime exchange. A cached candidate could skip the designer’s device check. |
+| 1.50.5 | 2026-12-15 | `create-short.py` holds the words in `captions.srt` to 4.5:1 and refuses a caption Vision cannot read. Other text Vision finds no longer fails a cut. | Data Center's pixel-art windows read as "OBBBEERER" and Pipsqueak's dimmed score numbers as "34", so two cuts with captions above 12:1 came back without a candidate. The rule was always about captions (app-shorts, A run, step 6). |
+| 1.50.6 | 2026-12-15 | The maker sends its designer `app-shorts` `assets/designer-prompt.md`, the prompt the Mac pass judges with. | See app-shorts 2.24.3. |
+| 1.50.7 | 2026-12-16 | The Shorts maker uses a recording or the product's own view or engine, never a screen rebuilt from pieces, and answers `NEEDS_TAKE` when no take fits. | On 2026-12-16 Moment to Meaning and the Vegas job day sheet each failed three designer rounds on rebuilt screens that read as wireframes. Plenty (its own widget views) and Data Center (its own engine) passed. |
+| 1.50.8 | 2026-12-18 | The Mac pass no longer carries the Upwork job, and no run opens upwork.com. | EXP-021's verdict: 4 proposals, no client reply; Upwork's help center bans unapproved automation, browser tools included, with no exceptions. |
+| 1.50.9 | 2026-12-18 | The separate Vegas Upwork report uses the official connection. The app pass still skips this work. | The owner wants the full paid month. Upwork allows scheduled reads and requires confirmation to submit. |
+| 1.50.10 | 2026-12-19 | `create-short.py` fails a cut whose caption words are under 60 px tall. | Told to enlarge the game, the maker shrank two captions to 53 and 59 px. Its own designer passed the cut and the panel found the breach of guideline 11. Every caption of the four Shorts posted December 16 and 17 passes the check. |
+| 1.51.0 | 2026-12-19 | Cloud and Mac share each live app’s feedback and campaign brief. Pass the same idea to the maker. | Compare user needs with the listing and judge the channels on one outcome. |
+
+## 1.52.0 · 2026-12-19
+
+Carry the visual brief through retries and check both development cuts at handoff (James, 2026-12-19).
+
+## 1.52.1 · 2026-12-19
+
+Check subtitle size and contrast on the matching row and cue. A journal repeated the same words below it.
+
+## 1.53.0 · 2026-12-20
+
+Check the script and heard master even on saved candidates. James flagged clipped lines and rushed speech in One More Book.
+
+## 1.53.1 · 2026-12-20
+
+Two fresh designers must pass the same finished Short before handoff, and three misses in a run mean a new take. On December 20 a Pipsqueak cut missed five of the maker's designers, passed the sixth, and then failed the Mac pass's designer on motion and polish.
+
+## 1.53.2 · 2026-12-20
+
+The Shorts maker no longer asks designers to judge its own cut, and `create-short.py` no longer checks for their verdict. They run on the maker's model and did not predict the gate: on December 15 they passed all 14 cuts and independent designers passed 1. Two of them passed a Pipsqueak cut under the 1.53.1 rule, and the Mac pass's designer then scored it motion 5 and polish 4. The Mac pass's panel is the only design judge.
+
+| 1.54.0 | 2026-12-20 | Expose rolling active installation totals in `launches --json` | Orbit needs measured use alongside first opens, with missing coverage explicit. |
+
+## 1.54.1 · 2026-12-21
+
+Search guide and site page reads now check Google's status dashboard and redo any read whose window overlaps a core
+update, a week after the rollout ends. The December 2026 core update ran from December 2 but was only announced as
+started on December 16, and finished December 18; the answer-first guide experiments shipped December 15 have before
+windows inside it. From the marketing-research brief of 2026-12-21 (P-039).
+
+## 1.54.2 · 2026-12-21
+
+The core-update reread keeps an untreated before window: the after window starts a week clear of the rollout, and the
+before window ends before both the change and the rollout. 1.54.1 moved both windows past the rollout, which put an
+already-shipped change in both (Codex review on skills#546).
+
+## 1.55.0 · 2026-12-21
+
+The Mac pass keeps a tab through a change. Both stage ends report browser counts. A successful
+update had hidden repeated first loads from the problem tracker.
+
+## 1.55.1 · 2026-12-21
+
+Match unresolved submissions to the last evidence before loading pages. Old holds caused the hourly check and the owning job to repeat the same searches. A new receipt, changed source or due retry can change the result.
+
+## 1.56.0 · 2026-12-21
+
+Keep the gate identity, contact route and response status before parsing a form reply or waiting on the page.
+A browser timeout, an unrelated inbox and a clipped tool transcript each hid evidence on earlier attempts.
+
+## 1.57.0 · 2026-12-21
+
+End routine checks for reviewed, one-time directory attempts and superseded daily notifications.
+Preserve their guards. Require a fresh reading and a new day page before a new edition can begin.
+
+## 1.58.0 · 2026-12-21
+
+Read new receipt evidence before looking up a held effect. Confirm settlement under the owning lease.
+
+## 1.58.1 · 2026-12-21
+
+James selected Opus 5.6 for the scheduled Claude tasks and Bypass Permissions on the Mac.
+The weekly Vegas pass still runs inside the daily Mac pass.

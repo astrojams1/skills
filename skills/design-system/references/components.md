@@ -1,21 +1,8 @@
 # Component Reference
 
-Detailed HTML/CSS patterns for every component in the Architectural Minimalist design system.
-
-**Color usage rule:** Primary (sage) and accent (terracotta) are strictly for interactive elements — buttons, links, active states, slider thumbs. They must never be used as background fills for headers, banners, cards, or page sections. All structural backgrounds use `bg-background` or `bg-surface`.
-
 ## Icons
 
-**Library:** All icons come from [Lucide](https://lucide.dev/). Install `lucide-react` (React) or `lucide` (vanilla JS).
-
-```tsx
-// React — import only the icons you use
-import { Minimize2, Maximize2, RotateCcw, Wand2, Sun, Moon, ChevronDown } from 'lucide-react';
-```
-
-**Sizing rule:** Every icon uses `w-5 h-5` (20px) inside buttons. The button's padding/dimensions control the touch target — the icon size stays constant.
-
-**WARNING: Lucide React icons default to 24px (w-6 h-6). You MUST explicitly add `className="w-5 h-5"` or `size={20}` to every icon.** Omitting this produces oversized icons that break the sidebar header layout — this is the #1 most common mistake.
+Set the size on every Lucide icon:
 
 ```tsx
 // CORRECT — explicit size
@@ -41,62 +28,11 @@ import { Minimize2, Maximize2, RotateCcw, Wand2, Sun, Moon, ChevronDown } from '
 </button>
 ```
 
-The only exception is inline body icons (inside text or small labels), which use `w-4 h-4` (16px).
-
-**Specific icon assignments:**
-
-| Function | Lucide Icon | Notes |
-|----------|-------------|-------|
-| Collapse sidebar | `Minimize2` | In sidebar header button row |
-| Expand sidebar | `Maximize2` | Circular floating button, top-left of main content |
-| Reset / undo | `RotateCcw` | Disabled state when nothing to reset |
-| Auto-adjust / magic | `Wand2` | Primary-tinted (`text-primary bg-primary/10`) |
-| Day mode indicator | `Sun` | `text-amber-500 fill-current` |
-| Night mode indicator | `Moon` | `text-indigo-400 fill-current` |
-| Accordion expand/collapse | `ChevronDown` | `rotate-180` when section is open |
-
-**How to choose icons for new features:** Pick the simplest outline icon from [lucide.dev/icons](https://lucide.dev/icons) that represents the _action_ (not the object). Prefer universally understood metaphors. When two icons could work, choose the one with fewer strokes.
-
-## Headers and Navigation
-
-Headers and navbars always use a neutral background with a bottom border — never a colored fill.
-
-```html
-<!-- Top navigation bar -->
-<header class="bg-background border-b border-border px-8 py-4">
-  <div class="flex items-center justify-between">
-    <h1 class="text-[26px] font-header font-medium text-text-main leading-tight">
-      App Title
-    </h1>
-    <nav class="flex items-center gap-2">
-      <!-- Use ghost buttons for nav links -->
-      <button class="inline-flex items-center justify-center font-medium transition-all duration-200
-        bg-transparent text-text-muted hover:text-primary hover:bg-primary/5 px-4 py-2 text-sm rounded-none">
-        Nav Item
-      </button>
-      <!-- Icon buttons for actions -->
-      <button class="p-2.5 rounded-full text-text-muted hover:text-primary hover:bg-secondaryHover
-        bg-transparent transition-all duration-200">
-        <svg class="w-5 h-5">...</svg>
-      </button>
-    </nav>
-  </div>
-</header>
-```
-
-**Anti-pattern — never do this:**
-```html
-<!-- WRONG: colored header background -->
-<header class="bg-primary text-white ...">
-<header class="bg-accent text-white ...">
-<header class="bg-green-600 text-white ...">
-```
+The auto-adjust `Wand2` button is primary-tinted (`text-primary bg-primary/10`).
 
 ## Sidebar Header
 
-The sidebar header contains the app name and a row of icon buttons (action buttons + collapse toggle). It uses generous padding and no bottom border — the first accordion section provides visual separation.
-
-**Alignment:** The header uses `flex justify-between items-start` so the app title and the icon button row are both **top-aligned**. The title sits at the start (left), buttons at the end (right). Both align to the top of the row — the title's larger line-height does not push the buttons down. The `items-start` (not `items-center`) is critical: it keeps the button tops flush with the first line of the title text.
+The app name and a row of icon buttons. It has no bottom border: the first accordion section separates it.
 
 ```html
 <div class="flex-col items-stretch gap-4 p-8 border-none pb-0">
@@ -130,13 +66,7 @@ The sidebar header contains the app name and a row of icon buttons (action butto
 </div>
 ```
 
-**Tooltip rule:** Every icon-only button (sidebar header buttons, floating action buttons, sidebar expand button) **must** have a `title` attribute that describes its action. Since these buttons have no visible label, the native browser tooltip is the only way users can discover their function.
-
-The app name uses `font-header` (Tenor Sans) at 26px — this is the largest text in the UI. Icon buttons in the header row use `rounded-full` with `text-text-muted` (neutral gray) as their default color, hovering to `text-primary` with a `bg-secondaryHover` background. All icons are `w-5 h-5` (20px).
-
-**Optical alignment — these three values are a tuned set:**
-
-The icon buttons must visually align with the app name's cap-height (the top of the capital letters). This requires three values working together — changing any one breaks the alignment:
+**Optical alignment.** These three values line the icons up with the app name's cap-height (the top of the capital letters). Changing any one breaks it:
 
 | Property | Required value | Why |
 |----------|---------------|-----|
@@ -144,23 +74,11 @@ The icon buttons must visually align with the app name's cap-height (the top of 
 | Button padding | `p-2.5` (10px) | Centers the 20px icon in a 40px button; icon midpoint aligns with the title's cap-height |
 | Flex alignment | `items-start` | Top-aligns the button box with the title box so the padding offset produces the correct optical position |
 
-With `items-start`, the button's top edge aligns with the title's top edge. The 10px top padding then pushes the icon center down to ~20px, which matches the cap-height of `text-[26px]` Tenor Sans. Don't use `items-center`. The title's `leading-tight` line-height is taller than the button, so centering pushes the icons too low.
-
-**Common mistakes that break the sidebar header:**
-1. **Missing icon size** — Lucide React defaults to 24px. Every icon MUST have `className="w-5 h-5"` or it will be oversized and misaligned with the title text.
-2. **Wrong flex alignment** — The parent must use `items-start`, not `items-center`. With `items-center`, the title's larger line-height pushes the smaller buttons down, breaking optical alignment with the cap-height.
-3. **Missing `p-2.5`** — The icon button wrapper needs `p-2.5` for correct optical alignment AND touch target size. Using `p-1` or `p-2` shifts the icon center up relative to the title text; no padding makes buttons tiny and misaligned.
-4. **Wrong hover color** — Icon buttons MUST use `hover:text-primary` (sage green), NOT `hover:text-text-main`. The hover transition from `text-text-muted` → `text-primary` is a core interactive pattern — it signals interactivity with the accent color. Using `hover:text-text-main` makes buttons feel dead.
+Don't use `items-center`: the title's `leading-tight` line is taller than the button, so centering pushes the icons too low. With `p-1` or `p-2` the icons sit too high; with no padding the buttons are tiny.
 
 ## Buttons
 
-All buttons share a common base:
-
-```
-inline-flex items-center justify-center font-medium transition-all duration-200
-focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primary/50
-disabled:opacity-50 disabled:cursor-not-allowed
-```
+Every button shares the Primary Button's first three lines of classes; `...` stands for them below.
 
 **Primary Button:**
 ```html
@@ -203,34 +121,9 @@ disabled:opacity-50 disabled:cursor-not-allowed
 </button>
 ```
 
-**Important:** All icon-only buttons must include a `title` attribute. Since there is no visible text label, the browser tooltip is the only discoverability mechanism.
-
-## Dark Mode Toggle
-
-A circular floating action button that switches between light and dark mode. Positioned in the main content area's top-right corner alongside other floating action buttons.
-
-```html
-<!-- Day mode: sun icon -->
-<button class="inline-flex items-center justify-center font-medium transition-all duration-200
-  focus:outline-none focus:ring-2 focus:ring-offset-1 focus:ring-primary/50
-  bg-surface border border-border text-text-main hover:bg-secondaryHover
-  shadow-lg w-12 h-12 !p-0 rounded-full hover:scale-105 transition-transform"
-  title="Switch to Dark Mode">
-  <svg class="w-5 h-5 text-amber-500 fill-current"><!-- Sun icon --></svg>
-</button>
-
-<!-- Night mode: moon icon -->
-<button class="... shadow-lg w-12 h-12 !p-0 rounded-full hover:scale-105 transition-transform"
-  title="Switch to Light Mode">
-  <svg class="w-5 h-5 text-indigo-400 fill-current"><!-- Moon icon --></svg>
-</button>
-```
-
-The sun icon uses `text-amber-500 fill-current` and the moon icon uses `text-indigo-400 fill-current`. These are the only non-design-system colors allowed — they serve as universal signifiers for day/night.
-
 ## Floating Action Buttons
 
-Circular buttons positioned absolutely in the main content area for global toggles (day/night mode, feature switches). Always grouped in the top-right corner.
+Circular buttons for global toggles (day/night mode, feature switches), grouped in the main content's top-right corner.
 
 ```html
 <!-- Container: top-right of main content -->
@@ -252,16 +145,17 @@ Circular buttons positioned absolutely in the main content area for global toggl
   <!-- Day/Night toggle -->
   <button class="... shadow-lg w-12 h-12 !p-0 rounded-full hover:scale-105 transition-transform"
     title="Switch to Night">
-    <svg class="w-5 h-5"><!-- sun or moon --></svg>
+    <svg class="w-5 h-5 text-amber-500 fill-current"><!-- Sun icon (day) --></svg>
+    <!-- or: <svg class="w-5 h-5 text-indigo-400 fill-current">Moon icon (night)</svg> -->
   </button>
 </div>
 ```
 
-Active floating action buttons use a tinted background matching the icon color (e.g., `bg-amber-100 dark:bg-amber-900/30 border-amber-500/50` for a warm toggle). Inactive buttons use the default `bg-surface border border-border`.
+An active toggle takes a background tint that matches its icon color. Amber for the sun and indigo for the moon are the only non-design-system colors allowed: they are universal signs for day and night.
 
 ## Sidebar Expand Button
 
-When the sidebar is collapsed, a circular floating button appears in the main content area (top-left) to restore it. Uses `Maximize2` (the counterpart to the `Minimize2` collapse button):
+Shown top-left in the main content only while the sidebar is collapsed:
 
 ```html
 <!-- Only visible when sidebar is collapsed -->
@@ -277,7 +171,7 @@ When the sidebar is collapsed, a circular floating button appears in the main co
 
 ## Inputs
 
-All text inputs, number inputs, selects, and textareas use sharp corners, a subtle border, and a primary-colored focus ring:
+For text inputs, number inputs, selects and textareas:
 
 ```html
 <input class="w-full px-3 py-2 bg-surface border border-border rounded-none text-base text-text-main shadow-sm
@@ -286,9 +180,7 @@ All text inputs, number inputs, selects, and textareas use sharp corners, a subt
   transition-all duration-200" />
 ```
 
-**Number input with unit suffix:**
-
-Wrap the input in a relative container and position the suffix absolutely. The input uses `pr-8` to leave room for the suffix.
+**Number input with unit suffix.** The input's `pr-8` leaves room for the suffix.
 
 ```html
 <div class="relative">
@@ -300,7 +192,7 @@ Wrap the input in a relative container and position the suffix absolutely. The i
 </div>
 ```
 
-**When to show the unit suffix:** Show it when the field is a measurement or quantity with a real unit (inches, pixels, percent, feet, degrees). Omit it for dimensionless counts or identifiers:
+**When to show the suffix:** only on a measurement with a real unit, never on a count or an identifier:
 
 | Show suffix | No suffix |
 |-------------|-----------|
@@ -335,9 +227,7 @@ A segmented control where the active item is elevated on a surface background:
 
 ## Sliders (Range Inputs)
 
-Style range inputs with the terracotta accent thumb. Must include both WebKit and Mozilla vendor styles.
-
-Key detail: the thumb border uses `var(--c-surface)` (not hardcoded white) so it adapts to dark mode.
+Include both the WebKit and the Mozilla rules.
 
 ```css
 input[type=range] {
@@ -412,8 +302,6 @@ input[type=range]:focus::-moz-range-thumb {
 
 ## Cards and Containers
 
-Cards use sharp corners, a surface background, and thin borders — never shadows for structure:
-
 ```html
 <div class="bg-surface border border-border rounded-none p-4">
   <!-- Card content -->
@@ -443,9 +331,7 @@ For read-only calculated values or summary stats:
 
 ## Control Input (Combined Input + Slider)
 
-The signature compound control of this design system. A labeled number input paired with a synchronized range slider, optional unit suffix, tip text, and an optional action button.
-
-Interaction: the label changes from `text-text-muted` to `text-primary` on group hover, providing a subtle focus cue.
+A labeled number input with a synced range slider, an optional unit suffix, tip text and an action button.
 
 ```html
 <div class="mb-5 group">
@@ -479,17 +365,9 @@ Interaction: the label changes from `text-text-muted` to `text-primary` on group
 </div>
 ```
 
-**Key details:**
-- **All sidebar controls are full width.** Inputs, toggle groups, sliders, and control inputs use `w-full` to stretch across the sidebar's content area. Never use fixed widths or partial-width controls inside the sidebar.
-- The number input uses `font-mono` for tabular digit alignment and `pr-8` to leave space for the right-justified unit suffix.
-- The unit suffix (`in`, `px`, `%`, etc.) is absolutely positioned inside the input: `absolute right-3 top-1/2 -translate-y-1/2 text-text-light text-sm pointer-events-none select-none`.
-- The slider sits directly below the input with `mb-2` spacing, creating a compact compound control.
-- Tip text uses `text-sm text-text-light` (lighter than helper text) with `min-h-[48px]` to prevent layout shift.
-- For grid layouts (e.g., two inputs side by side), wrap in `grid grid-cols-2 gap-4`.
+The tip text's `min-h-[48px]` prevents layout shift. For two inputs side by side, wrap them in `grid grid-cols-2 gap-4`.
 
 ## SVG / Canvas Measurement Annotations
-
-Apps that draw measurement lines, dimension annotations or ruler overlays on a canvas or SVG use the terracotta accent color. Never use default black or framework defaults.
 
 **Dimension line with capped ends and value label:**
 
@@ -511,9 +389,7 @@ Apps that draw measurement lines, dimension annotations or ruler overlays on a c
 ```
 
 **Key rules:**
-- **Line color:** Always `#C67D63` (terracotta accent) — never black, gray, or framework defaults
 - **Cap size:** Short perpendicular lines (~8px total) at each measurement endpoint, same terracotta color
-- **Label:** A small filled rectangle (`fill="#C67D63"`) with `rx="4"` for legibility, containing white bold text centered on the line
 - **Pointer events:** Add `pointer-events="none"` to the measurement group so annotations don't interfere with canvas interaction
 - **Scaling:** When the canvas has a dynamic scale factor, divide stroke widths, font sizes and cap sizes by the scale. Annotations then keep the same screen size at any zoom.
 - **Short measurements:** When the dimension line is very short (< ~40px rendered), offset the label above or beside the line instead of overlapping it
@@ -566,10 +442,6 @@ const renderMeasurement = (
 
 ## Dropdown (Select Menu)
 
-A custom dropdown that replaces the native `<select>` element. Uses sharp corners, border-based structure, and the warm palette. The dropdown trigger looks like a standard input; the options panel is an overlay with a subtle shadow.
-
-**Lucide icon:** Use `ChevronDown` for the dropdown indicator (same icon as accordions, rotates 180° when open).
-
 ### Basic Dropdown
 
 ```html
@@ -612,7 +484,7 @@ A custom dropdown that replaces the native `<select>` element. Uses sharp corner
 
 ### Dropdown with Micro-label
 
-Pair with the standard micro-label pattern for use inside sidebar controls:
+Inside sidebar controls, put a micro-label above the Basic Dropdown:
 
 ```html
 <div class="mb-5 group">
@@ -620,75 +492,29 @@ Pair with the standard micro-label pattern for use inside sidebar controls:
     group-hover:text-primary transition-colors cursor-default">
     Category
   </label>
-  <div class="relative">
-    <button class="w-full flex items-center justify-between px-3 py-2 bg-surface border border-border rounded-none text-base text-text-main shadow-sm
-      hover:border-primary/50 focus:outline-none focus:ring-1 focus:ring-inset focus:ring-primary focus:border-primary
-      transition-all duration-200"
-      aria-haspopup="listbox" aria-expanded="false">
-      <span class="truncate">Residential</span>
-      <ChevronDown class="w-4 h-4 text-text-muted ml-2 flex-shrink-0 transition-transform duration-200" />
-    </button>
-    <div class="absolute z-50 mt-1 w-full bg-surface border border-border rounded-none shadow-lg max-h-60 overflow-y-auto" role="listbox">
-      <button class="w-full text-left px-3 py-2 text-sm text-primary bg-primary/5 font-medium hover:bg-secondary transition-colors duration-150" role="option" aria-selected="true">Residential</button>
-      <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Commercial</button>
-      <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Industrial</button>
-    </div>
-  </div>
+  <!-- Basic Dropdown -->
 </div>
 ```
 
 ### Grouped Options
 
-For dropdowns with categorized options, use a section heading inside the panel:
+Inside the Basic Dropdown's options panel, head each group and divide the groups:
 
 ```html
-<div class="absolute z-50 mt-1 w-full bg-surface border border-border rounded-none shadow-lg max-h-60 overflow-y-auto" role="listbox">
-  <!-- Group heading -->
-  <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-text-light select-none">
-    Fabrics
-  </div>
-  <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Linen</button>
-  <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Cotton</button>
-  <!-- Divider between groups -->
-  <div class="border-t border-border my-1"></div>
-  <div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-text-light select-none">
-    Synthetics
-  </div>
-  <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Polyester</button>
-  <button class="w-full text-left px-3 py-2 text-sm text-text-main hover:bg-secondary hover:text-primary transition-colors duration-150" role="option">Nylon</button>
+<!-- Group heading -->
+<div class="px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.15em] text-text-light select-none">
+  Fabrics
 </div>
+<!-- Options as in Basic Dropdown -->
+<!-- Divider between groups -->
+<div class="border-t border-border my-1"></div>
 ```
 
-### Key Rules
-
-- **Sharp corners** — `rounded-none` on both trigger and panel (no exceptions).
-- **Border-based structure** — the panel uses `border border-border`, shadow only because it's an overlay (`shadow-lg`).
-- **Chevron sizing** — use `w-4 h-4` (inline context, same as inline body icons). Rotates 180° when open.
-- **Selected state** — `text-primary bg-primary/5 font-medium`. No colored background fills.
-- **Hover state** — `hover:bg-secondary hover:text-primary`. Warm neutral hover, not blue or gray.
-- **Trigger hover** — border lightens to `hover:border-primary/50` for a subtle interaction cue.
-- **Focus management** — trigger uses the standard focus ring (`focus:ring-1 focus:ring-inset focus:ring-primary`). Options panel should close on outside click and Escape key.
-- **Accessibility** — use `role="listbox"` on panel, `role="option"` on items, `aria-haspopup="listbox"` and `aria-expanded` on trigger, `aria-selected="true"` on active option.
-- **Full width in sidebar** — like all sidebar controls, the dropdown uses `w-full`.
-- **Max height** — `max-h-60` with overflow scroll prevents long option lists from overflowing the viewport.
+Close the options panel on an outside click and on Escape.
 
 ## Tip and Helper Text
 
-Two levels of informational text used below controls:
-
-**Tip text** (below Control Input sliders) — lighter, more guidance-oriented:
-```html
-<p class="text-sm text-text-light leading-snug mt-2 min-h-[48px]">
-  Standard residential ceilings are 96 inches (8 ft).
-</p>
-```
-
-**Helper text** (below toggle groups, computed values) — slightly darker, more compact:
-```html
-<p class="text-[12px] text-text-muted mt-2 leading-relaxed">
-  Sheer / Light Filtering
-</p>
-```
+Tip text goes below Control Input sliders (see Control Input). Helper text goes below toggle groups and computed values, with the Helper text classes from the SKILL.md Typography table.
 
 **Inline value display** (next to a label, showing current value):
 ```html

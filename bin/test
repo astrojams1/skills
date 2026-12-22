@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Run every test under tests/, so a new test runs without editing AGENTS.md.
+
+Finds tests/**/test-*.sh (bash), tests/**/test_*.py (python3) and tests/**/*.test.mjs (node --test, Node 22+).
+Usage: bin/test [-v] [SUBSTRING ...]   only paths containing a SUBSTRING run; -v prints passing output too.
+Set NODE=/path/to/node when the first `node` on PATH is older than 22.
+"""
+import os
+import shutil
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+TESTS = ROOT / "tests"
+SKIP_DIRS = {"__pycache__", "node_modules", "fixtures"}
+NODE_CANDIDATES = (os.environ.get("NODE"), shutil.which("node"), "/opt/homebrew/opt/node@22/bin/node")
+
+
+def node22():
+    for node in filter(None, NODE_CANDIDATES):
+        try:
+            version = subprocess.run([node, "--version"], capture_output=True, text=True).stdout.strip()
+        except OSError:
+            continue
+        if version.startswith("v") and int(version[1:].split(".")[0]) >= 22:
+            return node
+    return None
+
+
+KINDS = (("test-*.sh", ["bash"]), ("test_*.py", [sys.executable]), ("*.test.mjs", [node22() or "node", "--test"]))
+
+
+def discover(tests_dir: Path = TESTS):
+    found = []
+    for pattern, cmd in KINDS:
+        for path in tests_dir.rglob(pattern):
+            if path.is_file() and not SKIP_DIRS.intersection(path.relative_to(tests_dir).parts):
+                found.append((path, cmd))
+    return sorted(found, key=lambda item: str(item[0]))
+
+
+def main(argv):
+    verbose = "-v" in argv
+    filters = [a for a in argv if a != "-v"]
+    tests = [(p, c) for p, c in discover() if not filters or any(f in str(p.relative_to(ROOT)) for f in filters)]
+    if not tests:
+        print(f"FAIL: no tests under {TESTS.relative_to(ROOT)}/ match {filters or 'the test patterns'}")
+        return 1
+    if any(p.name.endswith(".test.mjs") for p, _ in tests) and not node22():
+        print("FAIL: the node tests need Node 22 or later; set NODE=/path/to/node22 and run again")
+        return 1
+    env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
+    failed = []
+    for path, cmd in tests:
+        rel = path.relative_to(ROOT)
+        start = time.time()
+        result = subprocess.run(cmd + [str(rel)], cwd=ROOT, env=env, capture_output=True, text=True)
+        took = time.time() - start
+        ok = result.returncode == 0
+        print(f"{'PASS' if ok else 'FAIL'} {rel} ({took:.1f}s)", flush=True)
+        if verbose or not ok:
+            out = (result.stdout + result.stderr).rstrip()
+            print("\n".join("    " + line for line in out.splitlines()[-60:]), flush=True)
+        if not ok:
+            failed.append(str(rel))
+    print(f"\n{len(tests) - len(failed)} of {len(tests)} test files passed.")
+    if failed:
+        print("Failing (fix every one before you commit, even if it failed before your change):")
+        print("\n".join(f"  {f}" for f in failed))
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

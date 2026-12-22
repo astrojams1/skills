@@ -1,0 +1,14 @@
+# Weekly skill audit
+
+| Version | Date | Change | Why |
+|---|---|---|---|
+| 1.0.0 | 2026-12-12 | Match each schedule to its work and goal. Replay limits in copies. | A closed slot hid weak or missing work. |
+| 1.1.0 | 2026-12-12 | Find new skills, jobs and hooks each run. Match fresh proof to each task. Check a full day of sender starts. | Old notes passed twice and a broken install hid a skill. |
+| 1.2.0 | 2026-12-12 | Check models, fallbacks and limits in new and existing work. | An inherited model ran costly jobs. |
+| 1.2.1 | 2026-12-15 | A symlink above the home or code folder no longer counts as a second name for a skill. | Its test failed on every Mac run, where the temp folder sits under /var, a symlink. |
+| 1.3.0 | 2026-12-19 | Trace a feedback source through each business’s channels and back to its goal. | A brief alone does not show that the work reached anyone. |
+| 1.4.0 | 2026-12-21 | Compare browser counts and verify the fix on a matching run. | Slot receipts hid repeated page loads. |
+| 1.5.0 | 2026-12-21 | Test both engines, CLI workers and reminders. Share open repairs with Saturday and the hourly check. Require proof per job. | The work list skipped Codex. Saturday saw one repo. A green run could hide a failed fix. |
+| 1.5.1 | 2026-12-21 | Read the worker pin and the failed step. Check old blocks against later receipts. | A deadline and a finished review came back as active defects. |
+| 1.6.0 | 2026-12-21 | Check new replies and access for each blocked item. Verify both browser stages against the actual owner. | A blocked item could disappear from the hourly list. |
+| 1.7.0 | 2026-12-21 | Check original work and outcome proof in both weekly passes. Carry start targets through the run. | Audit events alone could pass and a failed end could lose its task. |

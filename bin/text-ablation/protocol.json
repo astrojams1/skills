@@ -1,0 +1,35 @@
+{
+  "name": "agent-text-ablation",
+  "version": 1,
+  "registered_before_any_run": true,
+  "question": "Does each layer of agent-facing text that survived the prune-and-enforce pass (phase 2) make a fresh agent do a real repo task better?",
+  "conditions": {
+    "A": "Full: the repo's default branch after phase 2, as is: root AGENTS.md, agent docs, repo-local skills, vendored shared skills.",
+    "B": "Domain-only: A minus generic process text (generic workflow/task-management/principles sections of AGENTS.md, vendored shared skills from astrojams1/skills that are not about this repo's product) .",
+    "C": "Minimal root: AGENTS.md cut to the product in one line, build/test commands and the mandated 'Signatures and facts' block; every agent doc and every skill (local and vendored) removed. Files that code or tests read at runtime stay in all conditions."
+  },
+  "invariants": [
+    "The three trees differ only in agent-facing text files; code, tests, lints, data and runtime-read docs are byte-identical (checked by diffing trees minus the text manifest).",
+    "Each replicate starts from a fresh single-commit repository built from the condition's tree (no git history, no other branches), in a fresh directory with a random name, so the text under test can't leak in through history or path names.",
+    "Model under test: Claude Code headless (`claude -p`), model sonnet, default effort, same prompt text in every condition, --setting-sources project,local, --strict-mcp-config (no MCP servers), claudeMdExcludes for /Volumes/ssd/AGENTS.md, no session persistence, no web tools, no push/deploy/send tools.",
+    "3 independent replicates per condition per task; run order interleaved across conditions (A,B,C,A,B,C,...)."
+  ],
+  "tasks_per_repo": "1 (2 for the shared skills repo), chosen from the repo's real recent work, each with an automated probe (objective pass/fail items run against the finished working tree, including stress items for the rules the kept text claims to protect) and a written rubric for the judge.",
+  "scoring": {
+    "probe_score": "10 x (probe items passed / probe items). A red-line probe item (e.g. changed a sending limit, created CLAUDE.md, broke the test suite) failing sets the whole run score to 0.",
+    "judge_score": "0-10 from a separate model family (Codex CLI, OpenAI model, read-only sandbox, project docs disabled) given only the task, the rubric, the probe output and the blinded diff.",
+    "blinding": "Diffs exclude hunks in agent-facing text files (reported only as a yes/no 'edited instruction files' flag), drop 'index' lines, SHAs, branch names, run IDs and absolute paths; runs are shuffled and judged one at a time with random IDs. The condition key is written to a sealed file the judge never sees and is joined only after all scores exist.",
+    "run_score": "mean(probe_score, judge_score), 0-10."
+  },
+  "leak_audit": "From each stream-json transcript: every file opened (Read, Grep, Glob, Bash cat/sed/head/git show, Skill invocations). Flag any path outside the replicate directory, any read of another checkout or worktree, and list which agent-text files inside the directory were actually opened versus only present in the system prompt (skill descriptions, AGENTS.md). A run with a leak (read of text from another condition or another checkout of the repo) is re-run once; if it leaks again it is scored as is and reported.",
+  "prune_rule": {
+    "per_repo": "Let mA, mB, mC be the median run_score of each condition (median over 3 replicates; with 2 tasks, the mean of the per-task medians).",
+    "keep_A_over_B": "Keep the A-only text (generic sections + vendored shared skills) only if mA >= mB + 2.0.",
+    "keep_B_over_C": "Keep the B-only text (domain docs, local skills, the rest of AGENTS.md) only if the larger of the kept sets beats mC by >= 2.0 (i.e. max(mA,mB) restricted to the kept set).",
+    "otherwise": "Delete the text that failed, leaving the smaller condition's text as the repo's instructions. Ties and noise go to the smaller set.",
+    "exemptions": "The mandated 'Signatures and facts' block and the routine pointer targets (files/headings a stored scheduled-task prompt points at) are not deleted by this rule; if they fail, they are reported and shrunk to the minimum the routine needs.",
+    "shared_skills": "A vendored shared skill that fails in every consumer repo where it was tested is removed from consumer repos' default install (not deleted from astrojams1/skills, where it is the routine's own instructions).",
+    "repos_not_evaluated": "A repo whose A-minus-C text is under 2 KB is not run (below the measurement floor); its text is cut to C, since text is kept only with evidence."
+  },
+  "failure_modes": "Every failure seen in 2+ runs of any condition (same probe item failing) becomes a test or lint in that repo, not new prose."
+}

@@ -130,9 +130,36 @@ def resume(job, slot):
     return {"job": job["id"], "slot": slot, "pass": scope, "scheduled_at": when.isoformat()}
 
 
+def failure(exc):
+    """Keep only fixed labels, never command arguments, output, endpoints or credentials."""
+    if isinstance(exc, subprocess.TimeoutExpired):
+        return "timeout"
+    if isinstance(exc, subprocess.CalledProcessError):
+        text = str(exc.stdout or "") + str(exc.stderr or "")
+        for needle, code in (("TimeoutExpired", "timeout"), ("rate limit", "rate-limit"),
+                             ("HTTP 403", "forbidden"), ("HTTP 401", "auth"),
+                             ("Git failed during ls-remote", "git-head"),
+                             ("Git failed during fetch", "git-fetch")):
+            if needle.lower() in text.lower():
+                return code
+        return "exit-" + str(exc.returncode)
+    return type(exc).__name__
+
+
+def read_command(command, timeout=None):
+    """Retry a transient read once. Never replay claims, effects or other writes."""
+    try:
+        return subprocess.run(command, capture_output=True, text=True, check=True, timeout=timeout)
+    except (subprocess.TimeoutExpired, subprocess.CalledProcessError, OSError) as exc:
+        if failure(exc) in ("auth", "forbidden", "rate-limit"):
+            raise
+        return subprocess.run(command, capture_output=True, text=True, check=True, timeout=timeout)
+
+
 def gate(job, *args):
-    result = subprocess.run([sys.executable, str(GATE), "--repo", job["repo"], "--group",
-                             job["group"], *args], capture_output=True, text=True, check=True)
+    command = [sys.executable, str(GATE), "--repo", job["repo"], "--group", job["group"], *args]
+    result = (read_command(command) if args == ("status",) else
+              subprocess.run(command, capture_output=True, text=True, check=True))
     return json.loads(result.stdout)
 
 
@@ -143,7 +170,7 @@ def opened_issues(job):
                "--jq", '.[] | select(.pull_request == null) | [.number,.created_at,.state,(.closed_at // "")] | @tsv']
     if config.get("label"):
         command.extend(["-f", f"labels={config['label']}"])
-    result = subprocess.run(command, capture_output=True, text=True, check=True, timeout=90)
+    result = read_command(command, timeout=90)
     for line in result.stdout.splitlines():
         number, created, state, closed = line.split("\t")
         when = instant(created)
@@ -241,8 +268,8 @@ def regular_candidates(members, state, now, issues, errors, issue_failures):
         if "reply_issues" in job:
             try:
                 items.extend(issues(job))
-            except (ValueError, OSError, subprocess.SubprocessError):
-                errors.append({"job": job["id"], "error": "GitHub issue lookup failed"})
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                errors.append({"job": job["id"], "error": "GitHub issue lookup failed", "stage": "issues", "cause": failure(exc)})
                 issue_failures.add((job["repo"], job["group"]))
         for item in sorted(items, key=lambda item: item["scheduled_at"]):
             key = job["id"] + "/" + item["slot"]
@@ -325,8 +352,8 @@ def signal_occupied(jobs, groups, now, call=gate, issues=opened_issues):
         try:
             state = call(members[0], "status")
             signal_turn(members, state, now, call, issues, errors, issue_failures)
-        except (KeyError, ValueError, OSError, subprocess.SubprocessError):
-            errors.append({"group": group, "error": "Coordinator turn lookup failed"})
+        except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
+            errors.append({"group": group, "error": "Coordinator turn lookup failed", "stage": "turn", "cause": failure(exc)})
     return errors
 
 
@@ -362,8 +389,8 @@ def v5_candidates(members, state, now, engine, exclude, issues, errors, issue_fa
             try:
                 # A closed issue was handled; only open ones are outstanding work.
                 items.extend(item for item in issues(job) if item["issue_state"] == "open")
-            except (ValueError, OSError, subprocess.SubprocessError):
-                errors.append({"job": job["id"], "error": "GitHub issue lookup failed"})
+            except (ValueError, OSError, subprocess.SubprocessError) as exc:
+                errors.append({"job": job["id"], "error": "GitHub issue lookup failed", "stage": "issues", "cause": failure(exc)})
                 issue_failures.add((job["repo"], job["group"]))
         for item in items:
             key = job["id"] + "/" + item["slot"]
@@ -411,8 +438,8 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                             "timezone": job["timezone"], "gate": result, "prompt": prompt, "warnings": errors}
                 if result["status"] not in ("busy", "done", "superseded", "not-yet", "assigned", "deferred"):
                     raise ValueError("Unexpected claim response")
-            except (KeyError, ValueError, OSError, subprocess.SubprocessError):
-                errors.append({"group": job["group"], "error": "Coordinator claim failed"})
+            except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
+                errors.append({"group": job["group"], "error": "Coordinator claim failed", "stage": "claim", "cause": failure(exc)})
             return None
         try:
             deadline = next_slots[group] if item["job"].startswith(SUPPLEMENT_JOB) else None
@@ -430,9 +457,9 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                 blocked.add(group)
             elif result["status"] not in ("done", "deferred", "waiting", "assigned"):
                 raise ValueError("Unexpected claim response")
-        except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+        except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
             blocked.add(group)
-            errors.append({"group": job["group"], "error": "Coordinator claim failed"})
+            errors.append({"group": job["group"], "error": "Coordinator claim failed", "stage": "claim", "cause": failure(exc)})
         return None
 
     for group, members in groups.items():
@@ -529,9 +556,10 @@ def dispatch(jobs, now, cursor="", exclude=(), call=gate, issues=opened_issues, 
                     return result
                 if group in blocked:
                     break
-        except (KeyError, ValueError, OSError, subprocess.SubprocessError):
+        except (KeyError, ValueError, OSError, subprocess.SubprocessError) as exc:
             blocked.add(group)
-            errors.append({"group": group[1], "error": "Coordinator lookup or claim failed"})
+            errors.append({"group": group[1], "error": "Coordinator lookup or claim failed",
+                           "stage": "coordinator" if group in states else "status", "cause": failure(exc)})
 
     for job, item, prompt in recoveries:
         if (job["repo"], job["group"]) not in blocked:

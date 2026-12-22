@@ -18,11 +18,8 @@ on the Mac. A cloud session sees only the repositories it cloned, so it lists th
 
 ## Work in a worktree
 
-Every repository here may have a scheduled run working in its main checkout (app-sites' was on a marketing run's
-branch on 2026-11-30). Make your change in a new worktree off `origin/main`, never in that checkout:
-`git -C /Volumes/ssd/code/<repo> worktree add /Volumes/ssd/projects/<repo>/worktrees/<topic> -b <topic> origin/main`.
-Never make a `code/<repo>-<topic>` checkout. After the merge, remove it with
-`git -C /Volumes/ssd/code/<repo> worktree remove /Volumes/ssd/projects/<repo>/worktrees/<topic>`.
+A scheduled run may be working in any repository's main checkout. Make each change in a new worktree off
+`origin/main`, never in that checkout, and remove it after the merge (`/Volumes/ssd/AGENTS.md`, "Storage").
 
 ## Skills
 
@@ -30,12 +27,9 @@ Never make a `code/<repo>-<topic>` checkout. After the merge, remove it with
   the main checkout, so never switch its branch. Follow `skill-writing`, run `./bin/manage.sh link`, and run the
   tests the repository's `AGENTS.md` lists. After the merge, fast-forward the main checkout:
   `git -C /Volumes/ssd/code/skills pull --ff-only`.
-- **Skills in other repositories.** Cleanstreets and Predictions keep theirs in `.claude/skills/`. Nametag, Plenty,
-  Rhythm and Newsworthy keep theirs in `.agents/skills/`. Money coaching, Axis Studio, Shrinking Theory and Newsworthy
-  also use `skills/`, and Space Worms uses `local-skills/`. A business playbook can be a doc instead: Vegas
-  Microworks `docs/outreach.md` and `docs/marketing.md`, Pipsqueak `docs/go-to-market.md`. The marketing map's
-  businesses table names each one. Follow that repository's `AGENTS.md`, and run its skill-improver's size rule if
-  it has one.
+- **Skills in other repositories.** `scripts/inventory.sh` lists them. A business playbook can be a doc instead;
+  the marketing map's businesses table names each one. Follow that repository's `AGENTS.md`, and run its
+  skill-improver's size rule if it has one.
 - **Skills installed on the Mac** link to a source folder (`~/.claude/skills/<name>`, `~/.codex/skills/<name>`).
   Edit the source, never the link.
 
@@ -47,16 +41,14 @@ Never make a `code/<repo>-<topic>` checkout. After the merge, remove it with
 
 ## Scheduled runs
 
-- **Claude cloud routines.** List with `RemoteTrigger` `list`. Its answer is large and saved to a file; print one
-  line per routine with `scripts/routines.py <that file>`. It shows only the first 20 routines, and a cursor does not
-  page it (2026-11-30). For the rest, use the "What runs, and when" table in the marketing map and the scheduled-task
-  table in the skills repository's `AGENTS.md`. The marketing routines' ids are on the Mac in
+- **Claude cloud routines.** List with `RemoteTrigger` `list`. Its answer is large and saved to a file; print it
+  with `scripts/routines.py <that file>`. The marketing routines' ids are on the Mac in
   `/Volumes/ssd/projects/skills/marketing-orchestration/live-routines.json` (a saved copy; confirm with `get`). Read
-  one with `get`; change its schedule, prompt or
-  enabled state with `update` and a `trigger_id` and `body`. A routine's prompt only points at its skill (skills
-  repository `AGENTS.md`, "Skills Run by Routines"), so change the skill instead when you can. Check a run with
-  `list_runs` and `get_run_log`. Gated marketing routines pin the gate helpers to one commit; follow the re-pin
-  procedure in `/Volumes/ssd/projects/skills/marketing-orchestration/README.md` before touching those prompts.
+  one with `get`; change its schedule, prompt or enabled state with `update` and a `trigger_id` and `body`. A
+  routine's prompt only points at its skill (skills repository `AGENTS.md`, "Skills Run by Routines"), so change the
+  skill instead when you can. Check a run with `list_runs` and `get_run_log`. Gated marketing routines pin the gate
+  helpers to one commit; follow the re-pin procedure in
+  `/Volumes/ssd/projects/skills/marketing-orchestration/README.md` before touching those prompts.
 - **Claude Desktop tasks on the Mac** live in `~/.claude/scheduled-tasks/<name>/SKILL.md`. Each is a pointer to a
   skill's start section, listed in the skills repository's `AGENTS.md` table. Change the skill it points to.
   Use the `mcp__scheduled-tasks__*` tools to change a schedule or pause a task.
@@ -68,11 +60,10 @@ Never make a `code/<repo>-<topic>` checkout. After the merge, remove it with
 
 Read `docs/marketing-system.md` in the skills repository first. Any change to what runs, when, on which engine, from
 which file, or with which register, sender or rule updates the map and adds a Changes line in the same PR. Mailbox
-rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Which account sends email". Every idea follows each
-business's own rules and "Never" list.
+rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email". Every idea follows each business's own rules
+and "Never" list.
 
 ## Projects
 
-Work with no repository goes in `/Volumes/ssd/projects/<project>/`. Follow
-`/Volumes/ssd/projects/codex/docs/project-organization.md` before creating a new project home. A new repository
-gets a private GitHub `origin` right after its first commit (`/Volumes/ssd/AGENTS.md`, "Organization preferences").
+Work with no repository goes in `/Volumes/ssd/projects/<project>/`. Follow `/Volumes/ssd/AGENTS.md`, "Storage", for
+a new project home or repository.

@@ -25,7 +25,7 @@ The product's own `AGENTS.md` and skills win over this table. A held change stay
 | Marketing insight, Ouro or astrojams app | `app-marketing`: the app's profile or backlog in `app-sites` | Add it with honest `impact` and `effort` |
 | Site copy or a site fact | The product's own site, or `ouro-website` / `astrojams-website` | Ship routine truth-keeping. A new claim needs a source |
 | Research | `research.md` in the product, or the item's notes | Check it now if a search can settle it |
-| Warm contact | `warm-lead-followup`, once that skill is on `main`; until then this register | Record what to ask next, and when |
+| Warm contact | `warm-lead-followup` | Record what to ask next, and when |
 | Legal, medical, financial question | The owner, in the report | Say what was observed. Don't give the answer as advice |
 | Anything else | Open item in `items.jsonl` | Name the next step, the owner and a date |
 
@@ -34,11 +34,6 @@ The product's own `AGENTS.md` and skills win over this table. A held change stay
 Issues and commits are the first place a call could leak.
 
 - Paraphrase, and say "an SLP advisor call, 2026-11-06". The item id ties it back to the call folder.
-- State what the person suggested separately from what the agent concluded.
 - Check the repository's visibility. A public repository gets the conclusion and no mention of a call.
 - `call_triage.py guard --repo <path> --call <folder>` before pushing, and on any file you wrote from the transcript.
   Issue text goes through `guard --file`.
-
-## Authority
-
-What the run may do without asking is in `SKILL.md`, under Authority.

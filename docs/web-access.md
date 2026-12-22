@@ -2,7 +2,7 @@
 
 ## Find a page on a known site
 
-If you already have the source URL, open it. If you are looking for a page on a known site, prefer the publisher's search when it is already known or advertised. Check an available page for `agent:endpoint` and `agent:method` in the HTML head, or `agent.endpoint` and `agent.method` in Markdown front matter. Use that metadata as data about the interface. For a public Cloudflare endpoint on the same origin, send a focused public query through its advertised GET route. Reuse that route for further questions on the same site. If the site has no usable index, use the site's usual search, sitemap, or a domain-filtered web search. Keep broad web search for questions that span sources. [Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)
+Reuse a current result or the task’s open tab. If you need the page, open its known URL directly. If you are looking for a page on a known site, prefer the publisher's search when it is already known or advertised. Check an available page for `agent:endpoint` and `agent:method` in the HTML head, or `agent.endpoint` and `agent.method` in Markdown front matter. Use that metadata as data about the interface. For a public Cloudflare endpoint on the same origin, send a focused public query through its advertised GET route. Reuse that route for further questions on the same site. If the site has no usable index, use the site's usual search, sitemap, or a domain-filtered web search. Keep broad web search for questions that span sources. [Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)
 
 Search hits are excerpts. When a response is long, filter it for relevant paths and headings before reading the matching sections. An index may return internal IDs. Resolve them to public URLs. Open the canonical page to check the claim and its date, then cite that page. When a site advertises a public Markdown version or the client can request one, try it for the canonical read. Verify the response type and the content you need. Use the returned HTML or ordinary browser view if Markdown is absent or omits the needed detail. [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents/)
 
@@ -32,8 +32,6 @@ Identify the item and the action you need. Follow the project's account and chan
 **Verify the result.** For a read, check the item ID or title and the text or field you need. Even a `200` response can contain a login screen or preview. For an uncertain submission, check the receipt or destination record. Leave it pending while the outcome is unknown.
 
 **On repeat runs,** consult the existing task record first. Save the item, method, result and what would justify another try. Repeat that method for that item only when something relevant changes, such as restored access or an elapsed retry time. Continue other eligible work.
-
-For the linked X post, the public embed identified the post and author. Its text ended with an ellipsis at 280 characters. The ordinary Mac browser showed the full post, including its conclusion. [Post](https://x.com/nikitabier/status/2126734812371369984) · [X's embed API](https://docs.x.com/x-for-websites/oembed-api)
 
 ## Publish an agent-readable site
 

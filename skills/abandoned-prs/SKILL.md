@@ -2,7 +2,7 @@
 name: abandoned-prs
 description: Find abandoned GitHub pull requests in the owner's repositories, decide whether each should merge, close or wait, and see that through. Use for the weekly PR cleanup, or when asked to triage, clean up, finish or close stale, abandoned or forgotten PRs.
 metadata:
-  version: "1.4.0"
+  version: "1.5.3"
 ---
 
 # Abandoned PRs
@@ -32,7 +32,7 @@ The stored prompt is:
 > Read `/Volumes/ssd/code/skills/skills/abandoned-prs/SKILL.md` and follow "Start the weekly task" unattended.
 
 Check that `/Volumes/ssd` is mounted. If it is absent, stop and report exactly that.
-Use Node 22. Make a new export folder under `/Volumes/ssd/projects/abandoned-prs/run/`:
+Make a new export folder under `/Volumes/ssd/projects/abandoned-prs/run/`:
 
 ```sh
 set -e -o pipefail
@@ -51,7 +51,8 @@ else
 fi
 ```
 
-Stop and report setup errors. If you read the main checkout above and see “Skill matches”, use "A run" below.
+Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.
+If you read the main checkout above and see “Skill matches”, use "A run" below.
 Otherwise read the exported skill. Use scripts and references from the printed folder.
 
 ## A run
@@ -63,7 +64,8 @@ in the activity ledger (see [Records](#records)).
 1. **Discover.** From the weekly export, run `node scripts/discover.mjs --snapshot ../../open-prs.json`.
    For a manual run, make a folder under `/Volumes/ssd/projects/abandoned-prs/run/` and pass its
    `open-prs.json` path. The command prints the work list and saves the full rows. Look up extra fields in
-   that file by PR URL. If a page fails, recover it or report the scan as incomplete.
+   that file by PR URL. Discovery retries a shifting result set and saves only a complete list of open PRs.
+   If a page fails, recover it or report the scan as incomplete.
 
    | Bucket | Meaning | Do |
    |---|---|---|
@@ -76,7 +78,9 @@ in the activity ledger (see [Records](#records)).
    | `noAuthority`, `excluded` | No write access, archived or excluded | Leave |
 
 2. **Check it is really abandoned.** Read each candidate's whole timeline for live work: an open session, a worktree
-   on its branch, or a linked issue or PR still moving. Age and draft status alone prove nothing.
+   on its branch, or a linked issue or PR still moving. The `stacked` list shows when a candidate targets the
+   branch of another open PR. Check that parent and compare the change with its actual base before you judge it.
+   Age and draft status alone prove nothing.
 3. **Decide** using [references/triage.md](references/triage.md): merge, close or wait. Read the actual diff against
    the current default branch. See [references/repos.md](references/repos.md) for notes on each repository.
 4. **Act.** Fix and merge, or close with a reason, as the same reference says.
@@ -130,8 +134,6 @@ needed doing, say so in one line.
 
 ## Gotchas
 
-- **Discovery sees every open PR (2026-11-10),** however long it has been quiet. A 30-day window once hid the most
-  abandoned ones. Keep `windowDays` null.
 - **Holds hide in text (2026-11-07).** Read the PR body and every comment before acting. Discovery can't see a
   hold there.
 - **Green is only what ran (2026-11-07).** `checks: SUCCESS` covers the checks that ran. Some repositories run their
@@ -144,7 +146,8 @@ needed doing, say so in one line.
   say so in the report.
 - **Saved decisions:** for every PR left open after triage, run
   `node scripts/discover.mjs record OWNER/REPO#N --decision held|blocked --head SHA --reason "..."`, after your last
-  comment on it. `held` waits for the owner; `blocked` waits for anything else. The PR comes back when a commit or a
+  comment on it. If waiting on a parent PR, add `--base-head SHA` with the child's `baseHead` from the snapshot.
+  The child returns when that branch changes or the parent closes. `held` waits for the owner; `blocked` waits for anything else. The PR comes back when a commit or a
   person touches it, or after 28 days, since `main` may have overtaken it by then.
 - **Report file:** `/Volumes/ssd/projects/abandoned-prs/reports/YYYY-MM-DD.md`.
 - **Lessons:** add to [ledger/LEDGER.md](ledger/LEDGER.md) through a PR when a run teaches something the next one

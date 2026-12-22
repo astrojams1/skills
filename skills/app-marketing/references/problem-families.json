@@ -7,6 +7,12 @@
   ],
   "families": [
     {
+      "key": "browser-reopens",
+      "title": "A run loads the same page again without a change to check",
+      "cause": "Separate probes closed the working tab between inspection, selection and save. Success hid the extra loads.",
+      "fix": "Keep one session, reuse the page and fix the caller. Replay the same tasks and check the next pass for wasted opens."
+    },
+    {
       "key": "downloads-double-counted",
       "title": "Apple download totals counted a report instance or a date more than once",
       "text": [
@@ -168,6 +174,38 @@
       ]
     },
     {
+      "key": "shorts-test-session-required",
+      "title": "A Short needs a signed-in test session to record a real response",
+      "channels": [
+        "youtube-shorts"
+      ],
+      "text": [
+        "the web build requires an account before it can return the scripted reply",
+        "a signed-in test session or a released synthetic fixture"
+      ],
+      "history": [
+        "2026-12-12 app-sites#474: Moment to Meaning opened at its account prompt in the web build"
+      ],
+      "cause": "The Short needs a real app response to a fictional input. The web app requires an account, and there was no released fixture or eligible test session.",
+      "fix": "Use an existing test session or released sample. If the story needs a new reply and neither can supply it, change the story. Use a real example from the current listing, keeping its input and response together. Never invent a reply or open an account."
+    },
+    {
+      "key": "shorts-signed-browser-unavailable",
+      "title": "The Mac session cannot reach the signed-in Shorts posting browser",
+      "channels": [
+        "youtube-shorts",
+        "tiktok"
+      ],
+      "text": [
+        "signed-in Chrome access is unavailable in this session"
+      ],
+      "history": [
+        "2026-12-12 mkt-mac-shorts-20261212T140344Z: YouTube API upload and comment worked, but the runner had no native browser or computer-use tool and macOS did not grant this process capture or input access"
+      ],
+      "cause": "Studio pinning, Related video, and the TikTok upload use the signed-in browser. The runner cannot read or control that session.",
+      "fix": "Use the signed-in Mac browser when the runner exposes it. Keep server-side YouTube work on the API and leave browser-only items visible in the Shorts registry until verified."
+    },
+    {
       "key": "cloud-cannot-read-apple",
       "title": "The cloud run reports that it cannot read Apple's download numbers",
       "text": [
@@ -307,7 +345,7 @@
         "2026-11-13 skills#233: .claude and .agents copies behind #224 to #232"
       ],
       "cause": "the repository's .claude/skills and .agents/skills copies are refreshed by hand with manage.sh link, and nothing failed when a skill changed without them",
-      "fix": "a test fails when a discovery copy differs from its skill, so every skill change ships its copies"
+      "fix": "the skills repo keeps no discovery copies: manage.sh link writes none there and tests/test_no_discovery_copies.py fails if any are tracked (2026-12-07); consumer repositories get theirs from manage.sh install"
     },
     {
       "key": "waits-on-owner",
@@ -655,7 +693,7 @@
         "IndexNow.{0,100}no HTTP (?:reply|response)"
       ],
       "cause": "A form or indexing request ended before the sender received proof of its outcome.",
-      "fix": "Submit only on forms that show their own confirmation, and save it (channels.md, Directories step 4). An action already sent without a receipt stays in the gate's held map and is settled in reconcile; it is not recorded again as a problem line or a left_open entry (step 5). Use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
+      "fix": "Submit only on forms that show their own confirmation, and save it (channels.md, Directories step 4). An action already sent without a receipt stays in the gate's held map and is settled in reconcile; it is not recorded again as a problem line or a left_open entry (step 5). Keep reviewed retirements out of routine lookups and retries (receipts.md). For other attempts use the gate's retry rules when the provider confirms no effect or enforces the same idempotency key."
     },
     {
       "key": "github-actions-check-missing",

@@ -26,13 +26,18 @@ test('an app missing a shared standard builds no bundle, before the vault or Pla
     android: { package: 'com.example.app', vault: 'op://API Tokens/Example Android', versionCodeEnv: 'CODE', artifactName: 'Example' } }));
   execFileSync('git', ['init', '-q'], { cwd: root });
   const script = fileURLToPath(new URL('../../skills/app-release/scripts/android-release.mjs', import.meta.url));
-  const env = Object.fromEntries(Object.entries(process.env).filter(([key]) => key !== 'APP_RELEASE_CONFIG' && !key.startsWith('OP_')));
+  // A stub `op` that fails at once: the real CLI falls back to the 1Password app, which waits forever while it is locked.
+  const stubs = mkdtempSync(join(tmpdir(), 'android-op-stub-'));
+  t.after(() => rmSync(stubs, { recursive: true, force: true }));
+  writeFileSync(join(stubs, 'op'), '#!/bin/sh\necho "[ERROR] test stub: no 1Password here" >&2\nexit 1\n', { mode: 0o755 });
+  const env = { ...Object.fromEntries(Object.entries(process.env).filter(([key]) => key !== 'APP_RELEASE_CONFIG' && !key.startsWith('OP_'))),
+    PATH: `${stubs}:${process.env.PATH}` };
   for (const command of ['bundle', 'release']) {
-    const result = spawnSync(process.execPath, [script, command, '--version-code', '1'], { cwd: root, env, encoding: 'utf8' });
+    const result = spawnSync(process.execPath, [script, command, '--version-code', '1'], { cwd: root, env, encoding: 'utf8', timeout: 120000 });
     assert.equal(result.status, 1);
     assert.match(result.stderr, /Example is missing required app standards: feedback[\s\S]*Nothing was built/);
   }
-  const test = spawnSync(process.execPath, [script, 'bundle', '--version-code', '1', '--allow-dirty'], { cwd: root, env, encoding: 'utf8' });
+  const test = spawnSync(process.execPath, [script, 'bundle', '--version-code', '1', '--allow-dirty'], { cwd: root, env, encoding: 'utf8', timeout: 120000 });
   assert.match(test.stderr, /Warning: Example is missing required app standards/);
   assert.doesNotMatch(test.stderr, /Nothing was built/);
 });

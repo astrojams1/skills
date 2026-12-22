@@ -150,11 +150,9 @@ Same pattern with rubric B; the editor gets `05-decisions.md` so it can check vo
 
 ## Stage 19: Submission checks → `10-submission-checks.md`
 
-Run `check_refs.py`, `build.sh --strict`, then checklist C. Every item pass/fail with the fix applied.
+Run the commands in step 19 of SKILL.md, then checklist C. Every item pass/fail with the fix applied.
 
 ## Stage 20: Close
 
-Run `ledger.py close` and fill the totals. Move new issues to the open issues in `LEDGER.md`. If the skill
-changed during the run, bump `metadata.version` in SKILL.md and add a version row. Deliver the PDF, the
-`paper/<slug>/` folder, and a short summary naming the thesis, venue, and the recommended experiments still to
-run.
+Follow step 20 in SKILL.md. Deliver the PDF, the `paper/<slug>/` folder, and a short summary naming the thesis,
+venue, and the recommended experiments still to run.

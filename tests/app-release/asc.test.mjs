@@ -302,6 +302,8 @@ test('featuring nominations are checked and never sent twice', () => {
   assert.equal(asc.nominationProblem(nomination), null);
   assert.equal(asc.nominationProblem({ ...nomination, deviceFamilies: ['IPHONE', 'IPAD'], locales: ['en-US'], publishEndDate: '2026-12-10T08:00:00Z' }), null);
   assert.match(asc.nominationProblem({ ...nomination, type: 'FEATURE' }), /type is one of/);
+  assert.match(asc.nominationProblem({ ...nomination, name: 'x'.repeat(61) }), /at most 60/);
+  assert.equal(asc.nominationProblem({ ...nomination, name: 'x'.repeat(60) }), null);
   assert.match(asc.nominationProblem({ ...nomination, description: ' ' }), /description/);
   assert.match(asc.nominationProblem({ ...nomination, publishStartDate: 'soon' }), /not a date/);
   assert.match(asc.nominationProblem({ ...nomination, publishEndDate: '2026-11-01T00:00:00Z' }), /must follow/);

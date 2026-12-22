@@ -15,9 +15,9 @@
 // map each date to { first, re, sources? }, where `sources` (when present) splits that day's first-time downloads by
 // Apple's source type ("App Store search", "App Store browse", ...). Apple leaves out a day with no downloads, so a day the reports cover but do
 // not list is zero, never unknown. The reports cover an app from its first listed day (its first-ever download once
-// Apple's one-time historical snapshot is stored as an `asc-snapshot` row) through two days before the newest pull.
-// A day before an app's first download is unknown, not zero: the app was not on sale yet, so it is no baseline, and
-// a Short then could not have lifted anything.
+// Apple's one-time historical snapshot is stored as an `asc-snapshot` row) through two days before that app's
+// newest ongoing report processing date, or its newest listed day if later.
+// Days before an app's first recorded download fall outside its observed baseline.
 //
 // Each Short gets a verdict 72 hours after it went public (James, 2026-12-03: "such a high inconclusive rate is
 // unacceptable"):
@@ -55,14 +55,13 @@ const addDays = (date, n) => new Date(Date.parse(`${date}T00:00:00Z`) + n * DAY)
 // A day can appear in several rows (Apple reprocesses days, and older rows repeat days): the newest ongoing row's
 // value wins, so a day is never counted twice. Inside the span the reports cover, a day no row lists had no downloads
 // (Apple leaves such days out): from the app's first listed day (its first-ever download, once a snapshot is
-// stored) through `covered`, two days before the newest pull of any app or the app's newest listed day if later
-// (Apple's daily numbers lag a day or two).
+// stored) through `covered`, two days before that app's latest ongoing report processing date or its newest listed
+// day if later (Apple's daily numbers lag a day or two).
 export function downloadDays(rows) {
   const out = {};
   const snapshotFirst = r => (r.source === 'asc-snapshot' ? 0 : 1);
   const ordered = [...rows].filter(r => ['asc-analytics', 'asc-snapshot'].includes(r.source) && r.days)
     .sort((a, b) => snapshotFirst(a) - snapshotFirst(b) || String(a.at).localeCompare(String(b.at)));
-  let pulled = null;
   for (const row of ordered) {
     const app = (out[row.app] ??= { days: {}, through: null, first: null, snapshot: false, covered: null });
     for (const [day, v] of Object.entries(row.days)) app.days[day] = v;
@@ -71,11 +70,12 @@ export function downloadDays(rows) {
     if (row.source === 'asc-snapshot') app.snapshot = true;
     else {
       const done = row.processedThrough ?? row.throughDay;
-      if (done && (!pulled || done > pulled)) pulled = done;
+      const covered = done && addDays(done, -2);
+      if (covered && (!app.covered || covered > app.covered)) app.covered = covered;
     }
     if (listed.length && (!app.through || listed.at(-1) > app.through)) app.through = listed.at(-1);
   }
-  for (const app of Object.values(out)) app.covered = [pulled && addDays(pulled, -2), app.through].filter(Boolean).sort().pop() ?? null;
+  for (const app of Object.values(out)) app.covered = [app.covered, app.through].filter(Boolean).sort().pop() ?? null;
   return out;
 }
 

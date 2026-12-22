@@ -1,7 +1,7 @@
 # Where to look, and how to grade it
 
-The conference never ends, and no list of speakers is complete. Use these as the first places to look each week.
-Add a source when it teaches something strong. Mark one weak when its claims keep failing to hold up.
+Use these as the first places to look each week; no list is complete. Add a source when it teaches something
+strong. Mark one weak when its claims keep failing to hold up.
 
 For a question about a known publisher, use its advertised search when available. Read the canonical source
 before grading a finding. Use broad search for new sources and across kinds of source. See the [web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md).
@@ -49,11 +49,10 @@ Look in at least four kinds each week.
    launch retrospectives, app developers' ASO write-ups. Usually B or C; follow each to its numbers.
 6. **Industry data.** Similarweb, Sensor Tower, Appfigures, Pew Research, and trade groups for our audiences
    (for speech pathologists, ASHA). Platform-wide numbers, graded by method.
-   For short-form video, Volume's free "What's working" page (`https://tryvolume.app/working.md`, updated daily,
-   one Markdown page per niche: `working/<niche>.md`). It ranks TikTok and Instagram formats and hook formulas by
-   how far breakout posts beat their own account's usual reach. Read the niches our apps sit in (Family and pets,
-   Food and nutrition, Gaming). It counts only posts that broke out, so it shows what winners did, not what wins:
-   C for a hook, B at best for a format two independent sources also back.
+   For short-form video, Volume's free "What's working" page (`https://tryvolume.app/working.md`, one Markdown page
+   per niche: `working/<niche>.md`) ranks TikTok and Instagram formats and hooks from breakout posts. Read the niches
+   our apps sit in (Family and pets, Food and nutrition, Gaming). It counts only breakouts: C for a hook, B at best
+   for a format two independent sources also back.
 
 ## Sources added or marked weak
 
@@ -80,3 +79,19 @@ Append a row each time.
 | 2026-11-30 | Everything-PR pitch response "study" | Weak | Repeats Propel's Q1 2024 data as new and contradicts its own sample size |
 | 2026-11-30 | asha.org, support.patreon.com, papers.ssrn.com, businesswire.com | Unreadable | 403 to automated reads on 2026-11-30 (asha.org and Patreon for the second week); the web archive copy was refused too |
 | 2026-12-04 | Volume "What's working" (tryvolume.app/working.md) | Added, C to B | Free daily Markdown of short-form formats and hooks by niche, each with post counts and links; counts only breakout posts, and Volume sells the editor it promotes. Its paid plans (from $29.99 a month, TikTok scheduling) are not needed to read it |
+| 2026-12-07 | Apple's App Store search page (developer.apple.com/app-store/search) | Added, strong | Apple's own ranking inputs and the In-App Event card rule |
+| 2026-12-07 | Andon Labs MMM-Bench (andonlabs.com/evals/mmm-bench) | Added, strong | Agents running real shops with sales and spend reported per model |
+| 2026-12-07 | Sales.co cold-email statistics and Smartlead benchmarks | Added, B at best | Large stated samples and monthly series; each sells cold email |
+| 2026-12-07 | inte.asha.org survey mirror | Added | Reads ASHA survey PDFs that www.asha.org blocks (403) |
+| 2026-12-07 | Ahrefs and EZY Research llms.txt log studies | Added, strong | Server logs with counts per bot |
+| 2026-12-07 | searchengineland.com, sterlingsky.ca, mrbenchmarks.com key findings | Unreadable | 403, an empty page and a 404 on 2026-12-07 |
+| 2026-12-14 | Hunter seasonality and State of Email Outreach (hunter.io) | Added, B | Each sender against its own typical month over five years; the outreach report is correlational and Hunter sells the tool |
+| 2026-12-14 | Ahrefs ChatGPT citation study (2026-12-08) | Added, strong | Cited against skipped pages from the same answers, with nulls reported (schema) |
+| 2026-12-14 | GigRadar Upwork market report | Added, B at best | Large proposal dataset; agencies only, and it sells proposal tooling |
+| 2026-12-14 | Boston Youth Credit Building RCT and CFPB coaching report | Added, strong | Randomized recruitment of 18 to 29 year olds through named partner types |
+| 2026-12-14 | Volume app-marketing page (tryvolume.app/working/apps.md) | Added, C | Breakout posts only, as with its other niches |
+| 2026-12-14 | support.patreon.com, patreon.com/blog, globenewswire.com, thieme-connect.com, searchengineland.com, techrepublic.com | Unreadable | 403 or bot checks on 2026-12-14 (Patreon for the third week); read GivingTuesday through give.org |
+| 2026-12-21 | Google Search status feed (status.search.google.com/incidents.json) | Added, strong | Machine-readable rollout dates; the December core update's start was posted two weeks late |
+| 2026-12-21 | NextAfter experiment library (nextafter.com/experiments) | Added, B | Fundraising A/B tests with sample, confidence and conversion per arm; one consultancy's tests, so two of them never count as independent |
+| 2026-12-21 | CMO-Bench (arXiv 2612.22656) and Hong and Kumar (arXiv 2612.11474) | Added, strong | Agents doing marketing work, scored against practitioners and real markets |
+| 2026-12-21 | thieme-connect.com, support.upwork.com, papers.ssrn.com, uschamber.com, facebook.com/ads/library | Unreadable | Bot checks or 403 on 2026-12-21; Upwork's automation rules need a browser |

@@ -132,6 +132,76 @@
       "verify": "Launch a build with -firstLaunchSend on a simulator: one POST reaches /api/launch (the endpoint answers 204) and `marketing.mjs launches` shows it under debug; relaunch and see no second request. Read the privacy manifest in the built app and the live privacy policy."
     },
     {
+      "id": "weekly-active",
+      "title": "Weekly active installations",
+      "doc": "references/standards.md#weekly-active-installations",
+      "checks": [
+        {
+          "type": "marker",
+          "text": "app-standard: weekly-active",
+          "problem": "the weekly-active client is missing"
+        },
+        {
+          "type": "source",
+          "in": "marker",
+          "anyOf": [
+            "astrojams-apps\\.vercel\\.app/api/launch"
+          ],
+          "problem": "the marked file does not send to the owner's endpoint https://astrojams-apps.vercel.app/api/launch"
+        },
+        {
+          "type": "source",
+          "in": "marker",
+          "anyOf": [
+            "didBecomeActiveNotification",
+            "addEventListener\\(.*change"
+          ],
+          "problem": "missing the foreground observer"
+        },
+        {
+          "type": "source",
+          "anyOf": [
+            "WeeklyActivity\\.start\\(app:",
+            "startWeeklyActivity\\(\\s*[\\x27\"]"
+          ],
+          "problem": "missing the weekly activity startup call"
+        },
+        {
+          "type": "absent",
+          "anyOf": [
+            "identifierForVendor",
+            "advertisingIdentifier",
+            "ASIdentifierManager",
+            "getIosIdForVendor",
+            "getAndroidId",
+            "androidId",
+            "deviceName",
+            "modelName",
+            "\\buuid\\(",
+            "randomUUID"
+          ],
+          "problem": "the weekly activity client reads or creates an identifier"
+        },
+        {
+          "type": "wired",
+          "names": [
+            "FirstLaunch",
+            "startWeeklyActivity"
+          ],
+          "problem": "the weekly activity client is not wired at startup"
+        },
+        {
+          "type": "privacyManifest",
+          "anyOf": [
+            "NSPrivacyCollectedDataTypeProductInteraction",
+            "NSPrivacyCollectedDataTypePurposeAnalytics"
+          ],
+          "problem": "no privacy manifest (PrivacyInfo.xcprivacy, or an Expo config's ios.privacyManifests) declares Product Interaction collected for Analytics"
+        }
+      ],
+      "fix": "Use both startup hooks in references/standards.md. Check foreground returns, catalog id, manifest, privacy page and store answers before release."
+    },
+    {
       "id": "privacy-label",
       "title": "App Privacy answers match the privacy manifest",
       "doc": "references/privacy.md#the-privacy-label-gate",

@@ -455,6 +455,15 @@ export function rejectionAdvice(ageRating, state) {
       + 'before changing anything. ' + SPAM_REJECTION_ADVICE;
 }
 
+// The entitlement tells us which guidance may apply. Only the reviewer's message tells us why Apple rejected it.
+export function clinicalReviewAdvice(entitlements, state) {
+  const access = entitlements?.['com.apple.developer.healthkit.access'];
+  if (state !== 'REJECTED' || ![access].flat().includes('health-records')) return null;
+  return 'If Apple asks about Clinical Health Records under 2.1, verify the four answers against the submitted build '
+    + '(references/app-types.md). Explain who can access each data store and separate clinical transfers from analytics. '
+    + 'Apple may need a direct reply even when the answers are already in Review Notes.';
+}
+
 // IDENTITY_NAME_FILLER are words too common in app names to show two records are the same app.
 const IDENTITY_NAME_FILLER = new Set(['the', 'a', 'an', 'and', 'of', 'for', 'to', 'my', 'your', 'with', 'app', 'abc', 'abcs',
   'kids', 'learn', 'learning', 'game', 'games', 'lite', 'pro', 'free', 'legacy', 'ios']);
@@ -638,7 +647,11 @@ async function status() {
   for (const item of versions) {
     console.log('  version', item.attributes.versionString, versionState(item), 'id', item.id);
     const advice = item.attributes.versionString === STORE.version && rejectionAdvice(STORE.ageRating, versionState(item));
-    if (advice) console.log('    ' + advice);
+    if (advice) {
+      console.log('    ' + advice);
+      const clinical = clinicalReviewAdvice(IOS.requiredEntitlements, versionState(item));
+      if (clinical) console.log('    ' + clinical);
+    }
   }
   const builds = await api('/v1/builds?filter[app]=' + IOS.ascAppId + '&sort=-uploadedDate&limit=5&include=buildBetaDetail');
   for (const item of builds.data) {
@@ -2417,9 +2430,13 @@ export const NOMINATION_TYPES = ['APP_LAUNCH', 'APP_ENHANCEMENTS', 'NEW_CONTENT'
 const NOMINATION_FIELDS = ['name', 'type', 'description', 'publishStartDate', 'publishEndDate', 'deviceFamilies', 'locales', 'notes',
   'supplementalMaterialsUris', 'hasInAppEvents', 'launchInSelectMarketsFirst', 'preOrderEnabled'];
 
+// NOMINATION_NAME_MAX is Apple's limit on a nomination's name (POST /v1/nominations answers 400 over it, 2026-12-12).
+export const NOMINATION_NAME_MAX = 60;
+
 // nominationProblem checks one store-data `nominations` entry, returning what is wrong or null.
 export function nominationProblem(entry) {
   if (!entry || typeof entry.name !== 'string' || !entry.name.trim()) return 'a nomination has no name';
+  if (entry.name.length > NOMINATION_NAME_MAX) return entry.name + ': name is ' + entry.name.length + ' characters; Apple takes at most ' + NOMINATION_NAME_MAX;
   if (!NOMINATION_TYPES.includes(entry.type)) return entry.name + ': type is one of ' + NOMINATION_TYPES.join(', ');
   if (typeof entry.description !== 'string' || !entry.description.trim()) return entry.name + ': no description';
   const start = Date.parse(entry.publishStartDate);

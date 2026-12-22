@@ -29,6 +29,32 @@ def git(path, *args, check=False, binary=False):
     return done.stdout if binary else done.stdout.decode("utf-8", "replace")
 
 
+def retired_copy(root):
+    """A dated backup can keep a worktree pointer after its Git metadata was retired."""
+    path = Path(root)
+    if not any(parent.parent.name == "archive" and
+               re.fullmatch(r"retired-worktrees-delete-after-\d{4}-\d{2}-\d{2}", parent.name)
+               for parent in path.parents):
+        return False
+    marker = path / ".git"
+    if not marker.is_file() or marker.is_symlink():
+        return False
+    try:
+        pointer = marker.read_text().strip()
+        if not pointer.startswith("gitdir: "):
+            return False
+        dest = path / pointer[8:]
+        if dest.parent.name != "worktrees" or dest.parent.parent.name != ".git":
+            return False
+        try:
+            dest.stat()
+        except FileNotFoundError:
+            return True
+    except (UnicodeError, OSError):
+        pass
+    return False
+
+
 def find_checkouts(roots, depth):
     """Every checkout under the roots, plus every worktree those repositories know of, wherever it lives."""
     found = set()
@@ -38,21 +64,30 @@ def find_checkouts(roots, depth):
         for current, dirs, files in os.walk(root):
             if current.rstrip("/").count("/") - base >= depth:
                 dirs[:] = []
-            if ".git" in dirs or ".git" in files:
-                found.add(current)
+            if ".git" in files or (".git" in dirs and os.listdir(Path(current, ".git"))):
+                if not retired_copy(current):
+                    found.add(current)
             dirs[:] = [d for d in dirs if d not in ("node_modules", ".git")]
-    for path in list(found):
+    listed = set()
+    for path in sorted(found):
+        if os.path.realpath(path) in listed:
+            continue
         for line in git(path, "worktree", "list", "--porcelain").splitlines():
             if line.startswith("worktree ") and os.path.isdir(line[9:]):
                 found.add(line[9:])
-    return sorted(found)
+                listed.add(os.path.realpath(line[9:]))
+    # Git prints real paths, so a root reached through a symlink (macOS /var) names the same checkout twice.
+    unique = {}
+    for path in sorted(found, key=lambda p: (p.startswith("/private/"), p)):
+        unique.setdefault(os.path.realpath(path), path)
+    return sorted(unique.values())
 
 
 def status_entries(path, every_file=False):
     """(code, file) pairs from git status. Submodule pointers show as plain modified files."""
     entries = []
     args = ["--untracked-files=all"] if every_file else []
-    raw = git(path, "status", "--porcelain", "-z", *args).split("\0")
+    raw = git(path, "status", "--porcelain", "-z", *args, check=True).split("\0")
     index = 0
     while index < len(raw):
         item = raw[index]
@@ -73,10 +108,16 @@ def is_junk(name, junk):
 def newest_change(path, entries):
     times = []
     for _, name in entries:
-        try:
-            times.append(os.path.getmtime(os.path.join(path, name)))
-        except OSError:
-            pass
+        # Deleting a file updates its parent. Whole directories can be gone too.
+        candidate = Path(path, name)
+        while True:
+            try:
+                times.append(candidate.lstat().st_mtime)
+                break
+            except FileNotFoundError:
+                if candidate == Path(path):
+                    raise
+                candidate = candidate.parent
     return max(times, default=0)
 
 
@@ -110,20 +151,27 @@ def bucket_for(item, scope, saved, now, cwds):
 
 
 def untracked(path, junk):
-    raw = git(path, "ls-files", "--others", "--exclude-standard", "-z").split("\0")
+    raw = git(path, "ls-files", "--others", "--exclude-standard", "-z", check=True).split("\0")
     return [n for n in raw if n and not is_junk(n, junk)]
 
 
 def fingerprint(path, junk):
     digest = hashlib.sha256()
     digest.update(git(path, "rev-parse", "-q", "--verify", "HEAD", binary=True))
-    digest.update(git(path, "diff", "HEAD", "--binary", binary=True))
+    digest.update(git(path, "diff", "HEAD", "--binary", binary=True, check=True))
+    digest.update(git(path, "diff", "--cached", "--binary", binary=True, check=True))
     for name in sorted(untracked(path, junk)):
         digest.update(name.encode())
-        try:
-            digest.update(Path(path, name).read_bytes())
-        except OSError:
-            pass
+        file = Path(path, name)
+        if file.is_symlink():
+            digest.update(b"link:" + os.fsencode(os.readlink(file)))
+        elif file.is_dir():
+            # A nested Git checkout is independent. close never removes a directory.
+            digest.update(b"directory:")
+        else:
+            with file.open("rb") as stream:
+                for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                    digest.update(chunk)
     return digest.hexdigest()
 
 
@@ -136,17 +184,23 @@ def archive(path, home, junk):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     target = Path(home) / "archive" / slug(path) / stamp
     target.mkdir(parents=True)
+    before = fingerprint(path, junk)
     has_head = bool(git(path, "rev-parse", "-q", "--verify", "HEAD").strip())
     if has_head:
-        (target / "tracked.patch").write_bytes(git(path, "diff", "HEAD", "--binary", binary=True))
+        (target / "tracked.patch").write_bytes(git(path, "diff", "HEAD", "--binary", binary=True, check=True))
+    staged = git(path, "diff", "--cached", "--binary", binary=True, check=True)
+    if staged:
+        (target / "index.patch").write_bytes(staged)
     names = untracked(path, junk)
     if names:
-        with tarfile.open(target / "untracked.tgz", "w:gz") as tar:
+        with tarfile.open(target / "untracked.tgz", "w:gz", compresslevel=1) as tar:
             for name in names:
                 tar.add(Path(path, name), arcname=name)
     meta = {"path": str(path), "head": git(path, "rev-parse", "-q", "--verify", "HEAD").strip(),
             "branch": git(path, "branch", "--show-current").strip(), "untracked": names,
             "fingerprint": fingerprint(path, junk), "archivedAt": stamp}
+    if meta["fingerprint"] != before:
+        raise SystemExit("work changed during backup, retry archive: " + str(path))
     (target / "meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     return target
 
@@ -155,12 +209,12 @@ def archive_stashes(path, home):
     stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     target = Path(home) / "archive" / (slug(path) + "-stashes") / stamp
     target.mkdir(parents=True)
-    lines = git(path, "stash", "list", "--format=%H %cs %gs").splitlines()
+    lines = git(path, "stash", "list", "--format=%H %cs %gs", check=True).splitlines()
     (target / "list.txt").write_text("\n".join(lines) + "\n")
     for line in lines:
         sha = line.split()[0]
         (target / (sha + ".patch")).write_bytes(
-            git(path, "stash", "show", "-p", "--binary", "--include-untracked", sha, binary=True))
+            git(path, "stash", "show", "-p", "--binary", "--include-untracked", sha, binary=True, check=True))
     return target
 
 
@@ -172,6 +226,10 @@ def latest_archive(path, home):
 
 def close(path, home, junk):
     """Discard the work. Refuses unless the newest backup matches the checkout exactly."""
+    # A stale or active index lock prevents reset. Check before removing anything.
+    lock = Path(path, git(path, "rev-parse", "--git-path", "index.lock", check=True).strip())
+    if os.path.lexists(lock):
+        raise SystemExit("refused: Git index locked at " + str(lock))
     meta = latest_archive(path, home)
     if not meta or meta["fingerprint"] != fingerprint(path, junk):
         raise SystemExit("refused: no current backup of " + str(path) + "; run archive first")
@@ -195,17 +253,36 @@ def load(path, fallback):
 def scan(scope, state, now, cwds):
     out = {k: [] for k in ("work", "unchanged", "live", "noRemote", "foreign", "junk")}
     out["stashes"] = {}
+    seen = set()
+    errors = []
     for path in find_checkouts(scope["roots"], scope["maxDepth"]):
-        entries = status_entries(path)
-        stashes = len(git(path, "stash", "list").splitlines())
-        if stashes:  # shared by all of a repository's worktrees, so count it once
-            common = os.path.realpath(os.path.join(path, git(path, "rev-parse", "--git-common-dir").strip()))
-            out["stashes"][os.path.dirname(common)] = stashes
+        try:
+            entries = status_entries(path)
+            common = os.path.realpath(os.path.join(path, git(path, "rev-parse", "--git-common-dir", check=True).strip()))
+            if common not in seen:
+                stashes = len(git(path, "stash", "list", check=True).splitlines())
+                seen.add(common)
+                if stashes:
+                    out["stashes"][os.path.dirname(common)] = stashes
+        except subprocess.CalledProcessError as exc:
+            errors.append({"path": path, "command": exc.cmd[3], "exit": exc.returncode})
+            continue
         if not entries:
             continue
-        item = {"path": path, "entries": entries, "owner": repo_owner(path), "changed": newest_change(path, entries),
-                "fingerprint": fingerprint(path, scope["junk"]), "branch": git(path, "branch", "--show-current").strip()}
-        out[bucket_for(item, scope, state.get(path), now, cwds)].append(item)
+        try:
+            item = {"path": path, "entries": entries, "owner": repo_owner(path), "changed": newest_change(path, entries),
+                    "branch": git(path, "branch", "--show-current", check=True).strip()}
+            bucket = bucket_for(item, scope, None, now, cwds)
+            # Only a previous decision needs a content comparison. Backup and close
+            # always compute fresh fingerprints, regardless of this listing.
+            if bucket == "work" and state.get(path):
+                item["fingerprint"] = fingerprint(path, scope["junk"])
+                bucket = bucket_for(item, scope, state[path], now, cwds)
+            out[bucket].append(item)
+        except (OSError, subprocess.CalledProcessError) as exc:
+            errors.append({"path": path, "command": "read changes", "exit": getattr(exc, "returncode", 1)})
+    if errors:
+        out["errors"] = errors
     out["work"].sort(key=lambda i: i["changed"])
     return out
 
@@ -238,6 +315,8 @@ def main():
         cap(out, scope.get("maxWorkedPerRun"))
         out["junk"] = len(out["junk"])
         print(json.dumps(out, indent=1))
+        if out.get("errors"):
+            raise SystemExit(1)
     elif args.command == "archive":
         print(archive(args.path, args.home, scope["junk"]))
     elif args.command == "archive-stashes":

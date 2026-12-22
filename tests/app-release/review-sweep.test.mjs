@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { archiveProvenance, claim, contentOnHead, finish, listingChanges, liveAppInfo, mapRepo, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
+import { repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
+import { md5 } from '../../skills/app-release/scripts/lib/screenshot-localizations.mjs';
 import { liveVersion, occupancy, releaseTypeRefusal, unattended, unattendedSubmitRefusal } from '../../skills/app-release/scripts/lib/review-state.mjs';
 
 const version = (id, versionString, state, createdDate, releaseType = 'AFTER_APPROVAL') => ({ id, attributes: { versionString, appVersionState: state, createdDate, releaseType } });
@@ -249,4 +250,62 @@ test('a storefront still showing the previous version is noted, not a deferral; 
   assert.equal(storefrontCheck('1.0.3', '1.0.4').problem, undefined);
   assert.match(storefrontCheck('1.0', '1.1').note, /still shows 1.0/);
   assert.match(storefrontCheck('1.0.5', '1.0.4').problem, /storefront shows 1.0.5, App Store Connect shows 1.0.4/);
+});
+
+// primaryGallery runs pendingPrimaryScreenshots on one iPhone set whose live order is `names`.
+const primaryGallery = async (names, { files = ['shots/a.png', 'shots/b.png'], bytes = file => Buffer.from(file), store } = {}) => {
+  const shots = names.map(name => ({ attributes: { fileName: name, sourceFileChecksum: md5(Buffer.from('shots/' + name)) } }));
+  const api = { all: async path => path.includes('/appScreenshotSets/') ? shots : [{ id: 's1', attributes: { screenshotDisplayType: 'APP_IPHONE_67' } }] };
+  return pendingPrimaryScreenshots(api, store || { screenshots: [{ displayType: 'APP_IPHONE_67', files }] }, { id: 'l1', attributes: { locale: 'en-US' } }, { dir: '/x' }, 'a'.repeat(40), (dir, head, file) => bytes(file));
+};
+
+test('a merged reorder of the primary gallery ships the app (Newsworthy #313, 2026-12-17)', async () => {
+  const primaryScreenshots = await primaryGallery(['b.png', 'a.png']);
+  assert.deepEqual(primaryScreenshots, { problems: [], displayTypes: ['APP_IPHONE_67'] });
+  assert.equal(listingReason({ locale: 'en-US', fields: [], primaryScreenshots }), 'en-US screenshots differ in APP_IPHONE_67');
+});
+
+test('a matching primary gallery is no difference, with or without an unlisted live file', async () => {
+  for (const names of [['a.png', 'b.png'], ['a.png', 'old.png', 'b.png']]) {
+    const primaryScreenshots = await primaryGallery(names);
+    assert.deepEqual(primaryScreenshots.displayTypes, []);
+    assert.equal(listingReason({ locale: 'en-US', fields: [], primaryScreenshots }), '');
+  }
+});
+
+test('new bytes or a file not yet live are differences in the primary gallery', async () => {
+  assert.deepEqual((await primaryGallery(['a.png', 'b.png'], { bytes: file => Buffer.from(file + 'new') })).displayTypes, ['APP_IPHONE_67']);
+  assert.deepEqual((await primaryGallery(['a.png'])).displayTypes, ['APP_IPHONE_67']);
+});
+
+test('a listed file missing from the commit is a problem, never a reason to ship', async () => {
+  const primaryScreenshots = await primaryGallery(['a.png', 'b.png'], { bytes: file => file.endsWith('b.png') ? null : Buffer.from(file) });
+  assert.match(primaryScreenshots.problems[0], /shots\/b\.png is not at/);
+  assert.equal(listingReason({ locale: 'en-US', fields: [], primaryScreenshots }), '');
+  assert.equal(await primaryGallery([], { store: {} }), undefined);
+});
+
+test('a private source pointer reports access and build changes without granting release authority', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'source-lead-'));
+  try {
+    mkdirSync(join(dir, 'source-leads'));
+    const app = { id: '123', attributes: { bundleId: 'com.example.demo' } };
+    const lead = { ascAppId: '123', bundleId: app.attributes.bundleId, teamId: 'team',
+      repository: 'Maker/Archive', folder: 'snapshot/product', build: '20' };
+    let reads = 0;
+    const names = repositoryNames(() => { reads++; return { status: 0, stdout: 'maker/archive\n' }; });
+    const get = (team, version, list = names) => sourceLead(dir, app, team, { attributes: { version } }, list);
+    assert.equal(get('team','20'), null);
+    writeFileSync(join(dir, 'source-leads/123.json'), JSON.stringify(lead));
+    assert.ok(get('other','20').problem);
+    assert.equal(reads, 0);
+    assert.equal(get('team','20').listed, true);
+    assert.equal(get('team','20').buildChanged, false);
+    assert.equal(get('team','21').buildChanged, true);
+    assert.equal(get('team','21').releaseVerified, false);
+    assert.equal(reads, 1);
+    assert.equal(get('team','20', () => new Set()).listed, false);
+    assert.equal(get('team','20', repositoryNames(() => ({ status: 1 }))).listed, null);
+    assert.equal(mapRepo([], app, 'team').repo, undefined);
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

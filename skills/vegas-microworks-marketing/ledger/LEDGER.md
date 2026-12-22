@@ -18,3 +18,14 @@ Append versions and lessons here. The shared activity ledger holds the record of
 - Run 2026-11-12 (first full weekly pass): shipped four tools and three guides (the whole ideas list) and scheduled eight Shorts, one per tool or guide. Lessons: a fresh worktree needs `npm ci` before `npm test`; Nevada and county licensing sites refuse automated fetches, so check facts in the browser or against the statute at leg.state.nv.us; give each parallel Shorts builder its own look and loop folder up front; never a dark green or gold palette for this brand; an episode's `music` must be a string for `shorts.mjs record`. The site playbook carries the first and the palette rule.
 - Run 2026-11-13 (vmw-weekly-20261113T142500Z, carried by the Mac pass): shipped Software by name (`/software/`, 29 product pages, EXP-003, verdict 2026-11-27) and four Shorts, all public and in the registry (checked by oEmbed 200 and the registry: haDp126Hdm4, IvOaPeEKNEw, E5r2pKFvmiI, YtWu8xoQ6rE). Fixed in the site playbook: step 8 still said to schedule Shorts into 5 PM slots; step 0 needs `prospects.mjs fetch` in a fresh worktree; the Analytics API has no rows for about two days after posting, so read the watch page's view count. The Neon connector failed from about 13:36 to after 15:00 UTC; the run finished the rest and did the Neon steps when it came back. `shorts.mjs phrase vegas-microworks` prints an App Store end card, which would be false for a business with no app; the makers ended on the page address instead.
 
+- 1.6.0 (2026-12-06): Agent text audit: cut restated text (when the Mac pass starts this pass, the cloud outreach routine's details, the autonomy quote, history of the paused task) and the Gotchas, which were history. The gambling rule, the paused task's bold lead and stored prompt, and "A run" stay.
+- 1.7.0 (2026-12-09): Harness anti-pattern audit: step 3's bare "Verify" now points at the playbook's own checks ("Each weekly run", step 3 Check) and says where the outcome is logged. Why: Anthropic's "Unhobbling agent harnesses" (2026-12-08): a generic verify step that names no check is a ritual; the playbook already holds the specific checks. Step 3 now commits and pushes all work, unfinished too, before removing the worktree, as `/Volumes/ssd/AGENTS.md` "Storage" requires; "push anything worth keeping" could discard work.
+- 1.7.1 (2026-12-12) Recover setup from the failed step. A failed fetch need not lose the week.
+
+## 1.8.0 · 2026-12-19
+
+Hand one customer story to the Mac pass per due episode (James, 2026-12-19).
+
+## 1.9.0 · 2026-12-20
+
+Keep both voice checks on weekly Shorts and retries. James flagged clipped lines and rushed speech in One More Book.

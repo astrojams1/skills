@@ -28,6 +28,11 @@ app-shorts registry; each run goes in the owner's activity ledger.
 | 1.15.1 | 2026-12-02 | Pass `--profiles DIR` to check a video against the maker’s app-sites worktree. | A new app reached the worktree before the main checkout. |
 | 1.16.0 | 2026-12-03 | Every Short gets a verdict: `weak` (under 500 views at 72 hours), `lifted`, `no-effect`, `kept-on-views` (500+ views, downloads never knowable) or `pending` (not due, or inside Apple's 3-day lag). No `inconclusive`. A day Apple leaves out inside the covered span is zero downloads; `asc-snapshot` rows (Apple's history) cover older Shorts. New action `retire-short` takes every public `weak` or `no-effect` Short back to private (`yt-api.mjs unschedule --live`, `pulledReason` "Retired (...)"); its verdict still counts against its format. `retire-app`, `shortsRetired` and `shortsReturn` are gone; `retire-format` counts weak and no-effect. On the 2026-12-03 data: 0 inconclusive (was 67 of 72), 62 Shorts to retire, 3 formats retired. | The owner (James, 2026-12-03), after 67 of 72 Shorts read "inconclusive" and none had been retired: "poor performing shorts should be retired. such a high inconclusive rate is unacceptable. retire-app is wrong. you are shit at making good shorts so trying 3 ideas has near certainty to have no effect. because you are so shit you need to keep trying new ideas forever." |
 | 1.16.1 | 2026-12-03 | A day before an app's first-ever download is unknown, not zero: the app was not on sale, so it is no baseline and a Short then could not lift anything. Such Shorts with 500+ views are `kept-on-views`. | The first real run of 1.16.0 marked three Shorts no-effect on pre-launch zeros: Giraffe "Calm and cute ABCs" (1,302 views, posted before the app was on sale), Giraffe night (launch day, a baseline of pre-launch zeros) and the Newsworthy Short the owner credited with downloads (James, 2026-11-12). |
+| 1.17.0 | 2026-12-06 | Agent text audit: cut restated text. SKILL.md drops the file table, the verdict definitions and thresholds (`evaluate.mjs`, `assets/rules.json`) and gotchas the scripts and tests enforce; step 3 keeps what to do per action. References drop history and restated script behavior. No behavior change. | Text the code or data already holds goes stale. |
+| 1.18.0 | 2026-12-09 | Harness anti-pattern audit: the weekly review no longer runs `shorts.mjs plan`, which was removed in app-shorts 2.10.0 and now exits with an error. `references/policy.md` says how beds vary today (a fresh score per Short, `shorts.mjs claim`) instead of the retired `soundtrack.mjs` seed. Its "a human approves each concept" line is flagged for the owner, not changed | Anthropic's "Unhobbling agent harnesses" (2026-12-08): instructions the harness contradicts send a run down dead paths; an approval line is the owner's to remove |
+| 1.19.0 | 2026-12-09 | `references/policy.md`: no person approves a concept or a final cut; the app-shorts script gate and reviewer panel judge them | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged |
+| 1.20.0 | 2026-12-09 | Comment replies: "brief and factual" dropped; replies are in the owner's voice, with no private data | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
+| 1.20.1 | 2026-12-10 | Bound zero-download days by the app’s own Apple report. Keep the existing grace window when its rows are still missing. | A newer report for another app made the Giraffe Stretch quiet-table Short look ready to retire while its download report was still pending. |
 
 ## Experiments
 
@@ -55,3 +60,11 @@ app-shorts registry; each run goes in the owner's activity ledger.
   EB6GGrACO10, re-uploaded. The registry marks them `sameVideoAs`, and `evaluate.mjs` now reads and judges such a
   re-upload once, under the original. They stay public.
 
+
+## 1.21.0 · 2026-12-19
+
+Return audience evidence to the next Astra brief (James, 2026-12-19).
+
+## 1.22.0 · 2026-12-20
+
+Pass voice notes into the brief and check the exact file on upload. James flagged clipped lines and rushed speech in One More Book.

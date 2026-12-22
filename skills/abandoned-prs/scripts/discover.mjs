@@ -2,7 +2,7 @@
 // Lists open PRs in scope and sorts them into triage buckets. Read-only on GitHub.
 //   discover.mjs [--state FILE] [--scope FILE]            print the buckets as JSON
 //   discover.mjs --snapshot FILE         save the full rows in a new file and print the work list
-//   discover.mjs record OWNER/REPO#N --decision held|blocked --head SHA --reason TEXT [--state FILE]
+//   discover.mjs record OWNER/REPO#N --decision held|blocked --head SHA [--base-head SHA] --reason TEXT [--state FILE]
 //   discover.mjs forget OWNER/REPO#N [--state FILE]       drop a saved decision
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
@@ -17,9 +17,11 @@ const WRITE_ROLES = new Set(['ADMIN', 'MAINTAIN', 'WRITE']);
 
 const QUERY = `query($q: String!, $after: String) {
   search(query: $q, type: ISSUE, first: 25, after: $after) {
+    issueCount
     pageInfo { hasNextPage endCursor }
     nodes { ... on PullRequest {
-      number title url isDraft createdAt updatedAt headRefName baseRefName
+      number state title url isDraft createdAt updatedAt headRefName baseRefName
+      baseRef { target { oid } }
       isCrossRepository mergeable mergeStateStatus reviewDecision
       author { login __typename }
       repository { nameWithOwner viewerPermission isArchived }
@@ -53,6 +55,8 @@ export function summarize(pr, now) {
     head: commit?.oid ?? null,
     branch: pr.headRefName,
     base: pr.baseRefName,
+    // baseRefOid can be the older SHA at PR creation. Use the live branch tip.
+    baseHead: pr.baseRef?.target?.oid ?? null,
     labels: pr.labels.nodes.map((l) => l.name),
     mergeable: pr.mergeable,
     mergeState: pr.mergeStateStatus,
@@ -75,6 +79,7 @@ export function bucketFor(pr, item, scope, state, now) {
   if (labels.some((l) => scope.holdLabels.includes(l))) return 'held';
   if (new RegExp(scope.holdPattern, 'i').test(`${item.title} ${item.branch}`)) return 'held';
   const saved = state[item.id];
+  if (saved?.baseHead && (saved.baseHead !== item.baseHead || !item.basePullRequests?.length)) return 'candidate';
   if (saved && saved.head === item.head
     && Date.parse(item.lastActivity) <= Date.parse(saved.recordedAt)
     && now - Date.parse(saved.recordedAt) < scope.recheckDays * DAY) return 'unchanged';
@@ -83,8 +88,18 @@ export function bucketFor(pr, item, scope, state, now) {
 
 export function triage(prs, scope, state, now) {
   const out = { excluded: [], noAuthority: [], foreign: [], active: [], held: [], unchanged: [], candidate: [] };
+  // A quiet change can target another open PR. A fork cannot supply the local base.
+  const heads = new Map();
+  for (const pr of prs) {
+    if (pr.isCrossRepository || !pr.headRefName) continue;
+    const key = `${pr.repository.nameWithOwner}:${pr.headRefName}`;
+    if (!heads.has(key)) heads.set(key, []);
+    heads.get(key).push(pr.url);
+  }
   for (const pr of prs) {
     const item = summarize(pr, now);
+    const parents = heads.get(`${pr.repository.nameWithOwner}:${item.base}`) ?? [];
+    if (parents.length) item.basePullRequests = parents.filter(url => url !== item.url);
     const bucket = bucketFor(pr, item, scope, state, now);
     out[bucket].push(bucket === 'unchanged' ? { ...item, saved: state[item.id] } : item);
   }
@@ -101,17 +116,32 @@ export function searchQuery(owner, windowDays, now) {
   return `${base} updated:>=${new Date(now - windowDays * DAY).toISOString().slice(0, 10)}`;
 }
 
-function fetchOpen(owner, q) {
-  const prs = [];
+function readPages(q) {
+  const prs = new Map();
   let after = null;
+  let expected;
   do {
     const args = ['api', 'graphql', '-f', `query=${QUERY}`, '-f', `q=${q}`];
     if (after) args.push('-f', `after=${after}`);
     const res = JSON.parse(execFileSync('gh', args, { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }));
-    prs.push(...res.data.search.nodes.filter((n) => n.number));
-    after = res.data.search.pageInfo.hasNextPage ? res.data.search.pageInfo.endCursor : null;
+    const { issueCount, nodes, pageInfo } = res.data.search;
+    expected ??= issueCount;
+    if (expected !== issueCount) return null;
+    for (const pr of nodes) {
+      if (pr?.state !== 'OPEN' || !pr.url || prs.has(pr.url)) return null;
+      prs.set(pr.url, pr);
+    }
+    if (pageInfo.hasNextPage && (!pageInfo.endCursor || !nodes.length)) return null;
+    after = pageInfo.hasNextPage ? pageInfo.endCursor : null;
   } while (after);
-  return prs;
+  return prs.size === expected ? [...prs.values()] : null;
+}
+
+function fetchOpen(owner, q) {
+  // A merge during pagination can drop an unrelated PR at a page boundary.
+  const rows = readPages(q) ?? readPages(q);
+  if (!rows) throw new Error(`Incomplete GitHub search for ${owner} after retry. No snapshot saved.`);
+  return rows;
 }
 
 const readJson = (file, fallback) => (existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : fallback);
@@ -135,9 +165,11 @@ function main(args) {
     const head = flag(args, '--head');
     const reason = flag(args, '--reason');
     if (!/^[^/\s]+\/[^#\s]+#\d+$/.test(args[1] ?? '') || !['held', 'blocked'].includes(decision) || !head || !reason) {
-      throw new Error('usage: record OWNER/REPO#N --decision held|blocked --head SHA --reason TEXT');
+      throw new Error('usage: record OWNER/REPO#N --decision held|blocked --head SHA [--base-head SHA] --reason TEXT');
     }
     state[args[1]] = { decision, head, reason, recordedAt: new Date().toISOString() };
+    const baseHead = flag(args, '--base-head');
+    if (baseHead) state[args[1]].baseHead = baseHead;
     saveState(stateFile, state);
     return;
   }
@@ -170,6 +202,8 @@ function main(args) {
   console.log(JSON.stringify({
     since,
     candidate: worked.map(pr => pr.url),
+    stacked: worked.filter(pr => pr.basePullRequests?.length)
+      .map(({ url, base, basePullRequests }) => ({ url, base, basePullRequests })),
     held: buckets.held.map(({ url, title, labels, branch }) => ({ url, title, labels, branch })),
     unchanged: buckets.unchanged.map(({ url, saved }) => ({ url, decision: saved.decision, reason: saved.reason })),
     foreign: buckets.foreign.map(({ url, author }) => ({ url, author })),

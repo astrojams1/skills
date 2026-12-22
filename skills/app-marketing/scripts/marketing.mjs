@@ -69,6 +69,8 @@ import { gunzipSync } from 'node:zlib';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { retiredAttempts } from './submission-evidence.mjs';
+import { browserEnd } from './browser.mjs';
 import { ON_CHANNEL, views } from '../../app-shorts/scripts/shorts.mjs';
 import { SKILLS_GIT_ROOT, familyProblems, gitLandings, loadFamilies, logProblems, printRecurring, recurring, unmapped } from './problems.mjs';
 
@@ -781,6 +783,9 @@ export function passProblems(event, profiles, events, { now = Date.now(), regist
 // appendEvent stamps, validates and appends one event.
 export function appendEvent(root, input, { registry } = {}) {
   const event = { v: 1, ts: new Date().toISOString(), skill: 'app-marketing', ...input };
+  if (event.event === 'end' && runnerOf(event) === 'mac' && !event.corrects) {
+    event.browser = browserEnd(event, loadEvents(root));
+  }
   const problems = eventProblems(event);
   if (event.event === 'end') problems.push(...endProblems(event, loadProfiles(root), loadEvents(root), { now: Date.parse(event.ts), registry, storeApps: loadStoreApps(root) }));
   // check refuses an app with no profile, so log refuses it first; name another business in targets instead.
@@ -802,6 +807,9 @@ export function appendEvent(root, input, { registry } = {}) {
 // ---- commands ----
 
 async function cmdCheck(root) {
+  for (const row of retiredAttempts(root)) {
+    console.log('Retired, delivery unknown. Skip lookup and retry: ' + row.effect + ' (' + row.scope + ')');
+  }
   const problems = [];
   const profiles = loadProfiles(root);
   profiles.forEach(p => problems.push(...profileProblems(p)));
@@ -1871,7 +1879,7 @@ async function cmdLaunches(root, args) {
   const entries = launchDays(report, loadProfiles(root), loadMetrics(root), days);
   const at = new Date().toISOString();
   if (args.write) for (const e of entries) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at, app: e.app, source: 'launches', through: report.today, countedSince: report.first, days: e.days, values: launchAgreement(e) }) + '\n');
-  if (args.json) return console.log(JSON.stringify({ through: report.today, countedSince: report.first, apps: entries.map(e => ({ ...e, agreement: launchAgreement(e) })) }, null, 2));
+  if (args.json) return console.log(JSON.stringify({ through: report.today, countedSince: report.first, activity: report.activity ?? null, apps: entries.map(e => ({ ...e, agreement: launchAgreement(e) })) }, null, 2));
   console.log(`first opens to ${report.today} (Pacific), counted since ${report.first || 'no event yet'}; store installs, with Apple's first-time downloads where a pull has read the day (apple -: not read yet)`);
   for (const e of entries) {
     const a = launchAgreement(e);

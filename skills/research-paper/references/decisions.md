@@ -34,8 +34,7 @@ what needs no explanation, what needs a figure.
 ## Venue (stage 9)
 
 For arXiv: primary category and cross-lists (e.g. cs.RO primary, cs.CV and cs.AI cross-list). If aiming at a
-workshop/conference, record page limit, style file, anonymisation, and deadline. arXiv itself has no
-template requirement; use the skill template (article class, 10pt, two-column optional).
+workshop/conference, record page limit, style file, anonymisation, and deadline. Otherwise use the skill template.
 
 ## Scope and length (stage 10)
 

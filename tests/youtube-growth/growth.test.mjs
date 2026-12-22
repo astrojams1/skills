@@ -142,11 +142,17 @@ test('a day Apple leaves out inside the covered span had no downloads; a snapsho
     row('b', 'asc-snapshot', { '2026-10-01': { first: 4 } }),
     row('b', 'asc-analytics', { '2026-11-12': { first: 1 } }, { processedThrough: '2026-11-19' })
   ]);
-  assert.equal(d.a.covered, '2026-11-18', 'two days before the newest pull of any app');
+  assert.equal(d.a.covered, '2026-11-18');
+  assert.equal(d.b.covered, '2026-11-17', 'coverage uses this app’s processing date');
+  assert.ok(!knows(d.b, '2026-11-18'), 'a newer report for a different app cannot establish zero downloads');
+  const stillPending = downloadVerdict(pub('late-report', 'b', '2026-11-16T00:00:00Z'), d.b, rules.downloads,
+    { now: new Date('2026-11-19T01:00:00Z'), views: 876 });
+  assert.equal(stillPending.label, 'pending');
+  assert.match(stillPending.missing, /2026-11-18/);
   assert.ok(knows(d.a, '2026-11-12') && !d.a.days['2026-11-12'], 'a left-out day in the span is known (zero)');
   assert.ok(!knows(d.a, '2026-11-09') && !knows(d.a, '2026-11-19'));
   assert.ok(knows(d.b, '2026-10-05') && !d.b.days['2026-10-05'], 'a snapshot covers the days before the ongoing rows');
-  assert.ok(!knows(d.b, '2026-09-30'), 'a day before the first download is unknown: the app was not on sale');
+  assert.ok(!knows(d.b, '2026-09-30'), 'a day before the first download falls outside the observed baseline');
   assert.equal(d.b.days['2026-10-01'].first, 4);
 });
 

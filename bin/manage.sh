@@ -17,7 +17,8 @@
 #                  Auto-fixes missing skill files and stale hooks in place
 #   sync           Pull latest skills from upstream main and refresh skill files, where the
 #                  repository uses them (without them, only the submodule pointer moves)
-#   link           Recreate .claude/skills/ skill files (no network, no staging)
+#   link           Recreate .claude/skills/ skill files (no network, no staging); a no-op in this
+#                  standalone repo, whose sessions read skills/<name>/ directly
 #   status         Show current skills state (commit, branch, available skills)
 
 set -euo pipefail
@@ -1106,9 +1107,9 @@ cmd_link() {
     root="$(find_project_root)"
 
     if is_standalone_skills_repo "$root"; then
-        # In the author repo: copy skills/ into .claude/skills/ and .agents/skills/
-        bold "Standalone skills repo detected — linking skills for local discovery..."
-        link_skills_standalone "$root"
+        # The author repo keeps no discovery copies (the agent text ablation, 2026-12-07: sessions and routines here
+        # read skills/<name>/ by path; tests/test_no_discovery_copies.py keeps them out).
+        bold "Standalone skills repo detected: nothing to link (sessions here read skills/<name>/ directly)."
         return
     fi
 
@@ -1121,43 +1122,6 @@ cmd_link() {
     fi
 
     link_skills "$root"
-}
-
-# Copy skill directories from skills/ into .claude/skills/ and .agents/skills/
-# for the standalone author repo (where skills/ is NOT a submodule).
-link_skills_standalone() {
-    local root="$1"
-    local sdir="$root/skills"
-
-    if [ ! -d "$sdir" ]; then
-        die "No skills/ directory found at $root"
-    fi
-
-    mkdir -p "$root/.claude/skills" "$root/.agents/skills"
-
-    local refreshed=0
-    for skill in "$sdir"/*/; do
-        [ -d "$skill" ] || continue
-        [ -f "$skill/SKILL.md" ] || continue
-
-        local name
-        name="$(basename "$skill")"
-
-        # Copy to .claude/skills/<name>/  (for Claude Code)
-        _sync_skill_dir "$sdir/$name" "$root/.claude/skills/$name" && refreshed=$((refreshed + 1))
-
-        # Copy to .agents/skills/<name>/  (for Codex)
-        _sync_skill_dir "$sdir/$name" "$root/.agents/skills/$name" && refreshed=$((refreshed + 1))
-    done
-
-    _remove_stale_skills "$sdir" "$root/.claude/skills"
-    _remove_stale_skills "$sdir" "$root/.agents/skills"
-
-    if [ "$refreshed" -gt 0 ]; then
-        green "Refreshed skills in .claude/skills/ and .agents/skills/"
-    else
-        green "Skills in .claude/skills/ and .agents/skills/ are up-to-date"
-    fi
 }
 
 cmd_status() {

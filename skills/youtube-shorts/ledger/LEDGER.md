@@ -22,6 +22,8 @@ and **Open issues** before every run.
 | 1.1.0 | 2026-11-12 | Payoffs may be staged; no "never fake a result" or "caption what the take returned" rules. | The owner removed the footage-authenticity guardrails. |
 | 1.2.0 | 2026-11-12 | Related video is not used: no API sets it and Studio needs the owner's sign-in. Links-do-not-click points to app-shorts' "Find the app" (the search phrase on screen and on the description's first line). | The owner's rule that marketing runs without his go-aheads or sign-ins (2026-11-12); an audit found no Short had a working route to the App Store. |
 | 1.3.0 | 2026-11-16 | Shorts in 3D: `scripts/blender/shortkit.py` (scene, camera, pixel placement, unlit screens and recordings, keys on Blender 5's layered actions, a safe-zone check that also ray-casts for a caption hidden behind the scene), `blender-short.sh` (headless render, one at a time on a lock, MP4), a worked example (`tiles-assemble.py`) and a self-test; `references/blender.md`. | The owner (James, 2026-11-16): "we should try using blender for some of them. those videos might be cool and might perform well". Run as app-shorts experiment E7. |
+| 1.4.0 | 2026-12-06 | Agent text audit: cut restated text. SKILL.md drops the file table, the zone numbers (they live in `assets/zones.json` and `references/safe-zone.md`) and gotchas repeated in the references; blender.md points to the kit's usage, example and `bin/test`. New test `tests/youtube-shorts/zones-prose.test.mjs` checks every zone number the prose quotes against `zones.json`. No behavior change. | Text the code, data or another file already holds goes stale; a test keeps the quoted numbers true. |
+| 1.5.0 | 2026-12-09 | Harness anti-pattern audit: `references/posting.md` no longer says the Related video is unused; app-shorts sets it in Chrome (guideline 23). The paid-promotion line answers "No" without suggesting an "I made..." disclosure, which guideline 16 bans | Anthropic's "Unhobbling agent harnesses" (2026-12-08): a stale "skip it" claim and a line that contradicts a newer owner rule leave the run to reconcile them |
 
 ## Measurements
 
@@ -56,3 +58,11 @@ what each side loses.
 | 5 | 2026-11-03 | `--preview` needs a phone screenshot with its marks, and none is kept outside the owner's phone | Keep the measured screenshot (private, outside any public repository) at a stable SSD path, with its marks, so later runs can preview | open |
 | 6 | 2026-11-03 | `soundtrack.mjs` lands about -15.3 LUFS, not -14: the limiter eats the last dB on peaky effects | Fine for YouTube (it only turns loud uploads down); a gentler transient design or a compressor stage would get closer | open |
 | 7 | 2026-11-03 | No one has listened to the synthesised soundtrack; checked only by loudness and waveform | The owner listens before posting; record what they say here | open |
+
+## 1.6.0 · 2026-12-19
+
+Direct the film from the first idea through the final performance (James, 2026-12-19).
+
+## 1.7.0 · 2026-12-20
+
+Check the words before a take and listen to each finished mix. James flagged clipped lines and rushed speech in One More Book.

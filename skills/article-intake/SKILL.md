@@ -3,7 +3,7 @@ name: article-intake
 description: Judge an article, post or announcement the owner found and decide whether it should change our skills, AGENTS.md files, scheduled routines (Claude or Codex), repositories or projects, then make the changes that pass. Use when the owner shares a link or pastes web content and says "take a look", "I found this article", "see whether this works for us", "is this worth using", or "this seems useful/cheap".
 internal: true
 metadata:
-  version: "1.1.1"
+  version: "1.3.0"
 ---
 
 # Article intake
@@ -29,10 +29,9 @@ is in the reviews log.
 
 ## Authority
 
-The owner asked for this on 2026-11-30: when he passes an article, "see if it's worth applying the idea anywhere,
-and if it is, to go ahead and apply it." So this skill changes skills, AGENTS.md files, routine and automation
-prompts, repositories and projects without asking first. It merges its PRs under the "Merging pull requests" rule in
-`/Volumes/ssd/AGENTS.md`.
+The owner asked on 2026-11-30 that an idea he passes be applied wherever it is worth it. So this skill changes
+skills, AGENTS.md files, routine and automation prompts, repositories and projects without asking first. It merges
+its PRs under the "Pull requests" rule in `/Volumes/ssd/AGENTS.md`.
 
 Spending money, creating accounts, moving DNS, store submissions and outward sends keep their own rules in
 `/Volumes/ssd/AGENTS.md` and the session's rules. This skill does not widen them.
@@ -41,40 +40,45 @@ Repository rules and approval holds outrank this skill.
 
 ## A run
 
-Log a `start` event in the activity ledger (`/Volumes/ssd/projects/codex/docs/activity-ledger.md`), with skill
-`article-intake`.
+The work is a judgment: does this idea beat what we run today, and where would it help? Find out what the thing
+really is, what we already have, and whether it fits our live setup. Then apply what passes. The numbered steps
+are the parts whose order matters; how deep to look between them is your call.
 
-1. **Read the source.** Fetch the link, or use the pasted text. Follow each claim to its first source, such as the
-   product's docs and pricing page, not a blog post about it. Note what it is, what it costs, what it needs (plan,
-   account, platform), its date, and any numbers it gives.
-   Before you plan, say in one line what the thing is and who it serves: us, our customers, or other people's agents.
-2. **Check the log.** Search the reviews log for the URL and the product name. If we reviewed it before, start from
-   that verdict and look only for what changed.
-3. **List where it could land.** Run `scripts/inventory.sh <two to four words from the idea>`. Run `RemoteTrigger`
-   `list` and print each enabled routine's name and prompt with `scripts/routines.py <saved answer>`. Read the marketing map and its last two weeks of Changes
-   if the idea touches marketing. Use [where ideas land](references/where-ideas-land.md) to pick candidates.
-4. **Find what we already have.** The "Already mentions" list shows earlier work. Also search merged PRs:
-   `gh search prs --owner astrojams1 --merged "<words>" --limit 20`. If we already built it, compare the two. Never
-   build a second copy.
-5. **Test the fit on live facts.** Check each thing the idea needs against what we run today, with a real read:
+1. **Log a `start` event** in the activity ledger (`/Volumes/ssd/projects/codex/docs/activity-ledger.md`), with
+   skill `article-intake`.
+2. **Read the source and name the thing.** Fetch the link, or use the pasted text. Follow each claim to its first
+   source, such as the product's docs and pricing page, not a blog post about it. Note what it is, what it costs,
+   what it needs (plan, account, platform), its date, and any numbers it gives. Name what it is and who it serves
+   (us, our customers, or other people's agents) from its own docs, since a title can mislead (see Gotchas).
+3. **Start from what we know.** Search the reviews log for the URL and the product name. If we reviewed it before,
+   start from that verdict and look only for what changed. Then find where it could land and what we already
+   built:
+   - `scripts/inventory.sh <two to four words from the idea>`; its "Already mentions" list shows earlier work.
+   - `RemoteTrigger` `list`, printed with `scripts/routines.py <saved answer>`.
+   - `gh search prs --owner astrojams1 --merged "<words>" --limit 20`.
+   - The marketing map and its last two weeks of Changes, if the idea touches marketing.
+   - [Where ideas land](references/where-ideas-land.md) to pick candidates.
+
+   If we already built it, compare the two and improve ours rather than build a second copy.
+4. **Test the fit on live facts.** Check each thing the idea needs against what we run today, with a real read:
    hosting and DNS (`dig +short NS <domain>`), the platform's plan, the account, the tool's quota. Record each result.
-6. **Decide per candidate.** Give each one a verdict.
+5. **Decide per candidate.** Give each one a verdict.
    - **Apply** when it clearly beats what we do now, fits with what we have, and costs nothing new or little.
    - **Trial** when the gain is unproven. Give it a measure, a bar and a verdict date where the owning run reads
-     them (James, 2026-11-13: a new tactic is kept only if it proves successful). If nothing counts the measure
-     yet, build the count first; a trial no run can read is not a trial. For app-marketing, that place is an app
+     them; a new tactic is kept only if it proves itself (James, 2026-11-13). If nothing counts the measure yet,
+     build the count first; a trial no run can read is not a trial. For app-marketing, that place is an app
      profile's `experiments` in app-sites, judged by `next` on its date.
    - **Note** a marketing practice worth watching. Add a row to the practices register, with `Open question:` and
      what to find out in its "Results back" column. The Monday research run asks it, grades it and hands it on.
    - **Skip** with the reason in one line.
-7. **Apply.** Make each change in its owning place, the way [where ideas land](references/where-ideas-land.md)
+6. **Apply.** Make each change in its owning place, the way [where ideas land](references/where-ideas-land.md)
    says. Change the skill a routine points to, not the routine's prompt. Use `skill-writing` for any skill
    change. A marketing change updates the marketing map in the same PR. Run each repository's tests, open the PR and
-   merge it once the checks pass.
-8. **Verify.** See each change in place: the merged PR, the live page or endpoint, the routine read back with
-   `RemoteTrigger` `get`. For a change to a scheduled run, name the next run that will show it.
-9. **Record.** Add one row to the reviews log. Log `verify` and `end` events in the activity ledger.
-10. **Report** (see [Report](#report)).
+   merge it once the checks pass. A change is done when it is in place: the merged PR, the live page or endpoint, or
+   the routine's new text in `RemoteTrigger`'s answer. For a change to a scheduled run, name the next run that will
+   show it.
+7. **Record.** Add one row to the reviews log. Log `verify` and `end` events in the activity ledger.
+8. **Report** (see [Report](#report)).
 
 ## Rules
 
@@ -87,7 +91,7 @@ Log a `start` event in the activity ledger (`/Volumes/ssd/projects/codex/docs/ac
 - **Keep business data out of public files.** The skills repository is public. Counts, recipients, IDs and keys stay
   in each business's private register or on the Mac.
 - **Keep AGENTS.md short.** A shared rule goes in `/Volumes/ssd/AGENTS.md` with a link to a reference doc for the
-  detail (its "Reference documents" rule).
+  detail (its "Updating this file" section).
 - **Quote briefly.** At most one quote under 15 words per source, with the source named. Summaries use your own words.
 
 ## Report
@@ -99,20 +103,16 @@ Write it for the owner in chat. Lead with the verdict in one line.
 - **Changed:** each change with its PR or link.
 - **Trials:** each measure, bar and verdict date, and which run reads it.
 - **Left open:** each item with what unblocks it, or "nothing left open".
+- **Problems:** anything in the task or the setup that got in the way, such as a tool that would not load.
 
 Own any mistake you made and fixed.
 
 ## Gotchas
 
-- **Name the product before judging it (2026-11-30).** Cloudflare's "Search for Agents" sounded like a cheap web
-  search API for marketing. It indexes your own domain for visiting agents, and only on domains Cloudflare manages.
-  Read the product's own docs first.
-- **A trial needs a count (2026-11-30).** Our agent search endpoint was live, but the visit counter drops tool
-  traffic as bots, so no run could tell whether agents used it. Check the measure is readable before you set a
-  verdict date.
-- **Look for our own copy first (2026-11-30).** Codex had built the same `/.well-known/search` endpoint on both app
-  showcases the day before the owner shared the article (app-sites#333). Search merged PRs and the marketing map Changes
-  before planning anything.
+- **A title can mislead (2026-11-30).** Cloudflare's "Search for Agents" sounded like a search API we could call.
+  It indexes your own domain for visiting agents. Name the product from its own docs before judging it.
+- **Visit counters drop tool traffic as bots (2026-11-30).** Check that a trial's measure is readable before you
+  set a verdict date.
 
 ## Ledger
 

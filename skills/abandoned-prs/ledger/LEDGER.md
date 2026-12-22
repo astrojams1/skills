@@ -14,6 +14,10 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.3.1 | 2026-11-10 | Move Node and export setup into the weekly entry point. | Keep the task prompt to a pointer. |
 | 1.3.2 | 2026-11-12 | The stored prompt reads the main checkout `/Volumes/ssd/code/skills`, not the side checkout. | The task file was updated to match word for word. |
 | 1.4.0 | 2026-11-29 | Show candidate links, report details and skip counts. Keep full rows in a private snapshot. Read the fetched skill again only when it changes. | A weekly run can act on the queue without loading every PR field or the same instructions twice. |
+| 1.5.0 | 2026-12-06 | Agent text audit: drop the `windowDays` gotcha (`bin/check_caps.py` fails on a set window) and the duplicate Node line; the skills repo note now says `bin/test`. | Keep only what checks cannot catch. |
+| 1.5.1 | 2026-12-12 | Show which quiet PRs target another open PR in the same repository. Recheck a saved wait when the parent moves or closes. | Comparing a child only to the default branch can hide conflicts with its real base. |
+| 1.5.2 | 2026-12-12 | Check GitHub’s count, open state and unique URLs. Retry an inconsistent search before saving. | A merge during discovery displaced a different PR at a page boundary. |
+| 1.5.3 | 2026-12-12 | Retry a failed setup step. | A transient fetch could cancel the weekly pass. |
 
 ## Lessons
 

@@ -21,6 +21,20 @@ LANES = 2
 MAX_LANES = 4
 BACKOFF = 3600
 BUNDLED = "/Applications/ChatGPT.app/Contents/Resources/codex-cli/CodexCLI.app/Contents/MacOS/codex"
+# macOS memory pressure (kern.memorystatus_vm_pressure_level) to most lanes running at once.
+# Running lanes finish; only new starts wait. The Mac has 16 GB and is shared with the owner's own sessions.
+PRESSURE_LANES = {2: 1, 4: 0}
+
+
+def memory_pressure():
+    """1 normal, 2 warning, 4 critical; None when unreadable. Tests set MARKETING_MEMORY_PRESSURE."""
+    try:
+        value = os.environ.get("MARKETING_MEMORY_PRESSURE") or subprocess.run(
+            ["/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level"],
+            capture_output=True, text=True, timeout=5).stdout
+        return int(value.strip())
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
 
 
 def check_login(codex):
@@ -129,7 +143,7 @@ def agent_argv(cfg):
     if getattr(cfg, "agent_command", None):
         return list(cfg.agent_command)
     return [cfg.codex, "-c", 'model_provider="openai"', "-c", 'forced_login_method="chatgpt"',
-            "exec", "--ephemeral", "--json", "--skip-git-repo-check", "--cd", str(cfg.runtime), "-"]
+            "exec", "--model", "gpt-6.3-astra", "--ephemeral", "--json", "--skip-git-repo-check", "--cd", str(cfg.runtime), "-"]
 
 
 def run_codex(cfg, assignment, lane_fd):
@@ -240,16 +254,34 @@ class Supervisor:
         self.state = read(self.state_path, {"cooldowns": {}, "recent": [], "cursor": ""})
         self.guard = threading.RLock()
         self.threads = {}
+        self.independent = set()
+        self.stage = "setup"
+
+    def call(self, job, *args):
+        # Only remember the protocol. Always re-read ownership and receipts before dispatch.
+        result = due.gate(job, *args)
+        if args == ("status",) and result.get("status") == "ok":
+            key = (job["repo"], job["group"])
+            if result.get("version", 1) >= 5:
+                self.independent.add(key)
+            else:
+                self.independent.discard(key)
+        return result
+
+    def shared_lanes(self, jobs):
+        return [j for j in jobs if (j["repo"], j["group"]) not in self.independent]
 
     def codex_subscription(self):
         return engine_of(self.cfg) == "codex" and not getattr(self.cfg, "agent_command", None)
 
-    def record(self, outcome, group=None, job=None, pause=None):
+    def record(self, outcome, group=None, job=None, pause=None, detail=None):
         with self.guard:
             stamp = int(time.time())
             row = {"at": stamp, "status": outcome}
             if group:
                 row.update(group=group, job=job)
+            if detail:
+                row.update({k: detail[k] for k in ("stage", "cause") if k in detail})
             if pause:
                 self.state["cooldowns"][pause] = stamp + BACKOFF
             self.state["recent"] = (self.state["recent"] + [row])[-64:]
@@ -281,33 +313,42 @@ class Supervisor:
             self.reconcile(path, claim, reason)
 
     def release_idle_extras(self, jobs, occupied):
-        for job in jobs:
+        for job in self.shared_lanes(jobs):
             if not job.get("surplus_prompt") or job["group"] in occupied:
                 continue
+            step = "surplus-status"
             try:
-                active = due.gate(job, "status").get("active")
+                active = self.call(job, "status").get("active")
                 if (active and active["job"].startswith("supplement.") and not active["pending"]
                         and (not active["expires"] or due.instant(active["expires"]) <= datetime.now(due.UTC))):
+                    step = "surplus-park"
                     park_surplus(job, active)
-            except (OSError, KeyError, ValueError, subprocess.SubprocessError):
-                self.record("surplus-handoff-unverified", job["group"], job["id"])
+            except (OSError, KeyError, ValueError, subprocess.SubprocessError) as exc:
+                self.record("surplus-handoff-unverified", job["group"], job["id"],
+                            detail={"stage": step, "cause": due.failure(exc)})
 
     def wake(self):
+        self.stage = "catalog"
         now = datetime.now(due.UTC)
         catalog = read(self.cfg.catalog, {})
         jobs = due.validate(catalog)
         policy = {"level": 0, "status": "baseline", "included_exhausted": False}
         pause_file = self.cfg.catalog.with_name("PAUSED")
         if jobs and catalog.get("weekly_pacing") is True and not pause_file.exists() and self.codex_subscription():
+            self.stage = "pacing"
             policy = pacing.plan(self.cfg.codex, self.runtime, now)
         target = LANES + policy["level"]
         if policy["included_exhausted"]:
             target = 0
         elif policy.get("weekly") and policy["weekly"]["remaining_percent"] <= 3:
             target = 1
+        self.stage = "heartbeat"
+        pressure = memory_pressure()
+        target = min(target, PRESSURE_LANES.get(pressure, target))
         save(self.runtime / "heartbeat.json",
              {"at": int(time.time()), "pid": os.getpid(), "interval": self.cfg.interval,
-              "target_lanes": target, "pacing": policy})
+              "target_lanes": target, "memory_pressure": pressure, "pacing": policy})
+        self.stage = "lanes"
         occupied = set()
         available = []
         # The CLI inherits this OS lock. A restarted supervisor leaves a surviving
@@ -343,12 +384,13 @@ class Supervisor:
             if not pause_file.exists():
                 groups = {job["group"] for job in jobs} if blocked or not free_lanes else {
                     key.split("|", 1)[0] for key in occupied}
-                for error in due.signal_occupied(jobs, groups, now):
-                    self.record("turn-lookup-failed", error.get("group"), error.get("job"))
+                for error in due.signal_occupied(self.shared_lanes(jobs), groups, now, call=self.call):
+                    self.record("turn-lookup-failed", error.get("group"), error.get("job"), detail=error)
             if blocked and not pause_file.exists():
                 self.release_idle_extras(jobs, occupied)
             if not free_lanes or not available or not jobs or pause_file.exists() or blocked:
                 return
+            self.stage = "login"
             if self.codex_subscription() and not check_login(self.cfg.codex):
                 self.record("chatgpt-login-unavailable", pause="*")
                 return
@@ -360,16 +402,20 @@ class Supervisor:
                     if "*" in excluded:
                         break
                     cursor = self.state["cursor"]
+                self.stage = "dispatch"
                 result = due.dispatch(jobs, datetime.now(due.UTC), cursor, excluded, pacing=policy,
-                                      engine=engine_of(self.cfg))
+                                      engine=engine_of(self.cfg), call=self.call)
                 for error in result.get("warnings", []):
                     group = error.get("group") or next((j["group"] for j in jobs if j["id"] == error.get("job")), None)
                     if group:
-                        self.record("lookup-failed", group, error.get("job"), pause=group)
+                        # Read failures defer only that lookup to the next poll. Preserve claim backoff.
+                        pause = None if error.get("stage") in ("status", "issues") else group
+                        self.record("lookup-failed", group, error.get("job"), pause=pause, detail=error)
                 if result["status"] != "running":
                     break
                 # Persist the token before giving it to a worker. If persistence
                 # fails the remote lease still expires and another engine recovers it.
+                self.stage = "assignment"
                 save(path, result)
                 with self.guard:
                     self.state["cursor"] = result["job"]
@@ -436,8 +482,10 @@ def main(argv=None):
             while True:
                 try:
                     scheduler.wake()
-                except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError):
-                    scheduler.record("poll-failed", pause="*")
+                except (OSError, ValueError, TypeError, KeyError, subprocess.SubprocessError) as exc:
+                    # A failed preflight has not claimed anything. Retry at the next poll.
+                    pause = None if scheduler.stage in ("catalog", "pacing", "heartbeat", "login") else "*"
+                    scheduler.record("poll-failed", pause=pause, detail={"stage": scheduler.stage, "cause": due.failure(exc)})
                 if cfg.once:
                     for thread in scheduler.threads.values():
                         thread.join()

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("scan", ROOT / "skills/uncommitted-work/scripts/scan.py")
@@ -42,6 +43,89 @@ class Repo(unittest.TestCase):
         found = scan.find_checkouts([self.repo.parent], 3)
         self.assertIn(str(self.repo), found)
         self.assertIn(str(outside.resolve()), [os.path.realpath(p) for p in found])
+
+    def test_retired_backup_is_not_a_live_checkout(self):
+        root = self.repo.parent
+        old = root / "archive" / "retired-worktrees-delete-after-2027-03-20" / "copy"
+        other = root / "active"
+        for path in (old, other):
+            path.mkdir(parents=True)
+            (path / ".git").write_text(f"gitdir: {self.repo}/.git/worktrees/retired\n")
+        found = scan.find_checkouts([root], 5)
+        self.assertNotIn(str(old), found)
+        self.assertIn(str(other), found)
+        self.assertTrue((old / ".git").exists())
+        (self.repo / ".git/worktrees/retired").mkdir(parents=True)
+        self.assertFalse(scan.retired_copy(old))
+        (old / ".git").write_text("broken")
+        self.assertFalse(scan.retired_copy(old))
+
+    def test_shared_queries_run_once_but_each_status_is_checked(self):
+        other = self.repo.parent / "other"
+        sh(self.repo, "worktree", "add", "-q", str(other))
+        self.dirty()
+        sh(self.repo, "stash", "push", "-qu")
+        (other / "a.txt").write_text("changed")
+        scope = dict(SCOPE, roots=[self.repo.parent], maxDepth=3)
+        with mock.patch.object(scan, "git", wraps=scan.git) as call:
+            result = scan.scan(scope, {}, NOW, set())
+        cmds = [c.args[1] for c in call.call_args_list]
+        self.assertEqual(cmds.count("worktree"), 1)
+        self.assertEqual(cmds.count("stash"), 1)
+        self.assertEqual(list(result["stashes"].values()), [1])
+        self.assertEqual(len(result["work"]) + len(result["noRemote"]) + len(result["live"]), 1)
+
+    def test_failed_status_is_never_a_clean_result(self):
+        scope = dict(SCOPE, roots=[], maxDepth=3)
+        with mock.patch.object(scan, "find_checkouts", return_value=[self.tmp.name, str(self.repo)]):
+            result = scan.scan(scope, {}, NOW, set())
+        self.assertEqual([r["command"] for r in result["errors"]], ["status"])
+
+    def test_deletion_uses_nearest_surviving_directory(self):
+        (self.repo / "a.txt").unlink()
+        self.assertEqual(scan.newest_change(self.repo, [("D", "gone/a.txt")]), self.repo.stat().st_mtime)
+        self.assertEqual(scan.newest_change(str(self.repo), scan.status_entries(self.repo)), self.repo.stat().st_mtime)
+
+    def test_empty_export_is_not_a_checkout(self):
+        (self.repo.parent / "empty" / ".git").mkdir(parents=True)
+        self.assertEqual(scan.find_checkouts([self.repo.parent], 3), [str(self.repo)])
+
+    def test_scan_does_not_read_unsaved_builds(self):
+        self.dirty()
+        sh(self.repo, "remote", "add", "origin", "https://github.com/astrojams1/example")
+        scope = dict(SCOPE, roots=[self.repo.parent], maxDepth=3)
+        with mock.patch.object(scan, "fingerprint", side_effect=AssertionError):
+            self.assertEqual(len(scan.scan(scope, {}, NOW + 10**9, set())["work"]), 1)
+
+    def test_changed_during_backup_creates_no_receipt(self):
+        self.dirty()
+        with mock.patch.object(scan, "fingerprint", side_effect=["before", "after"]):
+            with self.assertRaises(SystemExit):
+                scan.archive(self.repo, self.home, JUNK)
+        self.assertIsNone(scan.latest_archive(self.repo, self.home))
+
+    def test_staged_edit_is_preserved_even_when_worktree_matches_head(self):
+        (self.repo / "a.txt").write_text("staged only")
+        sh(self.repo, "add", "a.txt")
+        (self.repo / "a.txt").write_text("one\n")
+        target = scan.archive(self.repo, self.home, JUNK)
+        self.assertIn("staged only", (target / "index.patch").read_text())
+        sh(self.repo, "add", "a.txt")
+        with self.assertRaises(SystemExit):
+            scan.close(self.repo, self.home, JUNK)
+
+    def test_close_preserves_untracked_files_when_linked_index_is_locked(self):
+        other = self.repo.parent / "other"
+        sh(self.repo, "worktree", "add", "-q", str(other))
+        loose = other / "untracked"
+        loose.write_text("keep")
+        scan.archive(other, self.home, JUNK)
+        lock = Path(other, scan.git(other, "rev-parse", "--git-path", "index.lock").strip())
+        lock.touch()
+        with self.assertRaisesRegex(SystemExit, "index locked"):
+            scan.close(other, self.home, JUNK)
+        self.assertEqual(loose.read_text(), "keep")
+        self.assertTrue(lock.exists())
 
     def test_close_refuses_without_a_backup(self):
         self.dirty()

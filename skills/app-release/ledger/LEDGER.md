@@ -1,8 +1,42 @@
 # App release skill ledger
 
-Skill version **2.39.4**. This index preserves sanitized outcomes and lessons across
+See [the skill](../SKILL.md) for its current version. This index preserves sanitized outcomes and lessons across
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
+
+## 2.43.1 (2026-12-22)
+
+The daily review run no longer hands its work to an Opus 5.5 subagent. James set the scheduled Claude tasks to Opus 5.6
+on 2026-12-21, and the older line would have stopped or rerouted the first run after that change.
+
+## 2.43.0 (2026-12-21)
+
+Check new source evidence even when the known backup is unchanged. Recheck the app after a match.
+
+## 2.42.0 (2026-12-21)
+
+Keep private source leads for unmapped apps. Flag changes in repository access and uploaded builds.
+A restored backend and a release branch can differ. Preserve the exact app identity and provenance checks.
+
+## 2.41.1 (2026-12-21)
+
+Check missing source against provider IDs and release configs on accessible default branches.
+Save the evidence and retry on a change. A sibling listing can mention an unrelated bundle.
+
+## 2.41.0 (2026-12-20)
+
+- Added the weekly-active standard for every app. A foreground check and one local date give rolling
+  seven-day active installation counts without sending an identifier. Check both a cold start and a return.
+
+## Lessons incorporated into v2.40.6 (2026-12-13)
+
+- Importron 1.0.2 received another 2.1 request about Clinical Health Records despite detailed Notes.
+  Check access to each copy and the separate analytics payload. Match any attachment claims to this version.
+  `asc.mjs status` now points rejected clinical apps to the four questions without assuming the cause.
+
+## Lessons incorporated into v2.40.5 (2026-12-12)
+
+- Retry setup and use a fresh export. A transient setup error could skip the whole review sweep.
 
 ## Lessons incorporated into v2.39.4 (2026-11-24)
 
@@ -1030,3 +1064,10 @@ second screenshot was not sent; the app's correction and submission do not depen
 | 2026-11-30 | 2.39.6 | Owner-only steps: a document James must sign goes to him through Autograph (repository `AGENTS.md`, "Signatures and facts"); in-console agreements and tax forms stay with the Account Holder. | James, 2026-11-30: signatures arrive as an Autograph link, never a blocker (cleanstreets#855). |
 | 2026-12-02 | 2.39.7 | `events` refuses "free", discounts, "% off", "on sale", "half price" and "price" in event text; it caught only currency amounts and "free trial". App Review rejected Nametag's Holiday Gathering Tags under Guideline 2.3.7 ("references to free or discounted services are considered a price reference") and held the accepted 1.0.5 in an UNRESOLVED_ISSUES submission. Unit-tested; every app's current events pass. |
 | 2026-12-03 | 2.39.8 | `archiveSigningMode` refuses `archiveSigning: "export"` when the app has `requiredEntitlements` or an `appGroup`, before the build starts (from skills#253, ported to current main). | Füd build 251 (2026-11-14) exported without Sign in with Apple: an unsigned archive carries no entitlements, and `archive`'s verify caught it only after a full build. |
+| 2026-12-06 | 2.39.9 | Recruiting Play testers no longer points to the retired `reddit-posting` skill; it is never a Reddit post (references/android.md). | James, 2026-12-06, in chat: "no reddit posts. reddit sucks". |
+| 2026-12-06 | 2.40.0 | SKILL.md and references pruned (299 to 195 KB; ios.md 78 to 26 KB): restated script behavior, API walk-throughs and incident history cut; device-recording and review-reply rules moved to `review-evidence.md`. `tests/app-release/docs-a.test.mjs` and `docs-b.test.mjs` guard the run rules block, the daily task prompt and steps, ledger states, script `--help`, standards anchors, preview limits and the privacy window. No behavior change | An audit of agent-facing text: rules a check can catch move into checks; history, quotes and rationale go to git history |
+| 2026-12-09 | 2.40.1 | references/maintaining.md: the skills PR no longer waits on "the owner's approval to push"; it merges once checks pass, as both AGENTS.md files say. | Harness anti-pattern audit (unsourced approval gate contradicting James's PR rule). |
+| 2026-12-11 | 2.40.2 | references/ios.md: a new version keeps the listing languages made through the API. | Importron 1.0.2: `listing` updated all nine languages of 1.0.1, created none, and `status` matched store data. |
+| 2026-12-12 | 2.40.3 | `asc.mjs`: `nominationProblem` refuses a nomination name over 60 characters, so the dry run catches it before Apple does. | Pipsqueak 1.3: `nominate --confirm` got 400 "The maximum allowable limit is '60'" on an 84-character name; the dry run had said it would create it. |
+| 2026-12-12 | 2.40.4 | Read the daily start time from the shared Mac schedule and the version from the skill. | An old start time and version persisted in two copies. |
+| 2026-12-18 | 2.40.7 | `review-sweep.mjs` compares the primary language's screenshots (files, order, bytes) with the live version, so a merged gallery change is a `listing` candidate. | Newsworthy #313 put the score first on 2026-12-17; the sweeps of 2026-12-17 and 2026-12-18 read "no product or listing change", because only other languages' screenshots were compared. |

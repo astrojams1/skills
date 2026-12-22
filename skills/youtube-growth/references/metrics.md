@@ -3,12 +3,6 @@
 Researched 2026-11-04. Help Center pages carry no dates, so they are cited with the day they were read. Re-check
 anything older than a year before relying on it.
 
-## How a Short is distributed
-
-Each Short first goes to a small **seed audience**; it spreads only if that audience responds well, and stops if
-not. That is why many Shorts stall near a fixed number of views. (Todd Sherman, YouTube Shorts product lead, on
-Creator Insider; reported by onlinemarketing.de, 2026-08-31. Medium confidence: a secondhand report.)
-
 ## The metrics
 
 | Metric | Where | What it says | Use |
@@ -30,7 +24,7 @@ first frame; Partner Program now uses "qualified Shorts views"); developers.goog
 ## What the evidence does not support
 
 - **Fixed benchmarks.** "70–90% viewed is good" and similar figures come from tool vendors without a published
-  method; YouTube publishes none. The skill compares with the channel's own quartiles once it has 8+ Shorts.
+  method; YouTube publishes none.
 - **The engaged-view threshold** (how many seconds count) is unpublished; blogs disagree.
 - **Posting more is rewarded.** YouTube has said frequency itself is not a ranking factor (2023, dated); vendor
   studies that show faster growth with more posts are correlational. Distinct ideas at a sustainable pace win.
@@ -38,25 +32,12 @@ first frame; Partner Program now uses "qualified Shorts views"); developers.goog
   promotion. A Short over a minute with any copyright claim is blocked worldwide (support.google.com/youtube/answer/15424877),
   one more reason for original sound.
 
-## This channel's own baseline (2026-11-04)
-
-Twelve app Shorts posted 21 Oct to 1 Nov: median about 61 views. Outliers: a 7 s calm alphabet loop (1,259 views,
-207% average viewed at day 3) and a plain "Search Newsworthy in the App Store" clip (1,144). Feature demos and
-"coming soon" clips: 1–88. The registry holds these as `legacy` episodes, counted in the baseline and not judged.
-
 ## Downloads: what a Short is for (2026-11-12)
 
-A view is not the goal; a download is. Shorts do produce them: the Newsworthy Shorts posted 2026-10-21 to 10-28
-(1,680 views, the best 1,145) were followed by downloads and purchases while no other marketing ran (James,
-2026-11-12: "we DO have evidence they work"). Apple does not say which download came from which video, so
-`evaluate.mjs` compares time windows:
+A view is not the goal; a download is (James, 2026-11-12). Apple does not say which download came from which
+video, so `evaluate.mjs` compares the 72 hours after a Short goes public with the app's own week before
+(`assets/rules.json`, `downloads`):
 
-- **The window:** the three days starting the day the Short went public (UTC), 72 hours.
-- **The baseline:** the app's mean daily first-time downloads over the 7 days before, counting only days Apple
-  reported (at least 3).
-- **The sources:** App Store search and App Store browse, from `days[<date>].sources` in `app-marketing`'s
-  `asc-analytics` rows. A viewer who wants the app types its search phrase, so search is where a Short shows up.
-  Older rows have no per-day sources; then all first-time downloads count, and the verdict says so.
 - **The verdict:** `lifted` when the window beats the expected count by at least 3 downloads and 2 Poisson standard
   deviations. `no-effect` when it does not, after at least 500 views. Otherwise `inconclusive`: too few views, the
   window not over, or Apple's days not in yet. Two Shorts that go public close together share the window; the
@@ -64,5 +45,4 @@ A view is not the goal; a download is. Shorts do produce them: the Newsworthy Sh
 - **What it cannot see:** a download days later, a viewer who found the app another way, or downloads Apple
   withholds when counts are very small. A `lifted` is evidence, not proof; a format needs two before it doubles down.
 
-The numbers are proposals with low confidence. No published study ties Shorts views to App Store downloads. Tune
-`minViews` and `z` once five or more Shorts have download verdicts.
+The numbers are proposals with low confidence. No published study ties Shorts views to App Store downloads.

@@ -6,15 +6,12 @@ description: >-
   with production systems, dangerous infrastructure, or any context where an
   accidental destructive command could cause serious harm. Invoke with /careful.
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 # Careful
 
 **Block destructive commands for the rest of this session.** One slip against a live system can't be undone.
-
-Use it for production databases or infrastructure, commands against live services, or any session where a mistake
-would be costly.
 
 Done means: a `PreToolUse` hook on `Bash` checks every command, and each match waits for the user's yes.
 
@@ -43,7 +40,6 @@ Done means: a `PreToolUse` hook on `Bash` checks every command, and each match w
 
 ## Gotchas
 
-- **It lasts one session.** The guard ends with the session and does not carry over.
 - **Patterns match substrings.** `rm -rf` catches `sudo rm -rf /` and `rm -rf ./tmp` alike. That is on purpose:
   catching too much beats catching too little.
 - **It is a safety net, not a security boundary.** It does not replace real access controls.
