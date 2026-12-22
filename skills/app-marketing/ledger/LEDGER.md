@@ -216,3 +216,13 @@ Read new receipt evidence before looking up a held effect. Confirm settlement un
 
 James selected Opus 5.6 for the scheduled Claude tasks and Bypass Permissions on the Mac.
 The weekly Vegas pass still runs inside the daily Mac pass.
+
+## 1.58.2 · 2026-12-22
+
+`visits` printed "0 page views" for any experiment page outside a site's 40 busiest paths, though it could have had one or
+two opens per spelling. The counter now reports every path except quiet Hanzi Cards word pages, and says the list is
+complete; against an older, cut list `visits` prints "at most". Earlier verdicts that quote 0 page views from the path
+list mean "too few to appear".
+
+Patterns 1, 2, 4 and 12 are cut from the invent catalog for the apps: 37 of their experiments were retired and none kept.
+The three-retired rule had not been applied since the catalog was written.

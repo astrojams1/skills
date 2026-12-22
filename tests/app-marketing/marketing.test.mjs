@@ -868,3 +868,15 @@ test('historySummary groups history by month, source and territory, daily before
   assert.equal(h.total.pageViews, 35);
   assert.deepEqual(historySummary(), { months: [], total: { first: 0, sources: {}, territories: {}, impressions: 0, pageViews: 0 } });
 });
+
+test('a page missing from a cut path list is "at most", and 0 only when the list is complete', () => {
+  const app = profile({ id: 'lob', experiments: [{ id: 'clock', url: 'https://astrojams-apps.vercel.app/lob/shell-clock/', judge: '2026-12-22' }] });
+  const paths = Array.from({ length: 40 }, (_, i) => ({ site: 'astrojams', path: `/p${i}`, n: i < 30 ? 9 : 2 }));
+  const report = { today: '2026-12-22', rows: [], paths };
+  const [cut] = experimentVisits(report, [app]);
+  assert.equal(cut.pageViews28, null);
+  assert.equal(cut.pageViews28AtMost, 4, 'two spellings of the page can each hide as many opens as the last row');
+  assert.equal(experimentVisits({ ...report, pathsComplete: true }, [app])[0].pageViews28, 0);
+  assert.equal(experimentVisits({ ...report, paths: paths.slice(0, 5) }, [app])[0].pageViews28, 0, 'a short list was never cut');
+  assert.equal(experimentVisits({ ...report, paths: [...paths, { site: 'astrojams', path: '/lob/shell-clock', n: 3 }] }, [app])[0].pageViews28, 3);
+});

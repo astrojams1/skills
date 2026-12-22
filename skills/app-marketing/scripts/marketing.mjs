@@ -1752,8 +1752,9 @@ export function experimentPages(profiles) {
 }
 // experimentVisits: each experiment page's 28-day count. A page with its own top-level section (/winter-sun/) is read
 // from the daily rows, test loads out, as visits for 7 and 28 days; a deeper page (/lob/rings/) only from the
-// counter's top paths, all sources, as 28-day page views. A protocol endpoint under /.well-known/ (the catalog search)
+// counter's path list, all sources, as 28-day page views. A protocol endpoint under /.well-known/ (the catalog search)
 // is alone in its section, so it is read from the daily rows like a top-level page.
+export const PATHS_CUT = 40; // where the counter cut each site's path list until 2026-12-22 (app-sites store.mjs)
 export function experimentVisits(report, profiles, excluded = []) {
   const from7 = plusDays(report.today, -6), from28 = plusDays(report.today, -27);
   const keyOf = r => [r.day, r.site, r.section ?? '', r.source].join('|');
@@ -1773,6 +1774,11 @@ export function experimentVisits(report, profiles, excluded = []) {
       row.site === e.site && typeof row.path === 'string' && row.path.replace(/\/+$/, '') === pagePath
     );
     const pageViews28 = samePage.reduce((sum, row) => sum + row.n, 0);
+    // A list cut at its busiest 40 paths hides a page with fewer opens than its last row: that is "at most", never 0.
+    const site = (report.paths || []).filter(row => row.site === e.site);
+    if (!samePage.length && !report.pathsComplete && site.length >= PATHS_CUT) {
+      return { ...e, pageViews28: null, pageViews28AtMost: Math.min(...site.map(row => row.n)) * 2, allSources: true };
+    }
     return { ...e, pageViews28, allSources: true };
   });
 }
@@ -1805,7 +1811,7 @@ async function cmdVisits(root, args) {
   const pages = experimentVisits(report, loadProfiles(root), loadExcludedVisits(root).records);
   if (args.write) {
     for (const line of visitSnapshot(totals, report)) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify(line) + '\n');
-    for (const e of pages) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at: new Date().toISOString(), app: e.app, source: 'experiment-visits', experiment: e.id, path: e.path, site: e.site, through: report.today, values: e.visits ? { visits7: e.visits.d7, visits28: e.visits.d28 } : { pageViews28AllSources: e.pageViews28 } }) + '\n');
+    for (const e of pages) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at: new Date().toISOString(), app: e.app, source: 'experiment-visits', experiment: e.id, path: e.path, site: e.site, through: report.today, values: e.visits ? { visits7: e.visits.d7, visits28: e.visits.d28 } : { pageViews28AllSources: e.pageViews28, ...(e.pageViews28 === null ? { pageViews28AtMost: e.pageViews28AtMost } : {}) } }) + '\n');
   }
   if (args.json) return console.log(JSON.stringify({ through: report.today, countedSince: report.first, totals, experiments: pages }, null, 2));
   console.log(`visits to ${report.today} (Pacific), counted since ${report.first || 'no view yet'}; 7 days/28 days; agent test loads left out (tagged, and ${loadExcludedVisits(root).records.reduce((a, x) => a + x.n, 0)} untagged in visits-excluded.jsonl)`);
@@ -1815,7 +1821,7 @@ async function cmdVisits(root, args) {
     if (Object.keys(t.channels).length) console.log(`  ${channelLine(t.channels)}`);
   }
   if (pages.length) console.log('experiment pages:');
-  for (const e of pages) console.log(`  ${e.app}/${e.id} ${e.site}${e.path}: ${e.visits ? `${e.visits.d7}/${e.visits.d28} visits` : `${e.pageViews28} page views in 28 days (all sources)`}, judge ${e.judge || 'no date'}`);
+  for (const e of pages) console.log(`  ${e.app}/${e.id} ${e.site}${e.path}: ${e.visits ? `${e.visits.d7}/${e.visits.d28} visits` : `${e.pageViews28 ?? `at most ${e.pageViews28AtMost}`} page views in 28 days (all sources)`}, judge ${e.judge || 'no date'}`);
 }
 
 // ---- first opens (app-sites /api/launch; the first-launch standard in app-release's references/standards.md) ----

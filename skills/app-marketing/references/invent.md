@@ -90,6 +90,12 @@ How to judge (research briefs of 2026-11-23, P-006 and P-007, and 2026-11-30, P-
 
 ## The pattern catalog
 
+**Cut for the apps on 2026-12-22,** by the rule above: 1 (public data story, 4 retired), 2 (a page for every searchable
+item, 4 retired), 4 (printables and templates, 22 retired) and 12 (timely hooks, 7 retired), with none kept. Build no
+new experiment on them. Trials already open run to their judge dates, and one `keep` brings its pattern back. Search
+guides are a channel of their own and go on. Pattern 3 (free tools) stands on one keep against 31 retired, so build one
+only where people already arrive.
+
 Each row says when it fits, the smallest real version one run can ship, what to measure, and an example.
 
 | Pattern | When | Smallest version | Measure | Example |
