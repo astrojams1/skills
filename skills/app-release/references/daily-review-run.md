@@ -18,12 +18,7 @@ The run follows the **Run rules** in [SKILL.md](../SKILL.md#rules). The lines be
   Defer only what the run cannot close: an app's own hold, a legal or account fact, a sign-in or payment only the
   owner can give, or an Apple state that forbids the write today. Name the exact gate.
 - **Nobody is watching.** If something is blocked, record why and how to retry, move to the next app, and finish.
-- **Model (James, 2026-11-10).** Opus 5.5 does this run's release work. A session that is not `claude-opus-5-5` does
-  not stop: right after setup it hands the whole run to one subagent (the Agent tool with `model: opus` and `effort:
-  high`), giving it this file's path in `<folder>`, the same `RUN` and `folder`, and the words "you are the Opus 5.5
-  run; follow Standing approval and rules and Steps". Wait for it and report its result as this run's. Any helper it
-  starts also uses Opus 5.5. If the session cannot start an Opus 5.5 subagent, record that in the run log and stop
-  before any write.
+- **Model.** The task's saved model does the run: Opus 5.6, James's choice for the scheduled Claude tasks (2026-12-21).
 - **Every submission is `AFTER_APPROVAL`,** so Apple publishes on approval: everything the release needs is done and
   verified before submitting. Leave a version waiting for developer release alone.
 
