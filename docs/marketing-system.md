@@ -148,6 +148,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | What changed lately, and who changed it | [Changes](#changes) below, then each repository's recent merged PRs |
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
+| Screens people capture | In the private app-sites checkout run `npm run screens -- 28` for screenshots, views and screenshots per 100 views. Only opted-in iOS installations contribute. Multiple captures of a view count separately. No image or identifier is sent. |
 | Weekly active installs | Orbit reads `marketing.mjs launches --json` from the private app-sites report every 30 minutes. Each weekly total covers seven Pacific dates. A missing report gives no count. |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites and `marketing/LEDGER.md` there. Deep experiment pages combine views with and without the trailing slash on the same site |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
@@ -166,6 +167,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-22 | Codex | Added a private report of optional iOS screenshot and view totals by screen. Counts do not measure sharing or downloads. | [App sites](https://github.com/astrojams1/app-sites/blob/main/packages/pitches/launches.mjs) |
 | 2026-12-22 | Claude | Money Coaching: the queue stores each text once, so follow-ups that reused wording were dropped without a count. The outbox now refuses reused text, the sync reports dropped rows, and `growth:outreach follow-up` gives a sent sequence a new voice-checked text. Limits, sender and schedule are unchanged. | [money-coaching#367](https://github.com/astrojams1/money-coaching/pull/367) |
 | 2026-12-22 | Codex | Flag a failed schedule or follow-up read on its own. Check the retry for missed events. | [Recovery checks](../skills/scheduled-skill-audit/references/repairs.md) |
 | 2026-12-22 | Claude | Vegas Microworks: outreach pushes are written in words, because the push delivery replaces bare counts with "[redacted]". An email that unblocks a step (a help desk, a buyer, a state office) is sent by the run itself, ahead of other cold mail and inside the same limits (James, 2026-12-10). | [vegas-microworks#220](https://github.com/astrojams1/vegas-microworks/pull/220), [vegas-microworks#259](https://github.com/astrojams1/vegas-microworks/pull/259) |
