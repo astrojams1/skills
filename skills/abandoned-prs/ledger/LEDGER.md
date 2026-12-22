@@ -18,6 +18,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.5.1 | 2026-12-12 | Show which quiet PRs target another open PR in the same repository. Recheck a saved wait when the parent moves or closes. | Comparing a child only to the default branch can hide conflicts with its real base. |
 | 1.5.2 | 2026-12-12 | Check GitHub’s count, open state and unique URLs. Retry an inconsistent search before saving. | A merge during discovery displaced a different PR at a page boundary. |
 | 1.5.3 | 2026-12-12 | Retry a failed setup step. | A transient fetch could cancel the weekly pass. |
+| 1.5.4 | 2026-12-22 | Repository notes for datacenter, games, metrics and robo-auto; four lessons. | The first run to decide the whole old queue (126 candidates). |
 
 ## Lessons
 
@@ -26,3 +27,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 - 2026-11-07: Local Node 20 produced false test failures, and a PR comment wrongly blamed `main`. Use the repository's runtime before drawing conclusions.
 - 2026-11-07: Close notes overstated what had reached `main`, and needed corrections. Check each claim at the moment of writing it.
 - 2026-11-07: A scripted conflict fix relabelled a historic row. Read the resolved diff, not only the test result.
+- 2026-12-22: One reviewer per repository, each citing commits on the default branch, settled 126 old PRs in one run. A listing pass had left 115 of them undecided. Check every cited SHA is on the base branch before closing.
+- 2026-12-22: CI for datacenter, space-worms-2 and robo-auto runs on this Mac. A reviewer's broad local test run pushed a 10-minute job past its limit. Run targeted tests locally and let CI run the full suite.
+- 2026-12-22: Small PRs that share a slow suite land faster as one branch that merges each of their heads. GitHub then marks every one as merged.
+- 2026-12-22: Finishing an old PR exposed faults its author never saw: a drag that lost the shape on phones, and a missing `.js` import that had two live endpoints failing. Play or call the thing before merging.
