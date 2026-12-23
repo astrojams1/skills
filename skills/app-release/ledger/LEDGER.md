@@ -4,6 +4,12 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.44.0 (2026-12-23)
+
+Run daily builds and simulator checks in turn. The old per-command lock left devices running during other builds.
+Two simulated services hit their launch deadlines at full CPU and XCTest stalled during startup. Check Mac load
+before boot. Hold the device lease and build lock through shutdown, including on failed checks.
+
 ## 2.43.1 (2026-12-22)
 
 The daily review run no longer hands its work to an Opus 5.5 subagent. James set the scheduled Claude tasks to Opus 5.6

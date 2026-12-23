@@ -551,13 +551,23 @@ function options(args) {
   return parsed;
 }
 
+// Only the daily guard's local archive competes with simulator QA. Keep reads,
+// uploads and review operations outside the lock and preserve their arguments.
+export function macCommand(child) {
+  if (child.some((arg, i) => /(^|\/)ios-release\.mjs$/.test(arg) && child[i + 1] === 'archive')) {
+    return ['/usr/bin/python3', fileURLToPath(new URL('./mac_qa.py', import.meta.url)), '--', ...child];
+  }
+  return child;
+}
+
 async function main() {
   const [command, ...rest] = process.argv.slice(2);
   if (command === 'run') {
     const child = rest[0] === '--' ? rest.slice(1) : rest;
     if (!child.length) throw new Error('Usage: review-sweep.mjs run -- COMMAND...');
     const env = { ...process.env, OP_SERVICE_ACCOUNT_TOKEN: serviceToken(), OP_KEY: serviceToken(), [UNATTENDED_ENV]: '1' };
-    process.exitCode = spawnSync(child[0], child.slice(1), { stdio: 'inherit', env }).status ?? 1;
+    const [program, ...args] = macCommand(child);
+    process.exitCode = spawnSync(program, args, { stdio: 'inherit', env }).status ?? 1;
     return;
   }
   const flags = options(rest);

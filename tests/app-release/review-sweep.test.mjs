@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
+import { macCommand, repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
 import { md5 } from '../../skills/app-release/scripts/lib/screenshot-localizations.mjs';
 import { liveVersion, occupancy, releaseTypeRefusal, unattended, unattendedSubmitRefusal } from '../../skills/app-release/scripts/lib/review-state.mjs';
 
@@ -308,4 +308,15 @@ test('a private source pointer reports access and build changes without granting
     assert.equal(get('team','20', repositoryNames(() => ({ status: 1 }))).listed, null);
     assert.equal(mapRepo([], app, 'team').repo, undefined);
   } finally { rmSync(dir, { recursive: true, force: true }); }
+});
+
+test('daily archives share the simulator lock without changing the guarded command', () => {
+  const command = ['node', '/some folder/ios-release.mjs', 'archive', '--build-number', '4'];
+  const wrapped = macCommand(command);
+  assert.equal(wrapped[0], '/usr/bin/python3');
+  assert.ok(wrapped[1].endsWith('/scripts/mac_qa.py'));
+  assert.deepEqual(wrapped.slice(2), ['--', ...command]);
+  for (const args of [['node', 'ios-release.mjs', 'upload', '4'], ['node', 'asc.mjs', 'status']]) {
+    assert.deepEqual(macCommand(args), args);
+  }
 });
