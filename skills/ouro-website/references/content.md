@@ -23,7 +23,7 @@ These are the rules it cannot check.
 | `features` | Benefits a parent would care about, in the listing's own terms |
 | `trust` | 2 to 4 short chips. Only claims the listing or privacy label states: "No ads", "No account", "Nothing uploaded" |
 | `faq` | 2 to 4 questions a parent asks before downloading: account, cost, privacy, age, "is it therapy" |
-| `note` | Optional small print: disclaimers the listing makes (data sources, "not medical advice") |
+| `note` | Optional setup or availability detail the reader needs |
 | `links` | `privacy` and `support` from App Store Connect; omit what the app lacks. `website` only for the app's own public site, never a private or preview URL |
 | `iconNote` | Why the icon is provisional, so the next run replaces it |
 | `spotlight` | Optional full-width band in the app's accent colour, for an idea that needs more room than a feature. Moment to Meaning uses it for how AI and people work together; `note` carries the makers' caveat |
@@ -45,12 +45,11 @@ These are the rules it cannot check.
 - **Nothing the sources do not support.** Every number, privacy claim, price and "free" needs a source. Use the app's
   current listing, store data, privacy label, in-app purchase setup, or its makers' own materials. A subscription
   anywhere in the app means no "no subscription" claim for that app or for Ouro as a whole. A feature the makers
-  describe as in development is written as coming ("is being built to…", "you'll be able to…") with their caveat.
+  describe as in development is written as coming ("is being built to…", "you'll be able to…").
 - **The makers' words win.** When the app's team names wording they love, use it verbatim (Moment to Meaning's pitch
   is Jinjin's paragraph).
 - **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app", and no
   superlatives about Apple. Copy: /Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
-- AI-generated voices or AI features are disclosed where the listing discloses them.
 
 ## Theme
 

@@ -15,6 +15,7 @@ owner's shared activity ledger; the site's history is its git log.
 | 1.4.0 | 2026-12-06 | Agent text audit: cut restated text. Design, shared-code and branch rules point to app-sites `AGENTS.md`; what `audit.mjs`, `sync:store` and `npm run check` print or enforce is no longer repeated; content.md lists only the field rules the check cannot catch. No behavior change. | Text the code or the site repository already holds goes stale. |
 | 1.5.0 | 2026-12-09 | Step 4: a record whose fit is unclear no longer goes to the owner; the run decides and reports what it decided and why (new report line "Decided") | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged; an unclear record could stall a run chained after app-release |
 | 1.6.0 | 2026-12-09 | Copy rules: "Calm, warm, plain. Short sentences, no hype, no exclamation marks" and "Benefits first" deleted; the `pitch` field no longer prescribes "what it does, for whom, why it is different", and FAQs are questions parents ask, not objections. "No superlatives about Apple" moves under Apple's wording | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
+| 1.6.2 | 2026-12-23 | Stop copying disclaimers from listings and media templates. | James requires explicit approval for each addition and placement. |
 
 ## Lessons
 

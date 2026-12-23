@@ -26,6 +26,9 @@ Every scheduled skill carries the run rules block from `skills/skill-writing/SKI
   Every step, rule and limit lives in the skill.
 - **Fixed means shipped and verified,** for every issue a run sees, inside or outside its item. Logging it is not a
   fix. A skill's ledger should refuse an open item without its blocker, as `app-marketing`'s does.
+- **Public copy (James, 2026-12-23).** Never add a disclaimer, disclosure or caution line without James's explicit
+  approval for that text or label in that place. This overrides all routine authority and the owner-only list below.
+  If required, report the source and proposal privately and hold that publication until approved and compliant.
 - **Owner-only means four things (James, 2026-12-03):** typing his password, approving a two-factor prompt, paying,
   or signing through Autograph. Everything else is the run's: checking a page in his signed-in browser on the Mac,
   sending email he asked for from his Gmail on the Mac, and every judgement call a skill owns. An expired sign-in
