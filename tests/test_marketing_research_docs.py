@@ -55,6 +55,10 @@ def problems(root: Path):
     brief_md = (skill / "references" / "brief.md").read_text(encoding="utf-8")
     practices = set(re.findall(r"^\| (P-\d{3}) \|", (skill / "ledger" / "practices.md").read_text(encoding="utf-8"), re.M))
     names = businesses(brief_md)
+    # A new project joins in its first brief. Earlier weeks retain their original roster.
+    starts = {business(name): datetime.date.fromisoformat(week)
+              for name, week in re.findall(r"^\| ([^|]+?) \(since (\d{4}-\d{2}-\d{2})\) \| `astrojams1/",
+                                           section(brief_md, "The businesses") or "", re.M)}
     out = []
     if not names:
         out.append("references/brief.md: the businesses table lists no `astrojams1/<repo>` rows")
@@ -94,6 +98,8 @@ def problems(root: Path):
             out.append(f'{rel}: keep the heading "## Questions for next week" (step 3 reads it with sed)')
         given = handoffs(text)
         for name in names:
+            if name in starts and day < starts[name]:
+                continue
             ideas = [line for line in given.get(name, []) if any(week == path.stem for week, _ in TAG.findall(line))]
             if not ideas:
                 out.append(f"{rel}: {name} gets {len(ideas)} idea(s) tagged research:{path.stem}#P-NNN under Handoffs;"

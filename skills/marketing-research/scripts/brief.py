@@ -13,6 +13,7 @@ from zoneinfo import ZoneInfo
 
 METRICS = {
     "apps": "first-time downloads",
+    "books": "paid copies a week",
     "pipsqueak": "active SLPs",
     "cleanstreets": "recurring USD/month",
     "vegas": "real yeses",

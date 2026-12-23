@@ -46,6 +46,14 @@ class Handoff(unittest.TestCase):
         return dict(id=slug, theme="setup", date="2026-12-18", ref="notes.md#" + slug,
                     count=1, source="inbox", kind=kind, finding="A question about getting started")
 
+    def test_book_campaign_has_its_own_goal_without_an_app_profile(self):
+        self.row.update(business="books")
+        self.c["okr"] = "okr:books/first-essay"
+        self.plan.write_text("| `okr:books/first-essay` Test | live |")
+        result = self.read()
+        self.assertEqual(result["metric"], "paid copies a week")
+        self.assertEqual(result["campaigns"][0]["holds"], [])
+
     def test_evidence(self):
         signals = self.row["signals"]
         for kind, expected in [("past","hypothesis"), ("indirect","hypothesis"), ("supports","single"),

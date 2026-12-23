@@ -207,7 +207,11 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
 
 1. **Show HN** is no longer a carried job: the `show-hn` item in step 3 posts in the same run when it is due and the
    owner's calendar is free ([Hacker News](hacker-news.md), Timing). Nothing is booked ahead.
-2. **Vegas Microworks weekly pass.** It is due on a Wednesday in Pacific time. It is also due on any day when the
+2. **Astro Jams One books.** Each day, follow [the book playbook](https://github.com/astrojams1/books/blob/main/marketing/README.md)
+   from the latest `origin/main` in `/Volumes/ssd/code/books`. Use run ID `why-yoga-<UTC time>`.
+   The owner added *Why Yoga* to this label on 2026-12-23. Report its paid copies apart from app downloads.
+   Resume from the last receipt if the check was interrupted. A store review holds only that edition’s buy link.
+3. **Vegas Microworks weekly pass.** It is due on a Wednesday in Pacific time. It is also due on any day when the
    last success is more than 7 days old or missing. Resume a partial pass on the next daily run.
    Check receipts first and finish only what remains. Skip a Wednesday already completed that day.
    Read the newest weekly end and last success in the shared activity ledger.
