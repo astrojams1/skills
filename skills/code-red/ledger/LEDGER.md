@@ -21,6 +21,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | The owner wants to skip a question on a saved form | Real if the form sends a saved answer and offers no way to leave it blank | Check what the form will send and what the last button confirms. If the question can be left blank, skip it. If a saved answer conflicts with a known fact, name that one conflict and leave the field open. | 2026-12-23 |
 | The owner had to find the form again or repeat decisions after taking over | Self-made | Keep settled answers. Leave only the action that needs the owner on screen. If the owner has acted, check the receipt and finish the follow-up without submitting again. | 2026-12-23 |
 | A sub-agent wants to review every field or seek fresh approval solely because it took over an approved submission | Self-made | Pass along what the owner approved, where to send it and any known issues. The sub-agent can use the same approval. Resolve any known errors or material changes, then submit once and check the receipt. | 2026-12-23 |
+| An internal test report becomes a disclaimer on a public page or in a download | Self-made | Remove the note from the source and the packaged files. Tell the owner privately what was checked. Keep instructions readers need and any disclosure required on that surface. Rebuild, open the public page and inspect the live download. | 2026-12-23 |
 
 ## Versions
 
@@ -50,3 +51,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-23 | An enabled button can submit a saved answer from a different page | Check the saved value before treating a question as unanswered |
 | 2026-12-23 | A handoff cost the owner extra steps | Keep the form open at the decision, then check the result and pick up the rest |
 | 2026-12-23 | Delegation alone does not change what the owner approved | Keep the approval and its limits together when assigning a submission |
+| 2026-12-23 | Checking the page alone missed the same text inside its download | Inspect the final download alongside the page and keep internal testing notes in the private report |
