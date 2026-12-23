@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, englishLocalization, parseArgs, pem, primaryConfigs, serviceToken, teamConfigs } from '../../skills/astrojams-website/scripts/audit.mjs';
+import { compare, englishLocalization, parseArgs, pem, primaryConfigs, releasedListing, serviceToken, teamConfigs } from '../../skills/astrojams-website/scripts/audit.mjs';
 import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -127,4 +127,23 @@ test('englishLocalization prefers en-US and never falls back to another language
   assert.equal(englishLocalization([loc('tr', 'tr'), loc('gb', 'en-GB')], 'appInfoLocalizations').id, 'gb');
   assert.equal(englishLocalization([loc('vi', 'vi')], 'appInfoLocalizations'), null);
   assert.equal(englishLocalization(undefined, 'appInfoLocalizations'), null);
+});
+
+test('store data comes from the fetched release branch, not a stale checkout', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'released-listing-'));
+  try {
+    const git = (...args) => execFileSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args]);
+    const save = url => writeFileSync(join(dir, 'store.json'), JSON.stringify({ listing: { marketingUrl: url } }));
+    const config = { storeData: 'store.json' };
+    git('init', '-q');
+    save('https://merged.example/');
+    assert.equal(releasedListing(dir, config).marketingUrl, 'https://merged.example/');
+    git('add', '.');
+    git('commit', '-qm', 'merged');
+    git('update-ref', 'refs/remotes/origin/main', 'HEAD');
+    git('symbolic-ref', 'refs/remotes/origin/HEAD', 'refs/remotes/origin/main');
+    save('https://stale.example/');
+    assert.equal(releasedListing(dir, config).marketingUrl, 'https://merged.example/');
+    assert.equal(releasedListing(dir, { ...config, releaseBranch: 'main' }).marketingUrl, 'https://merged.example/');
+  } finally { rmSync(dir, { recursive: true, force: true }); }
 });

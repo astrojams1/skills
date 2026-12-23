@@ -59,6 +59,16 @@ export function pem(body) {
   return '-----BEGIN PRIVATE KEY-----\n' + key.match(/.{1,64}/g).join('\n') + '\n-----END PRIVATE KEY-----\n';
 }
 
+// releasedListing reads an app's store listing from its release branch as last fetched, because a checkout can sit on an
+// old branch for weeks and its files then report fixes already merged. Without a remote it reads the local file.
+export function releasedListing(dir, config) {
+  const path = config.storeData || 'store/store.json';
+  const ref = config.releaseBranch ? 'origin/' + config.releaseBranch : 'origin/HEAD';
+  const shown = spawnSync('git', ['-C', dir, 'show', `${ref}:${path}`], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  const text = !shown.error && shown.status === 0 ? shown.stdout : null;
+  try { return JSON.parse(text ?? readFileSync(join(dir, path), 'utf8')).listing || null; } catch { return null; /* no store data yet */ }
+}
+
 // teamConfigs lists the app repositories whose app-release.config.json belongs to the given App Store team. Several
 // folders can hold the same app (a main checkout and its worktrees); `worktree` marks the ones whose .git is a file.
 export function teamConfigs(codeRoot, teamId) {
@@ -70,8 +80,7 @@ export function teamConfigs(codeRoot, teamId) {
     try {
       const config = JSON.parse(readFileSync(file, 'utf8'));
       if (!config.ios || config.ios.teamId !== teamId) continue;
-      let listing = null;
-      try { listing = JSON.parse(readFileSync(join(dir, config.storeData || 'store/store.json'), 'utf8')).listing || null; } catch { /* no store data yet */ }
+      const listing = releasedListing(dir, config);
       let worktree = false;
       try { worktree = statSync(join(dir, '.git')).isFile(); } catch { /* not a git checkout */ }
       found.push({ dir, config, listing, worktree });
