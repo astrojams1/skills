@@ -32,7 +32,7 @@ Match them to actual run times before moving a job.
 | --- | --- | --- | --- |
 | Mon 01:00 | [Ouro weekly lead search](https://github.com/jinj-mu/ouro-ngem-proposals/blob/main/.agents/skills/ouro-rfp-leads/references/weekly.md) | Codex Astra 6.3 | |
 | Tue–Sat 01:00 | IRA monitor recovery, only for an uncovered cloud date | Codex | |
-| Daily 01:30 | App Store review submissions | Claude | Xcode |
+| Daily 01:30 | App Store review submissions | Claude | [One build or simulator check at a time](../skills/app-release/references/daily-review-run.md#mac-builds-and-tests) |
 | Daily 02:00 | Ouro daily bid summary refresh (tracker only) | Codex Astra 6.3 | |
 | Wed, Fri 02:35 | Personal board search (private project) | Codex Astra 6.3 | |
 | Mon 02:45 | Shrinking Theory weekly research | Codex | |

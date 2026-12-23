@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Keep one unattended Mac build or simulator session inside the daily job's shared lock."""
+import argparse
+import fcntl
+import json
+import os
+import signal
+import subprocess
+import sys
+import time
+from contextlib import contextmanager
+from datetime import datetime, timezone
+from pathlib import Path
+from uuid import UUID
+
+SSD = Path("/Volumes/ssd")
+LOCK = SSD / "projects/app-release-daily/state/heavy.lock"
+POOL = SSD / "builds/simulators"
+MOUNT = "/Users/astro/Library/Application Support/SimulatorStorage/mount.py"
+
+
+class Busy(Exception):
+    """The command has not started. The caller can retry after the Mac settles."""
+
+
+def report(event, **fields):
+    print(json.dumps(dict(macQA=event, at=datetime.now(timezone.utc).isoformat(), **fields)),
+          file=sys.stderr, flush=True)
+
+
+@contextmanager
+def exclusive(path):
+    with path.open("a") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise Busy(f"{path.name} in use") from None
+        yield
+
+
+def read(*args):
+    return subprocess.check_output(args, text=True, timeout=30).strip()
+
+
+def swapouts():
+    for line in read("/usr/bin/vm_stat").splitlines():
+        if line.startswith("Swapouts:"):
+            return int(line.split()[1].rstrip("."))
+    raise ValueError("missing swap counter")
+
+
+def load_reason(booted=False):
+    level = read("/usr/sbin/sysctl", "-n", "kern.memorystatus_vm_pressure_level")
+    # A running simulator can keep the Mac at warning even when swapping
+    # has stopped. Do not churn through reboots in that case.
+    if level != "1" and not (booted and level == "2"):
+        return f"memory pressure {level}"
+    # iostat's first row is the average since boot. Sample the last second instead.
+    before = swapouts()
+    sample = read("/usr/sbin/iostat", "-c", "2", "-w", "1", "-n", "0").splitlines()[-1].split()
+    if swapouts() != before:
+        return "active swap"
+    idle = int(sample[2])
+    if idle < 20:  # leave two of this 10-core Mac's cores free for startup
+        return f"CPU idle {idle}%"
+
+
+def start_reason():
+    names = [Path(line.strip()).name for line in read("/bin/ps", "-axo", "comm=").splitlines()]
+    jobs = set(names) & {"launchd_sim", "xcodebuild", "xctest"}
+    if names.count("Runner.Worker") > 1:
+        jobs.add("concurrent CI jobs")
+    return ", ".join(sorted(jobs)) if jobs else load_reason()
+
+
+def wait_ready(probe):
+    # Return the queue to the caller periodically so it can get other work done.
+    until = time.monotonic() + 120
+    previous = None
+    while True:
+        reason = probe()
+        if not reason:
+            return
+        if reason != previous:
+            report("waiting", reason=reason)
+            previous = reason
+        if time.monotonic() >= until:
+            raise Busy(reason)
+        time.sleep(5)
+
+
+def simctl(device_set, *args, timeout=120):
+    route = [] if device_set == "default" else ["--set", str(POOL / "qa")]
+    return subprocess.check_output(["/usr/bin/xcrun", "simctl", *route, *args],
+                                   text=True, timeout=timeout)
+
+
+def device_state(device_set, udid):
+    devices = json.loads(simctl(device_set, "list", "devices", "-j"))["devices"]
+    for rows in devices.values():
+        for row in rows:
+            if row["udid"] == udid and row["isAvailable"]:
+                return row["state"]
+    raise ValueError(f"{udid} unavailable in {device_set}")
+
+
+def check_lease(path):
+    if not path.exists():
+        return
+    data = json.loads(path.read_text())
+    if data.get("active") or data.get("state") in ("active", "leased", "acquired"):
+        pid = data.get("pid")
+        if isinstance(pid, int) and pid > 0:
+            try:
+                os.kill(pid, 0)
+            except ProcessLookupError:
+                return
+        raise Busy(f"{path.stem} reserved")
+
+
+def save_lease(path, record):
+    pending = path.with_suffix(f".{os.getpid()}.tmp")
+    pending.write_text(json.dumps(record) + "\n")
+    pending.replace(path)
+
+
+@contextmanager
+def simulator(device_set, udid, run):
+    subprocess.run([sys.executable, MOUNT], stdout=sys.stderr, timeout=180, check=True)
+    lease = POOL / "leases" / (udid + ".json")
+    with exclusive(lease.with_suffix(".lock")):
+        check_lease(lease)
+        if device_state(device_set, udid) != "Shutdown":
+            raise Busy(f"{udid} not shut down")
+        record = dict(device=udid, deviceSet=device_set, runId=run, pid=os.getpid(),
+                      priorState="Shutdown", active=True, at=datetime.now(timezone.utc).isoformat())
+        save_lease(lease, record)
+        report("reserved", **record)
+        owned = False
+        try:
+            simctl(device_set, "boot", udid)
+            owned = True
+            simctl(device_set, "bootstatus", udid, timeout=300)
+            wait_ready(lambda: load_reason(booted=True))
+            yield
+        finally:
+            # A refused boot or changed lease could mean the device belongs
+            # to someone else. Never shut it down in either case.
+            if json.loads(lease.read_text()) != record:
+                raise RuntimeError(f"lease changed during session for {udid}")
+            if owned and device_state(device_set, udid) != "Shutdown":
+                simctl(device_set, "shutdown", udid)
+            state = device_state(device_set, udid)
+            save_lease(lease, dict(record, active=False, finalState=state))
+            if state != "Shutdown":
+                raise RuntimeError(f"shutdown not verified for {udid}")
+            report("restored", device=udid, run=run, state=state)
+
+
+def execute(command):
+    report("starting")
+    child = subprocess.Popen(command, start_new_session=True)
+    try:
+        return child.wait()
+    except BaseException:
+        # Forward cancellation only to our own foreground task, before teardown.
+        if child.poll() is None:
+            os.killpg(child.pid, signal.SIGTERM)
+            try:
+                child.wait(timeout=30)
+            except subprocess.TimeoutExpired:
+                os.killpg(child.pid, signal.SIGKILL)
+                child.wait()
+        raise
+
+
+def main(argv):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--device", type=lambda s: str(UUID(s)).upper())
+    parser.add_argument("--set", choices=("default", "qa"))
+    parser.add_argument("--run")
+    parser.add_argument("command", nargs=argparse.REMAINDER)
+    args = parser.parse_args(argv)
+    if args.command[:1] != ["--"] or len(args.command) < 2:
+        parser.error("supply -- COMMAND [ARGS...]")
+    if any((args.device, args.set, args.run)) and not all((args.device, args.set, args.run)):
+        parser.error("simulator sessions require --device, --set and --run together")
+    if not SSD.is_mount():
+        raise RuntimeError("SSD unavailable")
+    with exclusive(LOCK):
+        wait_ready(start_reason)
+        if not args.device:
+            return execute(args.command[1:])
+        with simulator(args.set, args.device, args.run):
+            return execute(args.command[1:])
+
+
+def cancel(signum, frame):
+    raise SystemExit(128 + signum)
+
+
+if __name__ == "__main__":
+    signal.signal(signal.SIGTERM, cancel)
+    signal.signal(signal.SIGHUP, cancel)
+    try:
+        sys.exit(main(sys.argv[1:]))
+    except Busy as error:
+        report("busy", reason=str(error), started=False)
+        sys.exit(os.EX_TEMPFAIL)
+    except (OSError, ValueError, RuntimeError, subprocess.SubprocessError) as error:
+        report("failed", reason=str(error))
+        sys.exit(1)
