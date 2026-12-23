@@ -3,7 +3,7 @@ name: code-red
 description: Get past a block the agent put in its own way. Use when the owner says "code red" after the agent said it can't, won't or isn't allowed to do something, or handed the owner a step it could do itself. Looks up how the same block was solved before, solves it now, and records new solutions for next time.
 internal: true
 metadata:
-  version: "1.0.8"
+  version: "1.0.9"
 ---
 
 # Code red
@@ -39,9 +39,10 @@ Repository rules and approval holds outrank this skill.
 3. **Sort it, then act.**
    - **Self-made.** No written rule, a tool you never tried, one failed try, or a choice the owner already made. Drop
      the block and do the step now.
-   - **Real.** A rule you can quote from the session, the law or a permission he declined. Keep to it. Do everything
-     around it, and cut his part to one action that is already open and waiting for him.
-4. **Check** that the stuck step really finished, on the page or in the tool.
+   - **Real.** A rule you can quote from the session, the law or a permission he declined. Keep to it. Finish
+     everything else. Leave the exact step open where the owner can act. Give him one short instruction.
+4. **Check the result.** If the owner took over, look for a receipt or a fresh status before any retry. Finish
+   the follow-up yourself.
 5. **Record it.** If no row fitted, or a row was wrong, update Solutions. Commit it in a worktree, open a PR and merge
    it once checks pass.
 
@@ -49,7 +50,8 @@ Repository rules and approval holds outrank this skill.
 
 - **Say which kind it is.** Calling a real rule self-made breaks a rule he relies on. Calling a habit a rule wastes
   his time.
-- **Don't argue or ask again.** He has already decided. Mention a risk once, if it is new, and carry on.
+- **Use settled answers.** Keep the owner’s choices. Ask only about a change or a gap that affects the action.
+  If an answer conflicts with a known fact, explain it once. Give any helper the same facts and the scope of approval.
 - **Keep private details out of the ledger.** This repository is public. Never write codes, passwords, account names
   or personal facts. Describe the kind of block and its fix.
 
