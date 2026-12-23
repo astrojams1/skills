@@ -24,8 +24,8 @@ class Busy(Exception):
 
 
 def report(event, **fields):
-    print(json.dumps(dict(macQA=event, at=datetime.now(timezone.utc).isoformat(), **fields)),
-          file=sys.stderr, flush=True)
+    fields.setdefault("at", datetime.now(timezone.utc).isoformat())
+    print(json.dumps(dict(macQA=event, **fields)), file=sys.stderr, flush=True)
 
 
 @contextmanager
@@ -73,19 +73,22 @@ def start_reason():
     return ", ".join(sorted(jobs)) if jobs else load_reason()
 
 
-def wait_ready(probe):
-    # Return the queue to the caller periodically so it can get other work done.
-    until = time.monotonic() + 120
+def wait_ready(probe, *, after_boot=False):
+    # A cold boot peaked for 90+ seconds after bootstatus returned. A single
+    # quiet second amid those bursts is not enough to launch the UI runner.
+    until = time.monotonic() + (300 if after_boot else 120)
     previous = None
+    quiet = 0
     while True:
         reason = probe()
-        if not reason:
+        quiet = 0 if reason else quiet + 1
+        if quiet >= (2 if after_boot else 1):
             return
-        if reason != previous:
+        if reason and reason != previous:
             report("waiting", reason=reason)
             previous = reason
         if time.monotonic() >= until:
-            raise Busy(reason)
+            raise Busy(reason or "waiting for stable load")
         time.sleep(5)
 
 
@@ -135,13 +138,13 @@ def simulator(device_set, udid, run):
         record = dict(device=udid, deviceSet=device_set, runId=run, pid=os.getpid(),
                       priorState="Shutdown", active=True, at=datetime.now(timezone.utc).isoformat())
         save_lease(lease, record)
-        report("reserved", **record)
         owned = False
         try:
+            report("reserved", **record)
             simctl(device_set, "boot", udid)
             owned = True
             simctl(device_set, "bootstatus", udid, timeout=300)
-            wait_ready(lambda: load_reason(booted=True))
+            wait_ready(lambda: load_reason(booted=True), after_boot=True)
             yield
         finally:
             # A refused boot or changed lease could mean the device belongs
