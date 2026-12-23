@@ -66,3 +66,7 @@ Direct the film from the first idea through the final performance (James, 2026-1
 ## 1.7.0 · 2026-12-20
 
 Check the words before a take and listen to each finished mix. James flagged clipped lines and rushed speech in One More Book.
+
+## 1.7.1 · 2026-12-23
+
+Astra 6.3 now hears the mix itself. James asked for Astra on audio while a Giraffe Stretch Short was being made. In a test on a take with a planted 0.25-second dropout, `gpt-audio-1.5` missed it and Astra placed it at 9.90 to 10.15 seconds. On that Short's fourth mix Astra named distracting effects and an edited-sounding pause that earlier listens had passed. It missed a 12-millisecond click, so clicks still need measuring.
