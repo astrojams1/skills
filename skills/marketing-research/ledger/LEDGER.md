@@ -17,6 +17,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.6.0 | 2026-12-09 | Harness anti-pattern audit: "A run" says which steps are fixed and which are judgment; step 4 drops "read it in full" for a reason (summaries drop caveats), names the test behind the source floors, and says a blocked page is logged, not a stop; step 10 says why the raw URL is checked | Anthropic's "Unhobbling agent harnesses" (2026-12-08): goal and reasons over fixed scripts for judgment work, no urging words, keep only checks with a named failure, name early stops to avoid |
 | 1.6.1 | 2026-12-12 | Use evidence per question and business. Give a first verdict within seven days. | Source quotas reward filler and a late read misses weak tactics. |
 | 1.7.0 | 2026-12-19 | Read private feedback gaps and joint campaign results. Test the handoff offline. | A customer question can guide research without exposing the customer. |
+| 1.7.1 | 2026-12-23 | Include Astro Jams One books in the research brief and campaign checker. | A book sale has its own measure. |
 
 ## Runs
 

@@ -223,6 +223,13 @@ Weakest number this week: web-referrer downloads; the downloads target itself is
     showcase sites.
   - effort 1. moves: honest verdicts. Measure: AI CTR against web CTR by page type. Bar: recorded within 7 days.
 
+### Astro Jams One books
+
+Added December 23 for [Why Yoga](https://astrojams-apps.vercel.app/why-yoga/). Readers can try the opening scene while the store reviews the editions.
+
+- **Follow a reader from the last line** (`research:2026-12-21#P-063`). Offer a way back to the book page after the essay. Check tagged returns alongside paid copies once a store link is live. This reaches people who finish a chapter. Size depends on actual reading traffic. Effort 1. Moves paid copies. Pattern is a return link. Use the [book trial’s bar and first read](https://github.com/astrojams1/books/blob/main/marketing/why-yoga.json). A visit alone cannot establish a sale.
+- **Compare the two ways into the book** (`research:2026-12-21#P-063`). Readers who come from an app may know the author. Readers who come from the book may want a copy to keep. Compare both sources in the page report. Size is the visitors from those two links. Effort 1. Moves paid copies. Pattern is a source comparison. Use the same trial and date. Count orders once and leave their source open unless confirmed.
+
 ### Vegas Microworks
 
 Weakest number this week: real yeses, still none ([OKR](https://github.com/astrojams1/vegas-microworks/blob/main/OKR.md)).

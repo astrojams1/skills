@@ -31,6 +31,7 @@ Each skill change made this run, with its PR, and each one handed to another rep
   Give a later read date if results take longer.
   Rules it must respect, when any apply.
 
+### Astro Jams One books
 ### Vegas Microworks
 ### Money coaching
 ### Clean Streets
@@ -45,7 +46,7 @@ Each research idea a business has tried: its status or verdict, linked to the pr
 What we still want to know, and why.
 ```
 
-A new business with a marketing skill gets its own heading here and a row in the table below the week it starts.
+A new business with a marketing skill gets its own heading here and a row in the table below the week it starts. Mark the first Monday as `(since YYYY-MM-DD)` to preserve earlier briefs.
 
 ## The businesses
 
@@ -55,6 +56,7 @@ Where each keeps its ideas and experiments, and where its Invent step reads the 
 | Business | Repository (branch) | Ideas and experiments | Invent step that reads the brief |
 |---|---|---|---|
 | Apps (Space Worms, Newsworthy, Giraffe Stretch and later apps) | `astrojams1/app-sites` (`main`) | `marketing/apps/<id>.json`, `ideas` and `experiments` | `skills/app-marketing/references/invent.md` in this repository |
+| Astro Jams One books (since 2026-12-21) | `astrojams1/books` (`main`) | `marketing/why-yoga.json` and `.campaigns/why-yoga.json` | `marketing/README.md` in books. Follow reader questions through to paid copies. |
 | Vegas Microworks | `astrojams1/vegas-microworks` (`main`) | `docs/experiments.md` | `docs/marketing.md`, step 6 |
 | Money coaching | `astrojams1/money-coaching` (`main`) | `content/growth/experiments.json` | `skills/lead-gen/SKILL.md`, step 2b |
 | Clean Streets (Patreon growth) | `astrojams1/cleanstreets` (`master`) | `idea:` and `experiment:` lines in `.claude/skills/patreon-growth/LEDGER.md` | `.claude/skills/patreon-growth/references/invent.md` |

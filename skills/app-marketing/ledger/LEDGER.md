@@ -234,3 +234,7 @@ The three-retired rule had not been applied since the catalog was written.
 - The rule to rewrite a language that brings nothing now yields to the growth review of 2026-12-21, which ended new
   keyword sets. The two contradicted each other.
 - Lesson: five of the apps changed within days of their launch, so they had 3 to 9 days of data to compare with. A listing change on a new app needs two weeks of numbers first, or it can only read "too few to tell".
+
+## 1.58.4 · 2026-12-23
+
+- Carry the Astro Jams One book check after the core run. The owner asked for *Why Yoga* under this label. Its sales have a separate goal.

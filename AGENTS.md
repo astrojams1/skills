@@ -54,7 +54,7 @@ permission mode. A run started from another session borrows that session's mode.
 
 | Task | When | Stored prompt points to |
 |---|---|---|
-| `app-marketing-mac` | Daily 05:30 Pacific, Bypass Permissions | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then hands Shorts creation to Codex Astra 6.3 and handles review and posting |
+| `app-marketing-mac` | Daily 05:30 Pacific, Bypass Permissions | `skills/app-marketing/references/mac-pass.md`, "Start the Mac task". After its core stage it carries the Astro Jams One book check, the Show HN post and the Vegas Microworks weekly pass (`skills/app-marketing/references/mac-pass.md`, "Other Mac jobs this task carries"), then hands Shorts creation to Codex Astra 6.3 and handles review and posting |
 | `app-marketing-show-hn` | Paused; `app-marketing-mac` carries it | `skills/app-marketing/references/hacker-news.md`, "Start the Show HN task", which stops at once |
 | `scheduled-skill-audit` | Thu 02:45 Pacific on Codex Astra 6.3 | `skills/scheduled-skill-audit/SKILL.md`, "A run" |
 | `abandoned-prs-weekly` | Tue 02:45 Pacific | `skills/abandoned-prs/SKILL.md`, "Start the weekly task" |
