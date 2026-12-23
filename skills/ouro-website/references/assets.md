@@ -41,12 +41,11 @@ corners.
 A model scene or generated lifestyle image goes in the catalog's separate `lifestyle: { file, alt, caption }` field,
 only when the owner's direction calls for one. Never put it in `screenshots`: those stay genuine app captures.
 
-- **Disclose it and keep provenance** as the site repository's `AGENTS.md` says. Never imply a real customer,
-  testimonial or endorsement.
+- **Keep provenance** in the site’s media records. Never imply a real customer or endorsement.
 - **Keep the UI true.** Use original captures as the reference for any app screen it shows, and follow Apple's device
   and branding rules.
 - **Don't require it.** Lifestyle art is optional.
-- **Look at it.** Check its crop and disclosure at desktop and phone widths.
+- **Look at it.** Check its crop and caption at desktop and phone widths.
 
 ## Badge
 

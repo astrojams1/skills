@@ -2,7 +2,7 @@
 name: ouro-website
 description: Keep the Ouro apps website (https://ouro-apps.vercel.app, sites/ouro in repository astrojams1/app-sites, which it shares with the astrojams site) true to the App Store without being asked. Audit every app on Ouro LLC's App Store Connect team (team AYCDG243RJ) against the site, add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an Ouro app record is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "Ouro website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for an Ouro app.
 metadata:
-  version: "1.6.1"
+  version: "1.6.2"
   ledger: ledger/LEDGER.md
 ---
 
@@ -32,6 +32,7 @@ the catalog neither shows nor excludes, or a live one disappears. Everything els
 
 The owner approved this on 2026-11-02: routine updates from verified store facts ship without asking.
 
+This approval excludes disclaimers. Add one only if James explicitly approves it for that page.
 Repository rules and approval holds outrank this skill.
 
 ## A run

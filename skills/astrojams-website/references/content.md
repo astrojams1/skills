@@ -23,7 +23,7 @@ These are the rules it cannot check.
 | `features` | Benefits a user would care about, in the listing's or README's own terms |
 | `trust` | 2 to 4 short chips. Only claims the listing, README or privacy label states: "No ads", "No account", "Processed on your iPhone" |
 | `faq` | 2 to 4 questions someone asks before downloading: cost, account, privacy, offline, "is it medical advice", release timing for an app in development |
-| `note` | Optional small print: disclaimers the listing makes, or that the app is in development |
+| `note` | Optional setup or availability detail the reader needs |
 | `links` | `support` and `privacy` from App Store Connect; `website` only for the app's own public site, never a private or preview URL. Omit what the app does not have |
 | `spotlight` | Optional full-width band in the app's accent colour, for an idea that needs more room than a feature |
 
@@ -42,8 +42,6 @@ These are the rules it cannot check.
   development is labelled so in its `note` and FAQ, and its features describe the build being tested.
 - **Apple's wording.** `npm run check` enforces most of it. Also write "for iPhone", not "iPhone app", and no
   superlatives about Apple. Copy: /Volumes/ssd/AGENTS.md, Marketing (the neighbor test).
-- Health, money and safety claims keep the listing's own caveats (Importron is not medical advice; Newsworthy is not
-  an emergency alert).
 
 ## Theme
 
