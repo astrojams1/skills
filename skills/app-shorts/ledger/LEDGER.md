@@ -142,3 +142,7 @@ A capture driver checks each player action against the app's own rules. A Data C
 ## 2.26.2 · 2026-12-21
 
 Open the Short directly. Keep its editor through the save and check the target after an uncertain save.
+
+## 2.26.3 · 2026-12-23
+
+“No pricing lines” now covers Importron only. It had turned one verdict on an Importron Short into a rule for every app. A verdict on one app stays with that app unless the owner says it is general.
