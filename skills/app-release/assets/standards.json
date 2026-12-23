@@ -87,13 +87,17 @@
           "problem": "the marked file never reaches the store's own rating prompt (requestReview, StoreReview or InAppReview)" },
         { "type": "source", "in": "marker", "anyOf": ["daysBetweenAsks"],
           "problem": "the marked file does not carry the shared rule (good moments, days, and the wait between asks)" },
-        { "type": "wired", "names": ["RatingPrompt", "ratingGoodMoment"],
+        { "type": "wired", "names": ["goodMoment", "askIfDue", "ratingGoodMoment"], "any": true,
           "problem": "the marked file is in the repository but nothing calls it after a good moment" },
         { "type": "kidsGate", "anyOf": ["parent", "grown", "adult"],
-          "problem": "this Kids Category app asks for a rating where no parental gate is evident" }
+          "problem": "this Kids Category app asks for a rating where no parental gate is evident" },
+        { "type": "wired", "names": ["reviewURL", "ratingReviewUrl"],
+          "problem": "no settings row opens the App Store's write-review page (\"Rate this app\", beside Send Feedback)" },
+        { "type": "kidsGate", "anyOf": ["parent", "grown", "adult"],
+          "problem": "this Kids Category app shows \"Rate this app\" where no parental gate is evident" }
       ],
-      "fix": "Copy assets/rating/RatingPrompt.swift (native) or assets/rating/rating.ts (Expo, React Native, Capacitor) into the app and call it right after the app's good moment (references/standards.md, Ask for a rating): `if RatingPrompt.goodMoment() { requestReview() }` in SwiftUI, RatingPrompt.askIfDue() elsewhere, ratingGoodMoment(version, platform) in TypeScript. In a Kids Category app call it only behind the parental gate. Test the app's own call site where the app has tests.",
-      "verify": "In a debug build on a simulator, reach the good moment three times across two days (move the device date, or seed the stored state in a UI test) and see the system rating prompt once; reach it again and see nothing. Read the stored state back: the count restarted and the version is recorded."
+      "fix": "Copy assets/rating/RatingPrompt.swift (native) or assets/rating/rating.ts (Expo, React Native, Capacitor) into the app and call it right after the app's good moment (references/standards.md, Ask for a rating): `if RatingPrompt.goodMoment() { requestReview() }` in SwiftUI, RatingPrompt.askIfDue() elsewhere, ratingGoodMoment(version, platform) in TypeScript. Beside Send Feedback in settings, add a \"Rate this app\" row (iOS) that opens RatingPrompt.reviewURL(appStoreId:) or ratingReviewUrl(appStoreId). In a Kids Category app keep both behind the parental gate. Test the app's own call site where the app has tests.",
+      "verify": "In a debug build on a simulator, with the app's data cleared, reach the good moment and see the system rating prompt once; reach it again and see nothing. Read the stored state back: the count restarted and the version is recorded. Tap \"Rate this app\" in settings and see the App Store's write-review link open."
     },
     {
       "id": "more-apps",

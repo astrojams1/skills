@@ -32,7 +32,7 @@ const script = join(skill, 'scripts', 'standards.mjs');
 // The fixture manifest's one data type, as the store data's App Privacy answers (privacy-label standard).
 const appPrivacy = { collected: [{ type: 'Product Interaction', purposes: ['Analytics'], linked: false, tracking: false }] };
 const address = 'astrojams1@gmail.com';
-const settings = 'import SwiftUI\nstruct SettingsView: View { var body: some View { List { FeedbackButton(); MoreAppsSection(); Link("Privacy policy", destination: privacyURL); Link("Support", destination: supportURL) }.task { FirstLaunch.report(app: "example") } }\n'
+const settings = 'import SwiftUI\nstruct SettingsView: View { var body: some View { List { FeedbackButton(); Link("Rate this app", destination: RatingPrompt.reviewURL(appStoreId: "1234567890")); MoreAppsSection(); Link("Privacy policy", destination: privacyURL); Link("Support", destination: supportURL) }.task { FirstLaunch.report(app: "example") } }\n'
   + '  func saved() { RatingPrompt.askIfDue() } }\n'
   + 'let privacyURL = URL(string: "https://example.test/privacy")!\nlet supportURL = URL(string: "https://example.test/support")!\n';
 
@@ -63,7 +63,7 @@ test('the Swift reference, placed on a screen, passes every standard', t => {
 });
 
 test('the TypeScript reference passes once a screen labels and calls it', t => {
-  const screen = 'import { sendFeedback } from "./feedback";\nimport { ratingGoodMoment } from "./rating";\n<Button title="Send Feedback" onPress={() => sendFeedback(info, platform)} />;\nconst privacyUrl = "/privacy"; const supportUrl = "/support";\n'
+  const screen = 'import { sendFeedback } from "./feedback";\nimport { ratingGoodMoment, ratingReviewUrl } from "./rating";\n<Button title="Send Feedback" onPress={() => sendFeedback(info, platform)} />;\n<Button title="Rate this app" onPress={() => Linking.openURL(ratingReviewUrl("1234567890"))} />;\nconst privacyUrl = "/privacy"; const supportUrl = "/support";\n'
     + 'const onSaved = () => ratingGoodMoment(version, ratingPlatform);\nconst apps = moreAppsFor(Platform.OS, bundleId);\nuseEffect(() => { startWeeklyActivity("example", options); reportFirstLaunch("example", launch); }, []);\n';
   const result = auditApp(repo(t, { files: { 'src/feedback.ts': readFileSync(tsReference, 'utf8'), 'src/rating.ts': readFileSync(tsRating, 'utf8'), 'src/Settings.tsx': screen,
     'src/moreApps.ts': readFileSync(tsMoreApps, 'utf8'), 'src/moreAppsCatalog.ts': renderTs(listed, { generated: today, source: 'a test' }),
@@ -359,6 +359,9 @@ test('an app that never asks for a rating is told how, and a copied file nothing
   assert.match(none.verify, /system rating prompt once/);
   const unused = { ...native(), 'App/SettingsView.swift': settings.replace('RatingPrompt.askIfDue()', '') };
   assert.match(status(auditApp(repo(t, { files: unused }).config()), 'rating').problems.join(), /nothing calls it/);
+  // The settings row mentions RatingPrompt too, so it must not stand in for the ask, nor the ask for the row.
+  const noRow = { ...native(), 'App/SettingsView.swift': settings.replace(/Link\("Rate this app".*?"1234567890"\)\); /, '') };
+  assert.deepEqual(status(auditApp(repo(t, { files: noRow }).config()), 'rating').problems.map(text => /write-review page/.test(text)), [true]);
   const homemade = { ...native(), 'App/RatingPrompt.swift': '// app-standard: rating\nstruct RatingPrompt { static func askIfDue() { showOurOwnDialog() } }\n' };
   assert.match(status(auditApp(repo(t, { files: homemade }).config()), 'rating').problems.join('|'), /store's own rating prompt.*\|.*shared rule/);
 });
@@ -378,22 +381,21 @@ test('rating.ts copies unchanged into a repository that bans optional chaining a
   assert.doesNotMatch(source, /\?\.[A-Za-z_$\[(]/);
 });
 
-test('rating.ts asks once after three good moments on two days, then waits for a new version and 90 days', async t => {
+test('rating.ts asks after the first good moment, then waits for a new version and 90 days', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'rating-ts-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const module = join(dir, 'rating.mjs');
   writeFileSync(module, stripTypeScriptTypes(readFileSync(tsRating, 'utf8')));
-  const { ratingGoodMoment, parseRatingState, RATING_POLICY } = await import(module);
-  assert.deepEqual(RATING_POLICY, { momentsNeeded: 3, daysNeeded: 2, daysBetweenAsks: 90 });
+  const { ratingGoodMoment, parseRatingState, ratingReviewUrl, RATING_POLICY } = await import(module);
+  assert.deepEqual(RATING_POLICY, { momentsNeeded: 1, daysNeeded: 1, daysBetweenAsks: 90 });
   let stored = null, asks = 0;
   const platform = { read: async () => stored, write: async text => { stored = text; }, requestReview: async () => { asks++; } };
   const at = (day, hour = 12) => new Date(2026, 10, day, hour);
-  assert.equal(await ratingGoodMoment('1.0', platform, at(1)), false);
-  assert.equal(await ratingGoodMoment('1.0', platform, at(1, 13)), false);
-  assert.equal(await ratingGoodMoment('1.0', platform, at(1, 14)), false, 'three moments on one day are not enough');
-  assert.equal(await ratingGoodMoment('1.0', platform, at(2)), true, 'the second day makes it due');
+  assert.equal(ratingReviewUrl('1234567890'), 'https://apps.apple.com/app/id1234567890?action=write-review');
+  assert.equal(await ratingGoodMoment('1.0', platform, at(2)), true, 'the first good moment asks');
   assert.equal(asks, 1);
   assert.deepEqual(parseRatingState(stored), { moments: 0, days: [], lastAsk: at(2).getTime(), lastAskVersion: '1.0' }, 'the count starts again');
+  assert.equal(await ratingGoodMoment('1.0', platform, at(2, 13)), false, 'not again the same day');
   for (const day of [3, 4, 5, 6]) assert.equal(await ratingGoodMoment('1.0', platform, at(day)), false, 'never twice for one version');
   assert.equal(await ratingGoodMoment('1.1', platform, at(20)), false, 'a new version still waits 90 days');
   assert.equal(await ratingGoodMoment('1.1', platform, new Date(2027, 1, 5)), true, 'a new version, 90 days on');
@@ -414,7 +416,7 @@ test('RatingPrompt.swift compiles for iOS', { skip: !sdk }, () => {
   assert.doesNotMatch(result.stderr, /warning:/);
 });
 
-test('RatingPolicy asks once after three good moments on two days, then waits for a new version and 90 days', { skip: !sdk }, t => {
+test('RatingPolicy asks after the first good moment, then waits for a new version and 90 days', { skip: !sdk }, t => {
   const dir = mkdtempSync(join(tmpdir(), 'rating-swift-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   copyFileSync(swiftRating, join(dir, 'RatingPrompt.swift'));
@@ -423,23 +425,22 @@ let defaults = UserDefaults(suiteName: "rating-probe-\\(UUID().uuidString)")!
 var calendar = Calendar(identifier: .gregorian)
 func at(_ day: Int, _ hour: Int = 12, month: Int = 11, year: Int = 2026) -> Date { calendar.date(from: DateComponents(year: year, month: month, day: day, hour: hour))! }
 var out: [Bool] = []
-out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(1)))
-out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(1, 13)))
-out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(1, 14)))
 out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(2)))
 let afterAsk = RatingPrompt.load(defaults)
+out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(2, 13)))
 for day in [3, 4, 5, 6] { out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.0", now: at(day))) }
 out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.1", now: at(20)))
 out.append(RatingPrompt.goodMoment(defaults: defaults, version: "1.1", now: at(5, month: 2, year: 2027)))
-let report: [String: Any] = ["asks": out, "momentsAfterAsk": afterAsk.moments, "versionAfterAsk": afterAsk.lastAskVersion ?? ""]
+let report: [String: Any] = ["asks": out, "momentsAfterAsk": afterAsk.moments, "versionAfterAsk": afterAsk.lastAskVersion ?? "", "review": RatingPrompt.reviewURL(appStoreId: "1234567890").absoluteString]
 print(String(decoding: try! JSONSerialization.data(withJSONObject: report), as: UTF8.self))
 `);
   const built = spawnSync('xcrun', ['swiftc', join(dir, 'main.swift'), join(dir, 'RatingPrompt.swift'), '-o', join(dir, 'probe')], { encoding: 'utf8' });
   assert.equal(built.status, 0, built.stderr);
   const out = JSON.parse(execFileSync(join(dir, 'probe'), { encoding: 'utf8' }));
-  assert.deepEqual(out.asks.map(Boolean), [false, false, false, true, false, false, false, false, false, true]);
+  assert.deepEqual(out.asks.map(Boolean), [true, false, false, false, false, false, false, true]);
   assert.equal(out.momentsAfterAsk, 0);
   assert.equal(out.versionAfterAsk, '1.0');
+  assert.equal(out.review, 'https://apps.apple.com/app/id1234567890?action=write-review');
 });
 
 // ---- more-apps ----

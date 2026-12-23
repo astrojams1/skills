@@ -11,6 +11,9 @@
 //
 // Elsewhere (UIKit, SpriteKit, a view model): RatingPrompt.askIfDue()
 //
+// The "Rate this app" row beside Send Feedback in settings (behind the parental gate in a Kids Category app):
+//   Link("Rate this app", destination: RatingPrompt.reviewURL(appStoreId: "1234567890"))
+//
 // Only the system's own prompt is used. There is no screen of the app's own in front of it and no reward for rating
 // (App Review Guideline 5.6.1). Apple decides whether the prompt appears and shows it at most three times in 365 days.
 // Nothing leaves the device: the counts live in UserDefaults.
@@ -23,10 +26,10 @@ import UIKit
 
 /// When the app may ask. Pure values in and out, so the rule is unit tested without the store.
 struct RatingPolicy {
-    /// Good moments needed before the first ask.
-    var momentsNeeded = 3
+    /// Good moments needed before an ask: the first one asks.
+    var momentsNeeded = 1
     /// Different days those moments must fall on.
-    var daysNeeded = 2
+    var daysNeeded = 1
     /// Days to wait after an ask before asking again, and then only in a newer version.
     var daysBetweenAsks = 90
 
@@ -71,6 +74,11 @@ struct RatingPolicy {
 struct RatingPrompt {
     private init() {}
     static let storageKey = "app-standard.rating.state"
+
+    /// The App Store page where a person writes a review. The "Rate this app" row opens it.
+    static func reviewURL(appStoreId: String) -> URL {
+        URL(string: "https://apps.apple.com/app/id\(appStoreId)?action=write-review")!
+    }
 
     static var appVersion: String {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
