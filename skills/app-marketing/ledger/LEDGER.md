@@ -238,3 +238,7 @@ The three-retired rule had not been applied since the catalog was written.
 ## 1.58.4 · 2026-12-23
 
 - Carry the Astro Jams One book check after the core run. The owner asked for *Why Yoga* under this label. Its sales have a separate goal.
+
+## 1.58.5 · 2026-12-23
+
+- App Store reviews are a goal beside downloads. The owner said too few reviews will block growth. Invent now accepts an idea that serves either goal; it used to refuse one that brought no downloads.

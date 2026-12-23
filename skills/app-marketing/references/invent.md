@@ -13,10 +13,11 @@ the app has no experiment waiting on a verdict. It lists `<app>/judge-<experimen
 
 Do it for every app `next` names, in the same run.
 
-1. **Read the growth plan first** (growth retro, James 2026-12-06). `OKR.md` at the root of app-sites holds the
-   month's download target and its efforts with their bars. Each idea and experiment names the effort it serves in an
-   `okr` field (such as `apps/search-keywords`) with its expected lift in downloads a week. An idea that fits no effort
-   gets `okr: "new:apps/<slug>"` for the retro to adopt or drop. An idea that serves no download goal isn't built.
+1. **Read the growth plan first** (growth retro, James 2026-12-06). `OKR.md` at the root of app-sites holds two
+   goals, downloads and App Store reviews for each app, and their efforts with their bars. Each idea and experiment
+   names the effort it serves in an `okr` field (such as `apps/web-seo`) with its expected lift in downloads a week or
+   in ratings. An idea that fits no effort gets `okr: "new:apps/<slug>"` or `okr: "new:app-reviews/<slug>"` for the retro
+   to adopt or drop. An idea that serves neither goal isn't built.
    Read each experiment no more than 7 days after it ships: that read can retire a dead one (no visits, no use), but
    nothing is called a winner before its `judge` date.
 2. **Read five things.**
