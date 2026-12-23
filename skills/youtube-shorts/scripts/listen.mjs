@@ -23,14 +23,15 @@ misplaced emphasis and masking. Cite the strongest and weakest examples, with th
 and approximate time in seconds. Could a viewer follow and enjoy this whole conversation
 on a single play? Do not rewrite. Reply in plain text. Finish with one word on its own line. Use REVISE for audible
 problems, PASS for natural flow throughout, UNVOICED for an edit with no speech.`;
-const response = await fetch('https://api.openai.com/v1/chat/completions', {
+// Astra 6.3 hears sound through the Responses API. It missed a 12 ms click in a test, so measure for clicks as well.
+const response = await fetch('https://api.openai.com/v1/responses', {
   method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
-  body: JSON.stringify({ model: 'gpt-audio-1.5', modalities: ['text'], messages: [{ role: 'user', content: [
-    { type: 'input_audio', input_audio: { data: audio.toString('base64'), format: 'wav' } }, { type: 'text', text: prompt },
-  ] }] }), signal: AbortSignal.timeout(120000),
+  body: JSON.stringify({ model: 'gpt-6.3-astra', input: [{ role: 'user', content: [
+    { type: 'input_audio', audio_url: 'data:audio/wav;base64,' + audio.toString('base64') }, { type: 'input_text', text: prompt },
+  ] }] }), signal: AbortSignal.timeout(280000),
 });
 const data = await response.json();
-if (!response.ok || !data.choices?.[0]?.message.content) throw new Error(data.error?.code || 'No listening report');
-const raw = data.choices[0].message.content.trim();
+const raw = (data.output ?? []).flatMap((o) => o.content ?? []).map((c) => c.text ?? '').join('').trim();
+if (!response.ok || !raw) throw new Error(data.error?.code || 'No listening report');
 console.log(raw);
 if (listenerVerdict(raw) === 'REVISE') process.exitCode = 2;

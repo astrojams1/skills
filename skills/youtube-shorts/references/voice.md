@@ -43,7 +43,7 @@ read. Note the weakest spot and its time. Recast, retake or remix as needed and 
 the result again. Keep the last fault and what changed in the film notes.
 
 Use audio playback in the video tool. If the maker only gets text, run
-`node "$V/listen.mjs" cut.mp4 0 45` for an OpenAI listening report. This sends sound
+`node "$V/listen.mjs" cut.mp4 0 45`: Astra 6.3 hears the file itself and reports. This sends sound
 to the owner's Personal speech account. Use only cleared audio. Cover the full film
 in overlapping excerpts, moving the start time forward. Check quotes and times against
 the file. Exit 2 means revise, 1 means no usable answer. Fix the problem and listen again. The listener only reviews. Astra makes all fixes. A transcript, waveform,
