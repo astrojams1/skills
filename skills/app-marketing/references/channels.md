@@ -109,18 +109,23 @@ store data (2026-11-19).
 - **A review of a draft checks** that each claim traces to the en-US listing, no word promises what the app lacks, no
   test, brand or service appears that the listing does not name, and nothing could read as making light of a real war
   or illness.
-- **Keep or retire.** Provisional until proven (James, 2026-11-13), with the channel table's effect. A language with
-  no download from its countries in 28 days is rewritten once (other search words), then left as it is.
+- **Keep or retire.** Read 2026-12-23, 14 days before against 14 after. Across the four apps with a full before window,
+  downloads outside the US went from 15 to 37 and in the US from 25 to 21. Space Worms (9 to 29 abroad) and Füd (4 to
+  7) passed the bar; seven others showed reach abroad but no download effect, or too little data to tell. The languages stay
+  live everywhere, and a new app still gets them with its first listing. Rewriting a language that brings nothing is
+  keyword work, which the growth review of 2026-12-21 ended (`OKR.md`), so none is rewritten while that stands.
+  Importron reads on 2026-12-28.
 - **Screenshots.** A language's screenshots can carry headlines in its own words (`localizedScreenshots` in store
-  data; `app-release`, iOS, "Screenshots per language"); the captures stay as they are. Experiment
-  `localized-screenshots` (Hanzi Cards in Indonesian, Russian and Thai; judge 2026-12-23) decides whether more
-  languages or apps get them. A reviewer who reads the language checks each headline and rendered image before it
-  merges.
+  data; `app-release`, iOS, "Screenshots per language"); the captures stay as they are. Render no more: Hanzi Cards in
+  Indonesian, Russian and Thai brought 9 downloads on 342 impressions (2.6%) against 2.8% in countries with translated
+  text only (retired 2026-12-23, too few to tell). The three sets stay live.
 - **Categories.** The primary category is where the app shows when people browse or filter search
   ([Choosing a category](https://developer.apple.com/app-store/categories/)); Apple says nothing of the secondary one.
-  Experiment `secondary-category` (seven apps, `listing.secondaryCategory`; Space Worms has none as the comparison;
-  judge 2026-12-23). A new app names a secondary category with its first listing when one fits, never one the listing
-  does not support (App Review's guidelines).
+  Experiment `secondary-category` (`listing.secondaryCategory`, read 2026-12-23 on browse page views, with Space Worms
+  going from 6 to 18 without one): Newsworthy 10 to 39, Data Center 3 to 26 and Hanzi Cards 4 to 23 beat it; Nametag,
+  Rhythm and LOB did not. Browse downloads barely moved, so expect views, not downloads. Space Worms gets one after its
+  search image is read (its Mac item `secondary-category`). A new app names a secondary category with its first
+  listing when one fits, never one the listing does not support (App Review's guidelines).
 
 ## Open
 
