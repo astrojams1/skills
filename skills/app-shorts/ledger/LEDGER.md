@@ -146,3 +146,11 @@ Open the Short directly. Keep its editor through the save and check the target a
 ## 2.26.3 · 2026-12-23
 
 “No pricing lines” now covers Importron only. It had turned one verdict on an Importron Short into a rule for every app. A verdict on one app stays with that app unless the owner says it is general.
+
+## 2.26.4 · 2026-12-23
+
+The passing examples gain Giraffe Stretch's fridge-card script by Astra 6.3 (67 of 70, zero disclaimers). A mother tells
+a friend how she found out which two letters to practice. The Hanzi Cards and Füd examples drop out (newest five stay).
+Of its last four cuts, only cut 7 scored 8 or more on everything. Three later cuts each fixed the last designer's
+points and got a composition 7 for new ones, so the passed cut was posted. Keep a passed cut's file, cover and script
+together: a later cut may not beat it.

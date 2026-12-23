@@ -26,6 +26,21 @@ named as a mechanic (a defence, a placement, a cost readout). Each rewrite answe
 it swung between explaining play and cutting play for a result montage. Nothing in the gate pointed the writer at a
 script that had passed.
 
+## Giraffe Stretch: Two cards on the fridge (2026-12-23, 9 to 10, mean 9.57)
+
+A mother tells a friend one small story, and the app is how she found out. The judge scored benefit 10: "Watching Mom narrow an
+entire alphabet down to two fridge cards makes the value of knowing exactly what Jo mixes up tangible." Desire 9.
+The second judge found zero disclaimers.
+
+| Time | Picture | Mom says | On-screen words |
+| --- | --- | --- | --- |
+| 0.0–3.6 | Two striped socks behind A, B and C. Mom deals D and the socks shoot up under the tablecloth. | By the letter D, Jo was under the table. | Which letters does she know? / Giraffe Stretch knew. |
+| 3.6–7.3 | The rest of the alphabet fans out on the rug. | I had twenty-two cards left and no idea which ones she knew. | |
+| 7.3–12.1 | The paper D becomes the D leaf in the real game. The giraffe eats it. | Turns out that giraffe letter game she loves had been keeping track. | Giraffe Stretch / The letter game’s free. |
+| 12.1–17.4 | The real Progress page. Seventeen letters pop, then G alone, then the headline. | She knows seventeen, but when it asks for G, she picks C. | Jo picks C when asked for G |
+| 17.4–20.9 | A hand sweeps away all but C and G. A thumb hides the bar on G. | I mean, cover up that little line and I’m with Jo. | |
+| 20.9–28.6 | The same two cards go up on the fridge. Jo’s thumb covers the line on G. | So now it’s just C and G on our fridge. The game’s called Giraffe Stretch. | Search “Giraffe Stretch” on the App Store |
+
 ## Rhythm — The cabin lost its signal (2026-12-12, 8 to 10, mean 9.00)
 
 The dancer stops at a streaming interruption. One tap starts a fresh groove offline, and the dancer picks up the same step. The story judge scored benefit 9. The second judge found zero disclaimers.
@@ -77,30 +92,6 @@ one beat over the lit halls. Both scores reached 9. The judges still scored prob
 When a judge finds the ending hard to follow, try holding the search cue and verified name together over the payoff.
 A fresh review of the Hanzi Cards tea script also flagged a split cue. Its original passing score and later scores
 varied, so use the judge's concrete note to guide the rewrite.
-
-## Hanzi Cards: Spot the tea (2026-12-07; 9 to 10, mean 9.29)
-
-Judge: benefit 10, "The viewer gets to recognize 茶 on the same menu before the traveler says it and a cup lands on the
-saucer." Desire 9, "Getting the drink you wanted makes ... reading a little Mandarin before a trip feel worthwhile."
-
-| Time | Picture | On-screen words | Sound |
-| --- | --- | --- | --- |
-| 0.0–2.0 | A tea-shop menu fills the view above a traveler's empty saucer. A hand reaches for the menu and hesitates. Three large Chinese items. | I want tea. Can you spot it? / 咖啡 / 牛奶 / 茶 | A spoon taps the empty saucer once. |
-| 2.0–4.4 | A large real iPhone. One Hanzi Cards card shows the same character, its meaning and audio, in the same position as on the menu. | 茶 / chá / tea | The app says "chá." |
-| 4.4–8.6 | Back to the menu, held long enough to spot 茶. The traveler says "Chá." A cup slides onto the empty saucer. | Found it. | "Chá." A cup clinks down. |
-| 8.6–12.2 | Steam from the same cup. The App Store field names the app. | Search the App Store / Hanzi Cards: Learn Mandarin | "Learn your next menu word before you go. Search Hanzi Cards." |
-
-## Füd: One dinner, two food journals (2026-12-05; 8 to 10, mean 9.14)
-
-Judge: benefit 10, "One tap puts the same meal into two named journals. Both forks taking a bite shows what getting
-the phone out of the way buys them."
-
-| Time | Picture | Screen copy | Sound |
-| --- | --- | --- | --- |
-| 0.0–1.7 | Two forks pause over the same tacos. One hand holds the phone at the edge of the shot. | Same dinner. Logging it twice? | Partner: "Did you log mine too?" |
-| 1.7–3.0 | Close on Füd's shared meal entry, two profiles selected. One tap on save. | One save in Füd. | A soft tap. |
-| 3.0–6.1 | Match cut from the meal under one name to the same meal in the other's journal. | Dinner in both journals. | Partner: "Oh, you got mine." |
-| 6.1–9.3 | Phone face down; both forks take the first bite. | Search Füd family · App Store | "Log dinner once for both of you." |
 
 ## Add a pass
 
