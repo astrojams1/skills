@@ -18,11 +18,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A connector gives a short-lived upload link and the owner has approved the exact file and asked the agent to attach it | Self-made when the connector offers a delegated upload and requires no personal check | Check the file and destination, open the connector’s official form and submit the approved file through that form in the same session. On expiry, check for a completed upload before starting a new one. Match the returned file name, size and ID to the final preview. Keep session links private. Verify the receipt before any retry. | 2026-12-18 |
 | The auto mode permission check refuses one command that merges finished pull requests and also installs, deletes branches or removes checkouts | Real for that command until the owner speaks; bundling it was self-made | Give each merge its own command from the start: `gh pr merge <n> --repo <owner/repo> --squash --match-head-commit <sha>`, with no install or deletion beside it. If a merge is refused, don't split it up or try another tool. Finish the rest, then ask him in one plain line to approve that merge. On his word, read any review comments that arrived since, merge one at a time and check each is merged | 2026-12-22 |
 | One browser asks for a login while another shows a blank page | Self-made if a blank window is treated as proof of sign-out | Check existing tabs in the browser the owner used. Look for the account menu, Sign out and the requested records. When Chrome on macOS shows the destination address and title but no page controls, leave full screen and re-enter it, restoring the original window state. Read the page again. Continue in the verified session and distinguish any later account setup request from sign-in. | 2026-12-23 |
+| The owner wants to skip a question on a saved form | Real if the form sends a saved answer and offers no way to leave it blank | Check what the form will send and what the last button confirms. If the question can be left blank, skip it. If it already says “No” and cannot be cleared, explain what that answer would claim. | 2026-12-23 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.0.8 | 2026-12-23 | Check saved answers when skipping a question | A form can send an earlier choice even when the owner skips the page |
 | 1.0.7 | 2026-12-23 | Recover a signed-in tab when the page appears blank | A sign-in prompt in a separate browser led to a needless handoff |
 | 1.0.6 | 2026-12-22 | Solution for a refused command that bundled merges with installs and deletions | The owner had to say “code red” to get two tested pull requests merged |
 | 1.0.5 | 2026-12-11 | The approved-email row now says self-made: send in the same turn | 1.0.4 called it real and stopped at a draft; the owner had to order the send again |
@@ -41,3 +43,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-18 | An upload link alone does not establish that the owner must pick the file personally | Check the connector’s supported upload form and status before handing a delegated file back to the owner |
 | 2026-12-22 | Two tested pull requests stayed open because their merges sat in one command with branch deletions, and the report listed them as unmerged without asking for the approval | Merge in a command of its own, and never end on “not merged” without the one question that would finish it |
 | 2026-12-23 | Browser profiles can show different sign-in states for the same site | Verify access on the requested page before asking for a login |
+| 2026-12-23 | An enabled button can submit a saved answer from a different page | Check the saved value before treating a question as unanswered |
