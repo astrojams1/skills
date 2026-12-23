@@ -174,6 +174,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 | Date | Engine | Change | Where |
 |---|---|---|---|
 | 2026-12-23 | Codex | James reserves approval of each new public disclaimer. Removed automatic listing and caption instructions from both website guides. | `ouro-website` 1.6.2 and `astrojams-website` 1.5.2, branch `copy/remove-disclaimers-1223` |
+| 2026-12-23 | Claude | James asked for Astra on audio: `listen.mjs` now has Astra 6.3 hear the exported mix itself, in place of `gpt-audio-1.5`, which missed a planted dropout. | YouTube Shorts 1.7.1, [voice](../skills/youtube-shorts/references/voice.md) |
 | 2026-12-23 | Claude | “No pricing lines” in Shorts covers Importron only, as the owner said. Shorts for other apps may say what is free. | app-shorts 2.26.3 |
 | 2026-12-23 | Claude | App marketing: listing languages stay live but none is rewritten, no more translated screenshots are rendered, and Space Worms gets a secondary App Store category after its search image is read. | app-marketing 1.58.3, `references/channels.md` |
 | 2026-12-23 | Codex | Vegas Microworks now limits Upwork leads, saved drafts and reported invitations to software development at the owner's request. | `marketing/upwork-software-dec23` in skills and vegas-microworks |
