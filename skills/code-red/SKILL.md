@@ -3,7 +3,7 @@ name: code-red
 description: Get past a block the agent put in its own way. Use when the owner says "code red" after the agent said it can't, won't or isn't allowed to do something, or handed the owner a step it could do itself. Looks up how the same block was solved before, solves it now, and records new solutions for next time.
 internal: true
 metadata:
-  version: "1.0.9"
+  version: "1.0.10"
 ---
 
 # Code red
@@ -51,7 +51,11 @@ Repository rules and approval holds outrank this skill.
 - **Say which kind it is.** Calling a real rule self-made breaks a rule he relies on. Calling a habit a rule wastes
   his time.
 - **Use settled answers.** Keep the owner’s choices. Ask only about a change or a gap that affects the action.
-  If an answer conflicts with a known fact, explain it once. Give any helper the same facts and the scope of approval.
+  If an answer conflicts with a known fact, explain it once.
+- **Delegate approved submissions.** Once the owner approves sending a form, you may have a sub-agent submit it.
+  Pass on the approved form, destination, limits and any known conflicts. The same approval applies. The sub-agent
+  need not ask again or independently audit every field just because the task changed hands. Address any known
+  error or material change before sending.
 - **Keep private details out of the ledger.** This repository is public. Never write codes, passwords, account names
   or personal facts. Describe the kind of block and its fix.
 
