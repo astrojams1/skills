@@ -96,25 +96,25 @@ Every app asks, on a shared rule (James, 2026-11-18).
 |---|---|
 | The prompt | Only the store's own: StoreKit's `requestReview` on iOS, Play In-App Review on Android. No screen of the app's own in front of it ("Enjoying the app?"), which Apple disallows (Guideline 5.6.1) |
 | No reward | Nothing is given or unlocked for rating, and nothing asks for a good one |
-| No button | No control promises the prompt: the store may show nothing. A "Rate this app" row that opens the App Store's write-review page is allowed beside Send Feedback, and is not this standard |
+| "Rate this app" row | On iOS, beside Send Feedback in settings. It opens the App Store's write-review page ([Apple](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews)). It never calls the prompt, which the store may not show |
 | When | Right after a good moment the app names: a finished round, a saved entry, a completed set. Never at launch, in the middle of a task, or after an error or a loss |
-| Kids apps | Only behind the parental gate: the good moment is a parent's (a saved setting, a finished setup), never a child's |
+| Kids apps | The prompt and the row, only behind the parental gate: the good moment is a parent's (a saved setting, a finished setup), never a child's |
 | Data | Counts stay in the app's own storage, so App Privacy and Data safety answers don't change |
 
-Copy the reference, which carries the shared rule (three good moments on two days, once per version, 90 days apart,
-under the store's own limit): [RatingPrompt.swift](../assets/rating/RatingPrompt.swift) for native apps, or
+Copy the reference, which carries the shared rule (the first good moment, once per version, 90 days apart, under the
+store's own limit) and the row's link: [RatingPrompt.swift](../assets/rating/RatingPrompt.swift) for native apps, or
 [rating.ts](../assets/rating/rating.ts) for Expo, React Native and Capacitor. The app supplies only where its good
-moment is.
+moment is, and its App Store ID.
 
 **The good moment, by kind of app** ([app types](app-types.md)): a game, a round the player finished and did well in,
 on the results screen; a tracker or utility, the entry that completes a day or a streak; a learning app, a finished
-session; a reader, an article read to the end. Pick what a person would call a small win; when in doubt, the later,
-rarer one.
+session; a reader, an article read to the end. Pick what a person would call a small win, one that most
+people reach in their first few visits.
 
 **Check it.** A debug build always shows the prompt when called; TestFlight never does
 ([Apple](https://developer.apple.com/documentation/storekit/requesting-app-store-reviews), read again before relying
-on it). On a simulator, reach the good moment three times across two days (move the device date, or seed the stored
-state in a UI test) and see the prompt once; reach it again and see nothing. Record what was seen. A unit test covers
+on it). On a simulator with the app's data cleared, reach the good moment once and see the prompt; reach it again and
+see nothing. Tap "Rate this app" and see the write-review link open. Record what was seen. A unit test covers
 the app's own call site where the app has tests.
 
 **What can be said truthfully.** Review notes need nothing. If asked: "The app asks for a rating through the system

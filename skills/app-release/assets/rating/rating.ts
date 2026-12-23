@@ -13,6 +13,9 @@
 // Capacitor (@capacitor-community/in-app-review, Preferences): `read` and `write` use Preferences.get and
 // Preferences.set, and `requestReview` calls InAppReview.requestReview(). In a browser build pass no requestReview.
 //
+// The "Rate this app" row beside Send Feedback in settings, on iOS (behind the parental gate in a Kids Category app),
+// opens ratingReviewUrl('1234567890').
+//
 // Only the store's own prompt is used. There is no screen of the app's own in front of it and no reward for rating
 // (App Review Guideline 5.6.1; Google Play's in-app review rules). The store decides whether the prompt appears.
 // Nothing leaves the device: the counts live in the app's own storage.
@@ -20,8 +23,13 @@
 
 export const RATING_STORAGE_KEY = 'app-standard.rating.state';
 
+// The App Store page where a person writes a review. The "Rate this app" row opens it.
+export function ratingReviewUrl(appStoreId: string): string {
+  return `https://apps.apple.com/app/id${appStoreId}?action=write-review`;
+}
+
 export type RatingPolicy = {
-  // Good moments needed before the first ask.
+  // Good moments needed before an ask: the first one asks.
   momentsNeeded: number;
   // Different days those moments must fall on.
   daysNeeded: number;
@@ -29,7 +37,7 @@ export type RatingPolicy = {
   daysBetweenAsks: number;
 };
 
-export const RATING_POLICY: RatingPolicy = { momentsNeeded: 3, daysNeeded: 2, daysBetweenAsks: 90 };
+export const RATING_POLICY: RatingPolicy = { momentsNeeded: 1, daysNeeded: 1, daysBetweenAsks: 90 };
 
 export type RatingState = {
   moments: number;
