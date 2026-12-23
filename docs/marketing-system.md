@@ -169,6 +169,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 | Date | Engine | Change | Where |
 |---|---|---|---|
 | 2026-12-23 | Codex | Vegas Microworks now limits Upwork leads, saved drafts and reported invitations to software development at the owner's request. | `marketing/upwork-software-dec23` in skills and vegas-microworks |
+| 2026-12-23 | Claude | Vegas Microworks: a one-page sheet for Nevada public buyers is live (EXP-025), and the daily full run has a new step that offers it to ten State purchasing contacts by December 28, through the usual gated sender and its 19 a day. | [vegas-microworks#330](https://github.com/astrojams1/vegas-microworks/pull/330); `docs/rfps.md`, step 9 |
 | 2026-12-23 | Codex | Clean Streets added a check for matching street segments when the sweeping map links to block reports. The growth run counts quote requests from those links. | [Street cleaning map](https://www.cleanstreets.io/blocks/street-cleaning/) · `scripts/street_cleaning.py` |
 | 2026-12-22 | Codex | Added the OURO Bulletin site, with performance figures and online orders for self-hosted software. | [OURO Bulletin](https://ouro-bulletin.vercel.app/) · ouro-bulletin/storefront |
 | 2026-12-22 | Claude | App marketing: the visit counter lists every opened path (quiet Hanzi Cards word pages aside), and `visits` prints "at most" when a list was cut, so a quiet experiment page no longer reads as zero opens. | app-marketing 1.58.2; app-sites `packages/pitches/store.mjs` |
