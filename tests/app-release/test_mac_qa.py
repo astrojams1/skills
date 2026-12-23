@@ -1,4 +1,5 @@
 """Simulated checks only. Never start an emulator or run a release during the tests."""
+import io
 import json
 import os
 import subprocess
@@ -28,7 +29,8 @@ class MacQA(unittest.TestCase):
         self.mock(qa, "POOL", self.pool)
         self.mock(qa, "LOCK", self.lock)
         self.mock(Path, "is_mount", return_value=True)
-        self.mock(qa, "report")
+        self.mock(qa.time, "sleep")
+        self.log = self.mock(sys, "stderr", io.StringIO())
         self.mock(qa, "start_reason", return_value=None)
         self.mock(qa, "load_reason", return_value=None)
         self.mount = self.mock(subprocess, "run")
@@ -69,6 +71,10 @@ class MacQA(unittest.TestCase):
         self.assertEqual(qa.main(SESSION), 65)
         self.command.assert_called_once_with(["check", "one arg"])
         claim = json.loads(self.lease.with_suffix(".json").read_text())
+        events = [json.loads(line) for line in self.log.getvalue().splitlines()]
+        self.assertEqual([e["macQA"] for e in events], ["reserved", "restored"])
+        self.assertEqual(events[0]["at"], claim["at"])
+        self.assertEqual(events[-1]["state"], "Shutdown")
         self.assertFalse(claim["active"])
         self.assertEqual(claim["finalState"], "Shutdown")
         self.assertEqual(self.calls, ["boot", "bootstatus", "shutdown"])
@@ -121,11 +127,17 @@ class MacQA(unittest.TestCase):
     def test_busy_before_or_after_boot_does_not_start_payload(self):
         for probe, expected in [(qa.start_reason, []), (qa.load_reason, ["boot", "bootstatus", "shutdown"])]:
             probe.return_value = "pressure"
-            with patch.object(qa.time, "monotonic", side_effect=[0, 121] if not expected else [0, 0, 121]):
+            with patch.object(qa.time, "monotonic", side_effect=[0, 121] if not expected else [0, 0, 301]):
                 self.assertRaises(qa.Busy, qa.main, SESSION)
             probe.return_value = None
             self.assertEqual(self.calls, expected)
             self.command.assert_not_called()
+
+    def test_single_quiet_sample_during_boot_does_not_start_tests(self):
+        qa.load_reason.side_effect = [None, "active swap", None, None]
+        self.assertEqual(qa.main(SESSION), 0)
+        self.assertEqual(qa.load_reason.call_count, 4)
+        self.command.assert_called_once()
 
     def test_no_ssd_means_no_build(self):
         with patch.object(Path, "is_mount", return_value=False):

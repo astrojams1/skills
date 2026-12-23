@@ -4,6 +4,12 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.44.1 (2026-12-23)
+
+Keep the timestamp from the device lease when logging a reservation. Test with the real log writer.
+An isolated run caught a duplicate timestamp before the first scheduled boot. Wait for two quiet samples after boot.
+The simulator kept the CPU busy for over 90 seconds after it said it was ready.
+
 ## 2.44.0 (2026-12-23)
 
 Run daily builds and simulator checks in turn. The old per-command lock left devices running during other builds.
