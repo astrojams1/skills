@@ -168,6 +168,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-23 | Claude | App marketing: listing languages stay live but none is rewritten, no more translated screenshots are rendered, and Space Worms gets a secondary App Store category after its search image is read. | app-marketing 1.58.3, `references/channels.md` |
 | 2026-12-23 | Codex | Vegas Microworks now limits Upwork leads, saved drafts and reported invitations to software development at the owner's request. | `marketing/upwork-software-dec23` in skills and vegas-microworks |
 | 2026-12-23 | Claude | Vegas Microworks: a one-page sheet for Nevada public buyers is live (EXP-025), and the daily full run has a new step that offers it to ten State purchasing contacts by December 28, through the usual gated sender and its 19 a day. | [vegas-microworks#330](https://github.com/astrojams1/vegas-microworks/pull/330); `docs/rfps.md`, step 9 |
 | 2026-12-23 | Codex | Clean Streets added a check for matching street segments when the sweeping map links to block reports. The growth run counts quote requests from those links. | [Street cleaning map](https://www.cleanstreets.io/blocks/street-cleaning/) · `scripts/street_cleaning.py` |

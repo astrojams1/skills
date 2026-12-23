@@ -226,3 +226,11 @@ list mean "too few to appear".
 
 Patterns 1, 2, 4 and 12 are cut from the invent catalog for the apps: 37 of their experiments were retired and none kept.
 The three-retired rule had not been applied since the catalog was written.
+
+## 1.58.3 · 2026-12-23
+
+- Recorded the December 23 verdicts in `references/channels.md`: listing languages kept at Space Worms and Füd and left
+  live everywhere, translated screenshots stopped, and a secondary category worth having for browse views.
+- The rule to rewrite a language that brings nothing now yields to the growth review of 2026-12-21, which ended new
+  keyword sets. The two contradicted each other.
+- Lesson: five of the apps changed within days of their launch, so they had 3 to 9 days of data to compare with. A listing change on a new app needs two weeks of numbers first, or it can only read "too few to tell".
