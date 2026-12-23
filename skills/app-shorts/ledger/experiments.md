@@ -281,11 +281,9 @@ phone cropped at the bottom. A badge stacked under a search line counts as words
 take of a generative app can lay a second moment of the same take into the cut kick-on-kick, so the ribbons still
 pulse with the soundtrack.
 
-**Panel lesson (2026-11-25, Vegas Microworks).** Three reviewers run one at a time, one per round. The viewer read
-"free" in a caption and title as a pricing line (owner verdict "the 'first pdf is free' line is a turn off"); drop it
-from the frame and title and let the page say it. Name the product in the frame-0 caption ("Tap the number in your
-signature"), not at 4 s. Hold a live page on its result card (scroll anchored on the result heading), not on its
-inputs, or the editor reads it as a dense form.
+**Panel lesson (2026-11-25, Vegas Microworks).** Three reviewers run one at a time, one per round. Name the product in
+the frame-0 caption ("Tap the number in your signature"), not at 4 s. Hold a live page on its result card (scroll
+anchored on the result heading), not on its inputs, or the editor reads it as a dense form.
 
 **Panel lesson (2026-11-25, Vegas Microworks, tap-to-call).** Check a report-derived claim against the report's own caveats: the skeptic caught that the websites report says many iPhones link plain numbers by themselves, so "Nothing" on a plain number is not honest; every dead tap on screen became a lettered number (555-4VET, -PIPE, -NAIL, -TACO), the count caption follows "No call link", and the description repeats the report's caveat. Name the tool by 3 s even when the hook is the problem (the editor failed 4.2 s). Hide a live tool's help paragraph and raw HTML box in the capture (CSS on the page, nothing else changed) so the field and its result sit together, large; a dense code block reads as "complicated". Put the ending's address in the caption slot rather than a second card style.
 

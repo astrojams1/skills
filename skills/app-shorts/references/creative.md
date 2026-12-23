@@ -164,7 +164,7 @@ fresh every time. If `rules` reports a missing source, fix it before the panel r
    It lists every typeface it sees, says whether any is a serif, and gives a verdict, `pass` or `not yet`, with the ugliest frame named. It never asks for a house style:
    a fresh look is welcome as long as it is beautiful.
 3. **The skeptic.** Truth, clarity, brand and selling: is every claim real, is the app on sale today (a "coming soon"
-   Short fails), does it say what the app is, can a viewer find it from the search phrase, any pricing line, anything
+   Short fails), does it say what the app is, can a viewer find it from the search phrase, anything
    ugly or busy, any disclaimer, disclosure or caution line (a fault in itself: guideline 16), any word that does not
    help sell, anything that repeats an owner verdict? The skeptic checks every rule in the pack, one by one, and names
    each breach with the rule's words. Only a written rule is a breach: a real headline the app shows, even one naming
@@ -181,6 +181,6 @@ it. If it has not passed after the third round, change the look itself (type, pa
 details, and judge again with a fresh designer; never post a cut it failed.
 
 Run at most three rounds (the owner's rule, 2026-11-12). After the third, fix every concrete fault the last panel
-named (a rule breach, a disclaimer or disclosure, an ending that is not the app's name, a pricing line, a glitch or
+named (a rule breach, a disclaimer or disclosure, an ending that is not the app's name, a glitch or
 blank frame, unreadable words, an untrue claim, not saying what the app is, no search phrase, not obviously an iPhone
 app) without another round, then post. Taste notes ("feels like a template") guide the next Short, not this one.

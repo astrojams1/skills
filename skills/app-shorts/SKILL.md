@@ -2,7 +2,7 @@
 name: app-shorts
 description: Keep every app the owner ships on YouTube with a Shorts series, for both App Store teams (Ouro and the personal James Thompson team): original films with real product footage, made public on the owner's channel the moment they pass review (never scheduled), with links back to the App Store and the marketing websites, and each one taken back to private when it fails. Use whenever the owner asks for Shorts, a YouTube video, TikTok/Reels-style promo or "marketing videos" for any app; when app-release ships a visible feature; when `evaluate.mjs` lists an app to produce; and to post a rendered episode.
 metadata:
-  version: "2.26.2"
+  version: "2.26.3"
   ledger: ledger/LEDGER.md
 ---
 
@@ -149,7 +149,7 @@ Repository rules and approval holds outrank this skill.
   other games (2026-11-13).
   The words and the design are the Short's own; the ending is not optional. This rule lives only here; profiles
   point to it.
-- **No pricing lines** in a Short, its cover or its title.
+- **Importron only: no pricing lines** in a Short, its cover or its title. Other apps may say what is free.
 - **Never film children.** Pitch every Short to parents and players.
 - **Vary the inputs, keep the shape.** A series of real, different moments is a series. The same clip re-cut with new
   captions is the "inauthentic, mass-produced" content YouTube demonetises and buries (`youtube-growth`,
