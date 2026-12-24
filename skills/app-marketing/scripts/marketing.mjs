@@ -243,6 +243,10 @@ export function profileProblems(profile, name = profile.id) {
     }
     if (item.requires && !STAGES.includes(item.requires)) problems.push(`${label}: requires must be a stage`);
     if (item.repeat_days !== undefined && !(item.repeat_days > 0)) problems.push(`${label}: repeat_days must be positive`);
+    if (item.not_before !== undefined) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(item.not_before) || Number.isNaN(Date.parse(item.not_before))) problems.push(`${label}: not_before must be a YYYY-MM-DD date`);
+      if (!(typeof item.pace_reason === 'string' && item.pace_reason.trim())) problems.push(`${label}: not_before holds work back; add pace_reason naming the read it waits for`);
+    }
     // A run does all known work (AGENTS.md), so recurring work comes back every run. A longer rest is a throttle and
     // must say why, in the owner's terms, so it can't creep back unnoticed the way "one guide a week" did.
     if (item.repeat_days > 1 && !(typeof item.pace_reason === 'string' && item.pace_reason.trim())) {
@@ -538,6 +542,9 @@ export function rank(profiles, events, { runner, now = Date.now(), registry, pas
       if (item.requires && item.requires !== profile.stage) continue;
       if (profile.stopped?.[item.channel] || profile.stopped?.[item.id]) continue;
       if (item.after && !item.after.every(finished)) continue;
+      // An item whose turn comes on a known date (after a read that would overlap) stays off the list until that Pacific
+      // day, so no run has to log it as a problem first (2026-12-24: space-worms/secondary-category).
+      if (item.not_before && new Date(now).toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' }) < item.not_before) continue;
       // A judge item is open while its experiment is due; writing the verdict into the profile closes it.
       const state = itemState(item, events, profile.id, now, episodes);
       if (passing ? !deferredToday(state, now) : !item.judgeOnly && state.state !== 'open') continue;
