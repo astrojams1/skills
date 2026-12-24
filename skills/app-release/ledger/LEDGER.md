@@ -4,6 +4,13 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.1 (2026-12-24)
+
+The daily run opened nine release pull requests at once. Six CI jobs then ran on the Mac together: Rhythm failed seven
+audio tests, LOB hit its 15-minute limit, and the first archive waited an hour. Rerun alone, both passed unchanged. The
+daily run now opens CI-backed pull requests one at a time. It also says where simulator captures can be written, and
+that a web-wrapped app must sync its bundle before the archive.
+
 ## 2.45.0 (2026-12-23)
 
 Ask for a rating after the first good moment, once per version and 90 days apart. The old rule waited for three on
