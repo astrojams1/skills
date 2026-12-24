@@ -23,11 +23,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A sub-agent wants to review every field or seek fresh approval solely because it took over an approved submission | Self-made | Pass along what the owner approved, where to send it and any known issues. The sub-agent can use the same approval. Resolve any known errors or material changes, then submit once and check the receipt. | 2026-12-23 |
 | An internal test report becomes a disclaimer on a public page or in a download | Self-made | Remove the note from the source and the packaged files. Tell the owner privately what was checked. Keep instructions readers need and any disclosure required on that surface. Rebuild, open the public page and inspect the live download. | 2026-12-23 |
 | A platform's own post label for promoting your own product (for example TikTok's “Promotional content”) holds a finished post for the owner's approval | Self-made once he has approved that label | Read the approved labels in the owner's rules. If the label is there, turn on the platform's setting, post, and check the label on the live post. If he approves a new one, add it to those rules in the same turn, so the next post doesn't wait | 2026-12-23 |
+| The Claude CLI says it is signed out but the routine list opens in the browser | Self-made if one client ends the audit | Check the CLI account with `claude auth status --json`. For an authorized reconnect, use `claude auth login --claudeai` and the existing account in the official browser flow. Check the account and access first. Leave any personal verification to the owner. Confirm CLI success, then read every routine, hook and model setting. Check the missed runs without starting any job. | 2026-12-24 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.0.12 | 2026-12-24 | Restore the Claude CLI through the signed-in account and verify the cloud read | The web list alone lacked two model settings |
 | 1.0.11 | 2026-12-23 | Solution for a platform's own promotion label | A finished video waited for an approval the owner said it didn't need |
 | 1.0.10 | 2026-12-23 | Allow a sub-agent to submit an approved form without a second field-by-field audit | The owner asked for approval to carry over when the task changes hands |
 | 1.0.9 | 2026-12-23 | Narrow the handoff to the open question and check the result | Returning to the list made the owner find the form again |
@@ -54,3 +56,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-23 | A handoff cost the owner extra steps | Keep the form open at the decision, then check the result and pick up the rest |
 | 2026-12-23 | Delegation alone does not change what the owner approved | Keep the approval and its limits together when assigning a submission |
 | 2026-12-23 | Checking the page alone missed the same text inside its download | Inspect the final download alongside the page and keep internal testing notes in the private report |
+| 2026-12-24 | An hourly turn ended while its schedule check was incomplete | Test the actual cloud read and account for the missed runs |

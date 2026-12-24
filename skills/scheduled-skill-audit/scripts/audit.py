@@ -22,6 +22,7 @@ CODEX = Path('/Volumes/ssd/.codex/automations')
 LEDGER = SUPPORT / 'AgentActivityLedger/events.jsonl'
 
 
+SIGNED_OUT = 'Cloud inventory unavailable. Claude CLI is signed out.'
 BASELINE = PRIVATE / 'scheduled-skill-audit/reports/latest.json'
 CODE = Path('/Volumes/ssd/code')
 
@@ -92,7 +93,7 @@ def inventory(refresh=False, registrations_only=False):
     except (OSError, ValueError, subprocess.SubprocessError) as e:
         # The private reader reserves EX_NOPERM for a signed-out Claude CLI.
         if isinstance(e, subprocess.CalledProcessError) and e.returncode == os.EX_NOPERM:
-            issues.append('Cloud inventory unavailable. Claude CLI is signed out.')
+            issues.append(SIGNED_OUT)
         else:
             issues.append('Cloud inventory unavailable. Check read access. ' + type(e).__name__)
     cloud_read = bool(records)

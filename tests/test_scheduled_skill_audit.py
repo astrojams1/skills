@@ -49,6 +49,46 @@ class TestAudit(unittest.TestCase):
                 self.assertIn('Reconcile marketing registration hosted',
                               audit.inventory(registrations_only=True)['issues'])
 
+    def test_cloud_loss_and_return_each_wake_the_owner_once(self):
+        repairs = script('repairs')
+        db = repairs.connect(':memory:')
+        self.addCleanup(db.close)
+        key = 'codex-hourly-recovery'
+        stamp = lambda n: f'2026-12-10T00:00:0{n}+00:00'
+        lost = ['Cloud inventory unavailable. Claude CLI is signed out.']
+        def check(n, issues, cloud=True):
+            rows = [dict(key='remote', source='Cloud', state='active')] if cloud else []
+            snap = dict(at=stamp(n), records=rows, codex=[], issues=issues)
+            repairs.cloud_access(db, snap, issues)
+            return repairs.state(db, key)
+
+        self.assertEqual(check(0, [])['status'], 'unreviewed')
+        repairs.reconcile(db, [], stamp(0))
+        first = check(1, lost, False)
+        self.assertEqual(first['signals'], ['cloud-signed-out'])
+        self.assertEqual(check(2, lost, False)['through'], first['through'])
+        self.assertEqual(check(3, ['incomplete'])['through'], first['through'])
+        self.assertEqual(check(4, [], False)['through'], first['through'])
+        with tempfile.TemporaryDirectory() as tmp:
+            proof = Path(tmp)/'proof'
+            proof.write_text('still unavailable')
+            repairs.review(db, key, first['through'], 'blocked', proof, 'wait for access', stamp(4))
+            self.assertEqual(check(5, lost, False)['status'], 'blocked')
+            restored = check(6, [])
+            self.assertEqual(restored['signals'], ['cloud-read-restored'])
+            self.assertEqual(repairs.cloud_window(db), dict(since=stamp(0), lost=stamp(1), restored=stamp(6)))
+            self.assertEqual(check(7, [])['through'], restored['through'])
+            self.assertEqual(check(2, lost, False)['through'], restored['through'])
+            self.assertEqual(check(8, lost, False)['new'], 2)
+            self.assertEqual(repairs.cloud_window(db)['lost'], stamp(8))
+            self.assertIsNone(repairs.cloud_window(db)['restored'])
+
+    def test_cloud_requires_both_underlying_model_settings(self):
+        job = dict(source='Cloud', state='active', name='demo', model='opus')
+        for pins in ([], ['opus'], ['opus', None], [None, 'opus']):
+            self.assertTrue(list(audit.model_issues([dict(job, other_models=pins)], [])))
+        self.assertFalse(list(audit.model_issues([dict(job, other_models=['opus', 'opus'])], [])))
+
     def test_cli_inventory_reads_installed_worker_pin(self):
         import plistlib
         with tempfile.TemporaryDirectory() as tmp:

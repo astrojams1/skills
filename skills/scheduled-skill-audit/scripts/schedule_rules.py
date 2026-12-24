@@ -48,7 +48,8 @@ def model_issues(records, codex):
         if row.get('state') in ('active', 'no schedule') or row.get('status') == 'ACTIVE':
             if model.strip().lower() in ('', 'auto', 'inherit', 'default'):
                 yield 'Pin scheduled model for ' + row['name']
-            if any(m and m != model for m in configs):
+            missing = row.get('source') == 'Cloud' and (len(configs) != 2 or not all(configs))
+            if missing or any(m and m != model for m in configs):
                 yield 'Reconcile model settings for ' + row['name']
 
 

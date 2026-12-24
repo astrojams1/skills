@@ -94,6 +94,21 @@ Leave the full review of every job to the two weekly passes. If the read failed,
 For a schedule or follow-up alert, compare that read with its retry in the checkpoint. A turn can
 finish with a failed read. Check for missed events before closing the alert. Keep other holds intact.
 
+### Restore cloud access
+
+On `cloud-signed-out`, use [Code red](../../code-red/SKILL.md). Check the current account.
+Use the official CLI flow for an authorized reconnect. Keep sign-in links and codes out of logs.
+If the owner must verify, give that step once. Keep checking local jobs and the read status.
+Do not open another login window each hour. A web list can help with the runs while access is down.
+It cannot prove both internal model settings. Keep the last verified baseline.
+
+On `cloud-read-restored`, inspect the full interval in `cloud_window` from `since` through `restored`.
+If there was no earlier good scan, start at the last verified review. Read every page of runs.
+Filter by the exact routine ID and time. Pages can arrive out of order. Check outcomes against
+the job ledgers. Repair missed work under its owner. Never replay a completed action.
+Confirm all clocks, hooks, brief hashes and three model settings per job. Rerun the full inventory
+and repair scan. Save the checks before recording the verdict. Keep other holds open.
+
 ## Predictions
 
 Use the fixed run worktree. Fetch main. If the worktree is absent, create it with the command below.
