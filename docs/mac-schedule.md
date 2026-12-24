@@ -52,7 +52,8 @@ Match them to actual run times before moving a job.
 | Daily 05:30 | App marketing Mac pass | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
 
 These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its
-hourly recovery check at minute 23 (a short Codex agent run), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute resource
+hourly recovery check at minute 23 (a short Codex agent run that also supplies the private
+Newsworthy totals before the Monday and Thursday growth reviews), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute resource
 sampler and the 5-minute Codex config health check. The App marketing Mac pass keeps 05:30 because the marketing
 gate's catalog holds that slot. Move it only together with the catalog
 (`/Volumes/ssd/projects/skills/marketing-orchestration/README.md`).

@@ -59,7 +59,7 @@ opening the page.
   tap-through). Each experiment names those it overlaps. A verdict keeps or retires them together unless a stage read
   separates them; to learn one change's own effect, revert it alone and read again.
 - **What changes today.** Promotional text is the only listing text that changes without a version, and it shows only
-  on the product page, so only a conversion weakness gets a same-day change. Keywords, subtitle, description and
+  on the product page. Run the conversion tests in `OKR.md` even when another stage is weaker. Keywords, subtitle, description and
   screenshots go into the app's store data (the file `app-release.config.json` names), merged.
 - **A merged listing change ships now (owner, 2026-11-12),** never "with the next version". The app-release daily run
   (09:05 Pacific) submits store data that differs from the live listing as a metadata-only version, released on
