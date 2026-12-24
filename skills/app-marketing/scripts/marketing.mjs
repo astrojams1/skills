@@ -1843,16 +1843,34 @@ export const LAUNCH_MARGIN = 0.25;
 
 // launchDays: per app, per day, first opens from store installs (`store` and `unknown`, which Expo apps send outside
 // debug), TestFlight and debug apart, with Apple's first-time downloads for that day when a pull has read it.
+// App Review opens each version before its release, and those opens arrive as store installs (2026-12-24). So a version
+// counts from the day before the public lookup first showed it (the lookup runs once or twice a day); earlier opens go
+// to `prerelease`. An app the metrics hold no lookup version for counts every open, as before.
+export function releasedFrom(metrics, app) {
+  const seen = new Map();
+  for (const m of metrics) {
+    const version = m.app === app && m.source === 'itunes-lookup' && m.values?.version, day = version && m.at && String(m.at).slice(0, 10);
+    if (day && !(seen.get(version) <= day)) seen.set(version, day);
+  }
+  return new Map([...seen].map(([version, day]) => [version, plusDays(day, -1)]));
+}
+
 export function launchDays(report, profiles, metrics, days = 14) {
   const from = plusDays(report.today, -(days - 1));
   const out = new Map();
   for (const p of profiles) if (p.stage === 'live' && p.appStoreId) out.set(p.id, { app: p.id, days: {} });
+  const releases = new Map();
   for (const r of report.rows || []) {
     if (r.day < from || r.day > report.today) continue;
+    if (!releases.has(r.app)) releases.set(r.app, releasedFrom(metrics, r.app));
+    const live = releases.get(r.app);
     const a = out.get(r.app) || out.set(r.app, { app: r.app, days: {} }).get(r.app);
     const d = a.days[r.day] || (a.days[r.day] = { firstOpens: 0, testflight: 0, debug: 0 });
-    const key = r.channel === 'testflight' ? 'testflight' : r.channel === 'debug' ? 'debug' : 'firstOpens';
-    d[key] += r.n;
+    const early = live.size > 0 && !(live.get(r.version) <= r.day);
+    const key = r.channel === 'testflight' ? 'testflight' : r.channel === 'debug' ? 'debug' : early ? 'prerelease' : 'firstOpens';
+    d[key] = (d[key] || 0) + r.n;
+    // The comparison starts when a version that sends the count was first public, even if nobody opened it that day.
+    if (key === 'firstOpens' && live.size) a.released = [a.released, live.get(r.version)].filter(Boolean).sort()[0];
   }
   for (const a of out.values()) {
     const apple = mergedDays(metrics, a.app);
@@ -1868,7 +1886,7 @@ export function launchDays(report, profiles, metrics, days = 14) {
 // launchAgreement compares first opens with Apple's first-time downloads over the days that have both, counted only
 // from the day the app first reported (an app whose build lacks the standard sends nothing yet).
 export function launchAgreement(entry, margin = LAUNCH_MARGIN) {
-  const started = Object.keys(entry.days).filter(day => entry.days[day].firstOpens + entry.days[day].testflight + entry.days[day].debug > 0).sort()[0];
+  const started = entry.released || Object.keys(entry.days).filter(day => entry.days[day].firstOpens + entry.days[day].testflight + entry.days[day].debug > 0).sort()[0];
   const both = Object.entries(entry.days).filter(([day, d]) => started && day >= started && typeof d.appleDownloads === 'number');
   const opens = both.reduce((n, [, d]) => n + d.firstOpens, 0), apple = both.reduce((n, [, d]) => n + d.appleDownloads, 0);
   const ratio = apple ? opens / apple : null;
@@ -1897,7 +1915,7 @@ async function cmdLaunches(root, args) {
   for (const e of entries) {
     const a = launchAgreement(e);
     const shown = Object.entries(e.days).sort(([x], [y]) => y.localeCompare(x)).slice(0, 7)
-      .map(([day, d]) => `${day.slice(5)} ${d.firstOpens}/${d.appleDownloads === undefined ? '-' : d.appleDownloads}${d.testflight ? ` tf${d.testflight}` : ''}${d.debug ? ` dbg${d.debug}` : ''}`).join(', ');
+      .map(([day, d]) => `${day.slice(5)} ${d.firstOpens}/${d.appleDownloads === undefined ? '-' : d.appleDownloads}${d.testflight ? ` tf${d.testflight}` : ''}${d.debug ? ` dbg${d.debug}` : ''}${d.prerelease ? ` review${d.prerelease}` : ''}`).join(', ');
     console.log(`${e.app}: ${a.since ? `${a.firstOpens} opens vs ${a.appleDownloads} Apple over ${a.days} days since ${a.since}${a.ratio === null ? '' : ` (${Math.round(a.ratio * 100)}%)`}` : 'no first open yet (its build may lack the standard)'}`);
     console.log(`  ${shown}`);
   }

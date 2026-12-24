@@ -176,6 +176,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Claude | `launches` leaves out App Review's opens of a version before its release, so first opens can be compared with Apple's downloads. | app-marketing 1.58.8 |
 | 2026-12-24 | Codex | Count native browser calls when building each Mac stage end so a successful load is included in the stage report. | [Mac browser close](../skills/app-marketing/references/browser.md#at-each-mac-stage-end) |
 | 2026-12-24 | Codex | Put approved promotional text tests in the Mac backlog so the daily run sees them alongside the weakest stage. | app-marketing 1.58.7 and the app-sites marketing profiles |
 | 2026-12-24 | Codex | The Clean Streets field update runs once each morning on both calendars. The two extra X runs ended. Vegas moved its first-email board mention into the signature (James, 2026-12-24). | Clean Streets field-updates 4.41 and Vegas `lib/outreach-rules.js` |

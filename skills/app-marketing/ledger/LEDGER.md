@@ -250,3 +250,7 @@ The three-retired rule had not been applied since the catalog was written.
 ## 1.58.7 · 2026-12-24
 
 - Give each approved promotional text test a Mac backlog item. An idea alone never appears in `next`. A weaker search stage had kept the conversion tests out of the daily pass.
+
+## 1.58.8 · 2026-12-24
+
+- `launches` compared first opens with Apple's downloads and could not be trusted at six of ten apps: too far apart, or too few to tell. App Review opens each version before its release, and those opens arrive as store installs; and the comparison began before the live version carried the count. It now counts a version from the day before the store first showed it, prints the earlier opens as `review`, and starts at the first released version with the count. Importron went from 55% of Apple's number to 80%. Four apps were already within a quarter and are kept; six are read again on January 10, 2027.
