@@ -103,7 +103,7 @@ for hosted tasks. Each job still follows its existing approval and sending rules
 | Marketing research (weekly) | Claude cloud only | Mondays 03:17 | none: it sends and posts nothing | `skills/marketing-research/SKILL.md`, "A run". First verdict within seven days. A new week reads the open questions from the prior brief. A rerun carries the dated brief forward. |
 | Growth OKR retro | Claude cloud only | Mondays 05:47 (full), Thursdays 05:47 (pulse) | none: it sends and posts nothing | growth-okrs `.claude/skills/growth-retro/SKILL.md`, "A run" |
 | Extra work on spare allowance | Codex | When the weekly allowance is ahead of pace and the Mac is not under memory pressure ([Mac schedule](mac-schedule.md)) | `supplement.*` jobs per group | `marketing-orchestration/weekly-surplus-prompts.json` (private) |
-| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Checks for new replies and access. Routes each item to its owner for verification and checks the next live browser pass. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Reports failed schedule and follow-up reads even when the turn finishes. Writes its reports to the private Mac log. |
+| Marketing handoff recovery | macOS background job using the Codex CLI | Hourly | none | Checks the worker and queues against the latest checkpoint. Checks for new replies, access and changes to pending or live app versions. Routes each item to its owner for verification and checks the next live browser pass. Opens the recovery procedure for missing evidence, due retries and unresolved handoffs. Reports failed schedule and follow-up reads even when the turn finishes. Writes its reports to the private Mac log. |
 
 "Then Codex" means Claude is the job's primary engine with the first 15 minutes of each occurrence. After that,
 Codex or any other registered engine takes it if Claude has not
@@ -176,6 +176,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Codex | Check pending versions in the daily inventory even while the live build stays the same. Verify each build against its own source. | [Audit 1.7.3](../skills/scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac) |
 | 2026-12-24 | Codex | Report one cloud access failure while still checking local registrations. Run the isolated mail test with Node 22. | [Audit 1.7.2](../skills/scheduled-skill-audit/ledger/LEDGER.md) |
 | 2026-12-23 | Codex | Added Newsworthy’s agent brief to the growth reviews. The measure counts repeat sends reported by agents. Polling earns no credit. | `growth-okrs/scripts/okr.py`, `newsworthy/OKR.md` |
 | 2026-12-23 | Claude | App Shorts 2.26.4 adds the Giraffe Stretch fridge-card script to the passing examples and drops the two oldest. The Short is public; its first reads are due at 3 and 7 days. | [passing scripts](../skills/app-shorts/references/passed-scripts.md) |
