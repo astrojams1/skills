@@ -19,6 +19,9 @@ The run follows the **Run rules** in [SKILL.md](../SKILL.md#rules). The lines be
   owner can give, or an Apple state that forbids the write today. Name the exact gate.
 - **Keep one Mac worker for builds and tests.** Have it [run each build and simulator check](#mac-builds-and-tests)
   in turn. Keep helpers on light work. On this 16 GB Mac, overlapping builds and tests stalled iOS at launch.
+- **Open CI-backed pull requests one at a time.** LOB, Rhythm, Data Center, Space Worms and Pipsqueak test on runners on
+  this Mac. Wait for one app's checks to finish before opening the next, Rhythm first: its audio tests fail when
+  another job runs beside them. While one runs, prepare the others' store data.
 - **Nobody is watching.** If something is blocked, record why and how to retry, move to the next app, and finish.
 - **Model.** The task's saved model does the run: Opus 5.6, James's choice for the scheduled Claude tasks (2026-12-21).
 - **Every submission is `AFTER_APPROVAL`,** so Apple publishes on approval: everything the release needs is done and
@@ -150,6 +153,13 @@ python3 "$S/mac_qa.py" --set qa --device "$UDID" --run "$RUN" -- \
 Use `--set default` and plain Apple xcodebuild for a default-set device. Run captures the same way.
 The wrapper owns boot, readiness, shutdown and the lease. Restore changed settings inside the command.
 Save stderr with the run's evidence. Match each reservation to its shutdown before moving on.
+
+**Capture to the simulator volume.** `simctl io <device> screenshot` cannot write to the project folders ("Operation not
+permitted"). Write to `/Volumes/SharedSimulators/<name>/`, then move the file.
+
+**Web-wrapped apps.** Rhythm archives with its own `scripts/archive-ios.mjs`, which syncs first. For Data Center run
+`npm run build` and `npx cap sync ios` before `ios-release.mjs archive`: the web bundle is ignored by Git, so an archive
+without it still looks clean. Compare the IPA's `public/` with `dist/`.
 
 **When busy,** the wrapper reports `"macQA": "busy"` and exits 75 before starting the command.
 Do light work and retry that step when the reported condition clears. Keep all checks due.
