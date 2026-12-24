@@ -16,3 +16,4 @@
 | 1.7.2 | 2026-12-24 | Report a lost cloud sign-in once. Keep checking local jobs. Use Node 22 for the mail test. | A single failed read looked like nine missing jobs. The Mac default Node 20 could not run the test. |
 | 1.7.3 | 2026-12-24 | Check new versions in the daily inventory and match each build to its source. | A version awaiting release left the live build unchanged and escaped the source check. |
 | 1.7.4 | 2026-12-24 | Flag lost access and its return. Check the missed runs and require both underlying cloud model settings. | A signed-out CLI left hourly reads partial. The visible model alone could pass. |
+| 1.8.0 | 2026-12-24 | Compare the hosted clock, brief and backup with the growth plan. Reopen the affected job on drift or a missed start. | Both calendars could follow a retired schedule and still pass the registration count. |
