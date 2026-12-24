@@ -24,12 +24,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | An internal test report becomes a disclaimer on a public page or in a download | Self-made | Remove the note from the source and the packaged files. Tell the owner privately what was checked. Keep instructions readers need and any disclosure required on that surface. Rebuild, open the public page and inspect the live download. | 2026-12-23 |
 | A platform's own post label for promoting your own product (for example TikTok's “Promotional content”) holds a finished post for the owner's approval | Self-made once he has approved that label | Read the approved labels in the owner's rules. If the label is there, turn on the platform's setting, post, and check the label on the live post. If he approves a new one, add it to those rules in the same turn, so the next post doesn't wait | 2026-12-23 |
 | The Claude CLI says it is signed out but the routine list opens in the browser | Self-made if one client ends the audit | Check the CLI account with `claude auth status --json`. For an authorized reconnect, use `claude auth login --claudeai` and the existing account in the official browser flow. Check the account and access first. Leave any personal verification to the owner. Confirm CLI success, then read every routine, hook and model setting. Check the missed runs without starting any job. | 2026-12-24 |
+| A scheduled job finishes but keeps saying the owner must act | Self-made when old notes stand in for a current request | Check the run result and both the inbox and task list. Match the project across threads. Look for sent replies, the latest assignment and any deadline change. Close only the steps the evidence settles. Keep real approvals open. Fix the instructions that repeated the request and replay the report without sending. | 2026-12-24 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
-| 1.0.12 | 2026-12-24 | Restore the Claude CLI through the signed-in account and verify the cloud read | The web list alone lacked two model settings |
+| 1.0.13 | 2026-12-24 | Restore the Claude CLI through the signed-in account and verify the cloud read | The web list alone lacked two model settings |
 | 1.0.11 | 2026-12-23 | Solution for a platform's own promotion label | A finished video waited for an approval the owner said it didn't need |
 | 1.0.10 | 2026-12-23 | Allow a sub-agent to submit an approved form without a second field-by-field audit | The owner asked for approval to carry over when the task changes hands |
 | 1.0.9 | 2026-12-23 | Narrow the handoff to the open question and check the result | Returning to the list made the owner find the form again |
@@ -42,6 +43,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.0.2 | 2026-12-11 | The sign-in window fix: open it as a tab in the group | Third code red: the owner was right that the agent could do it itself |
 | 1.0.1 | 2026-12-11 | Solution for a provider sign-in window outside the tab group | Second code red: the agent said it couldn't see the window; computer use could |
 | 1.0.0 | 2026-12-11 | New skill, with four solutions from its first case | The owner, 2026-12-11: a skill he can invoke with “code red” “to help you unblock yourself when you have given yourself an unnecessary block”, with a ledger of past solutions that grows with each new one |
+| 1.0.12 | 2026-12-24 | Added a solution for repeated requests in a completed job | The run missed answers in other threads and renewed old tasks |
 
 ## Lessons
 
@@ -57,3 +59,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-23 | Delegation alone does not change what the owner approved | Keep the approval and its limits together when assigning a submission |
 | 2026-12-23 | Checking the page alone missed the same text inside its download | Inspect the final download alongside the page and keep internal testing notes in the private report |
 | 2026-12-24 | An hourly turn ended while its schedule check was incomplete | Test the actual cloud read and account for the missed runs |
+| 2026-12-24 | An old request can look current when a run updates its timestamp | Check what changed at the source before renewing a request |
