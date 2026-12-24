@@ -159,7 +159,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | Who owns each business group right now; what is pending | `python3 bin/marketing_gate.py --repo <business checkout> --group <group> status`; on the Mac, `python3 inspect-queues.py` in `marketing-orchestration/` |
 | What is due next on both engines | `python3 bin/marketing_due.py --catalog <private catalog> --plan` (on the Mac) |
 | Screens people capture | In the private app-sites checkout run `npm run screens -- 28` for screenshots, views and screenshots per 100 views. Only opted-in iOS installations contribute. Multiple captures of a view count separately. No image or identifier is sent. |
-| Weekly active installs | Orbit reads `marketing.mjs launches --json` from the private app-sites report every 30 minutes. Each weekly total covers seven Pacific dates. A missing report gives no count. |
+| Weekly active installs | Orbit reads `marketing.mjs launches --json` from the private app-sites report every 30 minutes. The server refreshes the 30-day report when counts change. Each weekly total covers seven Pacific dates. A missing report gives no count. |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites and `marketing/LEDGER.md` there. Deep experiment pages combine views with and without the trailing slash on the same site |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
 | How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
@@ -177,6 +177,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Codex | Launch and visit reports check access directly. Orbit keeps its half-hour refresh while the database can sleep between changes. | app-marketing 1.58.10 and the app-sites launch endpoint |
 | 2026-12-24 | Codex | Verify each app marketing stage before it closes. Keep separate records for release helpers and follow-ups. | app-marketing 1.58.9 and app-release 2.45.2 |
 | 2026-12-24 | Codex | Check intervening Claude runs hourly, including successful ones. Review results and repairs on Fridays until confirmed after two weeks. | [Mac schedule](mac-schedule.md) and private scheduled-skill-audit/claude-watch |
 | 2026-12-24 | Codex | Route owner Code red follow-ups on Claude and Codex. Check the installed paths and hosted briefs. Clean Streets checks finished mail, spaces queued sends, uses local voice samples and distinguishes resolved site checks from active blocks. | Code red 1.1.0, scheduled-skill-audit 1.8.1, Clean Streets #1263, #1264 and shared mail rules |

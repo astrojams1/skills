@@ -259,3 +259,8 @@ The three-retired rule had not been applied since the catalog was written.
 
 Quiet cloud passes and the Mac Shorts stage could end without a verification record. Check each run's
 own events at close. Reuse the queue evidence on a quiet pass and load the ledger once per append.
+
+## 1.58.10 · 2026-12-24
+
+Ask for launch and visit reports directly. If the queue has changed, use the deployed commit in the
+access response to retry. Reading pitch status first woke the database on every Orbit refresh.
