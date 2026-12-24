@@ -31,8 +31,10 @@ python3 -i "$R/browser.py" "$RUN_ID"
 
 ## At each Mac stage end
 
-Use the exported `marketing.mjs log`. It adds the helper's counts. For any other browser tools
-add their counts only, as `"browser":{"open":2,"reuse":4,"verify":1,"recovery":0,"waste":0}`.
+Before building the end payload, count the browser calls in this stage and its helpers.
+A native navigate followed by a read of the same tab counts as one open and one reuse.
+Use the exported `marketing.mjs log`. It adds the bridge counts from the trace. Submit the
+counts from tools outside that bridge as `"browser":{"open":2,"reuse":4,"verify":1,"recovery":0,"waste":0}`.
 Count first loads, uses of an existing tab for another step, uncertain save checks that needed a
 reload, fresh loads after lost or changed state, and needless loads, in that order. With no browser
 use, set `"browser":"none"`. For checks, recoveries or a separate bridge, name the reason in
