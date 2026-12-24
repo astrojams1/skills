@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import work_review
+import schedule_targets
 from schedule_rules import fable_sessions, hints, mac_model, model_issues
 from runners import automations, workers
 from discovery import SALES, changes, digest, skills
@@ -81,6 +82,18 @@ def mac(base, issues):
                    prompt_sha=digest(path.read_bytes()) if path.is_file() else None)
 
 
+def check_schedules(records, catalog, online, issues, refresh):
+    try:
+        rules = schedule_targets.load(CODE/'growth-okrs', issues, refresh)
+        alerts = schedule_targets.compare(rules, catalog, records, PRIVATE/'marketing-orchestration', online)
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, subprocess.SubprocessError):
+        issues.append('Growth schedules unavailable. Check the plan and private deployment records.')
+        return {}
+    issues.extend('Reconcile schedule target ' + key + ' ' + part for key, part in sorted(alerts.items())
+                  if part not in ('missing-start', 'unexpected-start'))
+    return alerts
+
+
 def inventory(refresh=False, registrations_only=False):
     issues, records, codex = [], [], []
     try:
@@ -98,9 +111,11 @@ def inventory(refresh=False, registrations_only=False):
             issues.append('Cloud inventory unavailable. Check read access. ' + type(e).__name__)
     cloud_read = bool(records)
     catalog = []
+    catalog_read = False
     try:
         records.extend(mac(SUPPORT / 'Claude', issues))
         catalog = json.loads((PRIVATE / 'marketing-orchestration/catalog.json').read_text())['jobs']
+        catalog_read = True
         jobs = {x['id'] for x in catalog}
         local = {x['id'] for x in catalog if not x.get('trigger_id')}
         for row in records:
@@ -125,8 +140,14 @@ def inventory(refresh=False, registrations_only=False):
     except (OSError, ValueError, KeyError, TypeError) as exc:
         issues.append('Worker inventory incomplete ' + type(exc).__name__)
     issues.extend(model_issues(records, codex))
+    # Full refresh already fetches the default branches during skill discovery.
+    def compare(refresh_plan):
+        return check_schedules(records, catalog, cloud_read, issues, refresh_plan) if catalog_read else {}
+
     if registrations_only:
-        return dict(at=datetime.now(timezone.utc).isoformat(), records=records, codex=codex, issues=issues)
+        alerts = compare(True)
+        return dict(at=datetime.now(timezone.utc).isoformat(), records=records, codex=codex, issues=issues,
+                    schedule_alerts=alerts)
     known = {r['name'] for r in records if r['source'] == 'Mac'}
     orphans = sorted(p.parent.name for p in (Path.home()/'.claude/scheduled-tasks').glob('*/SKILL.md')
                      if p.parent.name not in known)
@@ -135,6 +156,7 @@ def inventory(refresh=False, registrations_only=False):
     except OSError:
         files = []
         issues.append('Skills inventory unavailable')
+    alerts = compare(not refresh)
     for group in (records, codex, files):
         if len({r['key'] for r in group}) != len(group):
             issues.append('Duplicate inventory key')
@@ -142,7 +164,7 @@ def inventory(refresh=False, registrations_only=False):
                    distinct_texts=len({r.get(k) for r in files for k in ('sha','default_sha') if r.get(k)}),
                    links=sum(len(r['aliases']) for r in files))
     return dict(at=datetime.now(timezone.utc).isoformat(), records=records, codex=codex,
-                skill_counts=summary,
+                schedule_alerts=alerts, skill_counts=summary,
                 prompt_files_only=orphans, skills=files, issues=issues)
 
 

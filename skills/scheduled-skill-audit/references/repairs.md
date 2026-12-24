@@ -94,6 +94,22 @@ Leave the full review of every job to the two weekly passes. If the read failed,
 For a schedule or follow-up alert, compare that read with its retry in the checkpoint. A turn can
 finish with a failed read. Check for missed events before closing the alert. Keep other holds intact.
 
+### When a schedule changes
+
+On `schedule-target-*`, follow the job back to `schedule_targets` on the growth plan’s main branch.
+Read the decision and the business skill. A deployment can be wrong even if both engines agree.
+Use the latest plan. If its refresh failed, recover the read before changing a clock.
+
+- **Clock or brief.** Match the job ID, time zone, weekdays and pass. Check the live Claude trigger
+  and its embedded clock, the saved deployment and the Mac fallback. Fix only the copies that drifted.
+  Preserve the model and settings. Check active leases first. Read back the deployment, preview a full
+  week on a copy and rescan. If access is down, keep the repair open through the next good read.
+- **Missing or unexpected start.** Inspect the actual trigger, session and fallback for that slot.
+  Account for a late or manual run. Check the owner’s receipt before recovery. Never start a test run.
+- **Verify each calendar separately.** Check its first due slot after deployment against the job ledger,
+  the shared gate and the outlet receipt or the reason for no post. Do not post to produce evidence.
+  A deployed fix stays under watch until its own live check passes.
+
 ### Restore cloud access
 
 On `cloud-signed-out`, use [Code red](../../code-red/SKILL.md). Check the current account.
