@@ -86,6 +86,39 @@ def reconcile(db, rows, at):
     db.execute('INSERT INTO scans VALUES(?)', (at,))
 
 
+def cloud_window(db):
+    """The first lost read and the last good scan bound the history to inspect."""
+    def last(result):
+        return db.execute('SELECT max(at) FROM observations WHERE task=? AND result=?',
+                          ('codex-hourly-recovery', result)).fetchone()[0]
+
+    lost = last('cloud-signed-out')
+    if not lost:
+        return None
+    since = db.execute('SELECT max(at) FROM scans WHERE at<?', (lost,)).fetchone()[0]
+    restored = last('cloud-read-restored')
+    return dict(since=since, lost=lost, restored=restored if restored and restored > lost else None)
+
+
+def cloud_access(db, snapshot, issues):
+    """Wake the hourly owner once on loss and once on a complete read after it."""
+    at = audit.timestamp(snapshot['at']).astimezone(timezone.utc)
+    window = cloud_window(db)
+    prior = db.execute('SELECT max(at) FROM scans').fetchone()[0]
+    if prior and at <= audit.timestamp(prior):
+        return
+    if window and at <= audit.timestamp(window['restored'] or window['lost']):
+        return
+    waiting = window and not window['restored']
+    if audit.SIGNED_OUT in snapshot['issues'] and not waiting:
+        signal = 'cloud-signed-out'
+    elif waiting and not issues and any(r['source'] == 'Cloud' for r in audit.active(snapshot['records'])):
+        signal = 'cloud-read-restored'
+    else:
+        return
+    add(db, [('codex-hourly-recovery', at.isoformat(), signal, True)], at)
+
+
 def collect(db, snapshot):
     rows = audit.tasks(snapshot)
     previous = db.execute('SELECT max(at) FROM scans').fetchone()[0]
@@ -104,6 +137,7 @@ def collect(db, snapshot):
             issues.append('Incomplete '+source+' receipts '+type(exc).__name__)
     if not rows or len(rows) != len({r['key'] for r in rows}):
         issues.append('Empty or duplicate registration list')
+    cloud_access(db, snapshot, issues)
     if not issues:
         reconcile(db, rows, snapshot['at'])
     return issues
@@ -117,6 +151,9 @@ def report(db, snapshot, brief=False, after=None):
     out, missing = [], []
     for key in sorted(keys):
         item = state(db, key)
+        if key == 'codex-hourly-recovery' and any(s in ('cloud-signed-out', 'cloud-read-restored')
+                                                  for s in item.get('signals', [])):
+            item['cloud_window'] = cloud_window(db)
         if after and key in active:
             fresh = item.get('at') and audit.timestamp(item['at']) >= after.get(key, after[None])
             if not fresh or item['status'] in ('open', 'check-outcome', 'check-dependency') or not Path(item['proof']).is_file():
