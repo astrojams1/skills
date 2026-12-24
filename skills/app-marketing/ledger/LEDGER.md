@@ -264,3 +264,8 @@ own events at close. Reuse the queue evidence on a quiet pass and load the ledge
 
 Ask for launch and visit reports directly. If the queue has changed, use the deployed commit in the
 access response to retry. Reading pitch status first woke the database on every Orbit refresh.
+
+## 1.58.11 · 2026-12-24
+
+A `negative` outcome can name its `reply`, and the sender then marks that reply a no. Before, a no in words the sync
+did not know held the Reply waiting issue open until someone sent an answer. One paid list drew two declines in one day.
