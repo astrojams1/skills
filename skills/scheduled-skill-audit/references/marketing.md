@@ -12,7 +12,7 @@ From the skills repository, save the outputs of these reads in the private run f
 python3.12 "$S/scripts/marketing.py" > "$R/marketing.json"
 python3.12 bin/marketing_sender_health.py > "$R/senders.json"
 python3.12 "$S/scripts/quality.py" > "$R/quality.json"
-node "$S/scripts/mail-test.mjs" > "$R/budget.json"
+/opt/homebrew/opt/node@22/bin/node "$S/scripts/mail-test.mjs" > "$R/budget.json"
 (cd /Volumes/ssd/code/growth-okrs && python3.12 scripts/okr.py score --from-origin --json) > "$R/score.json"
 ```
 
