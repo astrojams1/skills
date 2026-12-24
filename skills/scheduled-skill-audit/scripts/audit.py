@@ -90,7 +90,12 @@ def inventory(refresh=False, registrations_only=False):
             raise ValueError()
         records.extend(cloud)
     except (OSError, ValueError, subprocess.SubprocessError) as e:
-        issues.append('Cloud inventory unavailable. Check read access. ' + type(e).__name__)
+        # The private reader reserves EX_NOPERM for a signed-out Claude CLI.
+        if isinstance(e, subprocess.CalledProcessError) and e.returncode == os.EX_NOPERM:
+            issues.append('Cloud inventory unavailable. Claude CLI is signed out.')
+        else:
+            issues.append('Cloud inventory unavailable. Check read access. ' + type(e).__name__)
+    cloud_read = bool(records)
     catalog = []
     try:
         records.extend(mac(SUPPORT / 'Claude', issues))
@@ -101,7 +106,8 @@ def inventory(refresh=False, registrations_only=False):
             if row['source'] == 'Mac' and row['name'] in local:
                 row['job'] = row['name']
         counts = Counter(r['job'] for r in active(records) if r.get('job'))
-        for job in sorted(jobs | counts.keys()):
+        expected = jobs if cloud_read else local
+        for job in sorted(expected | counts.keys()):
             if job not in jobs or counts[job] != 1:
                 issues.append('Reconcile marketing registration ' + job)
     except (OSError, ValueError, KeyError) as e:

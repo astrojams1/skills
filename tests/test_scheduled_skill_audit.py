@@ -24,6 +24,31 @@ maker = script('create-short', 'app-marketing')
 
 
 class TestAudit(unittest.TestCase):
+    def test_cloud_outage_does_not_invent_missing_jobs(self):
+        import subprocess
+        catalog = {'jobs': [{'id': 'hosted', 'trigger_id': 'remote'}, {'id': 'local'}]}
+        failure = subprocess.CalledProcessError(77, ['private'], stderr='private')
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/'marketing-orchestration').mkdir()
+            (root/'marketing-orchestration/catalog.json').write_text(json.dumps(catalog))
+            with patch.object(audit, 'PRIVATE', root), patch.object(audit, 'mac', return_value=[]), \
+                    patch.object(audit, 'automations', return_value=[{'model': 'test'}]), \
+                    patch.object(audit, 'workers', return_value=[]), \
+                    patch.object(audit.subprocess, 'run') as call:
+                call.side_effect = failure
+                issues = audit.inventory(registrations_only=True)['issues']
+                self.assertEqual(issues, ['Cloud inventory unavailable. Claude CLI is signed out.',
+                                          'Reconcile marketing registration local'])
+                failure.returncode = 1
+                issues = audit.inventory(registrations_only=True)['issues']
+                self.assertIn('CalledProcessError', issues[0])
+                self.assertNotIn('private', str(issues))
+                call.side_effect = None
+                call.return_value.stdout = json.dumps([dict(source='Cloud', state='disabled', name='other')])
+                self.assertIn('Reconcile marketing registration hosted',
+                              audit.inventory(registrations_only=True)['issues'])
+
     def test_cli_inventory_reads_installed_worker_pin(self):
         import plistlib
         with tempfile.TemporaryDirectory() as tmp:

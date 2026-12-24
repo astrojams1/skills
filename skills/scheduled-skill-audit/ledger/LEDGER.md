@@ -13,3 +13,4 @@
 | 1.6.0 | 2026-12-21 | Check new replies and access for each blocked item. Verify both browser stages against the actual owner. | A blocked item could disappear from the hourly list. |
 | 1.7.0 | 2026-12-21 | Check original work and outcome proof in both weekly passes. Carry start targets through the run. | Audit events alone could pass and a failed end could lose its task. |
 | 1.7.1 | 2026-12-22 | Check each hourly scan and its retry even when the turn ends well. | A completed turn hid a timeout in the owner check. |
+| 1.7.2 | 2026-12-24 | Report a lost cloud sign-in once. Keep checking local jobs. Use Node 22 for the mail test. | A single failed read looked like nine missing jobs. The Mac default Node 20 could not run the test. |
