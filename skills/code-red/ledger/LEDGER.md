@@ -22,11 +22,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | The owner had to find the form again or repeat decisions after taking over | Self-made | Keep settled answers. Leave only the action that needs the owner on screen. If the owner has acted, check the receipt and finish the follow-up without submitting again. | 2026-12-23 |
 | A sub-agent wants to review every field or seek fresh approval solely because it took over an approved submission | Self-made | Pass along what the owner approved, where to send it and any known issues. The sub-agent can use the same approval. Resolve any known errors or material changes, then submit once and check the receipt. | 2026-12-23 |
 | An internal test report becomes a disclaimer on a public page or in a download | Self-made | Remove the note from the source and the packaged files. Tell the owner privately what was checked. Keep instructions readers need and any disclosure required on that surface. Rebuild, open the public page and inspect the live download. | 2026-12-23 |
+| A platform's own post label for promoting your own product (for example TikTok's “Promotional content”) holds a finished post for the owner's approval | Self-made once he has approved that label | Read the approved labels in the owner's rules. If the label is there, turn on the platform's setting, post, and check the label on the live post. If he approves a new one, add it to those rules in the same turn, so the next post doesn't wait | 2026-12-23 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.0.11 | 2026-12-23 | Solution for a platform's own promotion label | A finished video waited for an approval the owner said it didn't need |
 | 1.0.10 | 2026-12-23 | Allow a sub-agent to submit an approved form without a second field-by-field audit | The owner asked for approval to carry over when the task changes hands |
 | 1.0.9 | 2026-12-23 | Narrow the handoff to the open question and check the result | Returning to the list made the owner find the form again |
 | 1.0.8 | 2026-12-23 | Check saved answers when skipping a question | A form can send an earlier choice even when the owner skips the page |
