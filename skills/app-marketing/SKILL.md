@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.58.8"
+  version: "1.58.9"
   ledger: ledger/LEDGER.md
 ---
 
@@ -126,8 +126,8 @@ sets; it is not stale.
 - **A pass skips** Measure, Learn, Invent, guides, coverage searches, experiments, store and site work, and the board's
   daily numbers. Its steps are 1 (start: read [pitches](references/pitches.md), not channels and content), 5, 6, 7
   (ship only when it changed something besides the ledger), 8 and 9.
-- **Every pass writes its ledger** (`start`, an `action` per item, `end`), short when it had nothing to do, and ships
-  the ledger on its `marketing-run/` PR.
+- **Ship each pass's ledger** on its `marketing-run/` PR. Record `start`, an `action` per item or a quiet
+  `finding`, `verify` and one `end` under the same run ID.
 
 ## A run
 
@@ -177,7 +177,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    `marketing.mjs log` refuses a line that breaks these; its message says what to add.
 7. **Ship.** `npm test && npm run build`, then `node $R/marketing.mjs board`. Commit, push the branch, open a PR, wait
    for CI, merge it. Routine site updates from verified facts are authorized; follow the site skills' verification.
-8. **Verify.** Check the change on the live page. Reuse a current result that shows it. Log a `verify` event. Log a failed check as
+8. **Verify.** Log a `verify` event with the live result. On a quiet pass, cite the queue or count
+   that showed nothing was due. Reuse that read. Log a failed check as
    `failed`; never round it up. A deploy that has not landed by the end is `partial`.
 9. **End.** Log `end` with `status`, `next` and `left_open`: every issue still open, each as
    `{issue, blocked_by, needs}`, where `needs` is the date the outside thing is due or the rule that lifts. Use `[]`

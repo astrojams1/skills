@@ -133,7 +133,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    [Count browser calls](browser.md#at-each-mac-stage-end) before building the core `end` payload. Log the `end` once `next --runner mac` lists only Shorts or is empty.
 8. **Carry the other jobs now.** Follow "Other Mac jobs this task carries" below. They start here, before any Short
    is made, and never wait for the Shorts stage.
-9. **The Shorts stage.** Its own run: `RUN_ID=mkt-mac-shorts-<UTC time>`, its own `start` and `end` events. Its `end`
+9. **The Shorts stage.** Its own run: `RUN_ID=mkt-mac-shorts-<UTC time>`, its own `start`, actions or findings,
+   `verify` and `end`. For a quiet stage, cite the due list in `verify`. Its `end`
    answers only for the `youtube-shorts` items `next --runner mac` lists. Make every due Short now and post it the
    moment it passes review, several a day when several are ready, even at the same minute: there is no posting cap
    (`app-shorts/references/posting.md`, "Cadence"). Never schedule one or wait for an hour or a slot.

@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.2 (2026-12-24)
+
+A helper and a later follow-up each closed the daily task's run ID. Give each its own ID and
+check. Only the daily task closes its own record after reconciling the apps with their receipts.
+
 ## 2.45.1 (2026-12-24)
 
 The daily run opened nine release pull requests at once. Six CI jobs then ran on the Mac together: Rhythm failed seven
