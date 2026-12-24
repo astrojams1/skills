@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.8.2"
+  version: "1.8.3"
 ---
 
 # Skill writing
@@ -58,6 +58,9 @@ These were written for older models. Current models follow the text closely, so 
   service's quota. If a run has a time limit, show it how much time has passed.
 - **Early stops.** Name the stops to avoid: ending with work left, asking the owner when a rule already decides, or
   giving up after one failed try. Keep the approvals the owner requires.
+
+For a hosted job, include the [Code red pointer](../code-red/assets/hosted.txt) once and check the saved brief.
+It gives owner follow-ups access to the shared skill where the Mac install is absent (James, 2026-12-24).
 
 Pin the model for each scheduled job and
 check its helpers and fallbacks. James ruled out Fable 5.2 for scheduled work on 2026-12-12.
