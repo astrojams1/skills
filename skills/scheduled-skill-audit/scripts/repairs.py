@@ -119,6 +119,18 @@ def cloud_access(db, snapshot, issues):
     add(db, [('codex-hourly-recovery', at.isoformat(), signal, True)], at)
 
 
+def schedule_alerts(db, snapshot):
+    """Keep a bad deployment open even when every scheduled run succeeded."""
+    at = audit.timestamp(snapshot['at'])
+    for key, part in snapshot.get('schedule_alerts', {}).items():
+        current = state(db, key)
+        if current.get('at') and at <= audit.timestamp(current['at']):
+            continue
+        signal = 'schedule-target-' + part
+        if signal not in current.get('signals', []):
+            add(db, [(key, snapshot['at'], signal, True)], at)
+
+
 def collect(db, snapshot):
     rows = audit.tasks(snapshot)
     previous = db.execute('SELECT max(at) FROM scans').fetchone()[0]
@@ -138,6 +150,8 @@ def collect(db, snapshot):
     if not rows or len(rows) != len({r['key'] for r in rows}):
         issues.append('Empty or duplicate registration list')
     cloud_access(db, snapshot, issues)
+    if not previous or audit.timestamp(snapshot['at']) > audit.timestamp(previous):
+        schedule_alerts(db, snapshot)
     if not issues:
         reconcile(db, rows, snapshot['at'])
     return issues

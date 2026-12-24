@@ -32,7 +32,8 @@ class TestAudit(unittest.TestCase):
             root = Path(tmp)
             (root/'marketing-orchestration').mkdir()
             (root/'marketing-orchestration/catalog.json').write_text(json.dumps(catalog))
-            with patch.object(audit, 'PRIVATE', root), patch.object(audit, 'mac', return_value=[]), \
+            with patch.object(audit, 'check_schedules', return_value={}), patch.object(audit, 'PRIVATE', root), \
+                    patch.object(audit, 'mac', return_value=[]), \
                     patch.object(audit, 'automations', return_value=[{'model': 'test'}]), \
                     patch.object(audit, 'workers', return_value=[]), \
                     patch.object(audit.subprocess, 'run') as call:
