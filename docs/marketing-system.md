@@ -177,6 +177,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Claude | Pitch replies: a no that a run reads in other words closes without an answer, once its `negative` outcome names the reply. | app-marketing 1.58.11; app-sites `packages/pitches/send.mjs` |
 | 2026-12-24 | Codex | Launch and visit reports check access directly. Orbit keeps its half-hour refresh while the database can sleep between changes. | app-marketing 1.58.10 and the app-sites launch endpoint |
 | 2026-12-24 | Codex | Verify each app marketing stage before it closes. Keep separate records for release helpers and follow-ups. | app-marketing 1.58.9 and app-release 2.45.2 |
 | 2026-12-24 | Codex | Check intervening Claude runs hourly, including successful ones. Review results and repairs on Fridays until confirmed after two weeks. | [Mac schedule](mac-schedule.md) and private scheduled-skill-audit/claude-watch |
