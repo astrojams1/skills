@@ -1809,14 +1809,7 @@ export function visitSnapshot(totals, report, at = new Date().toISOString()) {
 export const latestVisits = (metrics, app) => metrics.filter(m => m.app === app && m.source === 'visits').pop() || null;
 
 async function fetchVisits(root, args) {
-  const open = await fetch(`${PITCHES_URL}?dry=1`).then(r => r.json()).catch(() => ({}));
-  const queue = deployedQueue(root, open.commit);
-  const url = `${typeof args.url === 'string' ? args.url : VISITS_URL}?report=1&days=28`;
-  let res = await fetch(url, { headers: { Authorization: queue ? queueProof(queue) : `Bearer ${githubToken()}` } });
-  if (res.status === 401 && queue) res = await fetch(url, { headers: { Authorization: `Bearer ${githubToken()}` } });
-  const body = await res.json().catch(() => ({}));
-  if (!res.ok || body.error) throw new Error(`/api/visit answered ${res.status}: ${body.error || 'no detail'}`);
-  return body;
+  return fetchReport(root, `${typeof args.url === 'string' ? args.url : VISITS_URL}?report=1&days=28`);
 }
 
 const channelLine = c => Object.entries(c).sort((a, b) => b[1].d28 - a[1].d28).map(([k, v]) => `${k} ${v.d7}/${v.d28}`).join(', ');
@@ -1903,11 +1896,19 @@ export function launchAgreement(entry, margin = LAUNCH_MARGIN) {
     within: !both.length ? null : ratio === null ? opens === 0 : Math.abs(ratio - 1) <= margin };
 }
 
-async function fetchReport(root, url) {
-  const open = await fetch(`${PITCHES_URL}?dry=1`).then(r => r.json()).catch(() => ({}));
-  const queue = deployedQueue(root, open.commit);
-  let res = await fetch(url, { headers: { Authorization: queue ? queueProof(queue) : `Bearer ${githubToken()}` } });
-  if (res.status === 401 && queue) res = await fetch(url, { headers: { Authorization: `Bearer ${githubToken()}` } });
+// Report endpoints identify the deployed commit on 401, before touching the database.
+// Start with this checkout's queue and only look up a different version if needed.
+export async function fetchReport(root, url, request = fetch, token = githubToken) {
+  const path = join(dirOf(root), 'pitches.jsonl');
+  const proof = existsSync(path) ? queueProof(readFileSync(path)) : null;
+  const get = authorization => request(url, { headers: authorization ? { Authorization: authorization } : {} });
+  let res = await get(proof);
+  if (res.status === 401) {
+    const { commit } = await res.json().catch(() => ({}));
+    const queue = deployedQueue(root, commit);
+    if (queue && queueProof(queue) !== proof) res = await get(queueProof(queue));
+    if (res.status === 401) res = await get(`Bearer ${token()}`);
+  }
   const body = await res.json().catch(() => ({}));
   if (!res.ok || body.error) throw new Error(`${new URL(url).pathname} answered ${res.status}: ${body.error || 'no detail'}`);
   return body;
