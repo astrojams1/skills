@@ -29,3 +29,7 @@ Hand one customer story to the Mac pass per due episode (James, 2026-12-19).
 ## 1.9.0 · 2026-12-20
 
 Keep both voice checks on weekly Shorts and retries. James flagged clipped lines and rushed speech in One More Book.
+
+## 1.9.1 · 2026-12-24
+
+Read the brief from the Mac export. The last run downloaded one file three times to read separate sections.
