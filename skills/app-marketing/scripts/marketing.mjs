@@ -790,22 +790,31 @@ export function passProblems(event, profiles, events, { now = Date.now(), regist
 // appendEvent stamps, validates and appends one event.
 export function appendEvent(root, input, { registry } = {}) {
   const event = { v: 1, ts: new Date().toISOString(), skill: 'app-marketing', ...input };
+  const events = loadEvents(root);
   if (event.event === 'end' && runnerOf(event) === 'mac' && !event.corrects) {
-    event.browser = browserEnd(event, loadEvents(root));
+    event.browser = browserEnd(event, events);
   }
+  const profiles = loadProfiles(root);
   const problems = eventProblems(event);
-  if (event.event === 'end') problems.push(...endProblems(event, loadProfiles(root), loadEvents(root), { now: Date.parse(event.ts), registry, storeApps: loadStoreApps(root) }));
+  if (event.event === 'end' && !event.corrects && runnerOf(event)) {
+    const run = events.filter(e => e.run_id === event.run_id);
+    if (run.some(e => e.event === 'end')) problems.push('run already ended. Use corrects for a correction or a new run ID for a follow-up');
+    if (!run.some(e => e.event === 'start')) problems.push('missing start for this run');
+    if (!run.some(e => ['action', 'finding'].includes(e.event))) problems.push('log the action or the finding that left no work due');
+    if (!run.some(e => e.event === 'verify')) problems.push('log a verify event for this run with the outcome or evidence that nothing was due');
+  }
+  if (event.event === 'end') problems.push(...endProblems(event, profiles, events, { now: Date.parse(event.ts), registry, storeApps: loadStoreApps(root) }));
   // check refuses an app with no profile, so log refuses it first; name another business in targets instead.
-  const known = event.app && event.app !== 'all' ? loadProfiles(root).find(p => p.id === event.app) : null;
+  const known = event.app && event.app !== 'all' ? profiles.find(p => p.id === event.app) : null;
   if (event.app && event.app !== 'all' && !known) problems.push(`unknown app ${event.app} (no marketing profile; name it in targets)`);
   // Work goes only to live products (James, 2026-11-12, SKILL.md "Market every live product"); a product not yet live
   // gets nothing until its profile's stage is live.
   if (known && known.stage !== 'live' && event.event === 'action' && event.item) problems.push(`${event.app} is not live (stage ${known.stage}): no marketing work until it is`);
-  problems.push(...passProblems(event, loadProfiles(root), loadEvents(root), { now: Date.parse(event.ts), registry }));
+  problems.push(...passProblems(event, profiles, events, { now: Date.parse(event.ts), registry }));
   // A correction must name an earlier line, as check requires; log refuses what check would later fail.
-  if (event.corrects && !loadEvents(root).some(e => e.run_id === event.run_id && e.event === event.event && e.ts === event.corrects)) problems.push(`corrects names no earlier ${event.event} of ${event.run_id} at ${event.corrects}`);
+  if (event.corrects && !events.some(e => e.run_id === event.run_id && e.event === event.event && e.ts === event.corrects)) problems.push(`corrects names no earlier ${event.event} of ${event.run_id} at ${event.corrects}`);
   // Repeating problems (SKILL.md): the family key, valid closing lines, and no recurring family met and left as it was.
-  problems.push(...logProblems(event, loadEvents(root), loadFamilies(), { metrics: loadJsonl(join(dirOf(root), 'metrics.jsonl'), 'metrics').records, git: gitLandings({ skills: SKILLS_GIT_ROOT, 'app-sites': root }) }));
+  problems.push(...logProblems(event, events, loadFamilies(), { metrics: loadJsonl(join(dirOf(root), 'metrics.jsonl'), 'metrics').records, git: gitLandings({ skills: SKILLS_GIT_ROOT, 'app-sites': root }) }));
   if (problems.length) throw new Error('Not logged: ' + problems.join('; '));
   appendFileSync(join(dirOf(root), 'ledger.jsonl'), JSON.stringify(event) + '\n');
   return event;
