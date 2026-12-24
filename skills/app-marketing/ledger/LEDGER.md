@@ -242,3 +242,7 @@ The three-retired rule had not been applied since the catalog was written.
 ## 1.58.5 · 2026-12-23
 
 - App Store reviews are a goal beside downloads. The owner said too few reviews will block growth. Invent now accepts an idea that serves either goal; it used to refuse one that brought no downloads.
+
+## 1.58.6 · 2026-12-24
+
+- A backlog item can carry `not_before`, a Pacific date, with a `pace_reason`. `next` leaves it off the list until then. Space Worms' secondary category had to wait for the December 28 read of its search image, and the only way to wait was to log a deferral, which counted as a recurring problem.

@@ -544,7 +544,7 @@
         "2026-11-19 mkt-goal-release-read-20261119T1849Z: three releases still running; read by mkt-goal-release-read2-20261119T1958Z the same day"
       ],
       "cause": "an item reads what another scheduled run produces (a release run, a Mac pass) while that run is still going; nothing is wrong, the result does not exist yet",
-      "fix": "log it blocked_by outside with this family, and the next run that day reads the result; no change needed while it clears the same day. Never file it under work-left-undone, which is for work a run chose not to do"
+      "fix": "log it blocked_by outside with this family, and the next run that day reads the result; no change needed while it clears the same day. An item that waits for a known date gets not_before and pace_reason in the profile instead of a deferral. Never file it under work-left-undone, which is for work a run chose not to do"
     },
     {
       "key": "listing-test-release-gate",

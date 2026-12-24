@@ -176,6 +176,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Claude | An app-marketing backlog item can name the day it opens (`not_before`). Runs no longer log a waiting item as a problem. | app-marketing 1.58.6 |
 | 2026-12-24 | Codex | Vegas outreach checks the board, sent replies and deadlines before asking for help. Keep unchanged tasks in the daily summary. Separate the opening sync from sending. | [Outreach](https://github.com/astrojams1/vegas-microworks/blob/main/docs/outreach.md#each-daily-run), [bid checks](https://github.com/astrojams1/vegas-microworks/blob/main/docs/rfps.md#each-run) |
 | 2026-12-24 | Codex | Verify the owner and work records against both remote branch tips after a fetch timeout. Keep the alert if either check fails. | [Recovery](../skills/scheduled-skill-audit/references/repairs.md#new-evidence-on-the-mac) |
 | 2026-12-24 | Codex | Read both research sections from the Mac export. The Vegas weekly playbook uses the same local file. | [Weekly pass](../skills/vegas-microworks-marketing/SKILL.md), [Vegas #338](https://github.com/astrojams1/vegas-microworks/pull/338) |

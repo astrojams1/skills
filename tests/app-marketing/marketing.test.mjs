@@ -76,6 +76,16 @@ test('a rest longer than a day must say why', () => {
   assert.deepEqual(profileProblems(profile({ backlog: [item({ repeat_days: 7, pace_reason: 'Shorts: the Mac pass makes every due Short' })] })), []);
 });
 
+test('an item with a start date stays off the list until that Pacific day, and must say why', () => {
+  const p = profile({ backlog: [item({ id: 'later', not_before: '2026-12-28', pace_reason: 'the search image is read that day' })] });
+  const ids = at => rank([p], [], { runner: item().runner, now: Date.parse(at) }).map(i => i.id);
+  assert.deepEqual(ids('2026-12-28T07:59:00Z').filter(i => i === 'later'), []);
+  assert.deepEqual(ids('2026-12-28T08:01:00Z').filter(i => i === 'later'), ['later']);
+  assert.deepEqual(profileProblems(p), []);
+  assert.ok(profileProblems(profile({ backlog: [item({ not_before: '2026-12-28' })] }))[0].includes('pace_reason'));
+  assert.ok(profileProblems(profile({ backlog: [item({ not_before: 'soon', pace_reason: 'x' })] }))[0].includes('YYYY-MM-DD'));
+});
+
 test('rank filters by runner, stage and prerequisites, and favours the best ratio', () => {
   const p = profile({ backlog: [
     item({ id: 'big', impact: 5, effort: 1 }), item({ id: 'small', impact: 1, effort: 5 }),
