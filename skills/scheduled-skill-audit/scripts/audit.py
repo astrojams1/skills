@@ -13,6 +13,7 @@ from pathlib import Path
 
 import work_review
 import schedule_targets
+import code_red
 from schedule_rules import fable_sessions, hints, mac_model, model_issues
 from runners import automations, workers
 from discovery import SALES, changes, digest, skills
@@ -142,7 +143,11 @@ def inventory(refresh=False, registrations_only=False):
     issues.extend(model_issues(records, codex))
     # Full refresh already fetches the default branches during skill discovery.
     def compare(refresh_plan):
-        return check_schedules(records, catalog, cloud_read, issues, refresh_plan) if catalog_read else {}
+        alerts = check_schedules(records, catalog, cloud_read, issues, refresh_plan) if catalog_read else {}
+        for key, route in code_red.routes(records, Path.home(), CODE.parent):
+            issues.append('Restore code-red ' + route + ' for ' + key)
+            alerts.setdefault(key, 'code-red-' + route)
+        return alerts
 
     if registrations_only:
         alerts = compare(True)

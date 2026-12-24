@@ -2,7 +2,7 @@
 name: scheduled-skill-audit
 description: Test and repair scheduled work across all repos on Claude and Codex. Use for a weekly audit, new tasks or skills, missed jobs or wasted effort.
 metadata:
-  version: "1.8.0"
+  version: "1.8.1"
   ledger: ledger/LEDGER.md
 ---
 
