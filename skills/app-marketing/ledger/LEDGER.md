@@ -246,3 +246,7 @@ The three-retired rule had not been applied since the catalog was written.
 ## 1.58.6 · 2026-12-24
 
 - A backlog item can carry `not_before`, a Pacific date, with a `pace_reason`. `next` leaves it off the list until then. Space Worms' secondary category had to wait for the December 28 read of its search image, and the only way to wait was to log a deferral, which counted as a recurring problem.
+
+## 1.58.7 · 2026-12-24
+
+- Give each approved promotional text test a Mac backlog item. An idea alone never appears in `next`. A weaker search stage had kept the conversion tests out of the daily pass.
