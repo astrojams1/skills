@@ -176,6 +176,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-24 | Claude | The growth retro now writes what a run must start or stop into the effort text that `OKR.md` shows. Orders kept in the retro notes had not reached the business runs. | `growth-okrs` growth-retro 1.2.1, each business's `OKR.md` |
 | 2026-12-24 | Claude | An app-marketing backlog item can name the day it opens (`not_before`). Runs no longer log a waiting item as a problem. | app-marketing 1.58.6 |
 | 2026-12-24 | Codex | Flag a cloud sign-out and the first complete read after it. Check both underlying models and all intervening runs. | [Cloud recovery](../skills/scheduled-skill-audit/references/repairs.md#restore-cloud-access) |
 | 2026-12-24 | Codex | Vegas outreach checks the board, sent replies and deadlines before asking for help. Keep unchanged tasks in the daily summary. Separate the opening sync from sending. | [Outreach](https://github.com/astrojams1/vegas-microworks/blob/main/docs/outreach.md#each-daily-run), [bid checks](https://github.com/astrojams1/vegas-microworks/blob/main/docs/rfps.md#each-run) |
