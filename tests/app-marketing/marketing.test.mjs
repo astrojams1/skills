@@ -857,6 +857,20 @@ test('launches sets store first opens beside Apple downloads per day, and judges
   assert.equal(launchAgreement({ days: { '2026-11-21': { firstOpens: 1, testflight: 0, debug: 0, appleDownloads: 4 } } }).within, false);
 });
 
+test('launches leave out App Review opens and start at the first released version with the count', async () => {
+  const { launchDays, launchAgreement } = await import('../../skills/app-marketing/scripts/marketing.mjs');
+  const row = (day, version, n) => ({ day, app: 'importron', version, platform: 'ios', channel: 'store', n });
+  const report = { today: '2026-12-20', rows: [row('2026-12-11', '1.0.2', 1), row('2026-12-17', '1.0.2', 2), row('2026-12-18', '1.0.2', 3), row('2026-12-18', '1.0.3', 1)] };
+  const lookup = (at, version) => ({ at: `${at}T13:36:00.000Z`, app: 'importron', source: 'itunes-lookup', values: { version } });
+  const metrics = [lookup('2026-12-11', '1.0.1'), lookup('2026-12-17', '1.0.2'), lookup('2026-12-18', '1.0.2'),
+    { app: 'importron', source: 'asc-analytics', days: { '2026-12-14': { first: 4 }, '2026-12-16': { first: 1 }, '2026-12-17': { first: 1 }, '2026-12-18': { first: 3 } } }];
+  const [entry] = launchDays(report, [{ id: 'importron', stage: 'live', appStoreId: '1' }], metrics);
+  assert.deepEqual([entry.days['2026-12-11'].firstOpens, entry.days['2026-12-11'].prerelease], [0, 1], '1.0.2 was in review on the 11th');
+  assert.deepEqual([entry.days['2026-12-18'].firstOpens, entry.days['2026-12-18'].prerelease], [3, 1], '1.0.3 was never seen in the store');
+  const a = launchAgreement(entry);
+  assert.deepEqual([a.since, a.days, a.firstOpens, a.appleDownloads, a.within], ['2026-12-16', 3, 5, 5, true], 'the 14th, when the live version lacked the count, is left out');
+});
+
 test('historySummary groups history by month, source and territory, daily before monthly', () => {
   const days = {
     '2025-05-01': { first: 3, sources: { 'App Store search': 2, 'Web referrer': 1 }, territories: { US: 3 } },
