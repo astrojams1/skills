@@ -116,6 +116,10 @@ Review each new reply against each open item. Carry a partial answer forward. A 
 an invitation or a successful fetch alone proves neither outcome. Leave writes with the owning job.
 Return its read-back to the original repair record. Check each open item after a failed handoff.
 
+Check the daily store inventory for new versions even if the live build stayed the same.
+On a change, match each version to its build in the store. Verify the source commit for each
+build separately. Keep manual releases on hold. Reuse the evidence until the record changes.
+
 For the next browser pass, match the owner and slot to both stage ends. Compare the counts
 with the job's own navigation records across stages. Check each extra load against its reason.
 Reopen the problem on waste. Record missing proof, fallback and idle runs separately.
