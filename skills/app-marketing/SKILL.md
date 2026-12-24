@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.58.5"
+  version: "1.58.6"
   ledger: ledger/LEDGER.md
 ---
 
@@ -71,6 +71,7 @@ also holds the app's `rules` and the owner's `decisions`.
   of Sound) get nothing, and the sender sends them nothing, follow-ups included. `hold` gets no new work and no first
   pitch. A web product is marketed only once he names it finished (he named LOB and Room Planner).
 - **Keep backlogs alive.** When an idea appears, add it with honest `impact` and `effort` (1 to 5).
+  Give an item that must wait for a dated read `not_before` (that day) and a `pace_reason`; `next` lists it then.
 
 ### Developer tools on Hacker News
 
