@@ -4,6 +4,12 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.4 (2026-12-25)
+
+- The daily review run sends a new header or search image to Apple and places it once approved. The sweep compares
+  text and screenshots only, so a replaced Space Worms search image (space-worms-2#2297) would have stayed an
+  unsubmitted draft.
+
 ## 2.45.3 (2026-12-25)
 
 Both website audits used separate IDs. One skipped its finding and the other put the result only in

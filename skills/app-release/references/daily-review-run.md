@@ -213,6 +213,10 @@ Prepare a `listing` candidate exactly as a product release in step 3, with every
   Screenshots and the preview stay the primary language's ([iOS](ios.md), "Listing localizations").
 - **Media.** Keep screenshots and the preview when the build matches what they show. The code is the live build's,
   so the recheck is a comparison, not a recapture, unless it finds a gap.
+- **A new header or search image needs no version.** The sweep does not compare these, so in step 1, for each live
+  app whose store data lists `CREATIVE_ASSETS`, run `asc.mjs assets`. One reading `PREPARE_FOR_SUBMISSION` with its
+  crop checked goes to Apple with `asc.mjs assets submit --confirm`. Once it reads `APPROVED`, run `asc.mjs assets
+  place` and check the Preview ([media](media.md)). Record the day it is placed: app-marketing reads its test from it.
 - **Submit** as in step 4, with `AFTER_APPROVAL`. Record in the app's release ledger that the version is
   metadata-only and which `listingTests` entry it ships. App-marketing reads the live date from the public lookup.
 
