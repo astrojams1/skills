@@ -21,6 +21,12 @@ A question in his journal leads him back to his own words, “we agreed”. Retu
 Only the bottom book remains. His hands spring up. That movement tells us what the words cost him.
 A game can do this with a close call and a real player's choice. Choose the form that suits the story.
 
+For an explainer, picture a friend who knows none of the backstory and will watch once.
+What question brought them here? Follow one example to the answer. If they want to know
+what became of yesterday’s news story, find that story and show the update beneath it.
+In a longer walkthrough, try two or three linked ideas. Save the strongest line for the
+moment the answer clicks.
+
 ## Prove it in pictures
 
 [Check the voice](voice.md) before recording and on the finished mix. Use both checks on
@@ -48,6 +54,10 @@ shot so the product name and next step belong there.
 
 Watch the master at phone size with sound and again muted. Compare it with the reference for
 story, art direction, acting, rhythm and sound. In the existing evidence, give time codes for the
-weakest moment, what changed and what the new cut shows. Ask the independent viewer what happened
-before explaining the idea. When the picture fails, restage it. Changing a caption won't fix a missing
-event. Save the source, current cut and findings so the next pass can continue.
+weakest moment, what changed and what the new cut shows.
+
+Ask the independent viewer what happened before you explain the idea. For an explainer,
+can they answer the original question in their own words after one watch? If they recall
+the steps but miss how one led to the next, show that link. Restage unclear action.
+Changing a caption won't fix a missing event. Save the source, current cut and findings
+so the next pass can continue.

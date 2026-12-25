@@ -70,3 +70,9 @@ Check the words before a take and listen to each finished mix. James flagged cli
 ## 1.7.1 · 2026-12-23
 
 Astra 6.3 now hears the mix itself. James asked for Astra on audio while a Giraffe Stretch Short was being made. In a test on a take with a planted 0.25-second dropout, `gpt-audio-1.5` missed it and Astra placed it at 9.90 to 10.15 seconds. On that Short's fourth mix Astra named distracting effects and an edited-sounding pause that earlier listens had passed. It missed a 12-millisecond click, so clicks still need measuring.
+
+## 1.7.2 · 2026-12-25
+
+Adapted [Alex Albert’s tip](https://x.com/alexalbert__/status/2136114693060313461) for explainers.
+Follow one example and see if a new viewer can answer the question after one watch.
+A viewer can recall each step and still miss how they fit together.
