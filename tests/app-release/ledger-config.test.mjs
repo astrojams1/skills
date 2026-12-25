@@ -71,6 +71,8 @@ test('activity events carry the gate and never the full history', () => {
   const event = ledger.activityEvent({ app: 'Example' }, 'apple.upload', { state: 'done', summary: 'Build 12 VALID', next_action: '' }, 'run-1');
   assert.deepEqual([event.skill, event.event, event.status, event.targets[0]], ['app-release', 'verify', 'ok', 'Example:apple.upload']);
   assert.equal(ledger.activityEvent({ app: 'E' }, 'g', { state: 'failed', summary: 's' }, 'r').status, 'failed');
+  const alone = ledger.activityEvent({ app: 'E' }, 'g', { state: 'todo', summary: 's' }, 'app-release-e-2026-12-22', true);
+  assert.deepEqual([alone.event, alone.status], ['end', 'partial'], 'a record outside a run closes itself');
 });
 
 test('configuration is found from the app repository, with defaults filled and required fields named', () => {
