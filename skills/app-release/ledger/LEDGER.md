@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.3 (2026-12-25)
+
+Both website audits used separate IDs. One skipped its finding and the other put the result only in
+the end entry. Check the ledger against the saved audits before closing each skill and the daily run.
+
 ## 2.45.2 (2026-12-24)
 
 A helper and a later follow-up each closed the daily task's run ID. Give each its own ID and
