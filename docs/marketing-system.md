@@ -177,6 +177,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-25 | Codex | Article intake added P-067 for Monday’s research. Do buyers who search for a competitor make more qualified inquiries after reading a comparison or a guide to the same task? | [Practice register](../skills/marketing-research/ledger/practices.md) |
 | 2026-12-25 | Codex | Explainers follow one example from a viewer’s question to the answer. The independent viewer tries to explain it after one watch. | YouTube Shorts 1.7.2, [film direction](../skills/youtube-shorts/references/direction.md) |
 | 2026-12-25 | Claude | The daily App Store review run sends and places new header and search images. The first is a Space Worms search image, read over its first seven live days. Space Worms, Hanzi Cards, Nametag and Newsworthy have new US promotional text, first checked December 28. | app-release 2.45.4; space-worms-2#2297; mandarin-flashcards#58; nametag#90; newsworthy#330 |
 | 2026-12-25 | Codex | Give Vegas outreach one read for daily counts and open mail. Check the field names against the database definitions. | Vegas Microworks `docs/outreach.md` and `docs/daily-mail.sql` |
