@@ -31,8 +31,10 @@ python3 -i "$R/browser.py" "$RUN_ID"
 
 ## At each Mac stage end
 
-Before building the end payload, count the browser calls in this stage and its helpers.
-A native navigate followed by a read of the same tab counts as one open and one reuse.
+Count native browser results from the current run's `start` through its close, including its helpers.
+Log the core counts with the core `end` before starting the Shorts ledger. Start the Shorts count from
+zero at its own `start`, even if it uses a tab opened in core. Credit a read of that tab in Shorts as
+reuse. A refused batch contributes only the actions its result confirms.
 Use the exported `marketing.mjs log`. It adds the bridge counts from the trace. Submit the
 counts from tools outside that bridge as `"browser":{"open":2,"reuse":4,"verify":1,"recovery":0,"waste":0}`.
 Count first loads, uses of an existing tab for another step, uncertain save checks that needed a
