@@ -31,10 +31,20 @@ expect() {
 export VERCEL_ENV=production VERCEL_GIT_PREVIOUS_SHA=
 commit example/index.html
 base=$VERCEL_GIT_COMMIT_SHA
-git update-ref refs/remotes/origin/main "$base"
+# Mock only the HTTPS response. Exercise the real stamp writer and both comparison paths.
+mkdir -p example
+bash "$root/scripts/ignore-vercel-build.sh" --stamp
+stamp=$(cat example/build-inputs.txt)
+[[ $stamp =~ ^[0-9a-f]{40}$ ]]
+rm example/build-inputs.txt
+export stamp
+curl() { [[ -n "$stamp" ]] && echo "$stamp"; }
+export -f curl
 for path in skills/cloud/SKILL.md docs/marketing-system.md tests/unit.test.mjs; do commit "$path"; done
 expect 1 missing-baseline
-VERCEL_ENV=preview expect 0 branch-point
+VERCEL_ENV=preview expect 0 identical-preview
+VERCEL_ENV=preview stamp= expect 1 missing-stamp
+VERCEL_ENV=preview stamp=invalid expect 1 invalid-stamp
 VERCEL_GIT_PREVIOUS_SHA=0000000000000000000000000000000000000000 expect 1 missing-commit
 VERCEL_GIT_PREVIOUS_SHA=$VERCEL_GIT_COMMIT_SHA expect 1 redeploy
 VERCEL_GIT_PREVIOUS_SHA=$base
@@ -46,6 +56,7 @@ for path in example/index.html vercel.json package.json api/route.js .verceligno
   commit "$path"
   commit skills/cloud/SKILL.md
   expect 1 "$path followed by a report"
+  VERCEL_GIT_PREVIOUS_SHA= VERCEL_ENV=preview expect 1 "new preview changes $path"
 done
 VERCEL_GIT_PREVIOUS_SHA=$VERCEL_GIT_COMMIT_SHA
 mkdir -p docs
