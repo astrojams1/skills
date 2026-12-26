@@ -177,6 +177,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-26 | Claude | Vegas outreach passes run one ready read for replies, the queue and open bids. Money Coaching scripts stop unless the shared gate says `started`, and a header check on its sender no longer runs it. Limits and schedules are unchanged. | [vegas-microworks#356](https://github.com/astrojams1/vegas-microworks/pull/356), [money-coaching#401](https://github.com/astrojams1/money-coaching/pull/401) |
 | 2026-12-25 | Codex | Clean Streets documented the difference between X’s approval guidance and the API limits on who can receive a reply. Automated replies remain off. | Clean Streets field-updates 4.43, [Developer Guidelines](https://docs.x.com/developer-guidelines) and [Automation Rules](https://help.x.com/en/rules-and-policies/x-automation) |
 | 2026-12-25 | Codex | Clean Streets X posts lead with what changed on the block. Removed automatic link replies and account tags. The run tracks outside replies separately and drafts useful responses for review. | Clean Streets field-updates 4.42, `scripts/buffer_post.py` and `scripts/x_card.py` |
 | 2026-12-25 | Claude | Money Coaching: GitHub starts only a few `reply-sync.yml` runs a day, so a started run now calls the sender again while the mailbox has room, at most 5 calls. Limits and schedule are unchanged. | [money-coaching#399](https://github.com/astrojams1/money-coaching/pull/399) |
