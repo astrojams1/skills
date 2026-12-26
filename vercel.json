@@ -1,4 +1,5 @@
 {
+  "ignoreCommand": "bash scripts/ignore-vercel-build.sh",
   "outputDirectory": "example",
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
