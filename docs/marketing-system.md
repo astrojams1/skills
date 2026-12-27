@@ -178,6 +178,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-27 | Claude | Voice check 1.4.2 removed one of James's 15 reference samples from every business repository, because judges kept picking it and weak drafts passed. The cutoff stays 55. No sender, limit or schedule changed. | [Calibration](../skills/voice-check/references/calibration.md) |
 | 2026-12-26 | Codex | Skip Vercel builds for changes confined to known administrative files. Keep previews and production builds on uncertain comparisons. | [skills#627](https://github.com/astrojams1/skills/pull/627), app-sites#623, money-coaching#403, pipsqueak#279, vegas-microworks#357 |
 | 2026-12-26 | Codex | Attribute Mac App Marketing native browser calls to the core or Shorts ledger window that made them. | [Mac browser close](../skills/app-marketing/references/browser.md#at-each-mac-stage-end), app-marketing 1.58.12 |
 | 2026-12-26 | Claude | Vegas outreach passes run one ready read for replies, the queue and open bids. Money Coaching scripts stop unless the shared gate says `started`, and a header check on its sender no longer runs it. Limits and schedules are unchanged. | [vegas-microworks#356](https://github.com/astrojams1/vegas-microworks/pull/356), [money-coaching#401](https://github.com/astrojams1/money-coaching/pull/401) |

@@ -2,7 +2,7 @@
 name: voice-check
 description: Check that an email written for James reads like James typed it, by hiding it among his real emails and asking a fresh judge to spot the fake; rewrite until it can't. Use before queueing or sending any marketing email, pitch, follow-up or reply signed by James, and for the weekly detector audit on the Mac.
 metadata:
-  version: "1.4.1"
+  version: "1.4.2"
 ---
 
 # Voice check
@@ -60,7 +60,8 @@ and links before you score each body on <https://solvely.ai/ai-detector> in the 
 Record one row per sample, including missing scores. A blank result is no score.
 
 Check disagreements against known examples. Hold out real messages as the hidden item in all-real lineups.
-Also test known generated drafts in the same format. Report false alarms, misses and the number tested separately.
+Also test known generated drafts in the same format. Count confident picks per real sample, since one
+that judges keep picking lets a weak draft pass. Report false alarms, misses and the number tested separately.
 Compare the old and proposed rules on the same controls before changing a cutoff. Keep the scorer and sender
 cutoffs in sync. A single external score cannot establish whether the wording was wrong.
 

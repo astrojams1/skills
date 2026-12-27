@@ -48,3 +48,36 @@ One reference sample draws confident picks. Judges named it at 76 or more in thr
 162 judged lineups saved on the Mac, it appeared in 73 and was picked at 55 or more in 31. The draft was caught in 24 of
 those 73 (33%) and in 60 of the 89 without it (67%). Lineups choose samples by form, so the two groups are not a
 controlled comparison, but a decoy can let a weak draft pass. Who typed that sample is not verified.
+
+## December 27 control check
+
+The cutoff stays 55. The decoy sample from December 20 left the pool, which now holds 14 real emails. Fresh Astra 6.3
+judges answered every lineup below.
+
+First pass, with all 15 samples:
+
+| Control | Judgings | Picked at 55 or more |
+|---|---|---|
+| Held-out real email, the decoy itself (false alarm) | 2 | 2 |
+| Seven other held-out real emails (false alarm) | 14 | 0 |
+| Two generic pitches (caught) | 4 | 4 |
+
+The decoy appeared in six of those all-real lineups and drew a pick of 68 or more in all six. In the lineups saved on
+the Mac since December 12, it appeared in 120 and drew a pick of 55 or more in 70.
+
+Then eight drafts whose saved lineup had lost a pick to the decoy were judged again under both pools:
+
+| Pool | Judgings | Draft picked at 55 or more | Drafts failing | Another email picked at 55 or more |
+|---|---|---|---|---|
+| All 15 samples | 16 | 6 | 5 of 8 | 7 (all the decoy) |
+| Without the decoy | 16 | 9 | 6 of 8 | 1 |
+
+Seven held-out real emails, judged twice each without the decoy, gave no false alarm in 14.
+
+The drafts were chosen because the decoy had already covered for them, so the gain is an upper estimate. The change can
+only make the gate stricter. Who typed the decoy is still not verified.
+
+Judges often picked a sent draft with confidence below the cutoff: 380 of 490 judgings on the week's Clean Streets
+queue and 220 of 474 for Money Coaching, where chance is 20%. The pool has no cold business asks, so the subject alone
+can give a draft away, and the judge prompt asks for low confidence then. The five sent emails scored 3.8% to 11.3% on
+the external detector. That gives no reason to fail low-confidence picks.
