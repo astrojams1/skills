@@ -16,7 +16,7 @@
 // - PENDING: a valid fixed line whose change has not landed. Open.
 // - REOPENED: seen after a fix landed ("fix failed"). The same change cannot close it again. Open.
 // - STANDING: `closes: "standing"` with `owner_step`, `unblocks` and `tried`: only the owner can remove the cause.
-//   Open, counted apart; no run reports or pushes about it again.
+//   Count separately until new evidence reopens the family for a fresh check.
 // - RECURRING (3 or more days) or seen (1 or 2 days): no valid closing line. Open.
 import { readFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -157,7 +157,7 @@ export function changeRefs(text) {
 // closeProblems: why a closing line closes nothing (empty when it is valid).
 // Lines logged before the rule are history: they are corrected by new lines, never refused by check.
 export const OWNER_ONLY_FROM = Date.parse('2026-12-03T17:00:00Z');
-export const OWNER_ONLY = /\b(password|passcode|two-factor|2fa|sign in|log in|payment|pay|signature|autograph)\b/i;
+export const OWNER_ONLY = /\b(password|passcode|two[- ]factor|2fa|payment|pay|signature|autograph)\b/i;
 
 export function closeProblems(e) {
   if (e.closes === 'fixed') {
@@ -238,7 +238,8 @@ export function judge(rec, git) {
   }
   const last = valid.at(-1);
   let status;
-  if (last?.closes === 'standing') status = 'STANDING';
+  // A later issue in the same family may be for a different app or version.
+  if (last?.closes === 'standing') status = occ.some(o => !o.note && o.at > last.at) ? 'REOPENED' : 'STANDING';
   else if (last?.closes === 'fixed') status = failed.some(x => x.change === last.change) ? 'REOPENED' : last.at === null ? 'PENDING' : 'FIXED';
   else if (failed.length) status = 'REOPENED';
   else status = new Set(occ.map(o => o.day)).size >= RECURRING_DAYS ? 'RECURRING' : 'seen';
@@ -320,7 +321,7 @@ export function printRecurring(rows, { lines = false, log = console.log } = {}) 
     for (const x of r.failed) log(`    fix failed: ${x.change} landed ${new Date(x.landed).toISOString().slice(0, 16)}Z, seen again ${x.seenAfter.day} (${x.seenAfter.source})`);
     const c = r.close;
     if (c?.closes === 'fixed') log(`    fixed: ${c.change}${c.at ? ` (landed ${new Date(c.at).toISOString().slice(0, 10)})` : ` (${c.how})`}; cause: ${c.cause}`);
-    if (c?.closes === 'standing') log(`    standing: owner step: ${c.owner_step}. Unblocks: ${c.unblocks}. Tried: ${c.tried}`);
+    if (r.status === 'STANDING') log(`    standing: owner step: ${c.owner_step}. Unblocks: ${c.unblocks}. Tried: ${c.tried}`);
     if (r.ignored.length) log(`    ignored ${r.ignored.length} closing line(s): ${[...new Set(r.ignored.flatMap(i => i.problems))].join('; ')}`);
     if (r.status !== 'FIXED' && r.status !== 'STANDING') log(`    cause: ${r.cause}\n    fix: ${r.fix}`);
     if (lines) for (const o of r.occurrences) log(`      ${o.day} ${o.source}: ${o.text.slice(0, 160)}`);

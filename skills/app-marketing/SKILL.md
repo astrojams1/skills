@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.58.12"
+  version: "1.58.13"
   ledger: ledger/LEDGER.md
 ---
 
@@ -229,6 +229,9 @@ Every problem is found, counted and fixed, not just the top ones (James, 2026-11
 - **A run never records a recurring problem again and moves on.** It fixes the cause with a test, or removes the
   dependency, in this run. Only when the owner alone can fix it does it write the standing line, once. After that no
   run reports or pushes about it. `log` refuses an `end` that met a RECURRING or REOPENED family and closed nothing.
+- **Check standing requests against current receipts.** Match the exact item and version. Close a
+  shipped change with its proof. A later sighting needs its own check. An expired session alone
+  stays with the Mac runner for a later access check.
 - **Every open family is worked, every run.** There is no limit on how many. The report's first line is the
   command's first line.
 

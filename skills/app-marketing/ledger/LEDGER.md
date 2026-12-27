@@ -269,3 +269,9 @@ access response to retry. Reading pitch status first woke the database on every 
 
 A `negative` outcome can name its `reply`, and the sender then marks that reply a no. Before, a no in words the sync
 did not know held the Reply waiting issue open until someone sent an answer. One paid list drew two declines in one day.
+
+## 1.58.13 · 2026-12-27
+
+A later sighting reopens a standing request for review. A generic sign-in request alone cannot put a task
+on the owner. The old request outlived the releases. The Mac pass now records core before carried work
+and counts only the Shorts stage in its own ledger. Two quiet stages had inherited earlier browser calls.

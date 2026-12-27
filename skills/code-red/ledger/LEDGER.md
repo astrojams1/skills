@@ -28,6 +28,8 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A scheduled follow-up searches its own checkout for “code red” and misses the skill | Self-made | Read the shared skill and this table from the job pointer. Keep that pointer when editing the schedule. The Mac install is local to that machine. | 2026-12-24 |
 | Auto mode stops a reply with unfinished text | Real refusal, preventable mistake | Check the receipt and respect any refusal of contact. Keep research separate from sends. Check the finished text, recipients and required gates before calling a sender. Test rejection with a fixture. Never disable the permission check. | 2026-12-24 |
 | A help page calls for written approval while the developer guide says compliant use needs none | Real limits on who can receive a reply. Assuming a review form exists for every plan is self-made | Check the signed-in plan and the endpoint rules. Separate invited use from unsolicited outreach. Check who qualifies for each form before entering data. If the only exception form requires a budget the owner doesn't have, leave it blank. Seek clarification through the provider's support route. Confirm permission before taking a private request public. A receipt or a forum bot's reply is no grant of an exception. | 2026-12-25 |
+| A scheduled job keeps asking for a sign-in after the affected release shipped | Self-made | Match each held item and version to its release receipt. Close the stale request in the source ledger. Check a later issue on its own evidence. | 2026-12-27 |
+| Cleanup was denied and the job never reached its ledger update | Real denial, avoidable coupling | Record and verify the authorized result independently before optional cleanup. Check for an existing receipt before resuming anything. Respect the denial. | 2026-12-27 |
 
 ## Versions
 
@@ -48,6 +50,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.0.0 | 2026-12-11 | New skill, with four solutions from its first case | The owner, 2026-12-11: a skill he can invoke with “code red” “to help you unblock yourself when you have given yourself an unnecessary block”, with a ledger of past solutions that grows with each new one |
 | 1.0.12 | 2026-12-24 | Added a solution for repeated requests in a completed job | The run missed answers in other threads and renewed old tasks |
 | 1.1.0 | 2026-12-24 | Recognize direct requests in scheduled jobs and follow-ups on both engines | A cloud job could only search its own checkout |
+| 1.1.1 | 2026-12-27 | Apply the standing request during reviews of scheduled Claude work. | A successful run can still leave a needless handoff. |
 
 ## Lessons
 
@@ -65,3 +68,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-24 | An hourly turn ended while its schedule check was incomplete | Test the actual cloud read and account for the missed runs |
 | 2026-12-24 | An old request can look current when a run updates its timestamp | Check what changed at the source before renewing a request |
 | 2026-12-24 | A local install leaves remote runs without the skill | Check each hosted pointer and keep the shared files available |
+| 2026-12-27 | New work can inherit an obsolete request through a shared problem name. | Check the original item and the latest receipt separately. |
