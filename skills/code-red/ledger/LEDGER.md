@@ -33,6 +33,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A run asks whether to send a routine reply, then later runs say the owner must give the word | Self-made when the owner already delegated replies and never asked to review this one | Compare the original request with the agent's question. Check Sent, drafts and the active task. Remove the invented wait at its source, keep the promise and the assigned sender, and check delivery once. Honor any real hold. | 2026-12-27 |
 | A report asks the owner to fill in a form field or name a scheduled job | Self-made when the answer is on file | Check the same business's facts and the live schedules on both engines. Put the answer and its source where the next run reads them. Keep private details out of public copy. | 2026-12-27 |
 | A run asks the owner to undo an opt-out after a machine notice matched by subject | The mistaken match is fixable. Permission to delete is separate. | Compare the sender, thread and original mail with the suppression record. Respect any real refusal. Keep proof, check the repair needs and ask only for permission the data store requires. Never send as a test. | 2026-12-27 |
+| A signed-in browser disappears from the tools during a task | Real loss of access. Assuming the owner signed out is a guess. | Check the tools still available and the site's own connector. Follow the browser plugin's recovery guide. Test whether it can read the tab. If it still cannot connect, ask only for the repair the guide calls for. Keep the owner's choices and look for a receipt before resuming a purchase. | 2026-12-27 |
 
 ## Versions
 
@@ -55,6 +56,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.1.0 | 2026-12-24 | Recognize direct requests in scheduled jobs and follow-ups on both engines | A cloud job could only search its own checkout |
 | 1.1.1 | 2026-12-27 | Apply the standing request during reviews of scheduled Claude work. | A successful run can still leave a needless handoff. |
 | 1.1.2 | 2026-12-27 | Check shared facts and the source of an apparent opt-out. | One engine may already hold an answer the other lacks. |
+| 1.1.3 | 2026-12-27 | Check the live browser connection after an interruption. | A browser passed its setup checks while its tabs stayed out of reach. |
 
 ## Lessons
 
@@ -75,3 +77,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-27 | New work can inherit an obsolete request through a shared problem name. | Check the original item and the latest receipt separately. |
 | 2026-12-27 | A report can say nothing needs the owner while asking for a go-ahead elsewhere. | Read the full answer and the next action even on successful runs. |
 | 2026-12-27 | A list headed “For James” kept old requests alive. | Check the evidence for each line before passing it on. |
+| 2026-12-27 | Opening a window can succeed while the browser tool is offline. | Read the target tab before claiming access has returned. |
