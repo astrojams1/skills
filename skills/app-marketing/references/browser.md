@@ -32,7 +32,8 @@ python3 -i "$R/browser.py" "$RUN_ID"
 ## At each Mac stage end
 
 Count native browser results from the current run's `start` through its close, including its helpers.
-Log the core counts with the core `end` before starting the Shorts ledger. Start the Shorts count from
+A successful preview start counts as an open. A later batch using that tab counts as reuse.
+Log the core counts with the core `end` before any carried job. Start the Shorts count from
 zero at its own `start`, even if it uses a tab opened in core. Credit a read of that tab in Shorts as
 reuse. A refused batch contributes only the actions its result confirms.
 Use the exported `marketing.mjs log`. It adds the bridge counts from the trace. Submit the

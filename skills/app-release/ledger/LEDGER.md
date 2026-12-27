@@ -4,6 +4,11 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.5 (2026-12-27)
+
+- Close and check the daily ledger before cleanup. A denied removal interrupted a combined command
+  and the run had to record the result separately.
+
 ## 2.45.4 (2026-12-25)
 
 - The daily review run sends a new header or search image to Apple and places it once approved. The sweep compares

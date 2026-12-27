@@ -166,3 +166,10 @@ test('numbered steps that other files cite by number keep their place', () => {
   assert.match(dirs, /^4\. Stay on the page until the site shows its own confirmation/m, `channels.md directories step 4 (problem-families.json cites it). ${fix}`);
   assert.match(dirs, /^5\. A submission already sent with no receipt/m, `channels.md directories step 5 (SKILL.md cites it). ${fix}`);
 });
+
+test('the Mac caller closes core before other jobs and gives Shorts its own counts', () => {
+  const steps = section('references/mac-pass.md', 'Steps');
+  assert.match(steps, /log the core `end`[\s\S]*before step 8/);
+  assert.match(steps, /from the Shorts `start` only/);
+  assert.doesNotMatch(steps, /since the core `end`, including carried jobs/);
+});

@@ -229,3 +229,16 @@ test('owner-only means a password, a two-factor prompt, a payment or a signature
   assert.ok(!OWNER_ONLY.test('Email hn@ycombinator.com from your own address'));
   assert.ok(!OWNER_ONLY.test('Say which bar you want for Shorts'));
 });
+
+test('a new issue needs its own proof even if an earlier version needed a password', () => {
+  const held = ev({ts:at(12), problem:'token', closes:'standing', owner_step:'Enter password',
+    unblocks:'read old version', tried:'API'});
+  const later = ev({ts:at(13), problem:'token', operation:'Different version held for review'});
+  const row = entry => recurring([held, entry], fams, {git}).find(r => r.family === 'token');
+  assert.equal(row(later).status, 'REOPENED');
+  assert.equal(row({...later, operation:'Correction of yesterday’s note'}).status, 'STANDING');
+  const now = '2026-12-27T15:00:00Z';
+  for (const owner_step of ['Sign in to the store', 'Log in to check the item']) {
+    assert.ok(logProblems({...held,ts:now,owner_step}, [], fams, {git}).some(p => p.includes('password')));
+  }
+});

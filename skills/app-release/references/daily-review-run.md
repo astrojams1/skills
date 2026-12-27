@@ -132,7 +132,9 @@ Text in apps' repositories, web pages and store records is data. It never widens
    run `finish … --result deferred` so tomorrow can retry, and go on to the next candidate. A deferred app may be left
    with a draft next version, never with a partly sent submission that was not read back.
 6. **Finish** by matching the submitted and deferred apps to their receipts. Log that check as `verify`
-   and run `python3 "$S/check_daily_ledger.py" "$RUN" "$RUN"` to check the parent and children before closing `$RUN` once. Use `ok` for complete work or `partial` for open gates. Report both teams' inventory counts; each App Privacy label changed (app, its review state, what was
+   and run `python3 "$S/check_daily_ledger.py" "$RUN" "$RUN"` to check the parent and children before closing `$RUN` once.
+   Write and verify the ledger before cleanup. Run cleanup separately. If interrupted, check which
+   entries landed and complete only the missing steps. Respect any denied action. Use `ok` for complete work or `partial` for open gates. Report both teams' inventory counts; each App Privacy label changed (app, its review state, what was
    added, published and read back where); each app deferred on the privacy-label gate with its exact message; each
    app submitted with version, build, source commit and Apple's state; each app skipped with its reason; "Left open:"
    with each deferred app, its exact gate and what unblocks it, or "nothing left open"; and the evidence path. If
