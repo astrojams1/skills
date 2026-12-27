@@ -30,6 +30,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A help page calls for written approval while the developer guide says compliant use needs none | Real limits on who can receive a reply. Assuming a review form exists for every plan is self-made | Check the signed-in plan and the endpoint rules. Separate invited use from unsolicited outreach. Check who qualifies for each form before entering data. If the only exception form requires a budget the owner doesn't have, leave it blank. Seek clarification through the provider's support route. Confirm permission before taking a private request public. A receipt or a forum bot's reply is no grant of an exception. | 2026-12-25 |
 | A scheduled job keeps asking for a sign-in after the affected release shipped | Self-made | Match each held item and version to its release receipt. Close the stale request in the source ledger. Check a later issue on its own evidence. | 2026-12-27 |
 | Cleanup was denied and the job never reached its ledger update | Real denial, avoidable coupling | Record and verify the authorized result independently before optional cleanup. Check for an existing receipt before resuming anything. Respect the denial. | 2026-12-27 |
+| A run asks whether to send a routine reply, then later runs say the owner must give the word | Self-made when the owner already delegated replies and never asked to review this one | Compare the original request with the agent's question. Check Sent, drafts and the active task. Remove the invented wait at its source, keep the promise and the assigned sender, and check delivery once. Honor any real hold. | 2026-12-27 |
 
 ## Versions
 
@@ -69,3 +70,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-24 | An old request can look current when a run updates its timestamp | Check what changed at the source before renewing a request |
 | 2026-12-24 | A local install leaves remote runs without the skill | Check each hosted pointer and keep the shared files available |
 | 2026-12-27 | New work can inherit an obsolete request through a shared problem name. | Check the original item and the latest receipt separately. |
+| 2026-12-27 | A report can say nothing needs the owner while asking for a go-ahead elsewhere. | Read the full answer and the next action even on successful runs. |
