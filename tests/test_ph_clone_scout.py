@@ -14,10 +14,19 @@ SUNDAY = dt.datetime(2026, 12, 20, 3, 50, tzinfo=scout.PACIFIC)
 WEEK = '2026-12-14'
 
 
+def reviewed(data):
+    digest = scout.fingerprint(scout.report(data))
+    data['reviews'] = [dict(reviewer=name, digest=digest, scores=dict.fromkeys(scout.CATEGORIES, n))
+                       for name, n in [('a', 9), ('b', 10)]]
+    return data
+
+
 def fixture(picks=0):
-    rows = [dict(name=f'Lead {n}', slug=f'lead-{n}', idea='A paid job.', blocker='A rival does it.',
-                 test='Check what buyers still do by hand.') for n in range(3)]
-    return dict(monday=WEEK, coverage_ok=True, picks=rows[:picks], near_misses=rows[picks:])
+    rows = [dict(name=f'Lead {n}', slug=f'lead-{n}', note='A paid job.' if n < picks else 'A rival does it.')
+            for n in range(3)]
+    return reviewed(dict(monday=WEEK, coverage_ok=True, picks=rows[:picks], near_misses=rows[picks:],
+                         headline='A useful outcome', decision='Build' if picks else 'Test',
+                         sections=[dict(title='Why', text='See [buyer](https://example.org/buyer).')]))
 
 
 class Mailbox:
@@ -48,21 +57,60 @@ class Reports(unittest.TestCase):
     def test_all_counts(self):
         for count in range(4):
             mail = scout.report(fixture(count))
-            self.assertEqual(set(mail), {'to', 'subject', 'body'})
+            self.assertEqual(set(mail), {'to', 'subject', 'body', 'html'})
             self.assertEqual(mail['to'], scout.OWNER)
             self.assertEqual(mail['subject'], 'Product Hunt clone picks, week of Dec 14')
-            self.assertEqual(mail['body'].count('https://www.producthunt.com/products/'), 3)
-            self.assertEqual(mail['body'].count('A rival does it.'), 3 - count)
-            self.assertEqual(mail['body'].count('Check what buyers'), 3 - count)
-            self.assertEqual('Near-misses' in mail['body'], count < 3)
-            self.assertEqual('Picks\n' in mail['body'], count > 0)
+            for part in (mail['body'], mail['html']):
+                self.assertEqual(part.count('https://www.producthunt.com/products/'), 3)
+                self.assertEqual(part.count('A rival does it.'), min(2, 3 - count))
+                self.assertEqual('Pass for now' in part, count < 3)
+                self.assertEqual('Also worth building' in part, count > 1)
+                self.assertEqual('Test before building' in part, count == 0)
+                self.assertIn('https://example.org/buyer', part)
+                self.assertNotIn('digest', part)
+
+    def test_sources_escaping_and_coverage(self):
+        data = fixture()
+        data['sections'][0]['text'] += ' <test> [again](https://example.org/buyer)'
+        mail = scout.report(data)
+        self.assertIn('&lt;test&gt;', mail['html'])
+        self.assertIn('again [2]', mail['body'])
+        self.assertEqual(1, mail['body'].count('https://example.org/buyer'))
+        for text in ['No sources.', '[x](javascript:alert)', '[x](https://)', '[x](http://example.org)',
+                     '[x](https://www.producthunt.com/products/a)']:
+            data['sections'][0]['text'] = text
+            with self.assertRaises(ValueError):
+                scout.report(data)
+        for bad in [dict(fixture(), decision='Build'), dict(fixture(1), decision='Test'),
+                    dict(fixture(), near_misses=[]),
+                    dict(fixture(), near_misses=fixture()['near_misses'][:1] * 2)]:
+            with self.assertRaises(ValueError):
+                scout.report(bad)
+
+    def test_each_review_applies_to_the_final_preview(self):
+        data = fixture()
+        a, b = data['reviews']
+        for invalid in [[], [a], [a, dict(b, reviewer=' A ')], [a, dict(b, digest='stale')],
+                        [a, dict(b, scores={})], [a, b, dict(b, reviewer='c', scores=dict(b['scores'], fit=8))]]:
+            with self.assertRaises(ValueError):
+                scout.deliver(dict(data, reviews=invalid), self.mail, SUNDAY)
+        for category in scout.CATEGORIES:
+            for bad in (8, 9.5, 11, '9', True):
+                with self.assertRaises(ValueError):
+                    scout.deliver(dict(data, reviews=[a, dict(b, scores=dict(b['scores'], **{category: bad}))]),
+                                  self.mail, SUNDAY)
+        with self.assertRaisesRegex(ValueError, 'different preview'):
+            scout.deliver(dict(data, headline='Changed after review'), self.mail, SUNDAY)
+        self.send.assert_not_called()
+        self.assertEqual(self.mail.writes, [])
 
     def test_no_padding_or_blank_rejections(self):
-        data = dict(fixture(), near_misses=[])
+        data = dict(fixture(), decision='Pass', near_misses=[])
         with self.assertRaises(ValueError):
             scout.report(data)
         data['no_close_calls'] = 'The calendar tools all ship the feature for free.'
         self.assertIn('calendar', scout.report(data)['body'])
+        self.assertTrue(scout.deliver(reviewed(data), self.mail, SUNDAY)['sent'])
         for bad in [dict(data, coverage_ok=False), dict(data, monday='2026-12-15'),
                     dict(data, no_close_calls='astrojams1+office@gmail.com')]:
             with self.assertRaises(ValueError):

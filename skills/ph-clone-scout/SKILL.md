@@ -1,16 +1,15 @@
 ---
 name: ph-clone-scout
-description: Find paid app ideas on Product Hunt and explain the closest misses. Use when the owner asks for the PH Clone Scout or its Sunday report.
+description: Find paid app ideas on Product Hunt and choose what to build, test or skip. Use when the owner asks for the PH Clone Scout or its Sunday report.
 metadata:
-  version: "2.0.0"
+  version: "3.0.0"
 ---
 
 # Product Hunt scout
 
-**Find apps the owner could build and sell on his own.** Show what buyers still need and why a lead falls short.
+**Help the owner decide what to build, test or skip.** Find paid work he can ship on his own.
 
-Done means the owner can see the week's picks and near-misses in his Inbox and the run result.
-Save the proof for each call, including weak leads and failed reads.
+Done means he can act on the lead from his Inbox. The run result shows the same brief and proof of delivery.
 
 ## Where things are
 
@@ -26,6 +25,7 @@ Save the proof for each call, including weak leads and failed reads.
 The owner asked for a weekly email to himself (James, 2026-10-25).
 He asked for a clear path to paid sales (James, 2026-11-08).
 He approved Inbox delivery and near-misses with reasons (James, 2026-12-19).
+He asked for fresh drafts until independent reviews score each part at least 9/10 (James, 2026-12-27).
 This covers the Sunday report to him alone. It grants no outreach or changes to mail filters.
 Repository rules and approval holds outrank this skill.
 
@@ -34,14 +34,18 @@ Repository rules and approval holds outrank this skill.
 1. **Check** the Mac rules in `/Users/astro/AGENTS.md`. Start a fresh activity log entry.
    Run `python3 scripts/report.py check` from this skill's folder before research.
    Use Pacific time (`America/Los_Angeles`) for the date, ISO week and Monday.
-   Check past verdicts. Revisit a rejected idea when new proof could change the call.
+   Check prior calls and any test results. Revisit a job only if new proof could change the call.
+   Say what changed. A new name for the same job still counts as a repeat.
 2. **Read** the [boards](#find-leads) and [check the market](#check-the-market).
    Save board URLs, dated sources, reads that failed, scores and reasons in the day's evidence file.
    Mark estimates as such. If key pages are still missing, report the research gap in the run and skip email.
    A failed read tells us nothing about demand.
 3. **Write** the [report](#report) to `report-YYYY-MM-DD.json` using Monday's date.
-   Check the text with `python3 scripts/report.py preview FILE`. In a test, stop here with no send or draft.
-4. **Deliver** on the Sunday run with `python3 scripts/report.py deliver FILE`.
+   Run `python3 scripts/report.py preview FILE`. This prints the text, HTML and a digest for this exact version.
+4. **Review** the preview with [independent readers](#independent-readers). Fix weak points and preview again.
+   Run `python3 scripts/report.py verify FILE` to check the final grades without sending.
+   In a test, stop after review. Never send or save a Gmail draft in a test.
+5. **Deliver** on the Sunday run with `python3 scripts/report.py deliver FILE`.
    The helper checks Sent and the saved weeks under a lock. It uses the Mac sender and checks the Inbox.
    A prior send ends the send step. If a send fails, follow the owner's email rule. Stop and ask him.
    For an unclear result, inspect Sent and the original message before doing anything else.
@@ -73,9 +77,34 @@ Note the platform, terms, limits and license. Use an original build. Check revie
 - **Gap and scope.** What paid outcome does the closest tool miss? Check whether it has shipped the fix.
   Sketch a paid version one person could ship in a few weeks. Note time, data, APIs, support and legal needs.
 
-Require proof on all four checks for a pick. Score pain, spend, reach, the gap and ease of building from 0 to 2.
-Give pain and spend triple weight each. Double reach and the gap. Count ease once. Break ties with stronger buyer proof.
-A high total cannot make up for a failed check.
+Require proof on all four checks for a build. Score pain, spend, reach, gap and ease from 0 to 2.
+Give pain and spend triple weight each. Double reach and the gap. Count ease once.
+Break ties with stronger buyer proof and fit with the owner's work. No total can make up for a failed check.
+If a gap looks real but unproven, weigh a cheap test against doing nothing. Pass if the test won't teach us much.
+Grade the email apart from the market. A high grade cannot turn a test into a build.
+
+### Independent readers
+
+Ask two separate agents to grade the email on its own. Use a solo builder and a skeptical buyer.
+Give each the preview, the owner's relevant work and the same rubric. Keep other grades and the target out of view.
+Use the scheduled model. Ask for a score and a short reason for each part.
+
+| Key | What the reader should be able to judge |
+|---|---|
+| `fit` | Best use of the owner's next hour and why it fits his skills or reach |
+| `evidence` | Links to proof, who paid, what a seller claims, estimates and gaps |
+| `distinction` | Specific gain to test against the closest rival or free workaround |
+| `scope` | Smallest useful output, inputs, time and main risk for one builder |
+| `revenue` | Buyer, way in, price to test and return after the work it takes |
+| `action` | Easy skim, first move, test of success and when to walk away |
+
+Use whole scores. Zero means missing, 3 vague, 5 useful with much work left, 7 solid with a real gap.
+A 9 means ready to decide with only polish left. A 10 is exceptional.
+Judge the lead in depth. Brief reasons suffice for the rest. A well-backed pass can earn full marks.
+
+Save each round with the evidence. Fix any score below 9 with better research, a better lead or clearer copy.
+Get both reviews again on the new preview. Never average away a miss or drop a low grade for the same draft.
+If a service fails, retry and report any block here. Only send a reviewed version.
 
 ## Rules
 
@@ -98,24 +127,32 @@ A high total cannot make up for a failed check.
 
 ## Report
 
-Keep the subject `Product Hunt clone picks, week of <Mon D>`. Start with the best pick.
-Use the three places for picks first, then the strongest near-misses. Keep the two groups distinct.
-If no idea passes, still send the best leads and what held each back. Never fill a place with a made-up claim.
-If none came close, give concrete examples of what ruled the field out.
+Keep the subject `Product Hunt clone picks, week of <Mon D>`. Lead with one decision.
+Use the three places for picks first, then the closest misses. Give reasons even if none pass.
+Link facts where they matter. Keep process notes, greetings and sign-offs out of the mail.
 
-Write this JSON for the helper. Use short, complete sentences. No greeting, sign-off or process notes.
+Show how the owner could try the lead on a real task he knows. Give a small worked example.
+Name a buyer, a verified way to reach that role and a specific paid ask. Label guesses.
+Show the cost in time. Say what result by when would justify a build or end the test.
+Compare time and errors with the buyer's usual method. Name the price that would earn a software order.
+Payment for a service alone tells us little about demand for software.
+For a pass, explain what rules it out and what fresh proof could change that. Skip busywork.
+
+Write JSON for the helper. Use `[label](https://...)` in section text and notes for links.
+The helper adds Product Hunt links and formats both mail parts.
 
 | Key | Value |
 |---|---|
-| `monday` | Monday's date as `YYYY-MM-DD` |
+| `monday` | Monday as `YYYY-MM-DD` |
 | `coverage_ok` | `true` only after enough research to judge the leads |
-| `picks` | Ranked list of objects with `name`, `slug` and `idea`. Say what to build, who pays and why. |
-| `near_misses` | Ranked list with the same fields plus `blocker` and `test`. Explain what fell short and the next check that could change the call. |
-| `no_close_calls` | If there are open places and no near-misses, name the strongest rejects and the reason for each. |
+| `decision` | `Build` for a pick. With no picks use `Test` for an unproven lead or `Pass`. |
+| `headline`, `sections` | A short headline and a list of objects with `title` and `text` for the lead |
+| `picks`, `near_misses` | Ranked lists. Each row has `name` and `slug`. The first row across both lists is the lead. Give each other row a `note` with the idea and verdict. Use empty lists when needed. |
+| `no_close_calls` | If places remain with no near-misses, name the strongest rejects and why. |
+| `reviews` | After preview, list each final review with a distinct `reviewer` ID, preview `digest` and `scores` object keyed by the six names above. |
 
-Use empty lists for groups with no entries. The helper adds Product Hunt links.
 In the Codex result, show the ideas, verdicts and links even when mail fails.
-Give the delivery status, evidence path, source commit and any open issue with its next step.
+Give the grades, delivery status, evidence path, source commit and any open issue with its next step.
 
 ## Gotchas
 
