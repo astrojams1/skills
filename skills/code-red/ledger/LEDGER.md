@@ -34,6 +34,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A report asks the owner to fill in a form field or name a scheduled job | Self-made when the answer is on file | Check the same business's facts and the live schedules on both engines. Put the answer and its source where the next run reads them. Keep private details out of public copy. | 2026-12-27 |
 | A run asks the owner to undo an opt-out after a machine notice matched by subject | The mistaken match is fixable. Permission to delete is separate. | Compare the sender, thread and original mail with the suppression record. Respect any real refusal. Keep proof, check the repair needs and ask only for permission the data store requires. Never send as a test. | 2026-12-27 |
 | A signed-in browser disappears from the tools during a task | Real loss of access. Assuming the owner signed out is a guess. | Check which actions the connector supports. Follow the browser recovery guide and try reading the tab. If the session permits another method only on explicit request, get that request before using it. Stay within the approved controls. Check for a receipt before resuming a purchase and verify the settings afterward. | 2026-12-27 |
+| A payment app is connected in chat but the store lacks live access | Real if the merchant still needs to sign in. Testing can continue. | Check the store’s own account and settings. Use a separate sandbox to pay, check delivery, refund and check that access ends. Keep test orders out of sales. Verify the live merchant separately. | 2026-12-27 |
 
 ## Versions
 
@@ -79,3 +80,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-27 | A list headed “For James” kept old requests alive. | Check the evidence for each line before passing it on. |
 | 2026-12-27 | Opening a window can succeed while the browser tool is offline. | Read the target tab before claiming access has returned. |
 | 2026-12-27 | A connected app could search for a domain but could not renew it. | With explicit permission, the visible registrar controls worked. Check the receipt, expiry and renewal setting separately. |
+| 2026-12-27 | Asking again about the same sign-in stalled work. | Finish the sandbox checks independently. Report the live status once. |
