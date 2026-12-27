@@ -63,7 +63,7 @@ permission mode. A run started from another session borrows that session's mode.
 | `vegas-microworks-marketing` | Paused; `app-marketing-mac` carries it on Wednesdays, or when the last weekly pass is over 7 days old | `skills/vegas-microworks-marketing/SKILL.md`, "The old weekly task is paused" |
 | Cloud routine "Marketing research (weekly)" | Mondays 03:17 Pacific | `skills/marketing-research/SKILL.md`, "A run" (Claude only; it takes no outward action, so it has no Codex gate) |
 | Cloud routine "Vegas Microworks outreach (daily)" | Weekdays 04:55, 12:55 and 16:55 Pacific | `astrojams1/vegas-microworks` `docs/outreach.md`, "Each daily run" |
-| `mac-memory-maintenance` | No current local registration | Codex can invoke `$mac-memory-maintenance` through its symlink into `/Volumes/ssd/code/skills-mac-maintenance`; keep that checkout while the symlink points there |
+| `mac-memory-maintenance` | No current local registration | Codex can invoke `$mac-memory-maintenance` through its symlink to `/Volumes/ssd/code/skills/skills/mac-memory-maintenance` on main |
 | `money-coaching-lead-gen` | Unregistered prompt only. The cloud routine "Money coaching lead gen (daily)" replaced it | `astrojams1/money-coaching` `skills/lead-gen/SKILL.md`, "The Mac task's prompt" |
 | `weekly-skill-improvement` | Sat 02:30 Pacific | `skills/scheduled-skill-audit/references/repairs.md`, "Saturday on Claude", including Predictions |
 | `school-scout-weekly-data` | Wed 03:30 Pacific | The weekly task limits the work in `astrojams1/home` `.agents/skills/refresh-school-scout/SKILL.md`, "Prepare" |
