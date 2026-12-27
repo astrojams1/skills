@@ -2,7 +2,7 @@
 name: uncommitted-work
 description: Find uncommitted changes and stashes left in every local Git checkout and worktree, decide whether each should ship or close, then merge it through a PR or back it up and clear it. Use for the weekly local cleanup, or when asked to audit, triage or clean up uncommitted, dirty, stashed or forgotten local work across repositories.
 metadata:
-  version: "1.4.5"
+  version: "1.4.6"
 ---
 
 # Uncommitted work
@@ -68,12 +68,16 @@ before working in it. Record the run in the activity ledger (see [Records](#reco
    |---|---|---|
    | `work` | Changed 3 or more days ago, on the owner's repository, oldest first | Triage every one |
    | `deferred` | Empty unless `maxWorkedPerRun` is set in `assets/scope.json` | Report the count |
-   | `unchanged` | Decided earlier, same contents | Report the saved reason |
+   | `unchanged` | Decided earlier, same contents | Check the reason before repeating it |
    | `live` | Changed in the last 3 days, or a process is running there | Leave |
    | `foreign` | Another account owns the repository | Report only |
    | `noRemote` | No GitHub remote | Report only: say what it is |
    | `junk` (a count) | Only `node_modules` or `.DS_Store` | Leave |
    | `stashes` | Stash counts per repository | Triage, see [references/triage.md](references/triage.md) |
+
+   For a saved hold, compare the reason with the current default branch and any cited decision.
+   Only a step the owner must take belongs in “Needs you”. Missing tests or an unfinished draft
+   belong in “Left open”. Correct a stale reason without clearing the checkout.
 
 2. **Back up first.** Run `archive PATH` on each `work` checkout, and `archive-stashes PATH` on
    any repository with stashes. If the checkout changes during backup, check for live work before retrying.

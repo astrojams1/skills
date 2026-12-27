@@ -21,6 +21,7 @@ The skill's own record: versions and lessons. Append rows; never rewrite them. P
 | 1.4.3 | 2026-12-12 | Recover setup and use a fresh export. | One setup fault could skip the full scan. |
 | 1.4.4 | 2026-12-15 | One checkout reached by two paths (macOS /var and /private/var) is listed once. | Three of its tests failed on every Mac run. |
 | 1.4.5 | 2026-12-21 | Ignore a retired worktree marker in a dated backup only when its Git record is gone. | Seventeen backups made the live scan fail. |
+| 1.4.6 | 2026-12-27 | Recheck saved holds against the current branch. | A draft can stay unchanged after its fix ships or its test changes. |
 
 ## Lessons
 
