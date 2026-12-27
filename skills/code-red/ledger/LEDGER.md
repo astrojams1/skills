@@ -31,6 +31,8 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A scheduled job keeps asking for a sign-in after the affected release shipped | Self-made | Match each held item and version to its release receipt. Close the stale request in the source ledger. Check a later issue on its own evidence. | 2026-12-27 |
 | Cleanup was denied and the job never reached its ledger update | Real denial, avoidable coupling | Record and verify the authorized result independently before optional cleanup. Check for an existing receipt before resuming anything. Respect the denial. | 2026-12-27 |
 | A run asks whether to send a routine reply, then later runs say the owner must give the word | Self-made when the owner already delegated replies and never asked to review this one | Compare the original request with the agent's question. Check Sent, drafts and the active task. Remove the invented wait at its source, keep the promise and the assigned sender, and check delivery once. Honor any real hold. | 2026-12-27 |
+| A report asks the owner to fill in a form field or name a scheduled job | Self-made when the answer is on file | Check the same business's facts and the live schedules on both engines. Put the answer and its source where the next run reads them. Keep private details out of public copy. | 2026-12-27 |
+| A run asks the owner to undo an opt-out after a machine notice matched by subject | The mistaken match is fixable. Permission to delete is separate. | Compare the sender, thread and original mail with the suppression record. Respect any real refusal. Keep proof, check the repair needs and ask only for permission the data store requires. Never send as a test. | 2026-12-27 |
 
 ## Versions
 
@@ -52,6 +54,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.0.12 | 2026-12-24 | Added a solution for repeated requests in a completed job | The run missed answers in other threads and renewed old tasks |
 | 1.1.0 | 2026-12-24 | Recognize direct requests in scheduled jobs and follow-ups on both engines | A cloud job could only search its own checkout |
 | 1.1.1 | 2026-12-27 | Apply the standing request during reviews of scheduled Claude work. | A successful run can still leave a needless handoff. |
+| 1.1.2 | 2026-12-27 | Check shared facts and the source of an apparent opt-out. | One engine may already hold an answer the other lacks. |
 
 ## Lessons
 
@@ -71,3 +74,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-24 | A local install leaves remote runs without the skill | Check each hosted pointer and keep the shared files available |
 | 2026-12-27 | New work can inherit an obsolete request through a shared problem name. | Check the original item and the latest receipt separately. |
 | 2026-12-27 | A report can say nothing needs the owner while asking for a go-ahead elsewhere. | Read the full answer and the next action even on successful runs. |
+| 2026-12-27 | A list headed “For James” kept old requests alive. | Check the evidence for each line before passing it on. |
