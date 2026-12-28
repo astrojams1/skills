@@ -179,6 +179,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-28 | Claude | Research brief, week of 2026-12-28. From its findings, app marketing holds each verdict to the bar written at launch, for a keep as well as a retirement; listing rewrites keep the phrases that already rank; search reads count spam updates; a guide's date changes only with its content. | app-marketing 1.58.14, [brief](../skills/marketing-research/ledger/briefs/2026-12-28.md) |
 | 2026-12-28 | Codex | Article intake now checks the full source against what shipped, what each business will test and what remains open. | [Coverage check](../skills/article-intake/references/coverage.md) |
 | 2026-12-27 | Codex | Added the existing IRL Map domain to the Search Console list. Google processed its sitemap. The wedding test checks search traffic alongside paid orders and delivery. | [IRL Map sitemap](https://irlmap.com/sitemap.xml) |
 | 2026-12-27 | Codex | Use only the owner’s domain for IRL Map links, print and promotion. | [IRL Map](https://irlmap.com/) |

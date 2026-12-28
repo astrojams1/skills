@@ -73,9 +73,13 @@ When `next` lists `judge-<id>`, read the measure, then add a verdict to the expe
   date. An experiment changes once; the next verdict is `keep` or `retire`.
 - **`retire`:** it did not move the number. Take it down if it costs anything to keep, and say why in `evidence`.
 
-How to judge (research briefs of 2026-11-23, P-006 and P-007, and 2026-11-30, P-030):
+How to judge (research briefs of 2026-11-23, P-006 and P-007, 2026-11-30, P-030, and 2026-12-28, P-068):
 
 - **Judge on the `judge` date, not before.** Stopping early when it looks good finds false winners.
+- **Hold to the bar as written.** Copy the `measure` and `threshold` recorded at launch into `evidence`, then read the
+  numbers against them. A different number that rose keeps nothing. A bar that was met is a `keep`, even when the
+  result feels thin: in a 2026 simulation the strongest models turned down over half of the real wins until fixed
+  checks gave the verdict ([arXiv 2612.31884](https://arxiv.org/html/2612.31884v1), P-068).
 - **The number decides, never a model's opinion of the work.** Write the counts in `evidence`. When they are too small
   to show anything either way, say "too few to tell" beside the verdict.
 - **Sum small counts before judging.** Add the counts across the experiment's windows and compare the total with the

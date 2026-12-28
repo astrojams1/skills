@@ -32,7 +32,8 @@ has run for days. Before judging a search guide or site page, check the dates on
 after window overlaps a rollout, record the read as "core update in window" and read it again: the after window starts
 a week after the rollout ended, and the before window, of the same length, ends before both the change and the
 rollout began, so it stays untreated ([Google](https://developers.google.com/search/docs/ranking/stay-informed)).
-Store text, Shorts and App Store search reads are not affected.
+Store text, Shorts and App Store search reads are not affected. Spam updates count too (one ran December 8 to 9,
+2026). A pre-announcement on the dashboard is not a rollout: wait for the entry that says "Released".
 
 ## The App Store funnel
 
@@ -106,6 +107,11 @@ store data (2026-11-19).
   request. A new app gets its languages with its first listing. Each language's keyword field uses its 100
   characters: words in that language the en-US listing supports, none the locale's name or subtitle carries. The app
   repository's own copy rules come first (Space Worms names no other game).
+- **Keep the phrases that already rank.** Before any rewrite of a name, subtitle or keyword field, in any language,
+  list the exact phrases the live text carries and keep the ones that bring impressions or a top 10 place. Where no
+  rank is known, change one field at a time. One developer's agent took an app from 19 to 90 downloads a month with
+  35 localized listings; its next rewrite dropped exact phrases and lost 21 top 10 places in a day
+  ([Sonar, October 2026](https://trysonar.app/blog/ai-agent-app-store-localization-case-study), P-069).
 - **A review of a draft checks** that each claim traces to the en-US listing, no word promises what the app lacks, no
   test, brand or service appears that the listing does not name, and nothing could read as making light of a real war
   or illness.
