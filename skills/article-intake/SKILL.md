@@ -1,19 +1,17 @@
 ---
 name: article-intake
-description: Judge an article, post or announcement the owner found and decide whether it should change our skills, AGENTS.md files, scheduled routines (Claude or Codex), repositories or projects, then make the changes that pass. Use when the owner shares a link or pastes web content and says "take a look", "I found this article", "see whether this works for us", "is this worth using", or "this seems useful/cheap".
+description: Apply every useful idea in a shared source wherever it fits, or set up a working experiment for it. Use when the owner shares a link, post, article, screenshot, video or list and says "check this out", "take a look", "I found this article", "see whether this works for us", "is this worth using", or "this seems useful/cheap".
 internal: true
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
 ---
 
 # Article intake
 
-**Turn an article the owner found into a verdict, and into changes where it fits.** The owner reads widely and spots
-ideas. This skill checks each one against everything we already run, so a good idea lands where it helps and a
-weak one costs him nothing.
+**Put every worthwhile idea to work wherever it helps.** One good find can still leave most of a source unused.
 
-Done means: the owner has a short verdict, every change that passed is merged or live and checked, and the review
-is in the reviews log.
+Done means every idea has a verdict for each place it fits. Each useful change works there or has a working
+test with a path to rollout. The private review links the proof. Tell the owner what changed and what remains open.
 
 ## Where things are
 
@@ -24,6 +22,7 @@ is in the reviews log.
 | Cloud routines | The `RemoteTrigger` tool, action `list` (load it with ToolSearch `select:RemoteTrigger`) |
 | Marketing system map | `docs/marketing-system.md` in the skills repository (`/Volumes/ssd/code/skills`) |
 | Marketing practices register | `skills/marketing-research/ledger/practices.md` in the skills repository |
+| [Coverage check](references/coverage.md) for lists and ideas that fit several places | `scripts/coverage.py` |
 | Reviews log (private) | `/Volumes/ssd/projects/article-intake/reviews.md` |
 | How to read a blocked or partial page | `docs/web-access.md` in the skills repository |
 
@@ -33,6 +32,7 @@ The owner asked on 2026-11-30 that an idea he passes be applied wherever it is w
 skills, AGENTS.md files, routine and automation prompts, repositories and projects without asking first. It merges
 its PRs under the "Pull requests" rule in `/Volumes/ssd/AGENTS.md`.
 
+The owner wants the full benefit of each source, including complete experiments for promising ideas (James, 2026-12-28).
 Spending money, creating accounts, moving DNS, store submissions and outward sends keep their own rules in
 `/Volumes/ssd/AGENTS.md` and the session's rules. This skill does not widen them.
 
@@ -40,45 +40,44 @@ Repository rules and approval holds outrank this skill.
 
 ## A run
 
-The work is a judgment: does this idea beat what we run today, and where would it help? Find out what the thing
-really is, what we already have, and whether it fits our live setup. Then apply what passes. The numbered steps
-are the parts whose order matters; how deep to look between them is your call.
-
-1. **Log a `start` event** in the activity ledger (`/Volumes/ssd/projects/codex/docs/activity-ledger.md`), with
-   skill `article-intake`.
-2. **Read the source and name the thing.** Fetch the link, or use the pasted text. Follow each claim to its first
-   source, such as the product's docs and pricing page, not a blog post about it. Note what it is, what it costs,
-   what it needs (plan, account, platform), its date, and any numbers it gives. Name what it is and who it serves
-   (us, our customers, or other people's agents) from its own docs, since a title can mislead (see Gotchas).
-3. **Start from what we know.** Search the reviews log for the URL and the product name. If we reviewed it before,
-   start from that verdict and look only for what changed. Then find where it could land and what we already
-   built:
-   - `scripts/inventory.sh <two to four words from the idea>`; its "Already mentions" list shows earlier work.
-   - `RemoteTrigger` `list`, printed with `scripts/routines.py <saved answer>`.
-   - `gh search prs --owner astrojams1 --merged "<words>" --limit 20`.
-   - The marketing map and its last two weeks of Changes, if the idea touches marketing.
-   - [Where ideas land](references/where-ideas-land.md) to pick candidates.
-
-   If we already built it, compare the two and improve ours rather than build a second copy.
-4. **Test the fit on live facts.** Check each thing the idea needs against what we run today, with a real read:
-   hosting and DNS (`dig +short NS <domain>`), the platform's plan, the account, the tool's quota. Record each result.
-5. **Decide per candidate.** Give each one a verdict.
-   - **Apply** when it clearly beats what we do now, fits with what we have, and costs nothing new or little.
-   - **Trial** when the gain is unproven. Give it a measure, a bar and a verdict date where the owning run reads
-     them; a new tactic is kept only if it proves itself (James, 2026-11-13). If nothing counts the measure yet,
-     build the count first; a trial no run can read is not a trial. For app-marketing, that place is an app
-     profile's `experiments` in app-sites, judged by `next` on its date.
-   - **Note** a marketing practice worth watching. Add a row to the practices register, with `Open question:` and
-     what to find out in its "Results back" column. The Monday research run asks it, grades it and hands it on.
-   - **Skip** with the reason in one line.
-6. **Apply.** Make each change in its owning place, the way [where ideas land](references/where-ideas-land.md)
-   says. Change the skill a routine points to, not the routine's prompt. Use `skill-writing` for any skill
-   change. A marketing change updates the marketing map in the same PR. Run each repository's tests, open the PR and
-   merge it once the checks pass. A change is done when it is in place: the merged PR, the live page or endpoint, or
-   the routine's new text in `RemoteTrigger`'s answer. For a change to a scheduled run, name the next run that will
-   show it.
-7. **Record.** Add one row to the reviews log. Log `verify` and `end` events in the activity ledger.
-8. **Report** (see [Report](#report)).
+1. **Start** an `article-intake` run in the activity ledger (`/Volumes/ssd/projects/codex/docs/activity-ledger.md`).
+2. **List the ideas before choosing.** Read the whole source, including images, threads, demos and linked steps.
+   Use the [web guide](../../docs/web-access.md) for partial reads. Reuse the open tab through proof.
+   Keep each named item visible, even when several tools do the same job. Look for ways the parts work together.
+   Check the list against the source's own sections and count. Mark unread parts open.
+3. **Find every fit.** Compare each idea with the work in [each relevant place](references/where-ideas-land.md).
+   Include skills, jobs, projects and the people who would benefit. For more than one idea or place, start
+   the [private coverage record](references/coverage.md) now. Add places as you find them.
+   - Search the reviews log by URL, name and earlier ways to solve the same problem. Reuse current proof.
+     Fill gaps in old reviews. Reopen a fair loss only when something could change the verdict.
+   - Run `scripts/inventory.sh <search words>` across the topics. Read the "Already mentions" matches.
+     Check merged work with `gh search prs --owner astrojams1 --merged "<words>" --limit 20`.
+   - Check `RemoteTrigger` `list` with `scripts/routines.py <saved answer>`. If unavailable, use the map and saved
+     pointers. Flag any live state you couldn't check.
+   - For marketing, read the system map, two weeks of Changes, the current brief and each business's `OKR.md`.
+4. **Check the difference.** Use first-hand sources for the date, claims, costs, limits and who can use each idea.
+   Check the live plan, account, quota or host it needs, such as `dig +short NS <domain>`. Save the source and date.
+   Trace what already runs from input to result. Fill gaps in setup, use, measurement or follow-up.
+   A tool on a list or a one-time fix alone can't prove a recurring need is met.
+5. **Act on each fit.** Work through the whole list, even after a win or a block.
+   - **Apply** a clear improvement across all places it fits. Wire it into the work that will use it.
+     If one shared change covers several places, check that each picks it up.
+   - **Test** every promising use whose gain is uncertain. [Launch the test](references/where-ideas-land.md#run-a-test)
+     or wire it to a verified start. Set up the decision and rollout before leaving it.
+   - **Keep** what already works when live proof shows it gives the same benefit. **Skip** a poor fit
+     with the specific reason or prior result. Group items only when the same proof and decision hold for all.
+   - **Track open work.** Fix what you can now. Put a real block, its next check and who will retry in the
+     owning run. A research question can help resolve a gap. It can't take the place of a test we can run.
+6. **Ship and check.** Follow [where ideas land](references/where-ideas-land.md). Edit the skill a routine reads
+   and use `skill-writing` for skill changes. Update the marketing map for marketing changes. Run each repo's tests,
+   open the PR and merge once checks pass. Use the merged change, live result or saved routine as proof.
+   For a scheduled change name the next run that will show it.
+7. **Account for the whole source.** Match the results to the original list and places. For a coverage record,
+   [run the check](references/coverage.md) with `python3 scripts/coverage.py FILE`. Add `--expect N` when
+   the source gives a count. Fix gaps before closing.
+   Link the proof and any open items from one row in the reviews log. Log actions, `verify` and `end`.
+   Mark a blocked review partial and continue from the missing work on the next read.
+8. **Report** to the owner in chat.
 
 ## Rules
 
@@ -96,16 +95,13 @@ are the parts whose order matters; how deep to look between them is your call.
 
 ## Report
 
-Write it for the owner in chat. Lead with the verdict in one line.
+Lead with the result. Give the cost and needs. Show how many ideas the source had and how many you covered.
+Link the private breakdown so the owner can see each verdict without reading a long chat.
 
-- **What it is:** one or two lines, with what it costs and what it needs.
-- **Verdict:** apply, trial, note or skip, and why, in a few lines.
-- **Changed:** each change with its PR or link.
-- **Trials:** each measure, bar and verdict date, and which run reads it.
-- **Left open:** each item with what unblocks it, or "nothing left open".
-- **Problems:** anything in the task or the setup that got in the way, such as a tool that would not load.
-
-Own any mistake you made and fixed.
+- **Changes.** Link each result and name the places it reaches.
+- **Tests.** Say what's live, what starts later and when. Give the measure, bar, verdict date and run that decides.
+- **Open work.** Say what will unblock each item, who picks it up and when, or say "nothing left open".
+- **Problems.** Name any setup or tool issue that affected the result. Own any mistake you made and fixed.
 
 ## Gotchas
 
