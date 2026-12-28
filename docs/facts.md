@@ -41,3 +41,5 @@ Read this before searching mail, Drive or old documents for a fact. When a run h
 ## Website addresses confirmed 2026-12-28
 
 Use https://ouro.llc/, https://astrojamsone.com/ and https://vegasmicroworks.com/ for public links. Keep astrojams1.com as an alias of astrojamsone.com. Confirmed in Squarespace Domains and the Vercel project domain assignments.
+
+Use https://vegasmoneycoaching.com/ for Money Coaching. Confirmed in Squarespace Domains and the Vercel money-coaching project on 2026-12-28.
