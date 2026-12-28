@@ -36,6 +36,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A signed-in browser disappears from the tools during a task | Real loss of access. Assuming the owner signed out is a guess. | Check which actions the connector supports. Follow the browser recovery guide and try reading the tab. If the session permits another method only on explicit request, get that request before using it. Stay within the approved controls. Check for a receipt before resuming a purchase and verify the settings afterward. | 2026-12-27 |
 | A payment app is connected in chat but the store lacks live access | A missing tool can be a local issue. The owner must do any identity check. | Check the official client’s list of connected tools in a fresh session. A command line sign-in can expire on its own. Match the live account and check whether it can take payments. A working form alone cannot prove this. Test payment, delivery, refund and loss of access in a sandbox. Keep tests out of sales. | 2026-12-27 |
 | A vendor login is missing from the available password managers | Self-made if the search stops there. The owner’s sign-in rules still apply. | Check the current session and the original activation receipt for the active registration. Verify the issuer and account privately. If the permitted sign-in method is unavailable, ask only for the specific exception or personal step needed. Never display the credential or reset it as a shortcut. | 2026-12-28 |
+| A successful run keeps asking someone to read a public page | The tool failure can be real. Leaving an available route untried is self-made. | Check the dated source record. Open the original with an available web reader or browser and check another first-hand source. Respect access controls. Correct the live output and ledger, record when to recheck and verify the next run. If still blocked, record the exact missing evidence and what can change it. | 2026-12-28 |
 
 ## Versions
 
@@ -59,6 +60,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.1.1 | 2026-12-27 | Apply the standing request during reviews of scheduled Claude work. | A successful run can still leave a needless handoff. |
 | 1.1.2 | 2026-12-27 | Check shared facts and the source of an apparent opt-out. | One engine may already hold an answer the other lacks. |
 | 1.1.3 | 2026-12-27 | Check the live browser connection after an interruption. | A browser passed its setup checks while its tabs stayed out of reach. |
+| 1.1.4 | 2026-12-28 | Check source failures inside successful reports. | A failed page read went unresolved through several published briefs. |
 
 ## Lessons
 
@@ -83,3 +85,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-27 | A connected app could search for a domain but could not renew it. | With explicit permission, the visible registrar controls worked. Check the receipt, expiry and renewal setting separately. |
 | 2026-12-27 | Asking again about the same sign-in stalled work. | Finish the sandbox checks independently. Report the live status once. |
 | 2026-12-28 | A missing vault entry hid an existing sign-in option. | Check the original activation receipt before asking the owner to recover a login. |
+| 2026-12-28 | A run marked everything done while the report asked for a page read. | Match each open item to evidence and try the available tools in the review. |
