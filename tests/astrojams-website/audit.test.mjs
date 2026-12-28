@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 
 const catalog = {
-  site: { url: 'https://astrojams-apps.vercel.app' },
+  site: { url: 'https://astrojamsone.com' },
   developer: { teamId: 'TEAM' },
   apps: [
     { appStoreId: '1', slug: 'newsworthy', name: 'Newsworthy', fullName: 'Newsworthy: Calm News', subtitle: 'World news, rated' },
@@ -41,7 +41,7 @@ test('only an app without a marketing URL of its own is told to use its page her
   const configs = [config('/code/newsworthy', '1', 'https://newsworthy.example/'), config('/code/rhythm', 2, '')];
   const { followUps, rows } = compare([row('1', 'Newsworthy: Calm News', 'World news, rated')], catalog, { apps: {} }, configs);
   assert.equal(followUps.length, 1);
-  assert.match(followUps[0], /Rhythm: set listing\.marketingUrl to https:\/\/astrojams-apps\.vercel\.app\/rhythm\/ in \/code\/rhythm\/store\/store\.json/);
+  assert.match(followUps[0], /Rhythm: set listing\.marketingUrl to https:\/\/astrojamsone\.com\/rhythm\/ in \/code\/rhythm\/store\/store\.json/);
   assert.equal(rows[0].repo, '/code/newsworthy');
 });
 
@@ -59,12 +59,12 @@ test('a nonempty support/privacy URL is reviewed instead of silently treated as 
     const result = compare([], catalog, { apps: {} }, [entry]);
     assert.equal(result.followUps.length, 1, field);
     assert.match(result.followUps[0], /support|privacy/i);
-    assert.match(result.followUps[0], /https:\/\/astrojams-apps\.vercel\.app\/rhythm\//);
+    assert.match(result.followUps[0], /https:\/\/astrojamsone\.com\/rhythm\//);
   }
   const withLinks = structuredClone(catalog);
   withLinks.apps[1].links = { support: 'https://support.example/' };
   assert.equal(compare([], withLinks, { apps: {} }, [config('/code/rhythm', '2', 'https://support.example/')]).followUps.length, 1);
-  const official = config('/code/rhythm', '2', 'https://astrojams-apps.vercel.app/rhythm/');
+  const official = config('/code/rhythm', '2', 'https://astrojamsone.com/rhythm/');
   official.listing.supportUrl = 'https://support.example/';
   assert.equal(compare([], catalog, { apps: {} }, [official]).followUps.length, 0);
   const dedicated = config('/code/rhythm', '2', 'https://rhythm.example/');
@@ -76,7 +76,7 @@ test('a nonempty support/privacy URL is reviewed instead of silently treated as 
 });
 
 test('saved local marketing metadata does not hide a different URL actually held by Apple', () => {
-  const entry = config('/code/rhythm', '2', 'https://astrojams-apps.vercel.app/rhythm/');
+  const entry = config('/code/rhythm', '2', 'https://astrojamsone.com/rhythm/');
   const actual = { ...row('2', 'Rhythm: Endless Beats', ''), marketingUrl: 'https://old-support.example/' };
   const before = compare([actual], catalog, { apps: {} }, [entry]);
   assert.equal(before.followUps.length, 1);
@@ -94,14 +94,14 @@ test('discover a linked main checkout outside the scanned code root rather than 
     const git = (...args) => execFileSync('git', ['-C', main, ...args], { stdio: 'pipe' });
     git('init');
     writeFileSync(join(main, 'app-release.config.json'), JSON.stringify({ ios: { ascAppId: '2', teamId: 'TEAM' }, storeData: 'store.json' }));
-    writeFileSync(join(main, 'store.json'), JSON.stringify({ listing: { marketingUrl: 'https://astrojams-apps.vercel.app/rhythm/' } }));
+    writeFileSync(join(main, 'store.json'), JSON.stringify({ listing: { marketingUrl: 'https://astrojamsone.com/rhythm/' } }));
     git('add', '.'); git('-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.test', 'commit', '-m', 'fixture');
     const worktree = join(code, 'feature');
     git('worktree', 'add', '-b', 'fixture-feature', worktree);
     writeFileSync(join(worktree, 'store.json'), JSON.stringify({ listing: { marketingUrl: 'https://stale.example/' } }));
     const actual = primaryConfigs(teamConfigs(code, 'TEAM')).get('2');
     assert.equal(actual.dir, realpathSync(main));
-    assert.equal(actual.listing.marketingUrl, 'https://astrojams-apps.vercel.app/rhythm/');
+    assert.equal(actual.listing.marketingUrl, 'https://astrojamsone.com/rhythm/');
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
 

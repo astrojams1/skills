@@ -1,15 +1,15 @@
 ---
 name: ouro-website
-description: Keep the Ouro apps website (https://ouro-apps.vercel.app, sites/ouro in repository astrojams1/app-sites, which it shares with the astrojams site) true to the App Store without being asked. Audit every app on Ouro LLC's App Store Connect team (team AYCDG243RJ) against the site, add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an Ouro app record is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "Ouro website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for an Ouro app.
+description: Keep the Ouro apps website (https://ouro.llc, sites/ouro in repository astrojams1/app-sites, which it shares with the astrojams site) true to the App Store without being asked. Audit every app on Ouro LLC's App Store Connect team (team AYCDG243RJ) against the site, add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an Ouro app record is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "Ouro website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for an Ouro app.
 metadata:
-  version: "1.6.2"
+  version: "1.6.3"
   ledger: ledger/LEDGER.md
 ---
 
 # Ouro website
 
 **Keep the Ouro apps website true to the App Store.** The site markets Ouro's family apps. Every app has a landing page
-at `https://ouro-apps.vercel.app/<slug>/`: the app's App Store **Marketing URL** and the link to share.
+at `https://ouro.llc/<slug>/`: the app's App Store **Marketing URL** and the link to share.
 
 Done means: every app on the team is shown or excluded with a reason, the live pages match the store, and the run is
 recorded.
@@ -77,7 +77,7 @@ Use Node 22 (`PATH=/opt/homebrew/opt/node@22/bin:$PATH` on the owner's Mac); the
   served from the built page with its result on screen.
 - **Link-preview card.** Open `sites/ouro/dist/og/<slug>.png` and check the headline, icon and status fit.
 - **Badge.** A live app shows Apple's badge. A coming-soon app says "Coming soon to the App Store" and never shows it.
-- **Live.** After deploying, `curl -s -o /dev/null -w '%{http_code}' https://ouro-apps.vercel.app/<slug>/` is 200.
+- **Live.** After deploying, `curl -s -o /dev/null -w '%{http_code}' https://ouro.llc/<slug>/` is 200.
 
 ## Rules
 

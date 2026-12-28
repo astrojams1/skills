@@ -720,7 +720,7 @@ test('log refuses an app with no profile, which check would fail', async () => {
 
 test('experiment pages are counted on their own, and a top-level one belongs to its product', () => {
   const profiles = [
-    profile({ id: 'room-planner', platform: 'web', webUrl: 'https://room-planner-silk.vercel.app', experiments: [{ id: 'winter', url: 'https://astrojams-apps.vercel.app/winter-sun/', judge: '2026-11-27' }] }),
+    profile({ id: 'room-planner', platform: 'web', webUrl: 'https://room-planner-silk.vercel.app', experiments: [{ id: 'winter', url: 'https://astrojamsone.com/winter-sun/', judge: '2026-11-27' }] }),
     profile({ id: 'lob', site: 'astrojams', siteSlug: 'lob', platform: 'web', webUrl: 'https://lob-game.vercel.app', experiments: [{ id: 'rings', url: 'https://astrojams-apps.vercel.app/lob/rings/', judge: '2026-12-11' }] }),
   ];
   assert.deepEqual(experimentPages(profiles).map(e => [e.app, e.site, e.section, e.depth]), [['room-planner', 'astrojams', 'winter-sun', 1], ['lob', 'astrojams', 'lob', 2]]);
@@ -738,7 +738,7 @@ test('experiment pages are counted on their own, and a top-level one belongs to 
 });
 
 test('the catalog search experiment counts answered agent queries from the daily rows, test loads out', () => {
-  const profiles = [profile({ id: 'nametag', site: 'ouro', experiments: [{ id: 'agent-search', url: 'https://ouro-apps.vercel.app/.well-known/search', judge: '2026-12-28' }] })];
+  const profiles = [profile({ id: 'nametag', site: 'ouro', experiments: [{ id: 'agent-search', url: 'https://ouro.llc/.well-known/search', judge: '2026-12-28' }] })];
   const report = { today: '2026-11-20', rows: [
     { day: '2026-11-19', site: 'ouro', section: '.well-known', source: 'agent:claude', n: 2 },
     { day: '2026-11-12', site: 'ouro', section: '.well-known', source: 'agent:tool', n: 1 },

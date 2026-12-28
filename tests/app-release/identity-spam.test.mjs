@@ -60,7 +60,7 @@ test('test-named listing addresses are named, and no waiver covers them', () => 
   const problems = addressProblems({
     supportUrl: 'https://giraffe-stretch-test-1.vercel.app/support',
     marketingUrl: 'https://example.com/demo2/',
-    privacyPolicyUrl: 'https://ouro-apps.vercel.app/giraffe-stretch/privacy/',
+    privacyPolicyUrl: 'https://ouro.llc/giraffe-stretch/privacy/',
   });
   assert.equal(problems.length, 2);
   assert.match(problems[0], /supportUrl .*giraffe-stretch-test-1\.vercel\.app.* contains "test"/);
