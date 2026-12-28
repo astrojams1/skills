@@ -117,7 +117,7 @@ test('the email rules stay in the skill, since cloud runs never read /Volumes/ss
     'An email goes only to a published address',
     'carries no opt-out line (James, 2026-12-04) but honours any no',
     'Every marketing email that isn\'t a reply (cold first emails, follow-ups, newsletters) ends with the business\'s postal address under the signature (James, 2026-12-06)',
-    'Pitches go only through `/api/pitches`, from the owner\'s Gmail',
+    'Pitch emails go only through `/api/pitches`, from the owner\'s Gmail',
     'A run never calls it to send',
     'never sends through the claude.ai Gmail connector'
   ], why);

@@ -1,7 +1,7 @@
 # Pitch emails
 
-A run sends individually written, truthful emails about one app to people whose published job is to hear about apps
-like it.
+Answer people who wrote. Cold app emails and follow-ups are off. Keep looking for
+[editorial invitations](discovery.md) outside mail, including for apps with no pitch queue.
 
 ## Authority
 
@@ -33,7 +33,7 @@ like it.
 | Piece | Where |
 |---|---|
 | The queue | `marketing/pitches.jsonl` in app-sites, append-only. Runs write it; a PR merges it; `npm test` checks every line with `packages/pitches/rules.mjs` |
-| The sender | `GET https://astrojams-apps.vercel.app/api/pitches` (`packages/pitches/`). It sends only what is merged, from the owner's Gmail (astrojams1@gmail.com), only in production. It sends due follow-ups, copies replies in, suppresses opt-outs and bounces, counts page visits, and holds cold email to the shared mailbox ceiling of 300 cold emails a day (James, 2026-11-12; all senders on astrojams1; Gmail's hard limit is about 500). Each answer carries `proof`: sends, replies, noes, yeses, bounce rate, follow-ups due |
+| The sender | `GET https://astrojams-apps.vercel.app/api/pitches` (`packages/pitches/`). It sends only what is merged, from the owner's Gmail (astrojams1@gmail.com), only in production. It sends due follow-ups, copies replies in, suppresses opt-outs and bounces, counts page visits, and refuses cold mail from personal Gmail (step 5). Each answer carries `proof`: sends, replies, noes, yeses, bounce rate, follow-ups due |
 | What calls it | The app-sites Pitches workflow (`.github/workflows/pitches.yml`): after a merge that changes the queue, once production serves it, and on a schedule; a Vercel cron is the backstop. A call without the send secret gets status only. A run never calls it to send |
 | Results | Neon store `app-pitches` (project `raspy-smoke-79457210`): message status, replies (redacted), suppressed addresses as hashes, visits. Never in Git |
 | Reading results | `node $R/marketing.mjs pitches [--replies] [--write]`. It only reads. `--replies` prints the text of replies to answer; `--write` appends a snapshot (states and counts, no text) to `metrics.jsonl`. If it answers 401, the clone lacks the deployed commit: `git fetch origin main` and run it again |
@@ -140,7 +140,7 @@ per app as `evidence`. Steps 3, 4 and 7 are the full run's.
    it complete. Run [voice-check](../../voice-check/SKILL.md) on each answer as you write it; the sender never holds
    an answer for the field. An automatic reply (an acknowledgement, "passed to our editors", a rarely-read inbox, a menu of other
    addresses) gets an `auto` outcome and no answer; if the sync missed a common wording, add it to `autoKind` with a
-   test. A route it names for pitches is a redirect: pitch there if it takes apps and was not the address used.
+   test. A route it names for pitches is a redirect: pitch there if the route is open under the current rules and the person has not been contacted there.
 3. **Look for coverage.** Search the web for each pitched outlet and the app's name; use an outlet's site index when
    it has one. Read the piece to confirm the app, then add an `outcome` with `kind: coverage` and its `url`.
    [Web access guide](https://github.com/astrojams1/skills/blob/main/docs/web-access.md)

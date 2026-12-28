@@ -19,6 +19,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.7.0 | 2026-12-19 | Read private feedback gaps and joint campaign results. Test the handoff offline. | A customer question can guide research without exposing the customer. |
 | 1.7.1 | 2026-12-23 | Include Astro Jams One books in the research brief and campaign checker. | A book sale has its own measure. |
 | 1.7.2 | 2026-12-28 | Compare ads with dated landing pages and demand with real queries. | Ad visibility cannot establish sales. |
+| 1.8.0 | 2026-12-28 | Look for audiences outside current channels in every business handoff. | Starting from our own channels missed other people already covering the problem. |
 
 ## Runs
 

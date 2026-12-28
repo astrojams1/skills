@@ -287,3 +287,9 @@ date changes only with its content (P-039).
 
 Check submitted sitemaps against published pages. Read the Clean Streets lookup and support events with the
 search test. Judge IRL Map against paid delivery through the existing private report.
+
+## 1.59.0 · 2026-12-28
+
+James asked for human stories and better opportunity discovery. The old selection test rewarded a page
+we could publish in a day. Discover now checks who reaches each live product's audience, even with cold
+email paused. Track a confirmed invitation separately from a published story and its effect.

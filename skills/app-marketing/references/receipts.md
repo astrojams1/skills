@@ -1,6 +1,6 @@
 # Keep the original submission evidence
 
-**Keep enough evidence to settle the first attempt.** Use this for a directory form or an IndexNow notification
+**Keep enough evidence to settle the first attempt.** Use this for an invited editorial form, a directory form or an IndexNow notification
 on either engine. Keep the shared gate and its normal ownership rules. Never make a second request for proof.
 
 ## Check the original object first
@@ -47,6 +47,12 @@ For a form, register the response listener before the click, match the exact POS
 set `endpoint` to the expected pathname without a query and return its Playwright response from `originalRequest`. For IndexNow return the single POST's fetch response.
 Use the API host as `host` and identify the notified site in `scope`. Keep the changed URLs and revision
 in the private ledger. Never combine hosts or infer one host's result from another.
+
+For an editorial form use `story-<outlet>-<app ID>` for the effect and `editorial.<outlet domain>` for the scope.
+Check past contact across the desk before acting. Record the public app ID or canonical destination as `object`.
+Append a redacted `decision` stage to the private receipt with `acknowledged: true` only for explicit confirmation.
+If an overlay can appear, check the button is reachable right before the click. Observe the request as well as
+the response, so a failed click can be distinguished from lost proof after a submission.
 
 For a directory, `object` is the canonical app ID or destination. For IndexNow it is the notified host.
 For a daily feed whose old edition was retired, verify that a later dated page is live and that the

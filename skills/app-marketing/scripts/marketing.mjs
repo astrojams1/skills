@@ -203,6 +203,21 @@ export function eventProblems(event) {
   if (event.event === 'action' && event.item === 'invent' && event.status === 'ok' && !event.experiment) {
     problems.push('an ok invent action needs experiment: the id of the idea built and released in this run (references/invent.md)');
   }
+  if (event.event === 'action' && event.item === 'discover' && ['ok', 'partial'].includes(event.status)) {
+    const d = event.discovery || {};
+    for (const key of ['audience', 'story', 'proof', 'fit', 'alternative', 'next']) {
+      if (typeof d[key] !== 'string' || !d[key].trim()) problems.push('discover needs ' + key);
+    }
+    for (const key of ['example', 'route']) {
+      if (!URL.canParse(d[key]) || new URL(d[key]).protocol !== 'https:') problems.push('discover needs https ' + key);
+    }
+    if (!['submitted', 'handoff', 'held', 'no-fit'].includes(d.decision)) problems.push('discover needs a decision');
+    if (d.decision === 'submitted' && (!event.experiment || !/^marketing\/submissions\/[a-z0-9._-]+\.jsonl$/i.test(d.receipt))) {
+      problems.push('a submission needs the experiment and private receipt path');
+    }
+    if (d.decision !== 'submitted' && !d.reason?.trim?.()) problems.push('give the reason for this decision');
+    if (d.decision === 'handoff' && !d.item) problems.push('name the handoff item');
+  }
   const text = JSON.stringify(event);
   if (text.length > MAX_LINE) problems.push('event is over 16 KiB; refer to an artifact instead');
   if (SECRET.test(text)) problems.push('event looks like it contains a secret');
@@ -497,13 +512,17 @@ export function ideaProblems(profile, name = profile.id) {
   return problems;
 }
 
-// experimentItems are the invent and judge items `next` adds for one profile; they live in no backlog.
+// experimentItems are the discovery, invent and judge items `next` adds for one profile; they live in no backlog.
 export function experimentItems(profile, now = Date.now()) {
   const invent = { id: 'invent', title: 'Invent: write new ideas, then build and release the best as an experiment', channel: 'invent', runner: 'cloud', impact: 5, effort: 3,
     repeat_days: inFlight(profile, now) ? 7 : 1, how: 'references/invent.md, "The Invent step"' };
   const judges = (profile.experiments || []).filter(x => experimentState(x, now).state === 'due')
     .map(x => ({ id: `judge-${x.id}`, title: `Judge experiment: ${x.idea} (${x.measure})`, channel: 'invent', runner: 'cloud', impact: 5, effort: 1, judgeOnly: true, how: 'references/invent.md, "Judging an experiment"' }));
-  return [invent, ...judges];
+  // The search for an audience stays due even with a site test in flight or a closed mailbox.
+  const discover = { id: 'discover', title: 'Find who already reaches this audience and work invited story leads (references/discovery.md)',
+    channel: 'discovery', runner: 'cloud', impact: 5, effort: 2, repeat_days: 7,
+    how: 'references/discovery.md. Check prior replies, receipts and verdicts. Record the source, route, decision and next read.' };
+  return [discover, invent, ...judges];
 }
 
 // ownerOptions lists the ideas that need a person or money: the report's options line for the owner.
@@ -787,6 +806,33 @@ export function passProblems(event, profiles, events, { now = Date.now(), regist
   return [`a ${pass} pass does only today's deferred or failed items and ${(PASS_ITEMS[pass] || []).map(i => `all/${i.id}`).join(', ')}; ${event.app}/${event.item} is full-run work`];
 }
 
+// A live form proves where to pitch. A private receipt proves which pitch got through.
+function discoveryEvidence(root, event, profiles, logging = false) {
+  if (event.event !== 'action' || event.item !== 'discover' || !['ok', 'partial'].includes(event.status)) return [];
+  const d = event.discovery || {};
+  const profile = profiles.find(p => p.id === event.app);
+  if (!profile) return ['discover needs one product'];
+  // Handed-off tasks can be removed after they run. Check them while logging.
+  if (logging && d.decision === 'handoff' && !profile.backlog.some(b => b.id === d.item && b.runner === 'mac')) {
+    return ['missing Mac handoff item'];
+  }
+  if (d.decision !== 'submitted') return [];
+  const trial = profile.experiments?.find(x => x.id === event.experiment);
+  if (!trial || !trial.receipt || trial.receipt !== d.receipt || !/^marketing\/submissions\/[a-z0-9._-]+\.jsonl$/i.test(d.receipt)) {
+    return ['missing experiment with this receipt'];
+  }
+  const { records: rows, problems } = loadJsonl(join(root, d.receipt), 'receipt');
+  const first = rows[0];
+  const object = profile.appStoreId || profile.webUrl?.replace(/\/$/, '');
+  if (problems.length || !object || first?.stage !== 'prepared' || first.object !== object ||
+      d.receipt !== 'marketing/submissions/' + first.effect + '.jsonl' ||
+      !rows.some(r => r.stage === 'decision' && r.acknowledged === true && r.effect === first.effect &&
+        r.scope === first.scope && r.job === first.job && r.slot === first.slot && r.host === first.host)) {
+    return ['no acknowledged receipt for this product'];
+  }
+  return [];
+}
+
 // appendEvent stamps, validates and appends one event.
 export function appendEvent(root, input, { registry } = {}) {
   const event = { v: 1, ts: new Date().toISOString(), skill: 'app-marketing', ...input };
@@ -795,7 +841,7 @@ export function appendEvent(root, input, { registry } = {}) {
     event.browser = browserEnd(event, events);
   }
   const profiles = loadProfiles(root);
-  const problems = eventProblems(event);
+  const problems = [...eventProblems(event), ...discoveryEvidence(root, event, profiles, true)];
   if (event.event === 'end' && !event.corrects && runnerOf(event)) {
     const run = events.filter(e => e.run_id === event.run_id);
     if (run.some(e => e.event === 'end')) problems.push('run already ended. Use corrects for a correction or a new run ID for a follow-up');
@@ -843,7 +889,7 @@ async function cmdCheck(root) {
   problems.push(...ledger.problems);
   const corrected = correctedLines(ledger.records);
   problems.push(...corrected.problems);
-  ledger.records.forEach((e, i) => { if (!corrected.fixed.has(i)) eventProblems(e).forEach(p => problems.push(`ledger line ${i + 1}: ${p}`)); });
+  ledger.records.forEach((e, i) => { if (!corrected.fixed.has(i)) [...eventProblems(e), ...discoveryEvidence(root, e, profiles)].forEach(p => problems.push(`ledger line ${i + 1}: ${p}`)); });
   const ids = new Set(profiles.map(p => p.id));
   ledger.records.forEach((e, i) => { if (!corrected.fixed.has(i) && e.app && e.app !== 'all' && !ids.has(e.app)) problems.push(`ledger line ${i + 1}: unknown app ${e.app}`); });
   const families = loadFamilies();
