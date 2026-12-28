@@ -95,3 +95,9 @@ Append a row each time.
 | 2026-12-21 | NextAfter experiment library (nextafter.com/experiments) | Added, B | Fundraising A/B tests with sample, confidence and conversion per arm; one consultancy's tests, so two of them never count as independent |
 | 2026-12-21 | CMO-Bench (arXiv 2612.22656) and Hong and Kumar (arXiv 2612.11474) | Added, strong | Agents doing marketing work, scored against practitioners and real markets |
 | 2026-12-21 | thieme-connect.com, support.upwork.com, papers.ssrn.com, uschamber.com, facebook.com/ads/library | Unreadable | Bot checks or 403 on 2026-12-21; Upwork's automation rules need a browser |
+| 2026-12-28 | Sales.co research pages (sales.co/research) | Added, B | Over 1.3 million first emails, each table repeated without the largest sender; pages are updated weekly, so quote the live figure and its date |
+| 2026-12-28 | Cambridge Behavioural Public Policy, open articles | Added, strong | Randomized trials of take-up emails, readable in full |
+| 2026-12-28 | Sistrix and StudioHawk, SmartRanking page-type studies | Added, A for visibility and B | Dates and samples stated; the agencies use their own clients |
+| 2026-12-28 | NCBI's API for PubMed and PMC | Added | Reads abstracts and open papers when the web pages show a bot check |
+| 2026-12-28 | Puzzle Inbox "Gmail policy update" page | Weak | Claims a new bulk limit that Google's own page contradicts |
+| 2026-12-28 | support.patreon.com, patreon.com, adjust.com, softwareadvice.com, thieme-connect.de, searchengineland.com, indiehackers.com, researchgate.net | Unreadable | 403, 429 or bot checks on 2026-12-28 (Patreon for the fourth week) |

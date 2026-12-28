@@ -275,3 +275,10 @@ did not know held the Reply waiting issue open until someone sent an answer. One
 A later sighting reopens a standing request for review. A generic sign-in request alone cannot put a task
 on the owner. The old request outlived the releases. The Mac pass now records core before carried work
 and counts only the Shorts stage in its own ledger. Two quiet stages had inherited earlier browser calls.
+
+## 1.58.14 · 2026-12-28
+
+From the research brief of 2026-12-28. A verdict now quotes the bar recorded at launch and holds to it both ways,
+because strong models turn down real wins as well as catching false ones (P-068). A listing rewrite keeps the exact
+phrases that already rank (P-069). Search reads check for spam updates and ignore pre-announcements, and a guide's
+date changes only with its content (P-039).
