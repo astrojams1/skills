@@ -54,6 +54,20 @@ Look in at least four kinds each week.
    our apps sit in (Family and pets, Food and nutrition, Gaming). It counts only breakouts: C for a hook, B at best
    for a format two independent sources also back.
 
+## Compare offers and demand
+
+When a business needs to compare offers (P-044, P-067), look up a direct competitor in the market it serves.
+Use [Google](https://adstransparency.google.com/) by domain, [Meta](https://www.facebook.com/ads/library/)
+by advertiser or [LinkedIn](https://www.linkedin.com/ad-library/home) for a business buyer.
+[TikTok Top Ads](https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en) shows selected examples.
+Read the landing page too. Compare the offer with a dated [Wayback](https://web.archive.org/) copy.
+Save the country, dates, links and what changed. If blocked, use another public source and state the gap.
+Ad age, a selected clip or an unchanged headline alone earns C. None shows sales.
+
+For seasonal demand, compare the terms together in [Google Trends](https://trends.google.com/trends/)
+for the same place and dates. Its index shows relative interest. Check the site's actual queries and paid outcomes.
+Give the business the evidence and the unresolved question. Use its existing test if it already measures the difference.
+
 ## Sources added or marked weak
 
 Append a row each time.
@@ -101,3 +115,4 @@ Append a row each time.
 | 2026-12-28 | NCBI's API for PubMed and PMC | Added | Reads abstracts and open papers when the web pages show a bot check |
 | 2026-12-28 | Puzzle Inbox "Gmail policy update" page | Weak | Claims a new bulk limit that Google's own page contradicts |
 | 2026-12-28 | support.patreon.com, patreon.com, adjust.com, softwareadvice.com, thieme-connect.de, searchengineland.com, indiehackers.com, researchgate.net | Unreadable | 403, 429 or bot checks on 2026-12-28 (Patreon for the fourth week) |
+| 2026-12-28 | Public ad libraries, Wayback and Google Trends | Added | Check dated offers and seasonal demand. Sales need their own evidence. |

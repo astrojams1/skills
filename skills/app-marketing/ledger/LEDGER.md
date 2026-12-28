@@ -282,3 +282,8 @@ From the research brief of 2026-12-28. A verdict now quotes the bar recorded at 
 because strong models turn down real wins as well as catching false ones (P-068). A listing rewrite keeps the exact
 phrases that already rank (P-069). Search reads check for spam updates and ignore pre-announcements, and a guide's
 date changes only with its content (P-039).
+
+## 1.58.15 · 2026-12-28
+
+Check submitted sitemaps against published pages. Read the Clean Streets lookup and support events with the
+search test. Judge IRL Map against paid delivery through the existing private report.
