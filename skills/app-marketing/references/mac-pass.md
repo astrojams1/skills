@@ -74,13 +74,15 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    line asks for with `ledger.py add --skill site-refresh`, through a merged PR.
    For each monthly read, also check **Sitemaps** for failed fetches or missing public pages.
    Compare with the published XML and fix the source. Allow for Google's last read date.
-   On Clean Streets' `sweeping-today` check, read the same dates in Google Analytics under Reports → Engagement → Events.
+   When the Clean Streets `sweeping-today` test is due, read the same dates in Google Analytics under Reports → Engagement → Events.
    Count `sweep_lookup`, `sweep_quote_click` and `sweep_patron_click`. Check the live tag if a row is missing.
    Only booked work and actual contributions count toward revenue. Use the bar in the private ledger.
+   If the January 4 sample is too small, record the January 11 retry as due in the same ledger.
    From 2027-01-03 until recorded, judge `okr:new:irlmap/welcome-bag` in the map repo. Expected lift is one paid delivery.
    Read `docs/campaign.md` on the latest master. With Node 22 and the weekend dependencies installed, run
    `python3 /Volumes/ssd/projects/map/bin/campaign-report.py 2026-12-27` from the repo root.
-   Check the guide's Search Console clicks alongside the private totals. Apply the campaign's original decision rules.
+   Apply both decisions in that file. Check the print guide's clicks separately from paid deliveries.
+   On or after January 10, finish any inconclusive guide check from January 3.
    Merge the verdict and next action into that file. Retry any missing read on the next pass.
    Then `marketing.mjs lifetime --write`: first-time downloads since launch, the count the owner's goal uses
    (2026-11-18: 1,000 lifetime across Ouro and astrojams). It says "a floor" while Apple's snapshot is not ready.
