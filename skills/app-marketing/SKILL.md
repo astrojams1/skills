@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Finds reporters and creators who cover each audience and works invited stories. Cold app mail stays off. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.59.1"
+  version: "1.59.2"
   ledger: ledger/LEDGER.md
 ---
 
@@ -57,7 +57,7 @@ also holds the app's `rules` and the owner's `decisions`.
 - **Read Newsworthy's messaging first.** Before writing Newsworthy copy, read `docs/product-messaging.md` in the public
   repository astrojams1/newsworthy.
 - **Find who already reaches the audience.** Follow [Discover](references/discovery.md) on fresh leads and each
-  weekly `discover` item. Check real stories across product types, even when mail is closed.
+  weekly `discover` item. Start with Monday's handoff. Work the product leads even when mail is closed.
 - **Write missing profiles first.** `next` lists a `profile-<id>` item for each live store app with none. Add an app by
   writing `marketing/apps/<id>.json`; `check` validates it.
 - **Market every live product, web ones too (James, 2026-11-12).** A product that runs only in a browser gets

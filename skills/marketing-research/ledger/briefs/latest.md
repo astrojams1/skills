@@ -34,6 +34,28 @@ Grades follow `references/sources.md`: A is a first-hand result with a method, B
    - P-065, P-070. [closing line](https://sales.co/research/cold-email-call-to-action),
      [by industry](https://sales.co/research/cold-email-reply-rates-by-industry)
 
+## Customer paths
+
+December 28 follow-up. These are direct checks of public pages, separate from the morning's research counts.
+They establish what someone can see. The proposed effects still need testing.
+The first shared decision is which address people should remember and pass on. Compare the landing page,
+share link and final destination. Check [the preferred address](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
+and [moves between sites](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+before buying more names or promoting more links.
+
+| Goal | What a customer can do | Best next move and why | What would tell us |
+|---|---|---|---|
+| apps | A reader can find [Newsworthy](https://astrojamsone.com/newsworthy/) on the catalog and open a separate reader. | Keep a recognizable name across that trip. A shared address can serve several apps. Give writers a tested deep link. | Check a shared link on a phone, then referral visits and first downloads. |
+| app-reviews | A grown-up can reach the [review link from support](https://ouro-apps.vercel.app/giraffe-stretch/support/). | Preserve that path as addresses change before adding more requests. | Verify the app ID and review action. Compare new ratings with unchanged apps. |
+| pipsqueak | A clinician can [try a sample plan](https://pipsqueakspeech.com/for-slps/) before adding a student. | Check the jump from a sample to sending a first plan before seeking more signups. | Test with sample data. Measure first plans and active clinicians separately. |
+| cleanstreets | A neighbor can [see dated photos](https://www.cleanstreets.io/#photos) and a buyer can request a quote. | Give neighbors a local example and building managers the quote route. Their decisions differ. | Read recurring gifts and signed work separately. |
+| vegas | A [public buyer](https://vegasmicroworks.com/public-buyers/) can ask for a quote on a small job. | Compare the direct quote route with the general site. Check what proof a buyer can forward. | Count replies describing a real bill and bids won. |
+| money-coaching | A young worker can [apply on a phone](https://money-coaching-eight.vercel.app/#apply). | Verify the handoff from a workforce partner to that form before spending on traffic. | Compare eligible completions with partner visits. |
+| books | A [Why Yoga reader](https://astrojamsone.com/why-yoga/) can choose a free essay or a paid edition. | Check if someone who starts in the reader can identify the author and find the same edition. | Follow an essay link and both purchase links. Read paid copies separately. |
+| newsworthy | The app page has an instruction for agents and a [public brief](https://newsworthy-indol.vercel.app/llms.txt). | Test whether the instruction reaches a usable source before adding another listing. | Distinguish a fetch from the first reported send and a return on another day. |
+| irlmap | A couple can [print a sample and open the guest view](https://irlmap.com/guide). | Try the printed card with a guest's phone. A legible map and working scan matter before promotion. | Check the destination after an edit. Count paid maps delivered separately from scans. |
+| ouro-bulletin | An agency can open a [self-hosted license order](https://ouro-bulletin.vercel.app/order.html). | Check that a buyer can distinguish a license from a managed service and reach the right contact. | Verify the inquiry path and read signed agreements or paid licenses. |
+
 ## Sessions
 
 ### Agents at work

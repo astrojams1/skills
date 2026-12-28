@@ -45,7 +45,10 @@ Do it for every app `next` names, in the same run.
    A change of title or outlet alone does not make a new idea. Check prior failures and say what changed. At least one comes from the brief's "Apps"
    handoff, or from a brief finding that fits the app better; keep its tag (`source: "research:YYYY-MM-DD#P-NNN"`) on
    the idea and on any experiment built from it, so the research run can read the result back.
-4. **Score each honestly:** `reaches` (who), `size` (about how many, with where the number came from), `effort` (1 to
+4. **Compare before scoring.** Check the leading idea against the basic fix in the weekly brief.
+   Surface the strongest paid choice under step 8 even when a free test can ship first. For a shared
+   need, record one option and name all the products it serves. Check the prior decision and what we own.
+   **Score each honestly:** `reaches` (who), `size` (about how many, with where the number came from), `effort` (1 to
    5), `moves` (the one number it should move, such as page visits, downloads, sign-ups or links in), and `pattern` (a
    catalog name, or `new`).
 5. **Launch the strongest test now.** Compare expected gains on the goal per effort, who can reach the audience

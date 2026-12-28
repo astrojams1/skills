@@ -13,6 +13,7 @@ Usage: python3 tests/test_marketing_research_docs.py [repository root]
 import datetime
 import re
 import sys
+import runpy
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -59,6 +60,7 @@ def problems(root: Path):
     starts = {business(name): datetime.date.fromisoformat(week)
               for name, week in re.findall(r"^\| ([^|]+?) \(since (\d{4}-\d{2}-\d{2})\) \| `astrojams1/",
                                            section(brief_md, "The businesses") or "", re.M)}
+    path_problems = runpy.run_path(str(skill / "scripts/check_paths.py"))["problems"]
     out = []
     if not names:
         out.append("references/brief.md: the businesses table lists no `astrojams1/<repo>` rows")
@@ -96,6 +98,8 @@ def problems(root: Path):
             out.append(f"{rel}: report real reads, cases and source types, and link the evidence")
         if not QUESTIONS.search(text):
             out.append(f'{rel}: keep the heading "## Questions for next week" (step 3 reads it with sed)')
+        if path.stem >= "2026-12-28":
+            out.extend(f"{rel}: {msg}" for msg in path_problems(text))
         given = handoffs(text)
         for name in names:
             if name in starts and day < starts[name]:

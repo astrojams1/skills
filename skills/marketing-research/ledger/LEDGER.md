@@ -20,6 +20,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.7.1 | 2026-12-23 | Include Astro Jams One books in the research brief and campaign checker. | A book sale has its own measure. |
 | 1.7.2 | 2026-12-28 | Compare ads with dated landing pages and demand with real queries. | Ad visibility cannot establish sales. |
 | 1.8.0 | 2026-12-28 | Look for audiences outside current channels in every business handoff. | Starting from our own channels missed other people already covering the problem. |
+| 1.9.0 | 2026-12-28 | Start from each buyer and verify coverage against the growth plan. Compare basic needs and paid choices with new channels. | A search led by existing tactics could miss an entire decision. |
 
 ## Runs
 
@@ -32,6 +33,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 2026-12-14 | 2026-12-14, cloud | 104 (some rereads of last week's pages) | 36 | 21 ideas (apps 2, Vegas Microworks 3, money coaching 3, Clean Streets 4, Pipsqueak 3, plus 2 cross-business handoffs); 1 skill change made here (app-marketing 1.50.2) | apps: 42 tagged ideas, none shipped; Vegas placement check handed to the outreach routine, EXP-014 read Dec 15; money coaching `one-question-replies` verdict Dec 14, placement check an owner option (test mailboxes); Clean Streets neighbor note shipped (Dec 21); Pipsqueak GTM-008 first human reply, pooled read Dec 18. None kept or retired yet | skills#488 | nothing left open by this run (money coaching's placement check waits in its own register for two test mailboxes) |
 | 2026-12-21 | 2026-12-21, cloud | 102 | 44 | 10 ideas (apps 2, Vegas Microworks 2, money coaching 1, Clean Streets 3, Pipsqueak 1, plus 1 owner option) and 2 cross-business handoffs; 1 skill change made here (app-marketing 1.54.1) | P-028 retired at Vegas Microworks, money coaching and Clean Streets (no search visitors, so untested); P-021 and P-054 switched off at Pipsqueak; P-050 retired (Dec 14 and 15); P-060 stopped (Upwork bars automation); P-059 and P-045 shipped at apps, judged Dec 28 to 31; none kept yet | skills#546 | nothing left open |
 | 2026-12-28 | 2026-12-28, cloud | 241 (many in part or through a page reader) | 77 | 10 ideas (apps 2, books 1, Vegas Microworks 2, money coaching 1, Clean Streets 3, Pipsqueak 1), 1 owner option, 1 app-release heads-up and 2 cross-business handoffs; 1 skill change made here (app-marketing 1.58.14) | P-047 and P-042 stopped at Clean Streets; P-058's first version retired at money coaching, its second judged Dec 28; P-064, P-065 and P-063 running; P-059 reads start Dec 29; none kept yet | skills#645 | nothing left open |
+| 2026-12-28 | 2026-12-28, Codex follow-up | Direct path checks added separately | No new lift study | Added the customer paths to the existing brief. The growth review takes the decisions. | See the private growth review for the next check. | This week’s skill update | Domain moves still in progress |
 
 ## Lessons
 

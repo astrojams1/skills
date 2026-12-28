@@ -6,7 +6,13 @@ The Mac pass handles work that needs the browser or the inbox.
 
 ## Find the story
 
-Start with the current goal, the private brief and earlier verdicts. Look through release notes, tester
+Read the [weekly brief](../../marketing-research/ledger/briefs/latest.md) once in the full run.
+Use its customer paths and Apps handoff even when Invent is resting. Research compares audiences
+and basic fixes across the business. Here, use that work to find the specific editor, partner or creator.
+Reuse verified examples and outlet checks. Search only for a missing fit or changed evidence.
+If the handoff is late or misses a product, work from current facts and flag the gap in the report.
+
+Check the current goal, the private brief and earlier verdicts. Look through release notes, tester
 feedback and the maker's own account. Who hit a problem? What changed after they tried it?
 What could an outsider see, hear or test? Check the facts and the app's rules before writing.
 Keep family and clinical details private. Use a demo with adults and sample data.
