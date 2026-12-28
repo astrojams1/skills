@@ -11,15 +11,15 @@ on the Mac. A cloud session sees only the repositories it cloned, so it lists th
 | A rule every agent should follow on every project | `/Volumes/ssd/AGENTS.md`, one short rule with a link to a reference doc | Each skill separately |
 | A rule for one repository | That repository's `AGENTS.md` | `/Volumes/ssd/AGENTS.md` |
 | When or how often something runs | The routine or automation's schedule | The skill's text |
-| A marketing tactic for one business | That business's ideas and experiments register, as a trial | The shared skills |
-| A marketing practice that is new and unproven | A row in `skills/marketing-research/ledger/practices.md` | A business register, until graded |
+| A promising marketing tactic | Each business where it fits, through the trial that business runs | A list of ideas alone |
+| A marketing question we can't test yet | The "Results back" column in `skills/marketing-research/ledger/practices.md`, with `Open question:` and the fact needed | A claim that a trial is running |
 | A product, site or app | That repository, through a PR | A skill |
 | Data, research or notes with no repository | `/Volumes/ssd/projects/<project>/` | The internal drive |
 
 ## Work in a worktree
 
-A scheduled run may be working in any repository's main checkout. Make each change in a new worktree off
-`origin/main`, never in that checkout, and remove it after the merge (`/Volumes/ssd/AGENTS.md`, "Storage").
+A scheduled run may be working in any repository's main checkout. Start a new worktree from the remote
+default branch, usually `origin/main`. Remove it after the merge (`/Volumes/ssd/AGENTS.md`, "Storage").
 
 ## Skills
 
@@ -58,10 +58,37 @@ A scheduled run may be working in any repository's main checkout. Make each chan
 
 ## Marketing
 
-Read `docs/marketing-system.md` in the skills repository first. Any change to what runs, when, on which engine, from
-which file, or with which register, sender or rule updates the map and adds a Changes line in the same PR. Mailbox
-rules for the personal Gmail are in `/Volumes/ssd/AGENTS.md`, "Email". Every idea follows each business's own rules
-and "Never" list.
+Read `docs/marketing-system.md` in the skills repository first. Update the map and its Changes log in the same PR
+for changes to jobs, times, engines, files, registers, senders or rules. For work in another repo, link the map PR
+from that repo's PR. Follow the personal Gmail rules in `/Volumes/ssd/AGENTS.md`, "Email", and each business's
+own rules and "Never" list.
+
+For a question only research can answer, name the business and what would let it act. The Monday research run
+reads `Open question:` in the register. Keep the question open until it has an answer. Run any feasible tests now.
+
+## Run a test
+
+Give each promising use a fair test (James, 2026-12-28). Use the project's own experiment record and decision
+process. A list in the intake review can't run a test.
+
+1. **Choose the comparison.** State what changes, for whom and why it should help. Use a baseline or control,
+   an outcome that matters to the project, a bar for success and a verdict date. Check past tests for the same
+   idea under other names. Recover missing counts when a prior test couldn't tell.
+2. **Make it work.** Build the change and any missing measurement. Check the real counter and the path from
+   exposure to outcome. Keep test traffic out of the results. Start independent tests now. If tests could
+   mask each other's effects, use separate groups or put the later starts on the owning run's calendar.
+3. **Prove the handoff.** Show that the change is live or that the run can start it on a set date or trigger.
+   Verify the run sees the work and can read the result when due. If no run owns it, wire up the missing
+   follow-up within the owner's rules. Show the saved task, due list or a dry run. If that fails, fix it
+   or record what blocks it. A suggestion to revisit later leaves the work open.
+4. **Set up the decision.** Put the next actions where the run will read them. On a win, roll out to the other
+   places the evidence covers and check each one. Where conditions differ, set up the next test. On a loss,
+   stop or undo the change. If the data can't settle it, name the missing evidence and the next check.
+
+For marketing, tag the effort with `okr:` and the expected lift on the business's key metric. The first verdict
+falls within seven days of launch (James, "Marketing" in `/Volumes/ssd/AGENTS.md`). For app marketing use the
+profile's `experiments` in app-sites. [Invent and judge](../../app-marketing/references/invent.md) explains
+how `next` picks up each `judge-<id>` on its date. Follow the business's existing test and release rules.
 
 ## Projects
 
