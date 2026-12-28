@@ -2,7 +2,7 @@
 name: app-release
 description: Build, upload, submit and release an Expo app to the Apple App Store and Google Play end to end from the owner's Mac, with local Xcode and Gradle builds, store API scripts, 1Password credentials and a persistent release ledger. Covers TestFlight, App Review and rejections, Play tracks and listings, Game Center and pricing. Use for any App Store, TestFlight, App Review, Google Play, Play Console, store listing, store screenshot, store icon or release request, when onboarding a new app to the stores, when resuming a release across sessions, when an app needs its Send Feedback control or another shared app standard, or when asked to change how app releases or this skill work.
 metadata:
-  version: "2.45.5"
+  version: "2.45.6"
 ---
 
 # App release
@@ -68,7 +68,7 @@ For an app with none of this yet, follow "Onboarding a new app" in [config](refe
 | Play listing and console | `play.mjs listing`, `images`; App content and production access in the console ([android](references/android.md)) |
 | Update recheck | Every update, as below and "Every update" in [media](references/media.md) |
 | Release | Every app releases on approval, with no device check; Apple publishes it. Production in Play Console |
-| Website | Once the record and listing exist, after each submission, on release, and when name, subtitle, copy or screenshots change. Ouro LLC (`ios.teamId` `AYCDG243RJ`): `ouro-website`; `listing.marketingUrl` is `https://ouro-apps.vercel.app/<slug>/`. Personal James Thompson team (`CWQ9AWJF8T`): `astrojams-website`; an app without its own site uses `https://astrojams-apps.vercel.app/<slug>/` |
+| Website | Once the record and listing exist, after each submission, on release, and when name, subtitle, copy or screenshots change. Ouro LLC (`ios.teamId` `AYCDG243RJ`): `ouro-website`; `listing.marketingUrl` is `https://ouro.llc/<slug>/`. Personal James Thompson team (`CWQ9AWJF8T`): `astrojams-website`; an app without its own site uses `https://astrojamsone.com/<slug>/` |
 
 **Every update of every app** after the first release:
 

@@ -1800,7 +1800,10 @@ export function visitTotals(report, profiles, excluded = []) {
 }
 
 // The counter's site key for each host of the two apps sites; a web product's own host is its profile id.
-const SITE_HOSTS = { 'astrojams-apps.vercel.app': 'astrojams', 'ouro-apps.vercel.app': 'ouro' };
+const SITE_HOSTS = {
+  'astrojamsone.com': 'astrojams', 'astrojams1.com': 'astrojams', 'ouro.llc': 'ouro',
+  'astrojams-apps.vercel.app': 'astrojams', 'ouro-apps.vercel.app': 'ouro',
+};
 // experimentPages: every experiment with a page URL, as the counter keys it (site, path, first path segment).
 export function experimentPages(profiles) {
   return profiles.flatMap(p => (p.experiments || []).flatMap(e => {

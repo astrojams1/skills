@@ -296,5 +296,9 @@ email paused. Track a confirmed invitation separately from a published story and
 
 ## 1.59.1 · 2026-12-28
 
+Read links on ouro.llc, astrojamsone.com and astrojams1.com under the same sites as their earlier Vercel links. This keeps experiments comparable when the public addresses change.
+
+## 1.59.2 · 2026-12-28
+
 Use the weekly research handoff even when Invent rests. Verify a specific lead and bring shared
 purchases to the options line once. A new search must add evidence.

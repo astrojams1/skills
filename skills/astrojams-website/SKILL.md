@@ -1,15 +1,15 @@
 ---
 name: astrojams-website
-description: Keep the astrojams apps website (https://astrojams-apps.vercel.app, sites/astrojams in repository astrojams1/app-sites, which it shares with the Ouro site) true to the App Store without being asked. Audit every app on the owner's personal James Thompson App Store Connect team (team CWQ9AWJF8T), add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an app record on the personal team is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "astrojams website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for a personal-team app.
+description: Keep the astrojams apps website (https://astrojamsone.com, sites/astrojams in repository astrojams1/app-sites, which it shares with the Ouro site) true to the App Store without being asked. Audit every app on the owner's personal James Thompson App Store Connect team (team CWQ9AWJF8T), add or exclude new apps, flip "Coming soon" to the App Store badge on release, refresh names, subtitles, copy, screenshots, icons and theme colours, and deploy. Use whenever an app record on the personal team is created, uploaded, submitted, approved, released, renamed or its listing or screenshots change; when the "astrojams website needs an update" issue opens; when someone asks whether the site is current or to change its pages, copy or design; and at the end of any app-release run for a personal-team app.
 metadata:
-  version: "1.5.2"
+  version: "1.5.3"
   ledger: ledger/LEDGER.md
 ---
 
 # astrojams website
 
 **Keep the astrojams apps website true to the App Store.** The site markets every app on the owner's personal James
-Thompson App Store team. Every app has a landing page at `https://astrojams-apps.vercel.app/<slug>/`, the link to share.
+Thompson App Store team. Every app has a landing page at `https://astrojamsone.com/<slug>/`, the link to share.
 An app without a website of its own uses that page as its App Store **Marketing URL**. An app with its own site keeps
 it, and its page here links to it.
 
@@ -77,7 +77,7 @@ Use Node 22 (`PATH=/opt/homebrew/opt/node@22/bin:$PATH` on the owner's Mac); the
   rules.
 - **Link-preview card.** Open `sites/astrojams/dist/og/<slug>.png` and check the headline, icon and status fit.
 - **Badge.** A live app shows Apple's badge. A coming-soon app says "Coming soon to the App Store" and never shows it.
-- **Live.** After deploying, `curl -s -o /dev/null -w '%{http_code}' https://astrojams-apps.vercel.app/<slug>/` is 200.
+- **Live.** After deploying, `curl -s -o /dev/null -w '%{http_code}' https://astrojamsone.com/<slug>/` is 200.
 
 ## Rules
 
