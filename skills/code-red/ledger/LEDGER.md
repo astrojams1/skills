@@ -37,11 +37,14 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A payment app is connected in chat but the store lacks live access | A missing tool can be a local issue. The owner must do any identity check. | Check the official client’s list of connected tools in a fresh session. A command line sign-in can expire on its own. Match the live account and check whether it can take payments. A working form alone cannot prove this. Test payment, delivery, refund and loss of access in a sandbox. Keep tests out of sales. | 2026-12-27 |
 | A vendor login is missing from the available password managers | Self-made if the search stops there. The owner’s sign-in rules still apply. | Check the current session and the original activation receipt. Match the login ID and recipient for the active registration. Check for an authorized help desk route before stopping. With the owner’s approval to reset, open the official recovery form and enter the verified identifiers. Leave any private challenge open for the owner. Verify the saved login and the requested account change separately. Never guess a recovery answer or display a secret. | 2026-12-28 |
 | A successful run keeps asking someone to read a public page | The tool failure can be real. Leaving an available route untried is self-made. | Check the dated source record. Open the original with an available web reader or browser and check another first-hand source. Respect access controls. Correct the live output and ledger, record when to recheck and verify the next run. If still blocked, record the exact missing evidence and what can change it. | 2026-12-28 |
+| A run finds a bug in its own script, reports it and asks whether to fix it | Self-made: the run rules already say to fix what it finds | Fix it in the same run with a test, rehearse on a copy with live data, merge, then report. Look for worse cases of the same bug | 2026-12-28 |
+| A step is marked for a Mac session on every report, for weeks | Self-made when no scheduled Mac job carries it | Search the Mac jobs for the step. If none names it, add it to one with the check that shows it is done and the owner's approval. Then confirm in that job's next run | 2026-12-28 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.1.5 | 2026-12-28 | Solutions for asking before fixing a found bug and for a Mac step no job carries | The owner had to say “code red” to get both moving |
 | 1.0.13 | 2026-12-24 | Restore the Claude CLI through the signed-in account and verify the cloud read | The web list alone lacked two model settings |
 | 1.0.11 | 2026-12-23 | Solution for a platform's own promotion label | A finished video waited for an approval the owner said it didn't need |
 | 1.0.10 | 2026-12-23 | Allow a sub-agent to submit an approved form without a second field-by-field audit | The owner asked for approval to carry over when the task changes hands |

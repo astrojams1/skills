@@ -253,5 +253,12 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    When it is due, read `<folder>/skills/vegas-microworks-marketing/SKILL.md` from this pass's export and follow
    "A run". Give it the run id `vmw-weekly-<UTC time>`, such as `vmw-weekly-20261118T143000Z`. It reports in its own
    format, after the app pass's report.
+4. **Clean Streets: publish its Meta app.** Due each day until it is done. In the Clean Streets checkout, run
+   `python3 scripts/public_check.py app-mode`. An `OK` line means it is live: skip this job. On a development mode
+   warning, open `https://developers.facebook.com/apps/2006835820243593/go_live/` in the owner's signed-in Chrome,
+   press Publish and run the check again. The owner approved this on 2026-12-28. Change no other app setting. If Meta
+   asks for his password, a code or a new requirement, log the exact screen and stop. Facebook posting resumes by
+   itself in the next Clean Streets field-updates run.
+
 The separate [Upwork trial report](../../../docs/marketing-system.md#what-runs-and-when) handles Vegas proposals.
 Leave it to that job so a late app pass cannot delay or repeat a proposal.

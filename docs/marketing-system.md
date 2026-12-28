@@ -181,6 +181,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-28 | Claude | The Mac pass carries one Clean Streets step: publish its Meta app, so its Facebook posts become public. No Mac job had picked it up since November. | [Mac pass](../skills/app-marketing/references/mac-pass.md#other-mac-jobs-this-task-carries) |
 | 2026-12-28 | Codex | Added a separate Search Console check for the fourteen Why Yoga essays on the reader site. | [Daily book check](https://github.com/astrojams1/books/blob/main/marketing/README.md) and [reader](https://books-liard-three.vercel.app/) |
 | 2026-12-28 | Codex | Aligned preferred addresses and added missing previews to existing pages across six sites. | app-sites standalone pages, Vegas Microworks public pages, Money Coaching public metadata, Clean Streets and OURO Bulletin storefront links |
 | 2026-12-28 | Codex | Read current coaching searches in the verified vegasmoneycoaching.com property. Google accepted all 37 URLs in its sitemap. Keep the earlier property for historical searches. | [Search Console](https://search.google.com/search-console/sitemaps?resource_id=https%3A%2F%2Fvegasmoneycoaching.com%2F) · [Coaching links](https://github.com/astrojams1/skills/pull/652) |
