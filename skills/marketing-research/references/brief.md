@@ -14,6 +14,12 @@ Read on YYYY-MM-DD. Sources read: N (case studies with numbers: N). Kinds: resea
 
 1. **Finding in one line.** Grade A. Who, when, what they did, what happened. [link]
 
+## Customer paths
+
+| Goal | What a customer can do | Best next move and why | What would tell us |
+|---|---|---|---|
+| project-id | Buyer and [step checked](https://example.org/) | Choice over the alternative and reason | Check and outcome |
+
 ## Sessions
 
 Every finding worth keeping, grouped by theme (agents at work, AI search, email, video, app stores, local business,
@@ -47,6 +53,24 @@ What we still want to know, and why.
 ```
 
 A new business with a marketing skill gets its own heading here and a row in the table below the week it starts. Mark the first Monday as `(since YYYY-MM-DD)` to preserve earlier briefs.
+
+## Check coverage
+
+Use one row per current project ID from the growth plan. A business may have several goals.
+Give public evidence of a real step or an unresolved question, the choice and the next measure.
+Keep private details, names of leads, costs and unannounced products in the private report.
+For a private check, link the private register without quoting it. These rows cover shared
+goals and projects without a dedicated run. A business handoff names the person or run that acts.
+
+From the skill folder, run the check with a private checkout or pipe the plan to it.
+
+```sh
+gh api repos/astrojams1/growth-okrs/contents/okrs.json --jq .content | base64 -d | python3 scripts/check_paths.py -
+```
+
+With the file on hand use `python3 scripts/check_paths.py /path/to/private/okrs.json`.
+If access fails, use the marketing map and the last verified plan. Report any unverified coverage.
+Never copy the private file into this repository.
 
 ## The businesses
 

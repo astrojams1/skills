@@ -293,3 +293,8 @@ search test. Judge IRL Map against paid delivery through the existing private re
 James asked for human stories and better opportunity discovery. The old selection test rewarded a page
 we could publish in a day. Discover now checks who reaches each live product's audience, even with cold
 email paused. Track a confirmed invitation separately from a published story and its effect.
+
+## 1.59.1 · 2026-12-28
+
+Use the weekly research handoff even when Invent rests. Verify a specific lead and bring shared
+purchases to the options line once. A new search must add evidence.

@@ -1,18 +1,18 @@
 ---
 name: marketing-research
-description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
+description: Find what keeps buyers from acting, check the basics and compare new opportunities for every growth goal. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.8.0"
+  version: "1.9.0"
   ledger: ledger/LEDGER.md
 ---
 
 # Marketing research
 
-**Learn, every week, what works best for agents that run marketing, and put it to work in every business.** Our
-marketing is run by agents, and the field changes each week, so they keep learning from the people doing it best.
+**Find what would help more people choose each product.** Start with the customer and the result.
+Compare a missing basic with a fresh way to reach people. Learn from agents and practitioners who do it well.
 
 Done means: this week's brief is on `main`, `ledger/briefs/latest.md` is that brief, every business has new ideas in
-it, every practice a business tried has its result read back, and the report is written.
+it, every active goal has a checked [customer path](references/customer-paths.md), and the report covers prior decisions and results.
 
 ## Where things are
 
@@ -40,7 +40,7 @@ Set `WEEK` to the Monday of this week in Pacific time (`YYYY-MM-DD`). A rerun in
 brief; it never writes a second one.
 
 Steps 1, 9 and 10 run as written: they set up the branch, run the checks and confirm what businesses read. Steps 2
-to 8 are the research. Their order follows the data: results shape the questions, and questions shape the search.
+to 8 are the research. Start from the customer before the backlog.
 How you search, how deep you go and how you group findings is your call.
 
 1. **Start.** `git checkout main && git pull --ff-only`, then branch `marketing-research/<WEEK>`. Read
@@ -48,14 +48,17 @@ How you search, how deep you go and how you group findings is your call.
    Read [practices](ledger/practices.md), [sources](references/sources.md), [the brief shape](references/brief.md)
    and the last ten rows of [the ledger](ledger/LEDGER.md).
    On a rerun, read the existing dated brief once and carry its findings forward.
-2. **Read results back.** For each business in [the businesses table](references/brief.md#the-businesses), read its
+2. **Start from the buyer.** Use [Customer paths](references/customer-paths.md) for each project in the private
+   growth plan and each product with a distinct path. Compare the map and the plan with the brief's roster.
+   Include a new goal even if it shares a business or has no marketing routine. Read the last growth review
+   for the decision on each prior recommendation. For each [business](references/brief.md#the-businesses), read its
    ideas and experiments register on GitHub. Find every item tagged `research:` and copy its status and verdict into
-   the practice's row in `practices.md`. Note each business's weakest number this week. It points the search.
+   the practice's row in `practices.md`. Use the weakest number to test your view of the gap.
    A register you cannot read goes in the report with the reason. It never stops the run.
    Read each business's private `.campaigns/` records too. Follow the [campaign guide](references/campaigns.md).
    Use new gaps, contrary views and channel results to frame questions. Keep all private findings,
    counts and source keys out of public files. Search for the general question alone.
-3. **Set the questions.** In a new week, take the open questions from the last brief. From this skill's folder run
+3. **Set the questions.** Ask what you would change if you were starting today. Then bring in the last brief’s questions. From this skill's folder run
    `sed -n '/^## Questions for next week[[:space:]]*$/,$p' ledger/briefs/latest.md`.
    On a rerun, use the preceding dated brief for that read. If the excerpt is empty or lacks questions, check the
    full brief. If no prior brief exists, start from the business registers. Read earlier sections when a question
@@ -63,7 +66,7 @@ How you search, how deep you go and how you group findings is your call.
    `Open question:` in the practices register's "Results back" column; other skills, such as `article-intake`, leave
    them there. Ask what changed this week for agents in marketing, AI search, email and the platforms our businesses
    use.
-   For each business, find who already reaches its audience outside our current channels (James, 2026-12-28).
+   Find who already reaches the audience outside our current channels (James, 2026-12-28).
    Check actual coverage, creator work and partnerships. Look for a human choice, obstacle or surprise
    a reader could verify in a product like ours. Compare with the closest prior attempts.
 4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
@@ -75,17 +78,17 @@ How you search, how deep you go and how you group findings is your call.
    Count actual reads, excluding snippets and duplicate reports of the same page. A page that blocks automated reads does not end a question. Log it as unreadable in
    `sources.md` and look for the claim elsewhere.
 5. **Grade.** Give each finding a grade from [sources](references/sources.md#grades): A, B or C. Write down who said
-   it, when, what they did, what happened, and the link. A C finding can raise a question. It never becomes an idea
-   for a business until an A or B source backs it.
+   it, when, what they did, what happened, and the link. A C finding can raise a question. A tactic based on it needs A or B support.
+   Record a directly observed gap separately. Never turn an observation into a claim about sales.
 6. **Write the brief** for `WEEK` in the shape [references/brief.md](references/brief.md) gives. Copy it to
    `ledger/briefs/latest.md`. Add new practices to `practices.md` and update the ones you learned more about. Add any
    strong new source to `sources.md`, and mark one that proved weak.
-7. **Hand off.** In the brief, give each business ideas backed by A or B findings that address its weakest number. Write each in the
+7. **Hand off.** In the brief, give each business ideas backed by A or B findings that fit the customer’s need. Write each in the
    business's own idea shape (`reaches`, `size`, `effort`, `moves`, `pattern`), with a suggested measure, a bar it
    must clear and a first verdict within 7 days of launch. Tag each `research:<WEEK>#<practice id>`. Its own Invent step scores it beside its
    other ideas and decides.
-   Include the overlooked audience and how to reach it, or the evidence against that route.
-   Show what the business could test now, who owns the next step and which result would change the choice.
+   Give the growth review the best choice for each goal, including a purchase when it wins.
+   Put private costs and tradeoffs in the private report. Tell the business which check to run next.
    A real example proves fit alone. Keep leads in the private business records. Use the
    [web guide](../../docs/web-access.md) for source checks. Give campaigns a common message, proof and next step.
 8. **Improve the agents.** A finding that changes how our agents should run marketing (how they test, measure, write,
@@ -93,7 +96,8 @@ How you search, how deep you go and how you group findings is your call.
    this repository, such as `app-marketing`, `app-shorts` or `youtube-growth`, and list it in the brief. For a skill in
    another repository, write it in that business's handoff as a skill change for its next run.
    Update the system map and its Changes in the same PR as each skill change.
-9. **Ship.** Run `python3 tests/test_skills_spec.py`, `python3 tests/test_readability.py`,
+9. **Ship.** Check every goal against the private plan as in [the brief](references/brief.md#check-coverage).
+   Run `python3 tests/test_skills_spec.py`, `python3 tests/test_readability.py`,
    `python3 tests/test_no_discovery_copies.py`, `python3 tests/test_no_hidden_caps.py`,
    `python3 tests/test_marketing_map.py` and
    `python3 tests/test_marketing_research_docs.py`. Commit, push, open a PR and merge it once they pass.
@@ -129,6 +133,8 @@ How you search, how deep you go and how you group findings is your call.
 
 Write it for the owner, who wasn't watching. Keep it to one screen.
 
+- **Biggest missed opportunity.** Who loses out, what you checked, what wins over current work and why.
+  Include any decision worth paying for, the cost, alternative and next check. Say if none merits spending.
 - **Top three this week:** each finding in one line, with its grade and link.
 - **Handed off:** per business, the ideas given and the one most likely to move its number.
 - **Results back:** each practice a business kept or retired, and what that teaches.
