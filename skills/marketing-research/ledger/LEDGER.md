@@ -21,6 +21,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.7.2 | 2026-12-28 | Compare ads with dated landing pages and demand with real queries. | Ad visibility cannot establish sales. |
 | 1.8.0 | 2026-12-28 | Look for audiences outside current channels in every business handoff. | Starting from our own channels missed other people already covering the problem. |
 | 1.9.0 | 2026-12-28 | Start from each buyer and verify coverage against the growth plan. Compare basic needs and paid choices with new channels. | A search led by existing tactics could miss an entire decision. |
+| 1.9.1 | 2026-12-28 | Check prior answers, try the publisher through another reader and flag missing evidence in both records. | A published brief hid an unfinished source check for weeks. |
 
 ## Runs
 
@@ -34,6 +35,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 2026-12-21 | 2026-12-21, cloud | 102 | 44 | 10 ideas (apps 2, Vegas Microworks 2, money coaching 1, Clean Streets 3, Pipsqueak 1, plus 1 owner option) and 2 cross-business handoffs; 1 skill change made here (app-marketing 1.54.1) | P-028 retired at Vegas Microworks, money coaching and Clean Streets (no search visitors, so untested); P-021 and P-054 switched off at Pipsqueak; P-050 retired (Dec 14 and 15); P-060 stopped (Upwork bars automation); P-059 and P-045 shipped at apps, judged Dec 28 to 31; none kept yet | skills#546 | nothing left open |
 | 2026-12-28 | 2026-12-28, cloud | 241 (many in part or through a page reader) | 77 | 10 ideas (apps 2, books 1, Vegas Microworks 2, money coaching 1, Clean Streets 3, Pipsqueak 1), 1 owner option, 1 app-release heads-up and 2 cross-business handoffs; 1 skill change made here (app-marketing 1.58.14) | P-047 and P-042 stopped at Clean Streets; P-058's first version retired at money coaching, its second judged Dec 28; P-064, P-065 and P-063 running; P-059 reads start Dec 29; none kept yet | skills#645 | nothing left open |
 | 2026-12-28 | 2026-12-28, Codex follow-up | Direct path checks added separately | No new lift study | Added the customer paths to the existing brief. The growth review takes the decisions. | See the private growth review for the next check. | This week’s skill update | Domain moves still in progress |
+| 2026-12-28 | Codex source correction to the cloud run | Two official Patreon pages | No new case study | Corrected the checkout claim in both copies of the brief. | The cloud report left two questions open despite the run row. The Patreon read is complete. | [Source record](../references/sources.md) | Separate California age sharing question for app release. Recheck Patreon on a change in the rules. |
 
 ## Lessons
 
@@ -46,3 +48,4 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 2026-12-14 | Reread a top finding's source before grading it, even when the agent says it read it. The Boston RCT PDF came back as binary to the fetch tool; `pdftotext` on the saved file confirmed 67% attendance and 96% coaching take-up. |
 | 2026-12-21 | Check Google's status feed for every search-page verdict window: the December core update was announced as started two weeks after it began. And `bin/test`'s install test clones committed HEAD, so a fix to a pre-existing failure shows only after it is committed. |
 | 2026-12-28 | Reread vendor pages on the day: Sales.co had refreshed its tables since the agent's read, and the length effect had shrunk. And print the chance of zero before calling a cold email dead: at benchmark rates 30 emails draw no reply about 7 times in 10. |
+| 2026-12-28 | One reader failed for weeks. Another opened the publisher's own FAQ and settled the question. Record the answer and when it needs a fresh check. |

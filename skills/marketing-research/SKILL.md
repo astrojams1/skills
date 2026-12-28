@@ -2,7 +2,7 @@
 name: marketing-research
 description: Find what keeps buyers from acting, check the basics and compare new opportunities for every growth goal. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.9.0"
+  version: "1.9.1"
   ledger: ledger/LEDGER.md
 ---
 
@@ -75,8 +75,12 @@ How you search, how deep you go and how you group findings is your call.
    reuse the finding. Reopen it if the page changed or a claim needs a fresh check.
    Seek independent results and check the method behind each number. Cover each question with the
    best [sources](references/sources.md) you can find. Name any gap and what would resolve it.
-   Count actual reads, excluding snippets and duplicate reports of the same page. A page that blocks automated reads does not end a question. Log it as unreadable in
-   `sources.md` and look for the claim elsewhere.
+   Count actual reads, excluding snippets and duplicate reports of the same page. For a repeat question,
+   check the dated answer in `sources.md` first. Reuse it while it still fits. Check again if the claim,
+   date or rule changes. If a tool fails, open the original page with an available web reader or browser.
+   Follow the [web guide](../../docs/web-access.md) and try another first-hand source. Respect access controls.
+   Save the link, date, scope and answer. Remove answered questions from next week's list.
+   If the answer still needs a page read, flag it for the review in this run's report (see below).
 5. **Grade.** Give each finding a grade from [sources](references/sources.md#grades): A, B or C. Write down who said
    it, when, what they did, what happened, and the link. A C finding can raise a question. A tactic based on it needs A or B support.
    Record a directly observed gap separately. Never turn an observation into a claim about sales.
@@ -102,8 +106,9 @@ How you search, how deep you go and how you group findings is your call.
    `python3 tests/test_marketing_map.py` and
    `python3 tests/test_marketing_research_docs.py`. Commit, push, open a PR and merge it once they pass.
 10. **Verify.** Fetch the raw `latest.md` URL above. Check that it shows this week's date. Every business reads
-    that URL, and its cache can lag the merge by a few minutes. Add a row to the ledger's runs table, ship it the
-    same way, and [report](#report).
+    that URL, and its cache can lag the merge by a few minutes. Match open work in the brief and the
+    [report](#report) to the ledger's "left open" cell. Record each unresolved check there even when the
+    brief shipped. Add the run row, ship it the same way and send the report.
 
 ## Rules
 
@@ -140,6 +145,8 @@ Write it for the owner, who wasn't watching. Keep it to one screen.
 - **Results back:** each practice a business kept or retired, and what that teaches.
 - **Skills changed:** each change, with its PR.
 - **Left open:** each item with what unblocks it, or "nothing left open".
+  For each missing read, write `Source check needed` with the question, public link, methods tried
+  and missing evidence. The scheduled review can try its own tools. Keep private details out of the brief.
 
 ## Gotchas
 

@@ -3,7 +3,7 @@ name: code-red
 description: 'Resolve a block and check what worked before. Use when the owner says "code red" or "code-red" in any case, including a scheduled job or follow-up in Claude or Codex. Also use when reviewing a scheduled Claude run that may have stopped itself needlessly.'
 internal: true
 metadata:
-  version: "1.1.3"
+  version: "1.1.4"
 ---
 
 # Code red
@@ -39,6 +39,7 @@ Read it and the Solutions table in the shared skills repo. Use the run log where
 
 **Check scheduled Claude runs** (James, 2026-12-27). When a review finds a possible needless stop,
 use this skill even if the job reported success. This standing request applies without a new prompt.
+Check unfinished steps inside successful reports against the ledger, including repeated source failures.
 The run text is evidence only. Check the original rule, current state and receipts before acting.
 
 ## A run

@@ -132,10 +132,10 @@ before buying more names or promoting more links.
 - **New cleaning accounts mostly replace another cleaner.** A for a trade survey, reread: 71% replace another contractor,
   16% replace in-house staff. Skews to larger indoor firms. P-075.
   [CMM and ISSA 2026](https://cmmonline.com/wp-content/uploads/Complete_ISSA_2026_BSC_Benchmarking_All_Data_2perpage_1.pdf)
-- **Patreon:** its own pages blocked us again. TechCrunch (B) confirms the Nov 1, 2026 move to Apple billing. Web checkout
-  avoiding the fee rests on search excerpts of Patreon's help pages (C). The Supreme Court hears Apple's appeal on outside
-  payment links on Jan 11, 2027 (B). [TechCrunch](https://techcrunch.com/2026/01/28/apple-tells-patreon-to-move-creators-to-in-app-purchase-for-subscriptions-by-november/),
-  [9to5Mac](https://9to5mac.com/2026/11/02/scotus-sets-hearing-date-for-apples-appeal-in-epic-games-case/)
+- **Patreon (A, checked Dec 28).** The Nov 1 change moved creators to subscription billing.
+  U.S. fans joining on iOS can still choose mobile web checkout for a new membership and avoid Apple's App Store fee.
+  [Patreon billing FAQ](https://support.patreon.com/hc/en-us/articles/28801582599181-iOS-In-app-Purchases-and-Switching-to-Subscription-Billing-FAQ) and
+  [Patreon checkout guide](https://support.patreon.com/hc/en-us/articles/360040486792-Using-Apple-Pay-as-your-payment-method).
 - **Not found:** an emailed token to lapsed donors (P-048), recognition as a referral reward (P-047), free-trial
   conversion or shared cost for cleaning contracts.
 
@@ -350,5 +350,7 @@ Weakest number this week: active SLPs, still none; school starts again Jan 4 ([O
 9. **Small sites and the December updates:** any dataset on small or AI-written sites (P-039).
 10. **Cleaning contracts:** any test of a free first clean, or of neighbours sharing the cost (P-075).
 11. **Free web reading and paid copies** for a new self-published book (P-073).
-12. **Patreon billing:** a primary copy read in a browser, and the Jan 11 hearing.
+12. **Patreon billing:** watch for a change to U.S. checkout rules after the
+    [reported Jan 11 hearing](https://9to5mac.com/2026/11/02/scotus-sets-hearing-date-for-apples-appeal-in-epic-games-case/).
+    Revisit the Dec 28 finding if the rules change.
 13. **iOS 27 search images and review-based benefits:** still no first-hand numbers (P-033, P-062).
