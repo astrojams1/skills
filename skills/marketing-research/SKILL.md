@@ -2,7 +2,7 @@
 name: marketing-research
 description: Research how agents run marketing, grade evidence and give each business experiments to try. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.7.2"
+  version: "1.8.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -63,6 +63,9 @@ How you search, how deep you go and how you group findings is your call.
    `Open question:` in the practices register's "Results back" column; other skills, such as `article-intake`, leave
    them there. Ask what changed this week for agents in marketing, AI search, email and the platforms our businesses
    use.
+   For each business, find who already reaches its audience outside our current channels (James, 2026-12-28).
+   Check actual coverage, creator work and partnerships. Look for a human choice, obstacle or surprise
+   a reader could verify in a product like ours. Compare with the closest prior attempts.
 4. **Attend the conference.** Search every question. Use extended search for news from the last 30 days and case
    studies with numbers. Follow each claim to its first source and grade it from that page. Summaries drop the
    caveats that change a number (see the ledger's lessons). When questions share a source already read this run,
@@ -81,8 +84,10 @@ How you search, how deep you go and how you group findings is your call.
    business's own idea shape (`reaches`, `size`, `effort`, `moves`, `pattern`), with a suggested measure, a bar it
    must clear and a first verdict within 7 days of launch. Tag each `research:<WEEK>#<practice id>`. Its own Invent step scores it beside its
    other ideas and decides.
-   For a campaign idea, give the business a common message, proof and next step. Show how each
-   open channel could tell its part. The business fits this to its private brief and tests one outcome.
+   Include the overlooked audience and how to reach it, or the evidence against that route.
+   Show what the business could test now, who owns the next step and which result would change the choice.
+   A real example proves fit alone. Keep leads in the private business records. Use the
+   [web guide](../../docs/web-access.md) for source checks. Give campaigns a common message, proof and next step.
 8. **Improve the agents.** A finding that changes how our agents should run marketing (how they test, measure, write,
    pick channels or check their work) is a skill change, not just a tactic. Make it in this run when the skill lives in
    this repository, such as `app-marketing`, `app-shorts` or `youtube-growth`, and list it in the brief. For a skill in

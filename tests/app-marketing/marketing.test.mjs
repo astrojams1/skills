@@ -92,7 +92,7 @@ test('rank filters by runner, stage and prerequisites, and favours the best rati
     item({ id: 'mac', runner: 'mac' }), item({ id: 'before-launch', requires: 'prelaunch' }), item({ id: 'second', after: ['big'] })
   ] });
   const ids = rank([p], [], { runner: 'cloud', now: NOW }).filter(i => i.channel !== 'invent').map(i => i.id);
-  assert.deepEqual(ids, ['big', 'small']);
+  assert.deepEqual(ids, ['big', 'discover', 'small']);
   assert.deepEqual(rank([{ ...p, stage: 'prelaunch' }], [], { runner: 'cloud', now: NOW }), [], 'a product not live gets nothing');
   for (const stage of ['hold', 'unfinished', 'not-marketed']) {
     assert.deepEqual(rank([{ ...p, stage }], [], { runner: 'cloud', now: NOW }), [], stage);
@@ -364,7 +364,7 @@ test('three mature results with no download effect stop the channel, and rank th
   assert.equal(killVerdict([r(false), r(false), { judged: false }]).verdict, 'keep');
   assert.ok(lifted(3, 0) && !lifted(1, 0) && !lifted(4, 3) && lifted(6, 3));
   const p = profile({ backlog: [item({ id: 's', channel: 'youtube-shorts' }), item({ id: 'g' })], stopped: { 'youtube-shorts': { since: '2026-11-20', evidence: 'three flat reads' } } });
-  assert.deepEqual(rank([p], [], { runner: 'cloud', now: NOW }).filter(i => i.channel !== 'invent').map(i => i.id), ['g']);
+  assert.deepEqual(rank([p], [], { runner: 'cloud', now: NOW }).filter(i => i.channel !== 'invent').map(i => i.id), ['g', 'discover']);
   assert.deepEqual(profileProblems(p), []);
   assert.ok(profileProblems(profile({ stopped: { seo: {} } }))[0].includes('stopped.seo'));
 });
@@ -793,7 +793,7 @@ test('a midday or reply pass lists only today\'s deferred items and its own work
   ];
   const ids = items => items.map(i => `${i.app}/${i.id}`).sort();
   // The full run sees what is open for it: guides never done, and Invent.
-  assert.deepEqual(ids(rank([p], events, { runner: 'cloud', now: MIDDAY })), ['x/guides', 'x/invent']);
+  assert.deepEqual(ids(rank([p], events, { runner: 'cloud', now: MIDDAY })), ['x/discover', 'x/guides', 'x/invent']);
   // Midday: the deferred step and the pass's work; guides (and Invent) wait for tomorrow's full run.
   assert.deepEqual(ids(rank([p], events, { runner: 'cloud', now: MIDDAY, pass: 'midday' })), ['all/pitch-replies', 'all/pitch-top-up', 'x/press']);
   assert.deepEqual(ids(rank([p], events, { runner: 'cloud', now: MIDDAY + 4 * 3600000, pass: 'reply' })), ['all/pitch-replies', 'x/press']);
@@ -903,4 +903,66 @@ test('a page missing from a cut path list is "at most", and 0 only when the list
   assert.equal(experimentVisits({ ...report, pathsComplete: true }, [app])[0].pageViews28, 0);
   assert.equal(experimentVisits({ ...report, paths: paths.slice(0, 5) }, [app])[0].pageViews28, 0, 'a short list was never cut');
   assert.equal(experimentVisits({ ...report, paths: [...paths, { site: 'astrojams', path: '/lob/shell-clock', n: 3 }] }, [app])[0].pageViews28, 3);
+});
+
+test('outside audiences remain due independently of the catalog, mail and experiment clocks', () => {
+  const p = profile({ backlog: [], experiments: [experiment()], stopped: {pitches:{since:'2026-11-01',evidence:'paused'}} });
+  const events = [event({app:'x',item:'invent',experiment:'e1',ts:ago(1)})];
+  const ids = (rows, options={}) => rank([p], rows, {runner:'cloud',now:NOW,...options}).map(i=>i.id);
+  assert.deepEqual(ids(events), ['discover']);
+  assert.deepEqual(ids(events, {runner:'mac'}), []);
+  assert.ok(!ids(events, {pass:'reply'}).includes('discover'));
+  const scan = event({app:'x', item:'discover', channel:'discovery', ts:ago(1)});
+  assert.deepEqual(ids([...events,scan]), []);
+  assert.deepEqual(ids([...events,{...scan,ts:ago(7)}]), ['discover']);
+  assert.deepEqual(ids([...events,{...scan,status:'deferred',retry_after:ago(-1)}]), []);
+  assert.deepEqual(ids([...events,{...scan,status:'deferred',retry_after:ago(0)}]), ['discover']);
+});
+
+test('an outlet name or unsent idea cannot pass as a submitted story', () => {
+  const data = { audience:'parents',story:'a test changed the game',proof:'docs/facts.md',fit:'same question for parents',
+    example:'https://example.org/review',route:'https://example.org/ideas',alternative:'family workshops',
+    next:'check replies on Thursday',decision:'submitted' };
+  const scan = (discovery, extra={}) => eventProblems(event({app:'x',item:'discover',discovery,...extra}));
+  assert.ok(scan({}).length);
+  assert.ok(scan(data).length);
+  assert.ok(scan({...data,receipt:'https://example.org/ideas'}, {experiment:'e1'}).length);
+  assert.deepEqual(scan({...data,receipt:'marketing/submissions/story-game.jsonl'}, {experiment:'e1'}), []);
+  assert.ok(scan({...data,decision:'handoff',reason:'browser'}).length);
+  assert.deepEqual(scan({...data,decision:'handoff',reason:'browser',item:'submit-game'}), []);
+  assert.ok(scan({...data,decision:'no-fit'}).length);
+  assert.deepEqual(scan({...data,decision:'no-fit',reason:'requires a paid listing'}), []);
+});
+
+test('discovery checks both ends of a handoff and ties submission to this product and trial', async t => {
+  const { appendEvent } = await import('../../skills/app-marketing/scripts/marketing.mjs');
+  const { mkdtempSync, mkdirSync, writeFileSync, rmSync } = await import('node:fs');
+  const { tmpdir } = await import('node:os');
+  const root = mkdtempSync(tmpdir() + '/story-');
+  t.after(() => rmSync(root, {recursive:true,force:true}));
+  mkdirSync(root + '/marketing/apps', { recursive:true });
+  mkdirSync(root + '/marketing/submissions');
+  const receipt = 'marketing/submissions/story-x.jsonl';
+  const app = profile({ id:'x',appStoreId:'123',experiments:[{id:'trial',receipt}],backlog:[{runner:'mac',id:'desk'}] });
+  writeFileSync(root + '/marketing/apps/x.json', JSON.stringify(app));
+  const data = { audience:'listeners',story:'a different sound',proof:'maker notes',fit:'audio show',
+    example:'https://example.org/show',route:'https://example.org/form',alternative:'radio',
+    next:'review in a week',decision:'submitted',receipt };
+  const log = (d, experiment='trial') => appendEvent(root, {run_id:'r',agent:'t',event:'action',status:'ok',
+    app:'x',item:'discover',channel:'discovery',experiment,discovery:d});
+  const hand = { ...data,decision:'handoff',item:'missing',reason:'browser' };
+  assert.throws(() => log(hand), /missing Mac handoff/);
+  log({...hand,item:'desk'});
+  assert.throws(() => log(data,'other'), /missing experiment/);
+  assert.throws(() => log(data), /no acknowledged receipt/);
+  const id = {job:'job',slot:'slot',effect:'story-x',scope:'desk',host:'example.org'};
+  const save = (object,acknowledged) => writeFileSync(root + '/' + receipt, [
+    {...id,stage:'prepared',object},{...id,stage:'response',status:200},{...id,stage:'decision',acknowledged}
+  ].map(r=>JSON.stringify(r)).join('\n') + '\n');
+  save('123',null);
+  assert.throws(() => log(data), /no acknowledged receipt/);
+  save('456',true);
+  assert.throws(() => log(data), /no acknowledged receipt/);
+  save('123',true);
+  log(data);
 });

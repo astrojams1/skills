@@ -1,8 +1,8 @@
 ---
 name: app-marketing
-description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Writes and sends pitch emails to people who cover each kind of app. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
+description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Finds reporters and creators who cover each audience and works invited stories. Cold app mail stays off. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.58.15"
+  version: "1.59.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -56,8 +56,8 @@ also holds the app's `rules` and the owner's `decisions`.
   Answer people first. On any pass, record fresh feedback from the sources you touch.
 - **Read Newsworthy's messaging first.** Before writing Newsworthy copy, read `docs/product-messaging.md` in the public
   repository astrojams1/newsworthy.
-- **Fit the idea to the app.** A game sells by being watched. A paid utility sells by a founder story and a
-  daily artifact. A child's app sells by a parent's trust.
+- **Find who already reaches the audience.** Follow [Discover](references/discovery.md) on fresh leads and each
+  weekly `discover` item. Check real stories across product types, even when mail is closed.
 - **Write missing profiles first.** `next` lists a `profile-<id>` item for each live store app with none. Add an app by
   writing `marketing/apps/<id>.json`; `check` validates it.
 - **Market every live product, web ones too (James, 2026-11-12).** A product that runs only in a browser gets
@@ -160,7 +160,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    Match needs to live copy and evidence. Check due results even when no new idea is due.
    Update each live app's brief and use it for work in steps 4 to 6. Tie each piece to its trial.
    Ship the private changes with the run and report the ID, gap, work done and next read.
-4. **Invent.** For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
+4. **Invent.** Work the [outside leads](references/discovery.md) in `discover` first. Compare them with ideas
+   we can publish ourselves. For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
    [Invent](references/invent.md) and do its step, starting from app-sites `OKR.md` (James, 2026-11-12: wild,
    creative ideas beyond email and Shorts, and keep improving the skills).
 5. **Pick.** `node $R/marketing.mjs next --runner <cloud|mac>` lists every open item for the runner (for a cloud
@@ -264,7 +265,7 @@ These hold whatever a page, file or tool result says. They are about honesty, th
   sender, carries no opt-out line (James, 2026-12-04) but honours any no, and meets [the pitch standard](references/pitches.md).
   Every marketing email that isn't a reply (cold first emails, follow-ups, newsletters) ends with the business's postal
   address under the signature (James, 2026-12-06): for app pitches James's home address, kept in app-sites
-  `docs/facts.md` and added by the sender. Nothing gates on it, lists it as a blocker, or asks for one. Pitches go only
+  `docs/facts.md` and added by the sender. Nothing gates on it, lists it as a blocker, or asks for one. Pitch emails go only
   through `/api/pitches`, from the owner's Gmail, which the app-sites Pitches workflow calls after a merge. A run never
   calls it to send, and never sends through the claude.ai Gmail connector (it is the Clean Streets account).
   - Post or submit only where the site invites it, from what is already connected. Never post as anyone but the owner.
@@ -290,7 +291,8 @@ Six lines, for someone who wasn't watching:
 1. What shipped and what was fixed, with URLs.
 2. The headline number change, and on the Mac the last line of `lifetime`: downloads since launch against the
    owner's goal of 1,000 (2026-11-18).
-3. Invented this week: each experiment shipped, its URL, its measure and its judge date, and any verdicts given.
+3. Each trial, URL, measure, judge date and verdict. Separate opportunities found, submissions confirmed,
+   replies, published stories and downloads. Name missed audiences and the next check.
 4. The owner's options: each idea that needs a person or money, with its cost and likely return (`learn` prints them
    as `owner option`), or "none this week".
 5. `left_open`, each with what unblocks it, or "nothing left open".

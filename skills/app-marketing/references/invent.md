@@ -21,7 +21,8 @@ Do it for every app `next` names, in the same run.
    Read each experiment no more than 7 days after it ships: that read can retire a dead one (no visits, no use), but
    nothing is called a winner before its `judge` date.
 2. **Read five things.**
-   - **The catalog** below.
+   - **The [audience search](discovery.md)** and the nearest verdicts, including failed or uncertain attempts.
+     Use the catalog below for prompts. Look outside it before choosing.
    - **What the app uniquely has:** its data, its users, its physical presence, its content, its screens, its
      highest-traffic page (from `site-visits` or the site's analytics).
    - **What worked in the owner's other skills this week,** with their numbers: `marketing.mjs learn` here, and
@@ -40,19 +41,21 @@ Do it for every app `next` names, in the same run.
 
    A source you cannot read is noted in the `invent` action's `evidence`, never a reason to stop.
 3. **Write at least five new ideas** for the app into its profile's `ideas`, so step 5 picks from a real spread. At
-   least three are neither cold email nor Shorts, since those channels are already worked every day and the owner
-   wants ideas beyond them (James, 2026-11-12). An idea already in `ideas` or `experiments` is not new. At least one comes from the brief's "Apps"
+   least three go beyond cold email and Shorts (James, 2026-11-12). Compare distinct ways to reach people.
+   A change of title or outlet alone does not make a new idea. Check prior failures and say what changed. At least one comes from the brief's "Apps"
    handoff, or from a brief finding that fits the app better; keep its tag (`source: "research:YYYY-MM-DD#P-NNN"`) on
    the idea and on any experiment built from it, so the research run can read the result back.
 4. **Score each honestly:** `reaches` (who), `size` (about how many, with where the number came from), `effort` (1 to
    5), `moves` (the one number it should move, such as page visits, downloads, sign-ups or links in), and `pattern` (a
    catalog name, or `new`).
-5. **Build the best one and release it in this run.** Best means the most of the moved number per unit of effort
-   that the run can ship today with no spending, no new account and no password. Not a plan: a live page, file, tool,
-   repo, listing or post that someone can open now. Ship it the usual way (Ship and Verify in `SKILL.md`).
+5. **Launch the strongest test now.** Compare expected gains on the goal per effort, who can reach the audience
+   and the evidence for each estimate. An editor can take time to decide. A confirmed submission from
+   `discover` can launch the trial. Reuse its ID and receipt. If a lead is blocked, pursue the next viable route.
+   Keep the current growth cuts, spending and account rules. Ship and verify as in `SKILL.md`.
 6. **Record it as an experiment** in the profile's `experiments`:
    `{ "id", "idea", "pattern", "url", "measure", "shipped", "judge" }`. `measure` names the number and where it is
-   read. `judge` is 14 days after `shipped`; a longer wait needs `judge_reason`, such as a search page that takes 8
+   read. Give the threshold and first check within seven days. For editorial work use the invitation URL and
+   [story receipt](discovery.md), then add the published link if it appears. By default `judge` is 14 days after `shipped`; a longer wait needs `judge_reason`, such as a search page that takes 8
    weeks to rank. Set the idea's `status` to `shipped`.
 7. **Log one `action`** with `item: "invent"`, `channel: "invent"`, `status: "ok"`, `experiment` (the id) and
    `evidence` (the live URL and the ideas' ids).
@@ -97,8 +100,8 @@ How to judge (research briefs of 2026-11-23, P-006 and P-007, 2026-11-30, P-030,
 
 **Cut for the apps on 2026-12-22,** by the rule above: 1 (public data story, 4 retired), 2 (a page for every searchable
 item, 4 retired), 4 (printables and templates, 22 retired) and 12 (timely hooks, 7 retired), with none kept. Build no
-new experiment on them. Trials already open run to their judge dates, and one `keep` brings its pattern back. Search
-guides are a channel of their own and go on. Pattern 3 (free tools) stands on one keep against 31 retired, so build one
+new experiment on them. Trials already open run to their judge dates, and one `keep` brings its pattern back. The December 28 review stopped new guides and app directory listings.
+Direct editorial work has its own results. Pattern 3 (free tools) stands on one keep against 31 retired, so build one
 only where people already arrive.
 
 Each row says when it fits, the smallest real version one run can ship, what to measure, and an example.
