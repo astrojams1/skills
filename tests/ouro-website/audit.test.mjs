@@ -9,7 +9,7 @@ import { join } from 'node:path';
 import { compare, englishLocalization, parseArgs, pem, releasedListing, serviceToken } from '../../skills/ouro-website/scripts/audit.mjs';
 
 const catalog = {
-  site: { url: 'https://ouro-apps.vercel.app' },
+  site: { url: 'https://ouro.llc' },
   developer: { teamId: 'TEAM' },
   apps: [
     { appStoreId: '1', slug: 'fud', name: 'Füd', fullName: 'Füd: Family Food Tracker', subtitle: 'Food tracking for your family' },
@@ -41,11 +41,11 @@ test('new records, renames, unsynced releases and departed apps become actions',
 test('marketing URLs that do not point at the site are app-repository follow-ups', () => {
   const configs = [
     { dir: '/code/fud', config: { storeData: 'store/store.json', ios: { ascAppId: '1' } }, listing: { marketingUrl: 'https://old.example' } },
-    { dir: '/code/nametag', config: { storeData: 'store/store.json', ios: { ascAppId: 2 } }, listing: { marketingUrl: 'https://ouro-apps.vercel.app/nametag/' } }
+    { dir: '/code/nametag', config: { storeData: 'store/store.json', ios: { ascAppId: 2 } }, listing: { marketingUrl: 'https://ouro.llc/nametag/' } }
   ];
   const { followUps, rows } = compare([row('1', 'Füd: Family Food Tracker', 'Food tracking for your family')], catalog, { apps: {} }, configs);
   assert.equal(followUps.length, 1);
-  assert.match(followUps[0], /Füd: set listing\.marketingUrl to https:\/\/ouro-apps\.vercel\.app\/fud\//);
+  assert.match(followUps[0], /Füd: set listing\.marketingUrl to https:\/\/ouro\.llc\/fud\//);
   assert.equal(rows[0].repo, '/code/fud');
 });
 

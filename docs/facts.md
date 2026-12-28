@@ -7,9 +7,9 @@ Read this before searching mail, Drive or old documents for a fact. When a run h
 | Fact | Value | Source |
 |---|---|---|
 | Owner and signer | James Thompson. Documents he signs go through Autograph (signer name "James Thompson") | `AGENTS.md`, "Signatures and facts" |
-| Ouro LLC | Ouro apps, https://ouro-apps.vercel.app, kept by `ouro-website` (`sites/ouro` in `astrojams1/app-sites`) | `skills/app-marketing/references/chatgpt-business-hub.md` |
-| astrojams | James Thompson's personal apps, under his own name; https://astrojams-apps.vercel.app, kept by `astrojams-website` | `skills/app-marketing/references/chatgpt-business-hub.md` |
-| Vegas Microworks | Las Vegas service business (a working name); https://vegas-microworks.vercel.app. Facts: `astrojams1/vegas-microworks` `docs/facts.md` | `skills/app-marketing/references/chatgpt-business-hub.md` |
+| Ouro LLC | Ouro apps, https://ouro.llc, kept by `ouro-website` (`sites/ouro` in `astrojams1/app-sites`) | `skills/app-marketing/references/chatgpt-business-hub.md` |
+| astrojams | James Thompson's personal apps, under his own name; https://astrojamsone.com, kept by `astrojams-website` | `skills/app-marketing/references/chatgpt-business-hub.md` |
+| Vegas Microworks | Las Vegas service business (a working name); https://vegasmicroworks.com. Facts: `astrojams1/vegas-microworks` `docs/facts.md` | `skills/app-marketing/references/chatgpt-business-hub.md` |
 | Clean Streets | Nonprofit site https://www.cleanstreets.io, merch at merch.cleanstreets.io. Facts: `astrojams1/cleanstreets` `docs/facts.md` | `skills/app-marketing/references/chatgpt-business-hub.md` |
 | Pipsqueak, Money coaching | Repositories `astrojams1/pipsqueak`, `astrojams1/money-coaching` | `docs/marketing-system.md`, "The businesses" |
 
@@ -37,3 +37,7 @@ Read this before searching mail, Drive or old documents for a fact. When a run h
 | Signature service | Autograph, https://autograph-astrojams.vercel.app (`/skill.md` for agents) | `AGENTS.md`, "Signatures and facts" |
 | Agent key | `AUTOGRAPH_AGENT_KEY`, or 1Password `op://API Tokens/Autograph agent key/credential` | same |
 | Mac helper and workflow | `/Volumes/ssd/code/autograph/scripts/autograph.mjs`; `/Volumes/ssd/code/autograph/docs/agent-workflow.md` | same |
+
+## Website addresses confirmed 2026-12-28
+
+Use https://ouro.llc/, https://astrojamsone.com/ and https://vegasmicroworks.com/ for public links. Keep astrojams1.com as an alias of astrojamsone.com. Confirmed in Squarespace Domains and the Vercel project domain assignments.

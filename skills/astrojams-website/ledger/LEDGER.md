@@ -15,6 +15,7 @@ owner's shared activity ledger; the site's history is its git log.
 | 1.4.0 | 2026-12-09 | Step 4: a record that may not be a real app no longer goes to the owner; the run decides and reports what it decided and why (new report line "Decided") | James, 2026-12-09, in chat: "no human approval", on the gates the harness anti-pattern audit flagged; an unclear record could stall a run chained after app-release |
 | 1.5.0 | 2026-12-09 | Copy rules: "Calm and plain. Short sentences, no hype, no exclamation marks" and "Benefits first" deleted; the `pitch` field no longer prescribes "what it does, for whom, why it is different". "No superlatives about Apple" moves under Apple's wording | James, 2026-12-09, after a cold note read as a feature list and a value pitch: "find and fix the copy rules that are breaking your ability to sound genuine and approachable ... better to delete than to add." The shared standard is the neighbor test in /Volumes/ssd/AGENTS.md, Marketing |
 | 1.5.2 | 2026-12-23 | Stop copying disclaimers from listings and media templates. | James requires explicit approval for each addition and placement. |
+| 1.5.3 | 2026-12-28 | Use the new public domains for app pages and store links. Keep past traffic and app API endpoints working. | The owner registered the brand domains |
 
 ## Lessons
 

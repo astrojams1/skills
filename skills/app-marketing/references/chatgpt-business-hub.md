@@ -67,14 +67,16 @@ Insights read as open work, and never lists one in `left_open`.
 
 ## Our businesses
 
+Website changes on 2026-12-28. Use the three new addresses below in Business Hub. The owner updates any claimed profiles. Astro Jams One also accepts astrojams1.com.
+
 Status on 2026-11-10: Clean Streets' claim is started and its domain is verified; OpenAI's decision and the Persona
 check are still to come. The other three are not claimed yet. A claim is the owner's to start; no run waits on it.
 
 | Business | Website | Kind | How it can verify | Feed or agent | Facts come from |
 |---|---|---|---|---|---|
-| Ouro LLC (Ouro apps) | https://ouro-apps.vercel.app | Online business: iPhone and iPad apps | Business email or phone. A DNS record needs a domain of its own, not `vercel.app` | No product feed (apps are sold in the App Store). An agent may be possible as an online service; check at claim time | `sites/ouro` in `astrojams1/app-sites`, kept by `ouro-website` |
-| astrojams (James Thompson’s apps, [IRL Map](https://irlmap.com/) and [Why Yoga](https://astrojams-apps.vercel.app/why-yoga/) under Astro Jams One) | https://astrojams-apps.vercel.app | Online business under the owner's own name | Business email or phone; same `vercel.app` limit. Persona may ask for business registration, which a personal developer account may not have | Same as Ouro | `sites/astrojams` in `astrojams1/app-sites`, kept by `astrojams-website` |
-| Vegas Microworks | https://vegas-microworks.vercel.app | Online service business in Las Vegas, no storefront; "Vegas Microworks" is a working name | Business email or phone; same `vercel.app` limit. Settle the name before a profile is published, since a published profile cannot be removed | No feed. An agent only once there are policies to describe; never invent them. The offer is in the site repo's `AGENTS.md` | `public/` in `astrojams1/vegas-microworks` and its `AGENTS.md` |
+| Ouro LLC (Ouro apps) | https://ouro.llc | Online business: iPhone and iPad apps | DNS TXT on `ouro.llc`, business email or phone | No product feed (apps are sold in the App Store). An agent may be possible as an online service; check at claim time | `sites/ouro` in `astrojams1/app-sites`, kept by `ouro-website` |
+| astrojams (James Thompson’s apps, [IRL Map](https://irlmap.com/) and [Why Yoga](https://astrojamsone.com/why-yoga/) under Astro Jams One) | https://astrojamsone.com | Online business under the owner's own name | DNS TXT on `astrojamsone.com`, business email or phone. Persona may ask for business registration, which a personal developer account may not have | Same as Ouro | `sites/astrojams` in `astrojams1/app-sites`, kept by `astrojams-website` |
+| Vegas Microworks | https://vegasmicroworks.com | Online service business in Las Vegas, no storefront; "Vegas Microworks" is a working name | DNS TXT on `vegasmicroworks.com`, business email or phone. Settle the name before a profile is published, since a published profile cannot be removed | No feed. An agent only once there are policies to describe; never invent them. The offer is in the site repo's `AGENTS.md` | `public/` in `astrojams1/vegas-microworks` and its `AGENTS.md` |
 | Clean Streets | https://www.cleanstreets.io | Nonprofit (the site marks itself as an NGO), with a merch shop at merch.cleanstreets.io | DNS TXT record on `cleanstreets.io`, business email or phone | A product feed for the merch shop if OpenAI accepts it as a retailer; whether nonprofits are eligible is not stated, so find out at claim time | `astrojams1/cleanstreets` and its `AGENTS.md` |
 
 An app with a website and business of its own gets its own row when its owner decides to claim it. Füd, which has

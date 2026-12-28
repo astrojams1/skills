@@ -233,7 +233,7 @@ By guideline:
   rejected again. Answer every question from evidence ([review evidence](review-evidence.md)). `submit` refuses a
   duplicate record on the team or a placeholder (`test1`, `demo`) in the bundle ID, SKU, name or listing addresses;
   its message says how to fix or waive it. Create one record per app, with its final bundle ID, before the first
-  build, and host the pages on the team's website (`https://ouro-apps.vercel.app/<slug>/privacy/` for Ouro).
+  build, and host the pages on the team's website (`https://ouro.llc/<slug>/privacy/` for Ouro).
 - **4.2, minimum functionality:** improve the workflow a fresh install offers before resubmitting; marketing claims do
   not fix it ([review evidence](review-evidence.md#minimum-functionality)).
 
