@@ -2,7 +2,7 @@
 name: skill-writing
 description: Write or revise skills and scheduled task prompts in the owner's house style. Use when creating a skill or routine, reviewing a SKILL.md, or cutting repeated work from a run.
 metadata:
-  version: "1.8.3"
+  version: "1.8.4"
 ---
 
 # Skill writing
@@ -27,7 +27,9 @@ Copy [assets/template.md](assets/template.md). Keep this order and omit empty se
    event the code checks. Start each numbered step with a bold verb. Leave the method for judgment work to the run.
 6. **Rules.** Lead each bullet in bold. Name the action to avoid, when it applies and what it protects.
 7. **Report.** Name the reader and the report format. Give unattended runs a place to report a problem with the
-   task or its environment.
+   task or its environment. For phone alerts, make the first sentence stand alone (James, 2026-12-29).
+   Give the verified result. For a question, say whether we replied and give the answer.
+   If unsent, give the reason and who acts next. Keep required signing links first.
 8. **Gotchas.** Add one when a trap would catch later runs too, not just the run that met it. Give each a bold lead,
    a date and an action.
 9. **Ledger.** Say where versions and lessons go.

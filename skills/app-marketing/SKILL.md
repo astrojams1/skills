@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Finds reporters and creators who cover each audience and works invited stories. Cold app mail stays off. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.61.4"
+  version: "1.61.5"
   ledger: ledger/LEDGER.md
 ---
 
@@ -300,7 +300,11 @@ Six lines, for someone who wasn't watching:
 Say plainly if the ledger could not be written, and name any problem with the task, its tools or this file
 that got in the way, so the next version can fix it.
 
-The full run sends its report as the day's push. **A midday or reply pass** reports in three lines (what it answered,
+The full run sends its report as the day's push. A phone may show one sentence (James, 2026-12-29).
+Lead the push with the verified result. For a question, say whether we replied and give the answer.
+Check Sent first. If unsent, say why and who acts next. Keep signing links first when required.
+
+**A midday or reply pass** reports in three lines (what it answered,
 what it queued, what is still open) and sends a push only when it answered a yes or an interested reply, when money,
 an owner-only step (a payment by hand) or a document for James to sign came up (its Autograph `Sign:` line leads the
 push; `AGENTS.md`, "Signatures and facts"), or when a step failed and is still open at its end. A pass with nothing to

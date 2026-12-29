@@ -347,3 +347,7 @@ The ledger is append-only, so the rule now applies from December 29. Covered by
 The growth reviews of December 21 and 28 ended most free routes, yet the weekly Invent step still asked for a launch per
 app. On December 29 the closest outlets for eight apps had a human check, took email only or wanted a story we do not have. Such
 an item is now logged `deferred` as "No new test:" with its routes and the next dated read, and it is not a problem family.
+
+## 1.61.5 · 2026-12-29
+
+Put the verified outcome in the first sentence of a push. A phone preview can hide the rest.

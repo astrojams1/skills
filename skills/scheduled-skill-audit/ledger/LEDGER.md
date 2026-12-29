@@ -21,3 +21,4 @@
 | 1.8.2 | 2026-12-27 | Use Code red for possible needless stops in scheduled Claude work. | Successful runs repeated an obsolete handoff. |
 | 1.9.0 | 2026-12-28 | Keep a private register across jobs and check every part hourly. | A successful job could drop a promise. |
 | 1.9.1 | 2026-12-29 | Count carried work once and flag incomplete native reads. | A batch navigation fell outside the app stages. |
+| 1.9.2 | 2026-12-29 | Read the actual phone preview beside the receipt. | A question filled the preview and hid the answer. |

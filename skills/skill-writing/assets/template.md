@@ -47,7 +47,8 @@ real limits apply (time, quota, a cap in `cap-allowlist.txt`), and where does th
 
 ## Report
 
-Write it for someone who wasn't watching.
+Write it for someone who wasn't watching. If a phone alert is due, lead with the verified outcome.
+Put the answer and reply status in one short sentence. If unsent, say why and who acts next.
 
 - **Needs you:** each decision or action, with what it waits for.
 - **Changed:** what you did, with links.
