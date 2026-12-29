@@ -2,7 +2,7 @@
 name: youtube-growth
 description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.22.0"
+  version: "1.23.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -10,8 +10,8 @@ metadata:
 
 **Read what each Short did, and change what gets made next.** A Short is for downloads, so it is judged on them.
 
-Done means: every due read is in the registry, every Short past its 72 hours has a download verdict, every real
-comment is answered, and the decisions reach `app-shorts`.
+Done means the registry has every due read. Each Short has a verdict after 72 hours.
+Every real comment has an answer and the decisions reach `app-shorts`.
 
 The numbers live in the app-shorts registry (`/Volumes/ssd/projects/app-shorts/registry.json`), as dated snapshots
 in each episode's `metrics`. A new finding changes a number in `assets/rules.json`, not the code. Each script prints
@@ -46,9 +46,10 @@ path to `yt-api.mjs --profiles DIR`.
 3. **Decide.** Run `node $G/evaluate.mjs`. Act on every action it lists, in this run:
    - `retire-short`: run the command in its `run` field. A failed Short never stays up.
    - `retire-format`: run `evaluate.mjs --record`. The next Short tries a new idea.
-   - `make-next-episode`, `produce`, `point-to-the-app` or `format-iterate`: give the Mac pass one brief.
-     Include the choice viewers faced, where attention fell if known, and the download or lead verdict.
-     For an iteration, keep the format and name what to test. Follow [film direction](../youtube-shorts/references/direction.md).
+   - For `make-next-episode`, `produce`, `point-to-the-app` or `format-iterate`, check the growth plan.
+     Give the Mac pass one brief for eligible work. Include the viewer’s choice, any known drop in attention
+     and the download or lead verdict. Use the [first reads](references/metrics.md#compare-first-reads)
+     to choose what to test. For an iteration, keep the format. Follow [film direction](../youtube-shorts/references/direction.md).
      Codex Astra 6.3 owns creation and fixes. Include any spoken line or time viewers found hard to follow.
      Require [both voice checks](../youtube-shorts/references/voice.md) on the new cut. Skip a second brief for the same episode.
    - `format-double-down`: raise that app's cadence in the registry.
@@ -61,12 +62,13 @@ path to `yt-api.mjs --profiles DIR`.
    - A real question, or a meal or level request, becomes an `idea` episode quoting
      it ("You asked: …"). YouTube's "Reply with a Short" exists for exactly this.
    - **Reply in the owner's voice,** with no private data. Skip spam and arguments.
-5. **Run the experiments** in `app-shorts/ledger/experiments.md`. Test & Compare does not work on Shorts, so each
-   experiment changes one thing across Shorts that are due anyway, and each Short sits in one arm of one experiment.
+5. **Run the experiments** in `app-shorts/ledger/experiments.md`. Test & Compare does not work on Shorts.
+   Change one thing across Shorts that are due anyway. Each Short sits in one arm of one experiment.
    On an experiment's verdict date, write its result there and edit the guideline it tests
    (`app-shorts/references/guidelines.md`) in the same run. Never test by posting near-duplicates.
-6. **Review the week** (or when the owner asks). Run `evaluate.mjs` and `shorts.mjs status`. Report per
-   app: what posted, what it did against the channel median, what is next. Lead with decisions, not tables.
+6. **Review the week** (or when the owner asks). Run `shorts.mjs status` and `node $G/evaluate.mjs --review`.
+   Compare [first reads](references/metrics.md#compare-first-reads) against the channel median.
+   For each app, lead with what to do next and which results support it.
 7. **Log** the snapshots in the registry, the activity ledger entry, and any experiment or lesson here.
 
 ## Rules
@@ -81,10 +83,9 @@ path to `yt-api.mjs --profiles DIR`.
   YouTube publishes no benchmarks.
 - **Weigh a "too few to tell" format retirement** before refusing the format's return. With few downloads expected,
   three misses in a row say little.
-- **Fix the first second before anything else.**
-  - A weak "viewed" rate is a hook problem.
-  - A strong viewed rate with low average viewed is a middle problem.
-  - Both strong with low reach is a topic problem.
+- **Use watch data to pick a question.** A weak start suggests testing the first second.
+  If people stay at first but leave early, try showing the result sooner. A small audience alone
+  tells us little about the idea.
 - **Never chase numbers with volume or sameness.** The spam policy removes channels that mass-produce similar videos.
   The inauthentic-content policy demonetises templated ones ([references/policy.md](references/policy.md)).
 

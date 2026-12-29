@@ -68,3 +68,9 @@ Return audience evidence to the next Astra brief (James, 2026-12-19).
 ## 1.22.0 · 2026-12-20
 
 Pass voice notes into the brief and check the exact file on upload. James flagged clipped lines and rushed speech in One More Book.
+
+## 1.23.0 · 2026-12-28
+
+Compare the first reads of original Shorts, including those later taken private.
+A strong opening and a lift in downloads can come from different Shorts.
+Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/2134111191274328459).

@@ -9,7 +9,7 @@ import { spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { evaluate, quantile, cutoffs, RULES, downloadDays, downloadVerdict, downloadsBySlug, readMetrics, siteDays, siteVerdict, decommission, knows, FAILED } from '../../skills/youtube-growth/scripts/evaluate.mjs';
+import { evaluate, reviewShorts, quantile, cutoffs, RULES, downloadDays, downloadVerdict, downloadsBySlug, readMetrics, siteDays, siteVerdict, decommission, knows, FAILED } from '../../skills/youtube-growth/scripts/evaluate.mjs';
 import { analyticsQuery, rowsToSnapshots, uploadRequest, unansweredThreads, replyRequest, unscheduleStatus, updatedStatus, updatedSnippet, heldOrPulled, publishNowStatus, publishedNow, commentRequest, sameTags, sarProblem, localizationProblems, localizedVideo, coverAfterProcessing } from '../../skills/youtube-growth/scripts/yt-api.mjs';
 
 const rules = JSON.parse(readFileSync(RULES, 'utf8'));
@@ -360,6 +360,50 @@ test('a re-upload marked sameVideoAs is read and judged once, under the original
   const { shorts, downloads } = evaluate(registry, rules, { now: NOW });
   assert.ok(!shorts.some(s => s.episode === 'a2'));
   assert.ok(!downloads.some(v => v.episode === 'a2'));
+});
+
+test('review compares first reads, including retired Shorts, without changing actions', () => {
+  const base = short('live', 'story', 1, { engagedViews: 999 });
+  base.metrics.push({ at: '2026-11-04T00:00:00Z', views: 600, engagedViews: 200, subscribersGained: 1, shares: 0 });
+  const retired = { ...base, id: 'retired', status: 'pulled', pulledReason: 'Retired (weak): small audience',
+    pulledAt: '2026-11-06T00:00:00Z', metrics: [
+      { at: '2026-11-05T00:00:00Z', engagedViews: 55 },
+      { at: '2026-11-04T12:00:00Z', views: 25, engagedViews: 0, viewedRate: 0 },
+    ] };
+  const registry = { episodes: [base, retired, { ...base, id: 'copy', sameVideoAs: 'live' },
+    { ...base, id: 'long', kind: 'walkthrough' }, { ...retired, id: 'manual', pulledReason: 'owner' },
+    { ...base, id: 'other', app: 'other' }] };
+  const result = evaluate(registry, rules, { now: NOW });
+  const before = structuredClone(result);
+  const review = reviewShorts(registry, result.downloads, rules, NOW, 'fud');
+  assert.deepEqual(review.rows.map(r => r.episode), ['live', 'retired']);
+  assert.deepEqual(review.summary.engagedViews, { count: 2, median: 100 });
+  assert.deepEqual(review.summary.viewedRate, { count: 1, median: 0 });
+  assert.equal(review.rows[0].subscribersPer1k, 5);
+  assert.equal(review.rows[0].sharesPer1k, 0);
+  assert.equal(review.rows[1].subscribersPer1k, null);
+  assert.equal(review.rows[1].outcome, 'weak');
+  assert.ok(review.rows[1].overlaps.includes('live'));
+  assert.deepEqual(result, before);
+  assert.ok(!('actions' in review));
+});
+
+test('review uses the public time and skips unknown, late, future and private readings', () => {
+  const base = { ...short('late', 'demo', 1, {}), publishAt: '2026-11-03T00:00:00Z', metrics: [
+    { at: '2026-11-05T23:59:59Z', engagedViews: 1 },
+    { at: '2026-11-06T00:00:00Z', views: 100 },
+    { at: '2026-11-10T00:00:00Z', engagedViews: 100 },
+  ] };
+  const registry = { episodes: [base,
+    { ...base, id: 'private', status: 'pulled', pulledReason: 'Retired (no-effect)', pulledAt: '2026-11-06T00:00:00Z',
+      metrics: [{ at: '2026-11-06T00:00:01Z', engagedViews: 100 }] },
+    { ...base, id: 'future', metrics: [{ at: '2026-11-07T00:00:00Z', engagedViews: 42 }] },
+    { ...base, id: 'new', publishAt: '2026-11-05T00:00:00Z' },
+  ] };
+  const now = new Date('2026-11-06T01:00:00Z');
+  const report = reviewShorts(registry, evaluate(registry, rules, { now }).downloads, rules, now);
+  assert.deepEqual(report.missing, ['late', 'private', 'future']);
+  assert.deepEqual(report.summary.engagedViews, { count: 0, median: null });
 });
 
 test('upload refuses a file with non-square pixels (YouTube classes it by its display shape)', () => {
