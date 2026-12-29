@@ -68,8 +68,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    in the current app-sites checkout. Check `node scripts/circle.mjs inbox` and `summary` daily across the book
    and parent apps. Review reports first. Follow open requests through to a verified answer in the same place.
    Run `node scripts/circle.mjs host-plan`. Follow the playbook for each active assignment. Answer open member
-   questions first. Review each draft. Check the assigned character’s name on each live post and reply.
-   Keep writing instructions private. Count cast activity and replies to it separately from member exchanges.
+   questions first. Read each imagined conversation in order. Check that each speaker answers the last
+   and adds something. Publish the reviewed piece together. Check every byline and turn on the live page.
+   Keep writing instructions private. Count editorial turns, replies to them and peer exchanges separately.
    Record themes and counts for the cloud pass and book check. Record a failed read as unknown and retry it.
    When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
    Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
