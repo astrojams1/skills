@@ -335,3 +335,9 @@ reopened a solved problem on December 28.
 ## 1.61.2 · 2026-12-29
 
 The Clean Streets Meta app is published, so the daily publish step is gone from the Mac pass.
+
+## 1.61.3 · 2026-12-29
+
+`check` failed on seven old `end` lines, because the held-submissions rule of 1.61.1 also read lines written before it.
+The ledger is append-only, so the rule now applies from December 29. Covered by
+`tests/app-marketing/held-submissions.test.mjs`.

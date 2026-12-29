@@ -183,6 +183,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-29 | Claude | The app ledger check passes again: the held-submissions rule skips lines written before it. | app-marketing 1.61.3, `scripts/problems.mjs` |
 | 2026-12-29 | Claude | The Clean Streets Meta app is published, and its Facebook posts now show to the public. The publish step is gone from the Mac pass. | [Mac pass](../skills/app-marketing/references/mac-pass.md), app-marketing 1.61.2 |
 | 2026-12-29 | Claude | The app ledger refuses a run's end that lists a submission with no receipt as left open, because the shared gate already holds it. | app-marketing 1.61.1, `scripts/problems.mjs` |
 | 2026-12-29 | Claude | The Mac pass can set an app's promotional text in one listing language. First use: Data Center's winning line in its buyers' languages (`okr:apps/data-center-local-lines`). | app-marketing 1.61.0, `marketing.mjs promo --locale` |
