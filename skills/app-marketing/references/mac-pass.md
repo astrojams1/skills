@@ -64,6 +64,10 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.
+   **Community.** Read the [private playbook](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md)
+   in the current app-sites checkout. Check `node scripts/circle.mjs inbox` and `summary` daily across the book
+   and parent apps. Review reports first. Follow open requests through to a verified answer in the same place.
+   Record themes and counts for the cloud pass and book check. Record a failed read as unknown and retry it.
    When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
    Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
    Record both reads on the test. On the first pass each month, check every listed site and verified channel.

@@ -360,3 +360,8 @@ Verify tab cleanup after errors too. One failed close used to skip every remaini
 
 Check which searches led to an existing page before changing it. A former host can lead the
 list even when the page already names a new address.
+
+## 1.62.0 · 2026-12-29
+
+Compare peer exchanges with outside leads. The Mac pass reviews the shared inbox and follows requests back
+to the contributor. A support reply or a store rating alone cannot show whether customers help one another.

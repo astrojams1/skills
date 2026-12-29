@@ -24,10 +24,12 @@ def problems(text, goals=None):
         if key in seen:
             errors.append("duplicate customer path for " + key)
         seen.add(key)
-        if len(cols) != 4 or any(c.lower() in {"", "-", "tbd", "n/a"} for c in cols[1:]):
+        if len(cols) < 4 or any(c.lower() in {"", "-", "tbd", "n/a"} for c in cols[1:4]):
             errors.append(key + " needs a checked step, choice and next measure")
         elif not re.search(r"\[[^]]+\]\(https://[^ )]+\)", cols[1]):
             errors.append(key + " needs a link to the evidence")
+        if len(cols) != 5 or not re.fullmatch(r"(Try|Learn|Pass)\b.{1,5}\w.+", cols[4]) or len(cols[4].split()) < 5:
+            errors.append(key + " needs a peer exchange decision (Try, Learn or Pass) and a reason")
     if not seen:
         errors.append("no customer paths")
     if goals is not None:
@@ -50,4 +52,4 @@ if __name__ == "__main__":
     errors = problems(args.brief.read_text(), plan)
     if errors:
         sys.exit("\n".join(errors))
-    print(f"All {len(plan['projects'])} goals have an evidence link, choice and next measure.")
+    print(f"All {len(plan['projects'])} goals have an evidence link, choice, next measure and peer decision.")

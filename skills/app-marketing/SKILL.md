@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Finds reporters and creators who cover each audience and works invited stories. Cold app mail stays off. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.61.7"
+  version: "1.62.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -160,8 +160,8 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    Match needs to live copy and evidence. Check due results even when no new idea is due.
    Update each live app's brief and use it for work in steps 4 to 6. Tie each piece to its trial.
    Ship the private changes with the run and report the ID, gap, work done and next read.
-4. **Invent.** Work the [outside leads](references/discovery.md) in `discover` first. Compare them with ideas
-   we can publish ourselves. For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
+4. **Invent.** Compare [outside leads](references/discovery.md) in `discover` with what customers can
+   do for each other on our sites. Work both sets of due items. For each `<app>/invent` or `<app>/judge-<id>` item `next` lists (web products too), read
    [Invent](references/invent.md) and do its step, starting from app-sites `OKR.md` (James, 2026-11-12: wild,
    creative ideas beyond email and Shorts, and keep improving the skills).
 5. **Pick.** `node $R/marketing.mjs next --runner <cloud|mac>` lists every open item for the runner (for a cloud

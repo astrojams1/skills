@@ -2,7 +2,7 @@
 name: marketing-research
 description: Find what keeps buyers from acting, check the basics and compare new opportunities for every growth goal. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.10.0"
+  version: "1.11.0"
   ledger: ledger/LEDGER.md
 ---
 
