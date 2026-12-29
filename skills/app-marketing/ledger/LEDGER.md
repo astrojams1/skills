@@ -316,3 +316,8 @@ Check relevant video releases against results on the Mac. Preserve each contribu
 
 Match AI clicks to total clicks for the same pages and dates. Check topic ranges and verified channels
 on the monthly pass. Include the site list and web guide in the export so both Mac runners can read them.
+
+## 1.60.2 · 2026-12-29
+
+Count native calls at each Mac close. Keep loads between stages separate and count navigation inside batches.
+A quiet core and quiet Shorts can surround active work for another job.

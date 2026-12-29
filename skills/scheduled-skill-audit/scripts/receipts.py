@@ -99,10 +99,12 @@ def browser(path=CODE/'app-sites/marketing/ledger.jsonl'):
     for r in rows:
         if r.get('runner') != 'mac' or (r.get('run_id'), r.get('ts')) in corrected:
             continue
-        counts = r.get('browser')
-        if (isinstance(counts, dict) and counts.get('waste')) or r.get('problem') == 'browser-reopens' and r.get('event') == 'finding':
-            key = 'codex-fallback-app-marketing-mac' if r.get('agent') == 'codex' else 'mac-app-marketing-mac'
+        key = 'codex-fallback-app-marketing-mac' if r.get('agent') == 'codex' else 'mac-app-marketing-mac'
+        waste = any(isinstance(r.get(k), dict) and r[k].get('waste') for k in ('browser','carried_browser'))
+        if waste or r.get('problem') == 'browser-reopens' and r.get('event') == 'finding':
             yield key, r['ts'], 'browser-waste', True
+        if r.get('native_review'):
+            yield key, r['ts'], 'browser-evidence', True
 
 
 def prior_reviews(since):

@@ -28,6 +28,8 @@ Give the Mac pass a `browser_review` in its audit note. Compare both weeks of `b
 `marketing.json`. Count first opens, reuses, save checks, recoveries, repeats prevented and wasted
 loads. An unmeasured stage is unknown. Check the run's own tool calls or private helpers for missing
 counts, separate bridges, and repeated checks or recoveries. Use the same test for other browser jobs.
+Match `carried_browser` to the job ledgers between stages. Check `native_review` against
+the exact owner’s calls and results, including each navigation inside a batch.
 Two reads from one tab cost no new load. Check what changed between loads.
 
 For waste, repair the caller and replay that case. Check the next real run for the same work.

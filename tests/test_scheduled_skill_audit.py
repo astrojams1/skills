@@ -357,6 +357,24 @@ class TestAudit(unittest.TestCase):
         config['schedule'] = [dict(at='05:00', monthdays=[1,15], **{'pass':'site'})]
         self.assertEqual(marketing.measure(config, state, logs, now)['due'], 0)
 
+    def test_carried_calls_not_a_third_stage(self):
+        receipts = script("receipts")
+        now = datetime(2026,12,29,17,tzinfo=timezone.utc)
+        quiet = dict(open=0, reuse=0, verify=0, recovery=0, prevented=0, waste=0)
+        row = dict(run_id='shorts', runner='mac', event='end', ts='2026-12-29T16:00Z',
+                   browser=quiet, carried_browser=dict(quiet, open=3, reuse=10), native_review=True)
+        counts = marketing.browser_counts([row], now.replace(day=22), now)
+        self.assertEqual((counts['stages'], counts['carried_windows'], counts['open'], counts['reuse'],
+                          counts['native_review']), (1,1,3,10,1))
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp)/'ledger.jsonl'
+            path.write_text(json.dumps(row))
+            self.assertEqual(list(receipts.browser(path)), [
+                ('mac-app-marketing-mac',row['ts'],'browser-evidence',True)])
+            row['carried_browser']['waste'] = 1
+            path.write_text(json.dumps(row))
+            self.assertIn(('mac-app-marketing-mac',row['ts'],'browser-waste',True),list(receipts.browser(path)))
+
     def test_browser_counts_include_late_runs_and_show_missing_evidence(self):
         now = datetime(2026,12,21,17,tzinfo=timezone.utc)
         start = now.replace(day=14)

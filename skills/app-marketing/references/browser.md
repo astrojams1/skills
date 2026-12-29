@@ -32,7 +32,9 @@ python3 -i "$R/browser.py" "$RUN_ID"
 ## At each Mac stage end
 
 Count native browser results from the current run's `start` through its close, including its helpers.
-A successful preview start counts as an open. A later batch using that tab counts as reuse.
+Count each successful load, including preview starts and each navigation inside a batch.
+Count each read or edit on a working tab as reuse. Count a batch with such steps once for reuse.
+Skip waits, tab lists and cleanup. Check failed calls against the returned actions before counting them.
 Log the core counts with the core `end` before any carried job. Start the Shorts count from
 zero at its own `start`, even if it uses a tab opened in core. Credit a read of that tab in Shorts as
 reuse. A refused batch contributes only the actions its result confirms.
@@ -42,6 +44,11 @@ Count first loads, uses of an existing tab for another step, uncertain save chec
 reload, fresh loads after lost or changed state, and needless loads, in that order. With no browser
 use, set `"browser":"none"`. For checks, recoveries or a separate bridge, name the reason in
 `browser_reason`. Keep page contents, URLs and account details out.
+
+In the Mac export, the logger checks Claude’s own calls against the stage times and fills in the counts.
+Use the claimed `slot` and `runner` on every record. Check `carried_browser` on the next end against
+the jobs that ran between stages. A `native_review` means the trace needs a check. Inspect failed
+calls and repeats before closing the slot. Keep uncertain results open. Never load a page for proof.
 
 Even on success, log wasted loads as a `finding` with `problem` set to `browser-reopens`.
 Fix the caller, replay the case, and use [the closing rule](../SKILL.md#repeating-problems).

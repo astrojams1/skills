@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { browserEnd } from '../../skills/app-marketing/scripts/browser.mjs';
+import { browserEnd, reconcileNative } from '../../skills/app-marketing/scripts/browser.mjs';
 import { appendEvent } from '../../skills/app-marketing/scripts/marketing.mjs';
 import { loadFamilies, logProblems, recurring } from '../../skills/app-marketing/scripts/problems.mjs';
 
@@ -57,4 +57,45 @@ test('a successful recurrence after a landed repair reopens it and blocks a clea
   const git = {refs:{'skills#10': Date.parse('2026-12-21T17:30:00Z')},commits:[],seen:{skills:true},floors:{}};
   const issues = logProblems({...end,ts:'2026-12-22T17:01:00Z'}, events, loadFamilies(), {git});
   assert.match(issues.join(' '), /browser-reopens is REOPENED/);
+});
+
+test('separate calls in carried jobs and fix stale core and Shorts counts', () => {
+  const slot = '2026-12-28.0530', runner = 'mac', agent = 'claude';
+  const start = {slot, runner, agent, run_id: 'mkt-mac-example', event:'start', ts:'13:32'};
+  const core = {...start, ts:'13:43', event:'end', browser:'none'};
+  reconcileNative(core, [start], () => ({stage:{open:1, reuse:2, repeated:0}}));
+  assert.equal(core.browser.open, 1);
+  assert.equal(core.browser.reuse, 2);
+  const next = {...start, run_id, ts:'13:50'};
+  const shorts = {...next, ts:'13:55', event:'end', browser:core.browser};
+  const history = [{...core, slot:'other'}, start, core, next];
+  reconcileNative(shorts, history, request => {
+    assert.deepEqual(request, {slot,start:'13:50',end:'13:55',previous:'13:43'});
+    return {stage:{open:0,reuse:0,repeated:0}, carried:{open:3,reuse:10,repeated:0}};
+  });
+  assert.equal(shorts.browser.open, 0);
+  assert.equal(shorts.browser.reuse, 0);
+  assert.equal(shorts.carried_browser.open, 3);
+  assert.equal(shorts.carried_browser.reuse, 10);
+  assert.equal(core.browser.open, 1);
+  assert.equal(shorts.native_review, undefined);
+});
+
+test('preserve known recovery, flag uncertain reads and never count Codex as native Claude', () => {
+  const start = {run_id:'mkt-mac-example',event:'start',slot:'2026-12-28.0530',ts:'13:30'};
+  const row = {...start,event:'end',agent:'claude',ts:'13:42',browser:'none'};
+  const replay = () => ({stage:{open:2,reuse:1,repeated:1}});
+  reconcileNative(row, [start], replay);
+  assert.equal(row.native_review, true);
+  assert.equal(row.browser.open, 2);
+  row.browser = {open:1,reuse:1,verify:1,recovery:0,waste:0};
+  reconcileNative(row, [start], replay);
+  assert.equal(row.native_review, undefined);
+  assert.equal(row.browser.verify, 1);
+  reconcileNative(row, [start], () => {throw Error('session missing')});
+  assert.equal(row.native_review, true);
+  const fallback = {...row,agent:'codex',browser:'none'};
+  let called = false;
+  reconcileNative(fallback, [start], () => {called = true});
+  assert.equal(called, false);
 });
