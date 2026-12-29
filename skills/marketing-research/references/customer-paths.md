@@ -21,6 +21,23 @@ test the common path once, then follow the products that differ. Use actual feed
 simplest comparison that could show the gap matters. A working page proves only what you saw.
 If the missing piece is demand or the offer itself, say so. A quiet inbox cannot tell you why.
 
+## Who else could help?
+
+Ask what one person learns, makes or tries that another person could use. What would bring both back?
+Check the actual invitation, contribution, reply and visible change. Who sees the first note if the room is empty?
+Include people who share the interest but have never bought the product. Use our own spaces for this work
+(James, 2026-12-29). A review request, a support form and a link to share each stop short of an exchange.
+
+For each goal, choose **Try**, **Learn** or **Pass** in the brief. Name the exchange and the next test,
+the evidence still needed, or the specific reason another approach wins. Compare where products differ.
+For instance, parents can trade a game. A clinician may need private help with a plan.
+Weigh the time to host and protect participants alongside reach. Look for repeat use and replies between
+members, then compare the business outcome. A silent room with no visitors tells us little about the idea.
+
+Ask what else a visit ending in a purchase would miss. Check where customers already help each other,
+build their own workarounds or pass work to someone else. Bring the strongest missed option to the growth
+review, even if no current job owns it. Reuse the last decision until its evidence changes.
+
 ## Compare choices
 
 Compare the strongest basic change with the best new way to reach buyers and with leaving things

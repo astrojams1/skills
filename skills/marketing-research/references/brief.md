@@ -16,9 +16,9 @@ Read on YYYY-MM-DD. Sources read: N (case studies with numbers: N). Kinds: resea
 
 ## Customer paths
 
-| Goal | What a customer can do | Best next move and why | What would tell us |
-|---|---|---|---|
-| project-id | Buyer and [step checked](https://example.org/) | Choice over the alternative and reason | Check and outcome |
+| Goal | What a customer can do | Best next move and why | What would tell us | Peer exchange |
+|---|---|---|---|---|
+| project-id | Buyer and [step checked](https://example.org/) | Choice over the alternative and reason | Check and outcome | Try — name what one person gives another and how to test it. |
 
 ## Sessions
 
@@ -62,6 +62,7 @@ A new business with a marketing skill gets its own heading here and a row in the
 ## Check coverage
 
 Use one row per current project ID from the growth plan. A business may have several goals.
+In the last column start with Try, Learn or Pass and give the reason from [customer paths](customer-paths.md).
 Give public evidence of a real step or an unresolved question, the choice and the next measure.
 Keep private details, names of leads, costs and unannounced products in the private report.
 For a private check, link the private register without quoting it. These rows cover shared

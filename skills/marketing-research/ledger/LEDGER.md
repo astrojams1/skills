@@ -23,6 +23,7 @@ The skill's own record. Append rows; never rewrite them. The briefs are in `brie
 | 1.9.0 | 2026-12-28 | Start from each buyer and verify coverage against the growth plan. Compare basic needs and paid choices with new channels. | A search led by existing tactics could miss an entire decision. |
 | 1.9.1 | 2026-12-28 | Check prior answers, try the publisher through another reader and flag missing evidence in both records. | A published brief hid an unfinished source check for weeks. |
 | 1.10.0 | 2026-12-28 | Compare OpenAI and Anthropic releases each week. Connect a relevant change to a test. | A new model can change the case for revisiting an earlier result. |
+| 1.11.0 | 2026-12-29 | Check a peer exchange decision for each goal. | A verified purchase path can miss the reasons people return together. |
 
 ## Runs
 
