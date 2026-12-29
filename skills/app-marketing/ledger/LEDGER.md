@@ -307,3 +307,7 @@ purchases to the options line once. A new search must add evidence.
 
 Check the Clean Streets Instagram inbox in Business Suite during the daily Mac pass. The API showed
 only a test conversation while the signed-in inbox held real replies. Keep that read separate from publishing.
+
+## 1.60.0 · 2026-12-28
+
+Check relevant video releases against results on the Mac. Preserve each contributor’s role with the final cut.

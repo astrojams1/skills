@@ -25,6 +25,11 @@ Read on YYYY-MM-DD. Sources read: N (case studies with numbers: N). Kinds: resea
 Every finding worth keeping, grouped by theme (agents at work, AI search, email, video, app stores, local business,
 partnerships, measurement). Each: the finding, grade, fit, link, and the practice id in `practices.md`.
 
+### Video model changes
+
+Date checked, official links, change since the last check and role affected.
+Name the weakness, proposed comparison and current eligibility. Say when nothing relevant changed.
+
 ## What changes for our agents
 
 Each skill change made this run, with its PR, and each one handed to another repository.

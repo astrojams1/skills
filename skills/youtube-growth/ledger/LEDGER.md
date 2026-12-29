@@ -74,3 +74,8 @@ Pass voice notes into the brief and check the exact file on upload. James flagge
 Compare the first reads of original Shorts, including those later taken private.
 A strong opening and a lift in downloads can come from different Shorts.
 Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/2134111191274328459).
+
+## 1.24.0 · 2026-12-28
+
+Match production roles to the uploaded file. Compare audience and business results by team.
+A model can make the film, write the words, handle sound or judge someone else’s work.

@@ -2,7 +2,7 @@
 name: marketing-research
 description: Find what keeps buyers from acting, check the basics and compare new opportunities for every growth goal. Use for the weekly marketing research brief, AI marketing case studies, and the Monday research routine.
 metadata:
-  version: "1.9.1"
+  version: "1.10.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -66,6 +66,8 @@ How you search, how deep you go and how you group findings is your call.
    `Open question:` in the practices register's "Results back" column; other skills, such as `article-intake`, leave
    them there. Ask what changed this week for agents in marketing, AI search, email and the platforms our businesses
    use.
+   Check [OpenAI and Anthropic releases](../youtube-growth/references/model-changes.md#check-releases)
+   for changes that could improve video work. Record the check in Sessions.
    Find who already reaches the audience outside our current channels (James, 2026-12-28).
    Check actual coverage, creator work and partnerships. Look for a human choice, obstacle or surprise
    a reader could verify in a product like ours. Compare with the closest prior attempts.

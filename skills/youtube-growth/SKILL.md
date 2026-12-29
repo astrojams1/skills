@@ -2,7 +2,7 @@
 name: youtube-growth
 description: Follow up on every Short the owner posts and grow the channel: read metrics at 3, 7 and 28 days, judge each Short on the App Store downloads in its first 72 hours (site visits and leads for Vegas Microworks), take every weak or no-effect Short back to private, retire a format after 3 failed Shorts in a row (never an app), decide per format whether to double down, iterate or retire, make a scheduled Short public now, turn comments into episodes, and stay clear of YouTube's spam and inauthentic-content policies. Use when the owner asks how the Shorts or the channel are doing, how to get more views or subscribers, or about YouTube analytics; when app-shorts' `due` lists reads or go-lives; weekly for the channel review; and to connect the YouTube APIs.
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -66,8 +66,9 @@ path to `yt-api.mjs --profiles DIR`.
    Change one thing across Shorts that are due anyway. Each Short sits in one arm of one experiment.
    On an experiment's verdict date, write its result there and edit the guideline it tests
    (`app-shorts/references/guidelines.md`) in the same run. Never test by posting near-duplicates.
-6. **Review the week** (or when the owner asks). Run `shorts.mjs status` and `node $G/evaluate.mjs --review`.
+6. **Review the week** (or when the owner asks). Run `shorts.mjs status` and `node $G/evaluate.mjs --models`.
    Compare [first reads](references/metrics.md#compare-first-reads) against the channel median.
+   Check [model changes](references/model-changes.md) against the prior results.
    For each app, lead with what to do next and which results support it.
 7. **Log** the snapshots in the registry, the activity ledger entry, and any experiment or lesson here.
 
