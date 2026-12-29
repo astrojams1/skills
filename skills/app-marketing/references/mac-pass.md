@@ -67,7 +67,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
    Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
    Record both reads on the test. On the first pass each month, check every listed site and verified channel.
-   Add each unmet search need to that business's register as an idea. On each pass, check due reads in
+   For each site, [check existing pages](search-console.md#find-a-page-to-improve) alongside the full query list.
+   Save unmet needs in the business's idea register. On each pass, check due reads in
    `/Volumes/ssd/projects/app-marketing/private/search-console.md`. Use the same steps for those reports.
    Clean Streets' cloud runs can't open Search Console. Judge its tests marked `read=search-console` here too.
    Run `git fetch` in `/Volumes/ssd/code/cleanstreets`. In a worktree off `origin/master` run

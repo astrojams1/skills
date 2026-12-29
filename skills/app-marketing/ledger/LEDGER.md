@@ -355,3 +355,8 @@ Put the verified outcome in the first sentence of a push. A phone preview can hi
 ## 1.61.6 · 2026-12-29
 
 Verify tab cleanup after errors too. One failed close used to skip every remaining tab.
+
+## 1.61.7 · 2026-12-29
+
+Check which searches led to an existing page before changing it. A former host can lead the
+list even when the page already names a new address.

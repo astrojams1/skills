@@ -1,7 +1,25 @@
-# Which Google clicks came from AI answers?
+# Search Console checks
 
-Use the [same tab](browser.md) for the site and its reports. Use the test dates, or the last 28 days
-for a monthly check. Keep the site's older addresses separate. Save the dates Google actually shows.
+Use the [same tab](browser.md) for the site and its reports. Save the dates Google shows.
+Keep old hosts separate. Use the test dates for a verdict and 28 days for the monthly AI check.
+
+## Find a page to improve
+
+On the monthly review, keep the [full query list](../../../docs/marketing-system.md#where-to-read-the-current-state).
+Also open **Pages** for three months of Web results. Sort by impressions. Look for pages with
+an average position of 8 to 20. A [page average](https://support.google.com/webmasters/answer/7576553)
+can hide strong and weak searches. Follow redirects and check which URL the page names as canonical.
+An old address can point to a need without telling us how the new one ranks.
+
+Open **Queries** for the exact page. Group searches by what the reader wants. Try the task.
+Compare the title, main heading and first paragraph with the question. Does a reader need
+a clearer title or summary, a missing answer, or a link from a page they already use?
+Name the section to change and the words to link. A missing phrase alone tells us little.
+
+Rank gaps by demand, ease of repair and likely gain on the business goal. Check past results
+and tests in progress. Put the best next change in the business's own trial process.
+Use its measure and first verdict date. Where search traffic takes time, set a follow-up
+two to three weeks out. Compare like dates and check which URL Google showed.
 
 ## Compare clicks
 
