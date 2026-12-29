@@ -3,7 +3,7 @@ name: code-red
 description: 'Resolve a block and check what worked before. Use when the owner says "code red" or "code-red" in any case, including a scheduled job or follow-up in Claude or Codex. Also use when reviewing a scheduled Claude run that may have stopped itself needlessly.'
 internal: true
 metadata:
-  version: "1.1.6"
+  version: "1.1.7"
 ---
 
 # Code red

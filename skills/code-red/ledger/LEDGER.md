@@ -40,6 +40,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A run finds a bug in its own script, reports it and asks whether to fix it | Self-made: the run rules already say to fix what it finds | Fix it in the same run with a test, rehearse on a copy with live data, merge, then report. Look for worse cases of the same bug | 2026-12-28 |
 | A step is marked for a Mac session on every report, for weeks | Self-made when no scheduled Mac job carries it | Search the Mac jobs for the step. If none names it, add it to one with the check that shows it is done and the owner's approval. Then confirm in that job's next run | 2026-12-28 |
 | A reply or handoff hid other parts of a request | Self-made | Split the request at intake. Start each independent part now. Give each part a reader, next check and deadline. Close only with proof for that part. Check the original request against actual delivery. | 2026-12-28 |
+| A password manager is connected but the browser extension is locked | The vault’s access limits are real. Check which sign-in routes the owner has already provided. | Check the connector’s tools and its access to the exact item. If the owner supplied an authorized item share, match its site and user to the intended login. Use it only for the approved task where sign-in rules allow. Keep the link and secret out of logs. Clear any temporary clipboard copy and close the share. Check the saved result on the target site. | 2026-12-28 |
 
 ## Versions
 
@@ -66,6 +67,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.1.2 | 2026-12-27 | Check shared facts and the source of an apparent opt-out. | One engine may already hold an answer the other lacks. |
 | 1.1.3 | 2026-12-27 | Check the live browser connection after an interruption. | A browser passed its setup checks while its tabs stayed out of reach. |
 | 1.1.4 | 2026-12-28 | Check source failures inside successful reports. | A failed page read went unresolved through several published briefs. |
+| 1.1.7 | 2026-12-28 | Check the scope of a password manager connection and any authorized item share. | The owner supplied access to one item while the extension was locked. |
 
 ## Lessons
 
@@ -92,3 +94,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-28 | A missing vault entry hid an existing sign-in option. | Check the original activation receipt before asking the owner to recover a login. |
 | 2026-12-28 | A run marked everything done while the report asked for a page read. | Match each open item to evidence and try the available tools in the review. |
 | 2026-12-28 | One clock for a whole thread hid work that could start sooner. | Run independent checks for preparation, outside answers and delivery. |
+| 2026-12-28 | A working connection can cover only some vaults. | Verify the intended item and the site before using a shared login. |
