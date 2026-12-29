@@ -390,3 +390,8 @@ conversation as a whole and check the turns on the live page. Keep member questi
 
 Check each writer’s name and reply target on the forum (James, 2026-12-29). Each answer has its own
 record so a reader can reply to it or report it directly.
+
+## 1.65.0 · 2026-12-29
+
+Review featured answers, visitor posts and comments in the shared community service.
+Retire the scripted topics and writer assignments (James, 2026-12-29). Keep private requests with each team.
