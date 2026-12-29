@@ -92,6 +92,19 @@ python3.12 "$S/scripts/repairs.py" record "$task" "$through" "$status" "$proof" 
   Reuse the prior check when unchanged. Keep the block until evidence settles it. Skip repeat visits.
 - **open** needs repair now. A new alert reopens a prior verdict. A later green status never clears it.
 
+## Phone previews
+
+A phone may show only the first sentence (James, 2026-12-29). Inspect the actual push when present.
+Read just its first sentence before opening the full report. For requests, it should tell the owner
+whether we replied and give the answer. Check the receipt for the right recipient and content.
+If unsent, look for the reason and next step. Never count a draft, handoff or queue entry as sent.
+Keep required signing links first. Preserve the job's rules for when to stay quiet.
+
+The Claude watch checks each PushNotification call, including earlier turns. It keeps counts and
+review hints from `scripts/notifications.py`. A hint needs review. Silence or a clear hint proves
+nothing about delivery. Inspect missing evidence and any edited preview. Fix the owning instructions
+and check the next real push. Never send a test alert. Keep private text out of the review log.
+
 ## Open work
 
 Every hourly and weekly review runs `python3.12 "$S/scripts/commitments.py" scan` after collecting repairs.

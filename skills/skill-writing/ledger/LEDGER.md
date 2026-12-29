@@ -18,5 +18,6 @@ The skill's own record: versions and lessons. Append rows; never rewrite them.
 | 1.8.1 | 2026-12-12 | Check the source of stops and the model pin in each schedule. | Defaults drift and old stops get copied. |
 | 1.8.2 | 2026-12-21 | Teach browser reuse, count loads and retest repeat work even on success. | Per-step helpers hid needless page loads. |
 | 1.8.3 | 2026-12-24 | Include the Code red pointer in hosted jobs. | Follow-ups need the shared skill in the cloud. |
+| 1.8.4 | 2026-12-29 | Teach the phone preview test. | A customer question reached the phone without the answer. |
 
 ## Lessons
