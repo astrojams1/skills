@@ -21,7 +21,7 @@ export PATH=/opt/homebrew/opt/node@22/bin:$PATH
 mkdir -p /Volumes/ssd/projects/app-marketing/run
 folder=$(mktemp -d /Volumes/ssd/projects/app-marketing/run/run.XXXXXXXX)
 git -C /Volumes/ssd/code/skills fetch -q origin
-git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"
+git -C /Volumes/ssd/code/skills archive origin/main skills docs/marketing-system.md docs/web-access.md | tar -x -C "$folder"
 if [ "$(git -C /Volumes/ssd/code/skills branch --show-current)" = main ]; then git -C /Volumes/ssd/code/skills merge -q --ff-only origin/main || true; fi
 printf '%s\n' "$folder"
 ```
@@ -64,17 +64,19 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.
-   When an experiment waits on a page's search queries, read them in Search Console as
-   `docs/marketing-system.md`, "Where to read the current state", says, and record them on the experiment. On the
-   first pass of each month, read every property there the same way and add each family of searches no page answers
-   to its business's register as an idea. Clean
-   Streets' cloud runs can't open Search Console, so judge its experiments marked `read=search-console` here too: in
-   `/Volumes/ssd/code/cleanstreets`, `git fetch`, then in a worktree off `origin/master` run
+   When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
+   Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
+   Record both reads on the test. On the first pass each month, check every listed site and verified channel.
+   Add each unmet search need to that business's register as an idea. On each pass, check due reads in
+   `/Volumes/ssd/projects/app-marketing/private/search-console.md`. Use the same steps for those reports.
+   Clean Streets' cloud runs can't open Search Console. Judge its tests marked `read=search-console` here too.
+   Run `git fetch` in `/Volumes/ssd/code/cleanstreets`. In a worktree off `origin/master` run
    `python3 scripts/ledger.py due --skill site-refresh`, and for each one due add the verdict line its `experiment:`
    line asks for with `ledger.py add --skill site-refresh`, through a merged PR.
-   For each monthly read, also check **Sitemaps** for failed fetches or missing public pages.
+   For each site on the monthly read, also check **Sitemaps** for failed fetches or missing public pages.
    Compare with the published XML and fix the source. Allow for Google's last read date.
-   When the Clean Streets `sweeping-today` test is due, read the same dates in Google Analytics under Reports → Engagement → Events.
+   For Clean Streets `sweeping-today`, compare the share of clicks from AI on the same page in both test windows.
+   Keep the overall click-through rate as the test measure. Read those dates in Google Analytics under Reports → Engagement → Events.
    Count `sweep_lookup`, `sweep_quote_click` and `sweep_patron_click`. Check the live tag if a row is missing.
    Only booked work and actual contributions count toward revenue. Use the bar in the private ledger.
    If the January 4 sample is too small, record the January 11 retry as due in the same ledger.

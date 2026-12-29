@@ -311,3 +311,8 @@ only a test conversation while the signed-in inbox held real replies. Keep that 
 ## 1.60.0 · 2026-12-28
 
 Check relevant video releases against results on the Mac. Preserve each contributor’s role with the final cut.
+
+## 1.60.1 · 2026-12-28
+
+Match AI clicks to total clicks for the same pages and dates. Check topic ranges and verified channels
+on the monthly pass. Include the site list and web guide in the export so both Mac runners can read them.
