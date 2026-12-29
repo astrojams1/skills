@@ -44,7 +44,7 @@ included, and only one heavy job runs at a time (a render, a browser or Simulato
 each start.
 
 **Browser work (James, 2026-12-21).** Check the API, saved results and handoff first. Use
-[one session](browser.md) across inspection, action and proof. Keep its tab while you work.
+[one session](browser.md) across inspection, action and proof. Close and verify your tabs as each job finishes, even on errors.
 
 **Carried jobs' Shorts go to the Shorts stage.** A carried job's helper lists the Shorts it would make; the pass's own
 Shorts stage makes them one at a time. The final report still waits for every helper.

@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 
 from audit import CODE, CODEX, PRIVATE, SUPPORT, events, timestamp
 from runners import database, key_for
+import browser_cleanup
 
 
 def utc(seconds):
@@ -120,7 +121,8 @@ def unresolved(since):
                 yield r['key'], utc(path.stat().st_mtime), 'audit-blocked', True
 
 
-def ledger(tasks, since):
+def ledger(tasks, since, *, check_browser=False):
+    checks = defaultdict(list)
     tests = {rid for _, notes in prior_reviews(since) for n in notes for rid in n.get('runs', [])}
     names = defaultdict(set)
     for row in tasks:
@@ -141,6 +143,12 @@ def ledger(tasks, since):
                    for k in names[t]}
         if r.get('event') == 'start':
             run_targets[rid] = matched
+        if r.get('event') in ('verify', 'end') and 'browser_cleanup' in r:
+            for key in matched or run_targets.get(rid, set()):
+                if browser_cleanup.valid(r['browser_cleanup']):
+                    checks[key].append(timestamp(r['ts']))
+                else:
+                    yield key, r['ts'], 'browser-cleanup-review', True
         if r.get('event') not in ('end', 'finding'):
             continue
         targets = matched or run_targets.get(rid, set())
@@ -154,3 +162,6 @@ def ledger(tasks, since):
             status = 'waste' if waste else r.get('status')
             finding = r['event'] == 'finding' and r.get('status') not in ('ok', 'skipped')
             yield key, r['ts'], 'ledger-'+str(status), finding or status in ('waste', 'failed', 'partial', 'deferred')
+
+    if check_browser:
+        yield from browser_cleanup.missing(browser_cleanup.sessions(since, SUPPORT, CODEX.parent), checks, since)

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import select
+import signal
 import subprocess
 import sys
 import time
@@ -59,7 +60,7 @@ def text(blocks):
     return '\n'.join(b['text'] for b in blocks if b['type'] == 'text')
 
 
-def tabs(raw):
+def tabs(raw, protected=None):
     """Extract tab objects from a bridge reply with a prose header or footer."""
     found = {}
     for match in re.finditer(r'\{', raw):
@@ -69,6 +70,8 @@ def tabs(raw):
             continue
         if type(item.get('tabId')) is int and isinstance(item.get('url'), str):
             found[item['tabId']] = item['url']
+            if protected is not None and any(item.get(k) for k in ('pinned', 'isPinned', 'dirty', 'unsaved')):
+                protected.add(item['tabId'])
     return found
 
 
@@ -78,6 +81,9 @@ class Session:
         self.path = Path(folder) / 'browser.jsonl'
         self.run_id = run_id
         self.owned = {}
+        self.created = {}
+        self.protected = set()
+        self.unsaved = set()
         self.writes = set()
         self.seen = set()
         if self.path.exists():
@@ -94,7 +100,7 @@ class Session:
         raw = text(self._call('tabs_context_mcp', createIfEmpty=False))
         if 'No MCP tab groups found' in raw:
             return {}
-        current = tabs(raw)
+        current = tabs(raw, self.protected)
         if not current:
             raise RuntimeError('Cannot verify the tab list. Check the bridge.')
         return current
@@ -117,6 +123,8 @@ class Session:
             raise ValueError('Use an HTTPS page without credentials')
         current = self.context()
         tab = self.owned.get(url)
+        if tab in self.protected:
+            raise RuntimeError('Leave the protected tab alone.')
         if tab is not None and current.get(tab) == url:
             if recover:
                 self._navigate(tab, url, 'recovery')
@@ -129,6 +137,7 @@ class Session:
             raise RuntimeError('Already opened. Inspect the original tab or saved result. Use recover=True only for lost or changed state.')
         tab = self.blank(current)
         self.owned[url] = tab
+        self.created[tab] = url
         self._navigate(tab, url, 'recovery' if seen else 'open')
         return tab
 
@@ -140,7 +149,7 @@ class Session:
 
     def checked(self, tab):
         url = self.context().get(tab)
-        if self.owned.get(url) != tab or url is None:
+        if self.owned.get(url) != tab or url is None or tab in self.protected:
             raise RuntimeError('Tab moved or still loading. Inspect context and check the destination.')
         return url
 
@@ -153,6 +162,7 @@ class Session:
             raise RuntimeError('Check the owned tab and exact same-site destination.')
         del self.owned[old]
         self.owned[expected] = tab
+        self.created[tab] = expected
         self.writes.discard(tab)
         self.record(expected, 'open')
 
@@ -170,15 +180,64 @@ class Session:
         if tool == 'form_input' or (tool == 'computer' and args.get('action') in
                                     ('left_click', 'double_click', 'key', 'type')):
             self.writes.add(tab)
+        if tool == 'form_input' or (tool == 'computer' and args.get('action') in ('type', 'key')):
+            self.unsaved.add(tab)
         return self._call(tool, tabId=tab, **args)
 
+    def saved(self, tab):
+        self.checked(tab)
+        self.unsaved.discard(tab)
+
+    def keep(self, tab):
+        if tab not in self.created:
+            raise ValueError('Expected a session tab')
+        self.protected.add(tab)
+
     def close(self):
-        if self.owned:
-            current = self.context()
-            for url, tab in list(self.owned.items()):
-                if current.get(tab) == url:
-                    self._call('tabs_close_mcp', tabId=tab)
-                    del self.owned[url]
+        """Close by live ID, independently. A close request alone proves nothing."""
+        pending = dict(self.created)
+        kept, uncertain = set(), set()
+        for tab, url in pending.items():
+            if tab in self.unsaved or tab in self.protected:
+                kept.add(tab)
+                continue
+            try:
+                current = self.context()
+                if tab not in current:
+                    continue
+                if current[tab] != url or tab in self.protected:
+                    if current[tab] != url:
+                        uncertain.add(tab)
+                    self.protected.add(tab)
+                    kept.add(tab)
+                    continue
+                self._call('tabs_close_mcp', tabId=tab)
+            except (RuntimeError, OSError, ValueError, KeyError):
+                # A timeout can mean it closed. Check before doing anything else.
+                uncertain.add(tab)
+        if pending:
+            try:
+                live = self.context()
+            except (RuntimeError, OSError, ValueError, KeyError):
+                live = pending
+                uncertain.update(pending)
+            for tab in pending.keys() - live.keys():
+                del self.created[tab]
+            self.owned = {url: tab for url, tab in self.owned.items() if tab in self.created}
+        result = dict(opened=len(pending), closed=len(pending)-len(self.created), kept=len(self.created))
+        if self.created:
+            result['reason'] = 'review' if self.created.keys() - kept or uncertain & self.created.keys() else 'protected'
+        return result
+
+
+def finish(browser):
+    if browser.created:
+        print(json.dumps(dict(browser_cleanup=browser.close())), file=sys.stderr)
+
+
+def stop_session(signum, frame):
+    # Normal interpreter exit runs cleanup before terminating the bridge.
+    raise SystemExit(128 + signum)
 
 
 if __name__ == '__main__':
@@ -186,4 +245,6 @@ if __name__ == '__main__':
     if folder.parent != Path('/Volumes/ssd/projects/app-marketing/run') or len(sys.argv) != 2:
         sys.exit('Use python3 -i "$R/browser.py" "$RUN_ID" in the private Mac export.')
     browser = Session(Bridge(), folder, sys.argv[1])
-    atexit.register(browser.close)
+    atexit.register(finish, browser)
+    for sig in (signal.SIGTERM, signal.SIGHUP):
+        signal.signal(sig, stop_session)

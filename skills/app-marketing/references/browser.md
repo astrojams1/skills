@@ -26,8 +26,17 @@ python3 -i "$R/browser.py" "$RUN_ID"
   for the exact new page on the same site. Use `browser.page(url, recover=True)` only
   after loss of the working tab or a change that makes the saved result stale. Check the account
   again after a switch. Never copy a session or type a password.
-- `exit()` closes the tabs still on the pages this session opened. Keep the same export for both
-  stages. The helper keeps page hashes and counts locally. It never reads Chrome history.
+- After you see a form save, call `browser.saved(tab)`. Mark a handoff or takeover with
+  `browser.keep(tab)`. Call `browser.close()` after proof. It returns counts, checks for surviving
+  tabs and skips protected work. Exit also tries cleanup. Keep the export for both stages.
+
+## Finish the browser work
+
+Follow [scheduled cleanup](../../../docs/web-access.md#clean-up-after-a-scheduled-run) for every route,
+including native Chrome and Safari, helpers and carried work. Keep a tab across stages only for
+ongoing work in this pass. Verify cleanup at the last use or on failure. Record the counts in
+the shared activity ledger under `app-marketing-mac` or the Codex worker key. Keep them separate
+from the page loads below. A change of page needs a fresh ownership check before closing.
 
 ## At each Mac stage end
 

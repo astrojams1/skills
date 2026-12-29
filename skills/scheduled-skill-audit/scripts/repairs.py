@@ -142,7 +142,7 @@ def collect(db, snapshot):
                                  ('Mac', receipts.mac(since, audit.timestamp(snapshot['at']), rows)),
                                  ('Codex', receipts.codex(since)), ('workers', receipts.workers()),
                                  ('browser', receipts.browser()),
-                                 ('prior reviews', receipts.unresolved(since)), ('ledger', receipts.ledger(rows, since))]:
+                                 ('prior reviews', receipts.unresolved(since)), ('ledger', receipts.ledger(rows, since, check_browser=True))]:
         try:
             add(db, observations, since)
         except (ValueError, OSError, TypeError, AttributeError, KeyError, sqlite3.Error) as exc:
