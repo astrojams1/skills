@@ -62,6 +62,9 @@ Do it for every app `next` names, in the same run.
    weeks to rank. Set the idea's `status` to `shipped`.
 7. **Log one `action`** with `item: "invent"`, `channel: "invent"`, `status: "ok"`, `experiment` (the id) and
    `evidence` (the live URL and the ideas' ids).
+   When the growth plan or an outside check closes every free route, launch nothing for show. Log the item `deferred`
+   with `blocked_by: "outside"`, an operation that starts "No new test:", the routes checked as `reason` and the next
+   dated read as `retry_after`. Keep the ideas it produced.
 8. **The owner's options list.** An idea that needs a person (the owner, a crew, a partner) or money gets
    `needs: "person"` or `needs: "money"`, with `cost` and `returns` (what it would likely bring, with the basis).
    It never blocks the run; it goes in the report's options line. Build the best idea that needs neither.

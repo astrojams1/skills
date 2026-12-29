@@ -183,6 +183,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-29 | Claude | When every free route for an app is closed, Invent waits for the next dated read instead of launching something for show. | app-marketing 1.61.4, `references/invent.md` step 7 |
 | 2026-12-29 | Claude | The app ledger check passes again: the held-submissions rule skips lines written before it. | app-marketing 1.61.3, `scripts/problems.mjs` |
 | 2026-12-29 | Claude | The Clean Streets Meta app is published, and its Facebook posts now show to the public. The publish step is gone from the Mac pass. | [Mac pass](../skills/app-marketing/references/mac-pass.md), app-marketing 1.61.2 |
 | 2026-12-29 | Claude | The app ledger refuses a run's end that lists a submission with no receipt as left open, because the shared gate already holds it. | app-marketing 1.61.1, `scripts/problems.mjs` |

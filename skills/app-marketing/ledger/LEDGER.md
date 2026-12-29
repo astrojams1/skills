@@ -341,3 +341,9 @@ The Clean Streets Meta app is published, so the daily publish step is gone from 
 `check` failed on seven old `end` lines, because the held-submissions rule of 1.61.1 also read lines written before it.
 The ledger is append-only, so the rule now applies from December 29. Covered by
 `tests/app-marketing/held-submissions.test.mjs`.
+
+## 1.61.4 · 2026-12-29
+
+The growth reviews of December 21 and 28 ended most free routes, yet the weekly Invent step still asked for a launch per
+app. On December 29 the closest outlets for eight apps had a human check, took email only or wanted a story we do not have. Such
+an item is now logged `deferred` as "No new test:" with its routes and the next dated read, and it is not a problem family.
