@@ -375,3 +375,8 @@ and responses to hosts so a quiet forum cannot pass a test for conversation betw
 
 Publish reviewed discussion questions and replies under the product name. Keep each writing profile private.
 Readers can tell what the product published and what other members wrote.
+
+## 1.63.2 · 2026-12-29
+
+Credit the character who wrote each forum question and reply (James, 2026-12-29). Verify the name against
+the stored assignment so the same voice is recognizable across discussions.
