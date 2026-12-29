@@ -27,6 +27,8 @@ Use the same materials and tools. Keep other roles fixed to isolate the change y
   pending a change to that instruction. It covers private test cuts too.
 - **Reviewer.** Compare reviewers on the same saved cuts. Hide model names and earlier votes.
   Check which known defects each catches and how often a clean cut gets flagged.
+  After both verdicts, match timing claims against [frames from the same file](../../youtube-shorts/references/cut-review.md).
+  Keep marked frames in the private key. Giving them to a reviewer would reveal where to look.
 - **Quality.** For eligible cuts, shuffle the order for independent reviewers. After one watch,
   ask what the viewer wanted, what changed and why. Record the preference, missed words, unreadable
   captions, factual errors, revisions and time. A new reviewer can change scores for the same work.

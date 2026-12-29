@@ -4,6 +4,10 @@ See [the skill](../SKILL.md) for its current version. This index preserves sanit
 apps; each application's repository remains authoritative for current progress.
 Dates describe observations, not guarantees that provider state remains unchanged.
 
+## 2.45.7 (2026-12-28)
+
+Look at both sides of each cut on the finished preview. The sheet can miss a flash.
+
 ## 2.45.6 (2026-12-28)
 
 Use the new public domains for app pages and store links. Keep past traffic and app API endpoints working.
