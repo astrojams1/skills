@@ -1,5 +1,6 @@
 // Only the job's own requests. Never read the user's browser history or save URLs in the ledger.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,9 +34,63 @@ export function separateBridge(folder) {
     readFileSync(join(folder, file.name), 'utf8').includes('--claude-in-chrome-mcp'));
 }
 
+// The private reader returns numbers only, for the Claude session that acquired this slot.
+// A failed read must reach the audit without preventing the job from recording its outcome.
+function localCounts(request) {
+  const script = '/Volumes/ssd/projects/skills/marketing-orchestration/local/claude-code/native_counts.py';
+  return JSON.parse(execFileSync('/opt/homebrew/bin/python3.12', ['-I', script], {
+    input: JSON.stringify(request), encoding: 'utf8', timeout: 15000, stdio: ['pipe', 'pipe', 'ignore']
+  }));
+}
+
+export function reconcileNative(event, events, read = localCounts) {
+  if (event.agent !== 'claude') return;
+  const start = events.find(e => e.run_id === event.run_id && e.event === 'start');
+  const slot = event.slot || start?.slot;
+  const previous = events.findLast(e => e.event === 'end' && e.runner === 'mac' && e.slot === slot);
+  delete event.carried_browser;
+  delete event.native_review;
+  if (!start?.ts || !slot || (start.slot && start.slot !== slot) ||
+      (event.run_id.startsWith('mkt-mac-shorts-') && !previous)) {
+    event.native_review = true;
+    return;
+  }
+  let proof;
+  try {
+    proof = read({slot, start: start.ts, end: event.ts, previous: previous?.ts});
+  } catch {
+    event.native_review = true;
+    return;
+  }
+  if (proof.review) event.native_review = true;
+  // Calls between runs belong to neither stage. Keep a separate count on the next end.
+  if (proof.carried?.open || proof.carried?.reuse) {
+    const {open, reuse, repeated} = proof.carried;
+    event.carried_browser = {...empty(), open, reuse};
+    if (repeated) event.native_review = true;
+  }
+  if (!proof.stage) return;
+  const {open, reuse, repeated} = proof.stage;
+  const manual = event.browser;
+  const counts = manual === 'none' || manual === undefined ? empty() : manual;
+  if (!counts || !['open','reuse','verify','recovery','waste'].every(key =>
+      Number.isSafeInteger(counts[key]) && counts[key] >= 0)) return;
+  const classified = counts.verify + counts.recovery + counts.waste;
+  // Preserve reload classifications and separate tools. An ambiguous load needs a human-readable reason.
+  if (repeated > classified) event.native_review = true;
+  if (classified > open || (proof.review && (counts.open + classified > open || counts.reuse > reuse))) {
+    event.native_review = true;
+    return;
+  }
+  event.browser = {...counts, open: open - classified, reuse};
+}
+
 export function browserEnd(event, events, folder = exportRoot) {
   const trace = bridgeCounts(folder, event.run_id);
   const separate = separateBridge(folder);
+  if (!separate && folder.startsWith('/Volumes/ssd/projects/app-marketing/run/run.')) {
+    reconcileNative(event, events);
+  }
   const native = event.browser;
   if (!trace && native === undefined) {
     throw new Error('Mac end needs browser: "none" or counts {open,reuse,verify,recovery,waste} from native tools. The shared bridge counts itself.');

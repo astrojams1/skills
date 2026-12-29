@@ -150,7 +150,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    Once `next --runner mac` lists only Shorts or is empty, [count browser calls](browser.md#at-each-mac-stage-end)
    and log the core `end` now. Read it back before step 8. Do not batch it with the Shorts records.
 8. **Carry the other jobs now.** Follow "Other Mac jobs this task carries" below. They start here, before any Short
-   is made, and never wait for the Shorts stage.
+   is made, and never wait for the Shorts stage. Log each job’s own start before using a tab or
+   sending a helper. Record its tab work and end in its own ledger. Finish those calls before Shorts.
+   Start a new app run before any follow-up app work. Never add a start after the work to cover it.
 9. **The Shorts stage.** Its own run: `RUN_ID=mkt-mac-shorts-<UTC time>`, its own `start`, actions or findings,
    `verify` and `end`. For a quiet stage, cite the due list in `verify`. Its `end`
    answers only for the `youtube-shorts` items `next --runner mac` lists. Make every due Short now and post it the

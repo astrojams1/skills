@@ -106,6 +106,15 @@ def browser_counts(events, start, now):
             counts['invalid_dates'] += 1
             continue
         counts['stages'] += 1
+        if e.get('native_review'):
+            counts['native_review'] += 1
+        carried = e.get('carried_browser')
+        if carried is not None:
+            if isinstance(carried, dict) and all(type(carried.get(k)) is int and carried[k] >= 0 for k in fields):
+                counts.update({k: carried[k] for k in fields})
+                counts['carried_windows'] += 1
+            else:
+                counts['unmeasured'] += 1
         row = e.get('browser')
         if not isinstance(row, dict) or any(type(row.get(k)) is not int or row[k] < 0 for k in fields):
             counts['unmeasured'] += 1
