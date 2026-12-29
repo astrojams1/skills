@@ -365,3 +365,8 @@ list even when the page already names a new address.
 
 Compare peer exchanges with outside leads. The Mac pass reviews the shared inbox and follows requests back
 to the contributor. A support reply or a store rating alone cannot show whether customers help one another.
+
+## 1.63.0 · 2026-12-29
+
+Check for editorial assignments after member requests. Keep preview drafts private. Separate host activity
+and responses to hosts so a quiet forum cannot pass a test for conversation between members by itself.
