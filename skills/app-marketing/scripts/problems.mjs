@@ -81,6 +81,7 @@ export function lineText(e) {
   return [e.operation, e.reason, e.next, ...open].filter(Boolean).join(' | ');
 }
 
+const HELD_FAMILY = 'submission-receipt-missing';
 const isClose = e => e.closes === 'fixed' || e.closes === 'standing';
 // isProblemLine: the line records something that went wrong or stayed open.
 export const isProblemLine = e => !isClose(e) && (PROBLEM_STATUS.includes(e.status)
@@ -282,6 +283,8 @@ export function logProblems(event, events, families, { metrics = [], git } = {})
   if (event.problem !== undefined && !known(event.problem)) problems.push(`problem "${event.problem}" is not a family in references/problem-families.json: use the family that fits, or add the new family there in this run`);
   if (isProblemLine(event) && event.event !== 'end' && !event.problem && !isExpected(event, families)) problems.push('a line that records a problem names its family in problem (references/problem-families.json)');
   (Array.isArray(event.left_open) ? event.left_open : []).forEach((o, i) => { if (!known(o?.problem)) problems.push(`left_open ${i + 1} names its family in problem`); });
+  // The gate's held map tracks a submission with no receipt. Listing it here reopened the family on 2026-12-28.
+  if ((Array.isArray(event.left_open) ? event.left_open : []).some(o => o?.problem === HELD_FAMILY)) problems.push('a submission with no receipt stays in the gate\'s held map, not in left_open (channels.md, "Directories and review sites", step 5)');
   if (isClose(event)) {
     if (!known(event.problem)) problems.push('a closing line names its family in problem');
     const invalid = closeProblems(event);

@@ -326,3 +326,8 @@ A quiet core and quiet Shorts can surround active work for another job.
 
 Set promotional text in one listing language with `promo --locale`. English stays the default, and a language the
 listing lacks is refused, so a typo cannot overwrite the English line.
+
+## 1.61.1 · 2026-12-29
+
+Refuse an end that lists a submission with no receipt as left open. The gate already holds it, and listing it again
+reopened a solved problem on December 28.
