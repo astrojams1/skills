@@ -183,6 +183,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-29 | Claude | The Mac pass can set an app's promotional text in one listing language. First use: Data Center's winning line in its buyers' languages (`okr:apps/data-center-local-lines`). | app-marketing 1.61.0, `marketing.mjs promo --locale` |
 | 2026-12-29 | Claude | Money Coaching sends its January move-in email ahead of follow-ups until January 15, with the same limits. Its real-visitor count leaves out visits from abroad, after crawlers found the new domain. | [Money Coaching PR 420](https://github.com/astrojams1/money-coaching/pull/420) |
 | 2026-12-29 | Codex | Match Mac browser loads to stage times. Count navigation inside batches and check work between stages. | [Mac browser counts](../skills/app-marketing/references/browser.md), app-marketing 1.60.2 and scheduled-skill-audit 1.9.1 |
 | 2026-12-28 | Codex | Check both sides of cuts in films and store previews. Score brief defects after blind model reviews. | [Cut review](../skills/youtube-shorts/references/cut-review.md), youtube-shorts 1.9.0, youtube-growth 1.24.1, app-release 2.45.7 |
