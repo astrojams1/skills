@@ -302,3 +302,8 @@ Read links on ouro.llc, astrojamsone.com and astrojams1.com under the same sites
 
 Use the weekly research handoff even when Invent rests. Verify a specific lead and bring shared
 purchases to the options line once. A new search must add evidence.
+
+## 1.59.3 · 2026-12-28
+
+Check the Clean Streets Instagram inbox in Business Suite during the daily Mac pass. The API showed
+only a test conversation while the signed-in inbox held real replies. Keep that read separate from publishing.
