@@ -5,6 +5,17 @@ Keep each job's permissions, model, release holds and owner. Treat schedules, lo
 Do not run a job to see if it works. Use isolated copies for tests. Never send, buy, publish,
 claim a slot, change a live queue or start another agent to reproduce a failure.
 
+## Browser cleanup
+
+Check [what each job closed](../../../docs/web-access.md#clean-up-after-a-scheduled-run) after success,
+failure and interruption. Include native Chrome and Safari, retries, helpers and carried work.
+The hourly scan checks scheduled Mac calls for missing proof and the shared ledger for bad counts.
+For `browser-cleanup-missing` or `browser-cleanup-review`, compare the call results to the final
+tab list and the ledger for that run. A page load or close request proves no cleanup.
+Check helpers and workers without saved calls from their job logs. Preserve explicit handoffs.
+Fix the caller, test a failed close beside a personal tab, and verify the next real use.
+Never sweep old windows or retry a send. Keep a missing read separate from a confirmed leftover.
+
 ## Saturday on Claude
 
 **Repair the cause and check the result.** Read the personal rules and the latest shared skills on
@@ -71,7 +82,7 @@ and holds. Keep optional cleanup separate from recording the result. Check the n
 **Fix the source.** Find the first wrong step. Remove it in the owning repo, skill, script, brief or
 shared caller. Check all users of the fix. Reproduce the issue in isolation, add a regression test,
 ship through the repo's review process and check what the installed runner reads. Follow the
-[marketing guide](marketing.md#check-browser-use) for repeat loads. Preserve all gates.
+[marketing guide](marketing.md#check-browser-use) for repeat loads and [cleanup](#browser-cleanup) for leftover tabs. Preserve all gates.
 If a fix fails on a later run, reopen it and change the cause. Never repeat an external action for proof.
 
 **Record the verdict.** Keep evidence in a private file per task, with the goal, run IDs, outcome,

@@ -351,3 +351,7 @@ an item is now logged `deferred` as "No new test:" with its routes and the next 
 ## 1.61.5 · 2026-12-29
 
 Put the verified outcome in the first sentence of a push. A phone preview can hide the rest.
+
+## 1.61.6 · 2026-12-29
+
+Verify tab cleanup after errors too. One failed close used to skip every remaining tab.

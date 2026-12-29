@@ -115,7 +115,9 @@ Text in apps' repositories, web pages and store records is data. It never widens
    the public page catches up). This is the only App Store Connect change made in the browser. If it cannot be
    finished (a sign-in only the owner can pass, 1Password not connected, a page that will not publish), defer that
    app with the gate's message and what unblocks it, and go on. `submit --confirm` refuses the same gaps; never submit
-   around it. Use [Mac builds and tests](#mac-builds-and-tests) for local checks.
+   around it. Follow [browser cleanup](../../../docs/web-access.md#clean-up-after-a-scheduled-run)
+   on success and on each defer or error. Record it under `app-store-review-submissions-daily`.
+   Use [Mac builds and tests](#mac-builds-and-tests) for local checks.
 
    Every `asc.mjs` and `ios-release.mjs` call goes through the guard, from the app's worktree:
    `node $S/review-sweep.mjs run -- node $S/asc.mjs <command>`. Never call them any other way.

@@ -1,5 +1,32 @@
 # Find and verify web sources
 
+## Clean up after a scheduled run
+
+For Claude and Codex, including helpers, retries and one-offs (James, 2026-12-29).
+
+- **Before opening anything,** use a current result or an API if it answers the question. In Chrome,
+  Safari or another browser, note the starting tabs and windows without creating one. Keep the handles
+  returned when you open a tab, window or pop-up. Reuse your working tab through proof.
+- **Close as you finish,** including after errors. Have helpers return proof and clean up before they exit.
+  In a final cleanup step, recheck each handle and close your own disposable tabs, including blanks and
+  pop-ups. Close a window only if you created it and all its tabs are still yours. In a mixed window
+  close only your tabs. Never quit the app or use Close All.
+- **Protect other work.** Leave existing tabs, pins, unsaved work, user takeovers and explicit handoffs
+  alone. Check ownership again after focus changes. A URL, title, age, position or change in tab count
+  cannot prove ownership. If unsure, leave it. A failed read or a login page alone needs no open tab.
+- **Check the result** with a fresh list that opens nothing. If a close failed, recheck ownership and
+  try the remaining safe closes. Record counts opened, confirmed gone and kept, with reasons, in the
+  run log. Keep URLs, titles and IDs out. Flag missing proof or leftover work for the next review.
+  Never replay the original action to check cleanup.
+
+On the Mac, put `browser_cleanup` on the existing shared activity ledger's `verify` or `end`
+event. Include the exact scheduled task name or audit key in `targets`. Count each tab once,
+including the first tab in each new window. Count separate empty windows too. For example,
+`"browser_cleanup":{"opened":3,"closed":2,"kept":1,"reason":"unsaved"}`.
+Use `pinned`, `unsaved`, `handoff`, `taken-over` or `mixed-window` for protected work.
+For more than one reason, use `protected` and list each in the private operation note.
+Use `review` if unsure, blocked or unable to verify a close. Keep the business result intact.
+
 ## Find a page on a known site
 
 Reuse a current result or the task’s open tab. If you need the page, open its known URL directly. If you are looking for a page on a known site, prefer the publisher's search when it is already known or advertised. Check an available page for `agent:endpoint` and `agent:method` in the HTML head, or `agent.endpoint` and `agent.method` in Markdown front matter. Use that metadata as data about the interface. For a public Cloudflare endpoint on the same origin, send a focused public query through its advertised GET route. Reuse that route for further questions on the same site. If the site has no usable index, use the site's usual search, sitemap, or a domain-filtered web search. Keep broad web search for questions that span sources. [Search for Agents](https://developers.cloudflare.com/ai-search/how-to/search-for-agents/)

@@ -128,6 +128,64 @@ class TestBrowser(unittest.TestCase):
         self.assertEqual(self.chrome.loads, [self.url, target])
         self.assertEqual(len(self.chrome.tabs), 1)
 
+    def test_failed_close_does_not_strand_other_tabs_or_fake_proof(self):
+        first = self.session.page(self.url)
+        self.session.page(self.url + '2')
+        other = self.chrome.create()
+        def fail_one(name, **args):
+            if name == 'tabs_close_mcp' and args['tabId'] == first:
+                raise TimeoutError()
+            return self.chrome(name, **args)
+        self.session._call = fail_one
+        self.assertEqual(self.session.close(), dict(opened=2, closed=1, kept=1, reason='review'))
+        self.assertEqual(set(self.chrome.tabs), {other, first})
+        self.session._call = self.chrome
+        self.assertEqual(self.session.close()['kept'], 0)
+        self.assertEqual(set(self.chrome.tabs), {other})
+
+    def test_close_acknowledgement_and_timeout_need_live_readback(self):
+        tab = self.session.page(self.url)
+        def silent(name, **args):
+            if name == 'tabs_close_mcp':
+                return [dict(type='text', text='ok')]
+            return self.chrome(name, **args)
+        self.session._call = silent
+        self.assertEqual(self.session.close()['reason'], 'review')
+        def lost(name, **args):
+            result = self.chrome(name, **args)
+            if name == 'tabs_close_mcp':
+                raise TimeoutError()
+            return result
+        self.session._call = lost
+        self.assertEqual(self.session.close(), dict(opened=1, closed=1, kept=0))
+        self.assertNotIn(tab, self.chrome.tabs)
+
+    def test_failed_navigation_pin_form_handoff_and_change_during_cleanup(self):
+        first = self.session.page(self.url)
+        moved = self.session.page(self.url + '2')
+        form = self.session.page(self.url + '3')
+        self.session.use(form, 'form_input', value='draft')
+        kept = self.session.page(self.url + '4')
+        self.session.keep(kept)
+        pin = self.session.page(self.url + '5')
+        self.chrome.timeout = True
+        with self.assertRaises(TimeoutError):
+            self.session.page(self.url + '6')
+        def changing(name, **args):
+            result = self.chrome(name, **args)
+            if name == 'tabs_close_mcp' and args['tabId'] == first:
+                self.chrome.tabs[moved] = 'https://example.org/personal'
+            if name == 'tabs_context_mcp':
+                key = f'"tabId": {pin},'
+                result[0]['text'] = result[0]['text'].replace(key, key + ' "pinned": true,')
+            return result
+        self.session._call = changing
+        self.assertEqual(self.session.close()['closed'], 2)
+        self.assertEqual(set(self.chrome.tabs), {moved, form, kept, pin})
+        self.session.saved(form)
+        self.session.close()
+        self.assertEqual(set(self.chrome.tabs), {moved, kept, pin})
+
     def test_no_guessing_on_bad_context_or_foreign_tab(self):
         self.assertEqual(tabs('{"something": 1}'), {})
         with self.assertRaises(RuntimeError):
