@@ -11,3 +11,8 @@ test('an end refuses a submission with no receipt as left open, since the gate a
   assert.deepEqual(logProblems(end([entry('hn-posts-dead')]), [], families), []);
   assert.deepEqual(logProblems(end([]), [], families), []);
 });
+
+test('check accepts the ends written before the rule, since the ledger is append-only', () => {
+  const old = { ...end([entry('submission-receipt-missing')]), ts: '2026-12-28T15:50:36.903Z' };
+  assert.deepEqual(logProblems(old, [], loadFamilies()), []);
+});
