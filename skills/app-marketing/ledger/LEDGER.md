@@ -321,3 +321,8 @@ on the monthly pass. Include the site list and web guide in the export so both M
 
 Count native calls at each Mac close. Keep loads between stages separate and count navigation inside batches.
 A quiet core and quiet Shorts can surround active work for another job.
+
+## 1.61.0 · 2026-12-29
+
+Set promotional text in one listing language with `promo --locale`. English stays the default, and a language the
+listing lacks is refused, so a typo cannot overwrite the English line.

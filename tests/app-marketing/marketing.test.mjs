@@ -484,7 +484,7 @@ test('a ledger line is corrected by a later one with the same run and event that
 });
 
 // ---- the App Store funnel ----
-import { funnelStage, listingTestResults, rescoreFunnel, FUNNEL_REF, promoVersions } from '../../skills/app-marketing/scripts/marketing.mjs';
+import { funnelStage, listingTestResults, rescoreFunnel, FUNNEL_REF, promoVersions, promoLocalization } from '../../skills/app-marketing/scripts/marketing.mjs';
 
 const fdays = (from, n, make) => Object.fromEntries(Array.from({ length: n }, (_, i) => { const d = new Date(Date.parse(`${from}T00:00:00Z`) + i * DAY).toISOString().slice(0, 10); return [d, make(i)]; }));
 const view = (imp, search, other = 0) => ({ impressions: imp, pageViews: search + other, taps: 0, pageViewSources: { 'App Store search': search, ...(other ? { Unavailable: other } : {}) } });
@@ -570,6 +570,13 @@ test('promo text goes to the version on sale and versions on their way, not to r
   const picked = promoVersions([v('1.3.2', 'WAITING_FOR_REVIEW', '2026-11-20'), v('1.3.0', 'READY_FOR_DISTRIBUTION', '2026-11-01'),
     v('1.3.1', 'READY_FOR_DISTRIBUTION', '2026-11-14'), v('1.2.0', 'READY_FOR_DISTRIBUTION', '2026-10-30'), v('0.9', 'REJECTED', '2026-10-01')]);
   assert.deepEqual(picked.map(x => x.attributes.versionString), ['1.3.2', '1.3.1']);
+});
+
+test('promo text goes to the named listing language, English by default, and never falls back', () => {
+  const locs = ['th', 'en-US', 'de-DE'].map(locale => ({ id: locale, attributes: { locale } }));
+  assert.equal(promoLocalization(locs).id, 'en-US');
+  assert.equal(promoLocalization(locs, 'th').id, 'th');
+  assert.throws(() => promoLocalization(locs, 'de'), /no de localization/);
 });
 
 test('a queued listing test shows its queue date and is stale after 3 days unsubmitted', () => {

@@ -35,7 +35,7 @@
 //                                                   GitHub token (GH_TOKEN or `gh auth token`); --replies prints
 //                                                   replies' text to answer, --write appends a snapshot (no text, no
 //                                                   addresses) to metrics.jsonl
-//   node marketing.mjs promo --app ID --text TEXT [--confirm]   Mac only: promotional text on the live version
+//   node marketing.mjs promo --app ID --text TEXT [--locale th] [--confirm]   Mac only: promotional text on the live version
 //   node marketing.mjs hn --app ID [--json]          Show HN check: eligible, earlier submissions, the pre-filled submit link
 //   node marketing.mjs visits [--write] [--json]     page views on both apps sites and every web product (app-sites
 //                                                   /api/visit), per app: visits (arrivals) and page views for 7 and 28
@@ -1277,6 +1277,13 @@ export function promoVersions(versions) {
   return versions.filter(v => PROMO_STATES.includes(stateOf(v)) && (stateOf(v) !== 'READY_FOR_DISTRIBUTION' || v === onSale));
 }
 
+// promoLocalization picks the listing language to change. It never falls back to English: a typo must not overwrite it.
+export function promoLocalization(localizations, locale = 'en-US') {
+  const found = localizations.find(l => l.attributes.locale === locale);
+  if (!found) throw new Error(`no ${locale} localization`);
+  return found;
+}
+
 // cmdPromo changes promotional text on the live version and on any version on its way, which would otherwise bring its
 // own older text with it when it ships. Apple allows this at any time, without review. A version Apple refuses is
 // reported, not fatal, so long as the live one took the change.
@@ -1284,7 +1291,9 @@ async function cmdPromo(root, args) {
   const p = loadProfiles(root).find(x => x.id === args.app);
   if (!p) throw new Error(`Unknown app ${args.app}`);
   if (!args.text || args.text.length > 170) throw new Error('Promotional text must be 1 to 170 characters');
-  if (!args.confirm) return console.log(`Would set ${p.id}: ${args.text}\nAdd --confirm to write it.`);
+  if (args.locale === true) throw new Error('Name the listing language, such as --locale th');
+  const locale = args.locale || 'en-US';
+  if (!args.confirm) return console.log(`Would set ${p.id} (${locale}): ${args.text}\nAdd --confirm to write it.`);
   const api = ascClient(p.ascVault);
   const versions = promoVersions((await api(`/v1/apps/${p.appStoreId}/appStoreVersions?filter[platform]=IOS&limit=5`)).data || []);
   const results = [];
@@ -1292,16 +1301,15 @@ async function cmdPromo(root, args) {
     const row = { version: version.attributes.versionString, state: version.attributes.appVersionState || version.attributes.appStoreState };
     try {
       const locs = (await api(`/v1/appStoreVersions/${version.id}/appStoreVersionLocalizations?limit=50`)).data || [];
-      const en = locs.find(l => l.attributes.locale === 'en-US');
-      if (!en) throw new Error('no en-US localization');
-      row.before = en.attributes.promotionalText;
-      await api(`/v1/appStoreVersionLocalizations/${en.id}`, 'PATCH', { data: { type: 'appStoreVersionLocalizations', id: en.id, attributes: { promotionalText: args.text } } });
-      row.after = (await api(`/v1/appStoreVersionLocalizations/${en.id}`)).data.attributes.promotionalText;
+      const loc = promoLocalization(locs, locale);
+      row.before = loc.attributes.promotionalText;
+      await api(`/v1/appStoreVersionLocalizations/${loc.id}`, 'PATCH', { data: { type: 'appStoreVersionLocalizations', id: loc.id, attributes: { promotionalText: args.text } } });
+      row.after = (await api(`/v1/appStoreVersionLocalizations/${loc.id}`)).data.attributes.promotionalText;
       row.ok = row.after === args.text;
     } catch (error) { row.ok = false; row.error = error.message.slice(0, 200); }
     results.push(row);
   }
-  console.log(JSON.stringify({ app: p.id, results }, null, 1));
+  console.log(JSON.stringify({ app: p.id, locale, results }, null, 1));
   if (!results.some(r => r.ok && r.state === 'READY_FOR_DISTRIBUTION')) process.exit(1);
 }
 
