@@ -67,6 +67,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    **Community.** Read the [private playbook](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md)
    in the current app-sites checkout. Check `node scripts/circle.mjs inbox` and `summary` daily across the book
    and parent apps. Review reports first. Follow open requests through to a verified answer in the same place.
+   Then run `node scripts/circle.mjs host-plan` in that checkout. A preview stays private. When active, use the
+   playbook to review each proposed contribution before publication. Give member questions priority. Keep host
+   activity and responses to hosts separate from the evidence for connections between members.
    Record themes and counts for the cloud pass and book check. Record a failed read as unknown and retry it.
    When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
    Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
