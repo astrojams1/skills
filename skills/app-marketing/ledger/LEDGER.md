@@ -385,3 +385,8 @@ the stored assignment so the same voice is recognizable across discussions.
 
 Give the named voices something to answer in a quiet forum (James, 2026-12-29). Review each imagined
 conversation as a whole and check the turns on the live page. Keep member questions first.
+
+## 1.64.1 · 2026-12-29
+
+Check each writer’s name and reply target on the forum (James, 2026-12-29). Each answer has its own
+record so a reader can reply to it or report it directly.
