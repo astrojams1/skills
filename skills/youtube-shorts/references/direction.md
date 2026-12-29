@@ -10,6 +10,16 @@ Read the brief, proof, audience, past verdicts and what would count as a win. Co
 ideas before choosing one. What does someone want right now? What gets in the way? What choice
 changes the outcome? Picture the last shot. Would someone retell this tomorrow?
 
+For a follow-up Short, read the [earlier results](../../youtube-growth/references/metrics.md#compare-first-reads)
+and the last experiment. Keep the question that mattered to viewers. What can they learn this time?
+A viewer’s objection, a harder case or a new result can give the story a reason to return.
+Compare openings on the board. Can a stranger see the choice in the first shot?
+Does the next shot start to answer it?
+
+In the plan, name the earlier Short, what changed and which result would support the change.
+For a test, vary one thing across distinct stories. A striking scene can win attention while
+leaving the viewer unsure why they would use the product.
+
 Find a useful reference outside our channel. In the
 [Deepstash film](https://x.com/deepstash/status/2122411451641999773/video/1) the same swipe
 takes on two meanings. A crown moves from the phone to a reader. Borrow the craft. Give this

@@ -5,6 +5,7 @@
 // each with its source, so they change with evidence rather than with code. Node 22, no dependencies.
 //
 //   node evaluate.mjs [--registry PATH] [--rules PATH] [--metrics PATH] [--site-metrics PATH] [--profiles DIR] [--now ISO]
+//                     [--review [--app SLUG]]   read-only first reads, including retired Shorts
 //                     [--record]   decisions as JSON; --record writes each newly retired format, with its reason,
 //                                  into the registry (retiredFormats[format])
 //
@@ -337,6 +338,45 @@ export function evaluate(registry, rules, { now = new Date(), downloads = {}, si
   return { baseline, cutoffs: { hook, retention }, shorts, downloads: verdicts, formats, retired, actions };
 }
 
+// Compare Shorts at their first checkpoint, before a decision to take one private can hide it.
+// Use the verdict set so aliases, manual removals and unpublished ideas stay out. This never feeds actions.
+export function reviewShorts(registry, verdicts, rules, now, app) {
+  const byId = new Map(registry.episodes.map(e => [e.id, e]));
+  const rows = [], missing = [];
+  const { minAgeDays: from } = rules, until = rules.format.readAgeDays;
+  for (const v of verdicts) {
+    const e = byId.get(v.episode);
+    if (e.kind === 'walkthrough' || (app && e.app !== app)) continue;
+    const start = Date.parse(v.publicAt);
+    if (now - start < from * DAY) continue;
+    const end = e.pulledAt ? Math.min(+now, Date.parse(e.pulledAt)) : +now;
+    const read = (e.metrics ?? []).filter(m => {
+      const at = Date.parse(m.at), age = (at - start) / DAY;
+      return at <= end && age >= from && age < until && Number.isFinite(m.engagedViews);
+    }).sort((a, b) => Date.parse(a.at) - Date.parse(b.at))[0];
+    if (!read) {
+      missing.push(e.id);
+      continue;
+    }
+    const perK = n => Number.isFinite(n) && read.engagedViews > 0 ? 1000 * n / read.engagedViews : null;
+    rows.push({
+      episode: e.id, app: e.app, format: v.format, status: e.status, at: read.at,
+      ageHours: Math.round((Date.parse(read.at) - start) / 3600000),
+      engagedViews: read.engagedViews, viewedRate: read.viewedRate ?? null,
+      averageViewDuration: read.averageViewDuration ?? null, averageViewPercentage: read.averageViewPercentage ?? null,
+      subscribersGained: read.subscribersGained ?? null, subscribersPer1k: perK(read.subscribersGained),
+      shares: read.shares ?? null, sharesPer1k: perK(read.shares),
+      outcome: v.label, basis: v.basis ?? null, overlaps: v.overlaps ?? [],
+    });
+  }
+  const summary = {};
+  for (const key of ['engagedViews', 'viewedRate', 'averageViewDuration', 'averageViewPercentage', 'subscribersPer1k', 'sharesPer1k']) {
+    const values = rows.map(row => row[key]).filter(Number.isFinite);
+    summary[key] = { count: values.length, median: median(values) };
+  }
+  return { fromDay: from, beforeDay: until, summary, missing, rows: rows.sort((a, b) => b.engagedViews - a.engagedViews) };
+}
+
 // Maps app-marketing's app ids to registry slugs through each marketing profile's `shortsSlug`.
 export function downloadsBySlug(rows, profiles) {
   const byId = downloadDays(rows), out = {};
@@ -356,11 +396,13 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sites = siteDays(readMetrics(option('--site-metrics', '/Volumes/ssd/projects/app-shorts/site-metrics.jsonl')));
   const now = new Date(option('--now', new Date().toISOString()));
   const result = evaluate(registry, rules, { now, downloads, sites, profiles });
-  if (args.includes('--record')) {
+  const review = args.includes('--review');
+  if (!review && args.includes('--record')) {
     // Other makers write the registry meanwhile: read it again and change only the retirement fields.
     const fresh = JSON.parse(readFileSync(registryPath, 'utf8'));
     for (const r of result.retired.formats) if (!recordedRetired(fresh.retiredFormats?.[r.format])) (fresh.retiredFormats ??= {})[r.format] = { at: r.at, why: r.why, strikes: r.strikes };
     writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
   }
-  console.log(JSON.stringify(result, null, 2));
+  const report = review ? reviewShorts(registry, result.downloads, rules, now, option('--app', null)) : result;
+  console.log(JSON.stringify(report, null, 2));
 }

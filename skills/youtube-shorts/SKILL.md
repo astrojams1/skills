@@ -2,7 +2,7 @@
 name: youtube-shorts
 description: Make, check and post YouTube Shorts (vertical 9:16 video, 1080x1920) that frame well on a phone, where YouTube's own controls cover the top, the right edge and the bottom of the video and the player crops the sides. Plan every title, number, face, product screen and call to action inside the measured safe zone, check each frame with a safe-zone contact sheet before uploading, prepare the upload package (title, description, hashtags, captions, cover, settings), and re-measure from a phone screenshot when something is hidden. Use whenever making, rendering, editing, reviewing or posting a YouTube Short, a vertical trailer, promo or app video for Shorts, TikTok or Reels, or when a Short "doesn't frame well", text sits behind YouTube's buttons, or someone sends a screenshot of a Short playing.
 metadata:
-  version: "1.7.2"
+  version: "1.8.0"
   ledger: ledger/LEDGER.md
 ---
 
@@ -55,8 +55,8 @@ phone a thumbnail, and a headline set for 1920 px outweighs it (James, 2026-10-2
 
 ## Make it worth watching
 
-A tour of features is an ad, and people swipe past ads. A Short has to be a moment, and each one is its own piece of
-work: `app-shorts/references/creative.md` has the plan, the bar it is scored against, and how to score the sound.
+A tour of features is an ad, and people swipe past ads. Give each Short a moment of its own.
+See `app-shorts/references/creative.md` for the plan and how to score the story and sound.
 
 - **Say what it is.** By three seconds the viewer knows what the product does and what it works with, named
   (Function Health, Apple Health). A clever hook that never explains the product gets a swipe and no install.

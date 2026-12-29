@@ -76,3 +76,8 @@ Astra 6.3 now hears the mix itself. James asked for Astra on audio while a Giraf
 Adapted [Alex Albert’s tip](https://x.com/alexalbert__/status/2136114693060313461) for explainers.
 Follow one example and see if a new viewer can answer the question after one watch.
 A viewer can recall each step and still miss how they fit together.
+
+## 1.8.0 · 2026-12-28
+
+Give a follow-up a fresh answer to a familiar question. Compare the opening and the next shot together.
+Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/2134111191274328459).

@@ -32,17 +32,42 @@ first frame; Partner Program now uses "qualified Shorts views"); developers.goog
   promotion. A Short over a minute with any copyright claim is blocked worldwide (support.google.com/youtube/answer/15424877),
   one more reason for original sound.
 
-## Downloads: what a Short is for (2026-11-12)
+## Compare first reads
 
-A view is not the goal; a download is (James, 2026-11-12). Apple does not say which download came from which
-video, so `evaluate.mjs` compares the 72 hours after a Short goes public with the app's own week before
-(`assets/rules.json`, `downloads`):
+Run `node $G/evaluate.mjs --review` for the channel. Add `--app SLUG` for one app or business.
+Compare the closest examples, including misses. Looking only at videos still public hides most misses.
 
-- **The verdict:** `lifted` when the window beats the expected count by at least 3 downloads and 2 Poisson standard
-  deviations. `no-effect` when it does not, after at least 500 views. Otherwise `inconclusive`: too few views, the
-  window not over, or Apple's days not in yet. Two Shorts that go public close together share the window; the
-  verdict lists them as `overlaps`.
-- **What it cannot see:** a download days later, a viewer who found the app another way, or downloads Apple
-  withholds when counts are very small. A `lifted` is evidence, not proof; a format needs two before it doubles down.
+The report takes the first engaged view count from day 3 up to day 7 for each original Short.
+It includes automatic retirements up to the moment the Short went private. It skips walkthroughs.
+Check `ageHours` for a fair pair. The readings can be days apart. A missing reading stays out of the
+median. Each metric has its own count. A few viewers can swing a rate.
 
-The numbers are proposals with low confidence. No published study ties Shorts views to App Store downloads.
+- **Who stopped?** Compare the share who stayed past the opening (`viewedRate`) when Studio has it.
+  Engaged views count stays and exclude loops. Public starts include replays, so dividing the two
+  won’t recover the missing rate.
+- **Who stayed?** Compare seconds and percentage watched for similar lengths. If a drop is visible,
+  look at the exact beat. An average alone can’t locate it.
+- **Who acted?** Compare shares and new subscribers per thousand engaged views. Check the counts too.
+  Compare the strongest opening with the strongest business result. Which question or piece of proof
+  could explain the difference?
+
+See YouTube’s [metric definitions](https://support.google.com/youtube/answer/12220281?hl=en)
+and [Shorts discovery guide](https://support.google.com/youtube/answer/11914225?co=YOUTUBE._YTVideoType%3Dshorts&hl=en),
+checked 2026-12-28.
+
+## Read the business result
+
+The review shows the existing verdict for each Short. Use plain `evaluate.mjs` for the numbers and actions.
+The review leaves retirement, cadence and the growth plan alone.
+
+For apps, compare first downloads in the first 72 hours with the prior week (James, 2026-11-12).
+Check the source in `basis`. For a business, check visits and leads. See `assets/rules.json` for the bars.
+
+- **Weak** means fewer than 500 public views. The run skips the lift test (James, 2026-12-03).
+- **Lifted** means the result cleared the bar. For downloads, that takes at least three extra
+  and two standard deviations above expectation. **No-effect** means it fell short of the bar.
+- **Pending** means the window or data is still due. **Kept-on-views** means the grace period
+  passed without enough business data. The lift is unknown.
+
+Apple does not attribute downloads to a Short. Check `overlaps` for posts near the window or its baseline.
+Even a lift in a quiet week is a clue. Look for a repeat before crediting the creative choice.
