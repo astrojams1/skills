@@ -380,3 +380,8 @@ Readers can tell what the product published and what other members wrote.
 
 Credit the character who wrote each forum question and reply (James, 2026-12-29). Verify the name against
 the stored assignment so the same voice is recognizable across discussions.
+
+## 1.64.0 · 2026-12-29
+
+Give the named voices something to answer in a quiet forum (James, 2026-12-29). Review each imagined
+conversation as a whole and check the turns on the live page. Keep member questions first.
