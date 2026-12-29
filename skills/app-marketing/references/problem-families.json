@@ -706,6 +706,7 @@
     }
   ],
   "expected": [
+    { "text": "^No new test:", "why": "invent.md step 7: the growth plan or an outside check closed every free route, with a dated read to wait for" },
     {
       "text": "first report takes a day or two|Download numbers arrive from Apple in a day or two|no (?:Apple )?search-(?:source|term) (?:numbers|data) yet",
       "why": "Apple starts analytics reports a day or two after the request and has no data before it: an outside wait with its own retry date, not a fault"
