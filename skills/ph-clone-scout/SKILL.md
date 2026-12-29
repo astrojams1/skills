@@ -2,7 +2,7 @@
 name: ph-clone-scout
 description: Find paid app ideas on Product Hunt and choose what to build, test or skip. Use when the owner asks for the PH Clone Scout or its Sunday report.
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
 ---
 
 # Product Hunt scout
@@ -58,6 +58,25 @@ Read `https://www.producthunt.com/leaderboard/daily/YYYY/M/D` for each day from 
 Use plain numbers without leading zeros. Look beyond the top ten. Keep rank, name, tagline, topics, score and slug.
 Mark fields the page leaves out. Use the web reader. If a board fails, search for that week's board on Product Hunt.
 Follow the [web access guide](../../docs/web-access.md) for partial pages or blocked reads.
+Reuse each tab through proof. [Close the run's tabs](../../docs/web-access.md#clean-up-after-a-scheduled-run) even on errors.
+
+Find tasks people offer to pay for in [public GitHub issues](https://github.com/search?type=issues&q=is%3Apublic+is%3Aissue+is%3Aopen+%22willing+to+pay%22+sort%3Areactions-%2B1-desc).
+Use them to spot launches worth a closer look. For a specific lead, add the task or
+`repo:OWNER/REPO` to the search. For recent activity, try `updated:>=YYYY-MM-DD` since the last run.
+This [search](https://docs.github.com/en/rest/search/search#text-match-metadata) links to the matching issue or reply.
+
+```sh
+gh api -X GET search/issues -H 'Accept: application/vnd.github.text-match+json' \
+  -f q='is:public is:issue is:open "willing to pay" sort:reactions-+1-desc' \
+  --jq '.items[] as $issue | $issue.text_matches[]? |
+    (if .object_type == "IssueComment" then "#issuecomment-" + (.object_url | split("/") | last) else "" end) as $anchor |
+    [$issue.html_url + $anchor, $issue.reactions["+1"], .fragment] | @tsv'
+```
+
+Read the full match and the latest replies. The words can be a question or even a refusal.
+Votes rank the whole issue. Some projects ask readers to vote.
+What did the buyer offer to pay for? A fix, a feature in a tool they own or a new product?
+Look for a budget, a current bill and a reason to switch. Save the dated link and say whether it changed the call.
 
 Check about six strong leads. If fewer than three pass, scan the boards again for overlooked jobs.
 Look for a narrow task within a larger launch. Skip big brands, free built-in features and cosmetic changes.
