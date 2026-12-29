@@ -270,12 +270,6 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    owning run the private thread reference, time and reply deadline now. Keep the existing reply rules.
    Record coverage, the last complete check and any gap in the private run ledger. Leave the last good
    time unchanged on a failed read. Resume there. Keep messages and names out of public records.
-5. **Clean Streets: publish its Meta app.** Due each day until it is done. In the Clean Streets checkout, run
-   `python3 scripts/public_check.py app-mode`. An `OK` line means it is live: skip this job. On a development mode
-   warning, open `https://developers.facebook.com/apps/2006835820243593/go_live/` in the owner's signed-in Chrome,
-   press Publish and run the check again. The owner approved this on 2026-12-28. Change no other app setting. If Meta
-   asks for his password, a code or a new requirement, log the exact screen and stop. Facebook posting resumes by
-   itself in the next Clean Streets field-updates run.
 
 The separate [Upwork trial report](../../../docs/marketing-system.md#what-runs-and-when) handles Vegas proposals.
 Leave it to that job so a late app pass cannot delay or repeat a proposal.

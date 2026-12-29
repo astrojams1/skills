@@ -331,3 +331,7 @@ listing lacks is refused, so a typo cannot overwrite the English line.
 
 Refuse an end that lists a submission with no receipt as left open. The gate already holds it, and listing it again
 reopened a solved problem on December 28.
+
+## 1.61.2 · 2026-12-29
+
+The Clean Streets Meta app is published, so the daily publish step is gone from the Mac pass.

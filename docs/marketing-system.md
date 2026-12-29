@@ -183,6 +183,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-29 | Claude | The Clean Streets Meta app is published, and its Facebook posts now show to the public. The publish step is gone from the Mac pass. | [Mac pass](../skills/app-marketing/references/mac-pass.md), app-marketing 1.61.2 |
 | 2026-12-29 | Claude | The app ledger refuses a run's end that lists a submission with no receipt as left open, because the shared gate already holds it. | app-marketing 1.61.1, `scripts/problems.mjs` |
 | 2026-12-29 | Claude | The Mac pass can set an app's promotional text in one listing language. First use: Data Center's winning line in its buyers' languages (`okr:apps/data-center-local-lines`). | app-marketing 1.61.0, `marketing.mjs promo --locale` |
 | 2026-12-29 | Claude | Money Coaching sends its January move-in email ahead of follow-ups until January 15, with the same limits. Its real-visitor count leaves out visits from abroad, after crawlers found the new domain. | [Money Coaching PR 420](https://github.com/astrojams1/money-coaching/pull/420) |
