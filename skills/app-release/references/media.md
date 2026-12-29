@@ -162,8 +162,9 @@ hittable controls when a sheet repeats a label. A stalled capture is rehearsal, 
 4. `swift $S/app-preview.swift check <preview.mov> <legacy preview type such as IPHONE_61>` must report no problems;
    keep the `.render.json` receipt beside the video (it lets a full-screen app with flat edges pass the border check;
    without a current receipt the check stays in force, and it never proves what the input footage shows). Then look at
-   a `sheet` of the whole cut and full-size `frame`s, and choose the poster frame (Apple's default, 5 s, may land on a
-   keyboard or transition).
+   a `sheet` of the whole cut. On the finished preview use `swift $S/app-preview.swift frame <video> <seconds> <out.png>`
+   to see the full-size frames on both sides of each cut. Check taps and fades for a missing step or a flash.
+   Choose the poster frame (Apple's default, 5 s, may land on a keyboard or transition).
 5. Add it to store data's `assetLibrary` (`APP_PREVIEW`, its profile, `previewFrame`). Keep the video and raw take in
    the app's project home, not Git, with their SHA-256. `asc.mjs assets upload`, wait for `assets` to show it
    processed, then `assets place` on the version before `submit --confirm`.

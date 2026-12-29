@@ -81,3 +81,8 @@ A viewer can recall each step and still miss how they fit together.
 
 Give a follow-up a fresh answer to a familiar question. Compare the opening and the next shot together.
 Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/2134111191274328459).
+
+## 1.9.0 · 2026-12-28
+
+Check the frames on each side of an edit and around brief actions. A fault can start and end
+between two tiles on a contact sheet. Adapted from [Blaber’s independent guide](https://x.com/4rblaber/status/2137688181273461054).

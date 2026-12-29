@@ -79,3 +79,7 @@ Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/213411
 
 Match production roles to the uploaded file. Compare audience and business results by team.
 A model can make the film, write the words, handle sound or judge someone else’s work.
+
+## 1.24.1 · 2026-12-28
+
+Use frames from the test file to score brief faults after the blind review.
