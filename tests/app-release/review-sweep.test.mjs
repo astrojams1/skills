@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { macCommand, repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
+import { decide, macCommand, repositoryNames, sourceLead, archiveProvenance, claim, contentOnHead, finish, listingChanges, listingReason, liveAppInfo, mapRepo, pendingPrimaryScreenshots, recordedProvenance, splitPaths, storefrontCheck } from '../../skills/app-release/scripts/review-sweep.mjs';
 import { md5 } from '../../skills/app-release/scripts/lib/screenshot-localizations.mjs';
 import { liveVersion, occupancy, releaseTypeRefusal, unattended, unattendedSubmitRefusal } from '../../skills/app-release/scripts/lib/review-state.mjs';
 
@@ -319,4 +319,15 @@ test('daily archives share the simulator lock without changing the guarded comma
   for (const args of [['node', 'ios-release.mjs', 'upload', '4'], ['node', 'asc.mjs', 'status']]) {
     assert.deepEqual(macCommand(args), args);
   }
+});
+
+test('a product candidate also says why its listing ships', () => {
+  const listing = () => ({ fields: ['marketingUrl'] });
+  const product = decide({ listing: listing() }, { product: ['web/index.html'] }, 'abcdef0123', 'k');
+  assert.equal(product.kind, 'product');
+  assert.equal(product.listing.ships, 'marketingUrl', 'a diff that is not material still ships the listing');
+  assert.equal(decide({ listing: { fields: [] } }, { product: ['App/A.swift'] }, 'abcdef0123', 'k').listing.ships, undefined);
+  assert.equal(decide({ listing: listing() }, { product: [] }, 'abcdef0123', 'k').kind, 'listing');
+  assert.equal(decide({ listing: { fields: [] } }, { product: [] }, 'abcdef0123', 'k').status, 'no_product_change');
+  assert.equal(decide({ listing: { problem: 'x' } }, { product: [] }, 'abcdef0123', 'k').status, 'deferred');
 });

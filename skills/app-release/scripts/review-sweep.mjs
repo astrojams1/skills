@@ -346,15 +346,21 @@ async function classify(api, app, team, index, stateRoot, repositories) {
   row.changes = { productFiles: diff.product.length, otherFiles: diff.otherCount, sample: diff.product.slice(0, 30), commits: diff.commits };
   // A squash-merged release branch is not a deferral when head holds the live commit's content; the row says so.
   if (diff.ancestry) row.ancestry = diff.ancestry;
-  const via = diff.ancestry ? '; ' + diff.ancestry : '';
   row.listing = await pendingListing(api, app, live, repo, row.head);
   const dedupeKey = live.attributes.versionString + '-' + row.head.slice(0, 12);
-  if (diff.product.length) return { ...row, status: 'candidate', kind: 'product', reason: diff.product.length + ' product files changed; read the diff before treating it as material' + via, dedupeKey };
+  return decide(row, diff, provenance.commit, dedupeKey);
+}
+
+// decide names the row's outcome from its product diff and its listing comparison. `listing.ships` is set for a product
+// candidate too: one whose diff proves not material ships as a listing change (daily-review-run.md, step 2).
+export function decide(row, diff, commit, dedupeKey) {
+  const via = diff.ancestry ? '; ' + diff.ancestry : '';
   const why = listingReason(row.listing);
   if (why) row.listing.ships = why;
+  if (diff.product.length) return { ...row, status: 'candidate', kind: 'product', reason: diff.product.length + ' product files changed; read the diff before treating it as material' + via, dedupeKey };
   if (why) return { ...row, status: 'candidate', kind: 'listing', reason: 'merged store listing differs from the live one (' + why + '); ship it as a metadata-only version' + via, dedupeKey };
   if (row.listing.problem) return { ...row, status: 'deferred', reason: 'no product change, and the listing could not be compared: ' + row.listing.problem };
-  return { ...row, status: 'no_product_change', reason: 'no file that ships changed since ' + provenance.commit.slice(0, 8) + ', and the live listing matches the store data' + via };
+  return { ...row, status: 'no_product_change', reason: 'no file that ships changed since ' + commit.slice(0, 8) + ', and the live listing matches the store data' + via };
 }
 
 // pendingPrivacy reads the store data's App Privacy answers on the release branch and names what the published label
