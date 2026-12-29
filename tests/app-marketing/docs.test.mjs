@@ -42,12 +42,18 @@ test('stored task prompts keep their exact words and commands', () => {
     'export PATH=/opt/homebrew/opt/node@22/bin:$PATH',
     'folder=$(mktemp -d /Volumes/ssd/projects/app-marketing/run/run.XXXXXXXX)',
     'git -C /Volumes/ssd/code/skills fetch -q origin',
-    'git -C /Volumes/ssd/code/skills archive origin/main skills | tar -x -C "$folder"',
+    'git -C /Volumes/ssd/code/skills archive origin/main skills docs/marketing-system.md docs/web-access.md | tar -x -C "$folder"',
     'git -C /Volumes/ssd/code/skills merge -q --ff-only origin/main || true',
     'Fix the setup error and retry the failed step. Use a fresh export if the first was incomplete.',
     'Read `<folder>/skills/app-marketing/references/mac-pass.md` and follow "Steps" there.',
     'Log one `finding` that quotes the stale words and the stored prompt above'
   ], why);
+  keeps('references/mac-pass.md', 'Steps', [
+    '[AI clicks](search-console.md)',
+    '/Volumes/ssd/projects/app-marketing/private/search-console.md',
+    'python3 scripts/ledger.py due --skill site-refresh',
+    'sweep_lookup', 'sweep_quote_click', 'sweep_patron_click'
+  ], 'The Mac pass owns signed-in search reports and follows pending reads through the business outcome.');
   keeps('references/mac-pass.md', 'Other Mac jobs this task carries', [
     "home = '/Users/astro/Library/Application Support/AgentActivityLedger'",
     "sorted(glob.glob(home + '/events-*.jsonl.gz')) + [home + '/events.jsonl']",
