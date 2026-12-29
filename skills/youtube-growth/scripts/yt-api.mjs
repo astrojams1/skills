@@ -49,6 +49,7 @@
 // video" and pinning have no API: they are set in Studio or on the Short's page and recorded with shorts.mjs mark.
 
 import { readFileSync, writeFileSync, mkdtempSync, rmSync, existsSync, chmodSync } from 'node:fs';
+import { productionRecord } from './models.mjs';
 import { createServer } from 'node:http';
 import { spawnSync } from 'node:child_process';
 import { createHash, randomBytes } from 'node:crypto';
@@ -207,6 +208,7 @@ async function postComment(token, request) {
 async function upload(token, episode) {
   const body = uploadRequest(episode);
   const bytes = readFileSync(episode.file);
+  const production = productionRecord(episode, bytes);
   const start = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
     method: 'POST', headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json; charset=UTF-8',
       'X-Upload-Content-Type': 'video/mp4', 'X-Upload-Content-Length': String(bytes.length) }, body: JSON.stringify(body) });
@@ -214,7 +216,7 @@ async function upload(token, episode) {
   const put = await fetch(start.headers.get('location'), { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: bytes });
   const video = await put.json();
   if (!put.ok) throw new Error(`Upload failed: ${video.error?.message ?? put.status}`);
-  return { videoId: video.id, privacyStatus: video.status?.privacyStatus, publishAt: video.status?.publishAt ?? null };
+  return { production, videoId: video.id, privacyStatus: video.status?.privacyStatus, publishAt: video.status?.publishAt ?? null };
 }
 
 // A cover set while YouTube is still processing the file can answer 200 and not stick (sw-coil-01 and
@@ -488,10 +490,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       const request = uploadRequest(episode);
       if (!confirm) { console.log(JSON.stringify({ dryRun: true, ...request }, null, 2)); process.exit(0); }
       const token = await accessToken();
-      const result = await upload(token, episode);
+      const { production, ...result } = await upload(token, episode);
       // Other makers write the registry while a video uploads, so read it again and change only this episode.
       const fresh = JSON.parse(readFileSync(registryPath, 'utf8'));
-      Object.assign(fresh.episodes.find(e => e.id === id), { videoId: result.videoId, status: 'live', postedAt: new Date().toISOString(), publishAt: null });
+      Object.assign(fresh.episodes.find(e => e.id === id), { production, videoId: result.videoId, status: 'live', postedAt: new Date().toISOString(), publishAt: null });
       writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
       // Save the public ID first so a cover failure cannot cause a duplicate video upload.
       if (episode.cover && args.includes('--defer-cover')) {

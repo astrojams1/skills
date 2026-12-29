@@ -5,7 +5,7 @@
 // each with its source, so they change with evidence rather than with code. Node 22, no dependencies.
 //
 //   node evaluate.mjs [--registry PATH] [--rules PATH] [--metrics PATH] [--site-metrics PATH] [--profiles DIR] [--now ISO]
-//                     [--review [--app SLUG]]   read-only first reads, including retired Shorts
+//                     [--review | --models] [--app SLUG]   read-only first reads, including retired Shorts
 //                     [--record]   decisions as JSON; --record writes each newly retired format, with its reason,
 //                                  into the registry (retiredFormats[format])
 //
@@ -42,6 +42,7 @@
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { modelReport } from './models.mjs';
 import { onSale, profileFor } from '../../app-shorts/scripts/shorts.mjs';
 
 const DAY = 86400000;
@@ -396,7 +397,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   const sites = siteDays(readMetrics(option('--site-metrics', '/Volumes/ssd/projects/app-shorts/site-metrics.jsonl')));
   const now = new Date(option('--now', new Date().toISOString()));
   const result = evaluate(registry, rules, { now, downloads, sites, profiles });
-  const review = args.includes('--review');
+  const models = args.includes('--models');
+  const review = models || args.includes('--review');
   if (!review && args.includes('--record')) {
     // Other makers write the registry meanwhile: read it again and change only the retirement fields.
     const fresh = JSON.parse(readFileSync(registryPath, 'utf8'));
@@ -404,5 +406,5 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     writeFileSync(registryPath, JSON.stringify(fresh, null, 2) + '\n');
   }
   const report = review ? reviewShorts(registry, result.downloads, rules, now, option('--app', null)) : result;
-  console.log(JSON.stringify(report, null, 2));
+  console.log(JSON.stringify(models ? modelReport(registry, report, isBusiness) : report, null, 2));
 }

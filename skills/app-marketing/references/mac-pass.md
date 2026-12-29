@@ -94,6 +94,9 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    `marketing.mjs site-visits --sql` with the Neon connector's `run_sql` on project `lucky-hat-15341181` (Vegas
    Microworks; counts only), save the rows to a file and run `marketing.mjs site-visits --rows FILE --write`. Run
    `evaluate.mjs` and read its decisions. Then `marketing.mjs learn --write` (SKILL.md, Learn).
+   When the weekly research brief changes, read its video model findings.
+   Compare [prior results](../../youtube-growth/references/model-changes.md#read-the-result) for any affected role.
+   Log the evidence and recommendation privately, including for stopped campaigns.
    In app-sites, read `.campaigns/README.md` and run `python3 .campaigns/brief.py --owner mac`.
    Add new review and comment themes as you read them. Check each app's message against its current
    listing. Use the brief for due store work and eligible cuts. Record receipts and include the private
@@ -191,7 +194,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
      Put changes in `feedback.md` and repeat the command with `--revise`. Check the new master. The Mac
      pass owns the final package, all account and channel work and the rest of `app-shorts` steps 7 to 10.
      Keep every live effect under the gate. A candidate is never proof of a post.
-   - **Upload and record.** Upload with `yt-api.mjs upload --confirm` and record the episode at once. Name the episode
+   - **Upload and record.** Save the [known model roles](../../youtube-growth/references/model-changes.md#record-the-team)
+     beside the final cut. Upload with `yt-api.mjs upload --confirm` and record the episode at once. Name the episode
      id in the item's `ok` action, so `next` can tell when that Short is pulled.
    - **Record without the Simulator tool when it refuses** (it refuses scheduled sessions). Before deferring a Short,
      use the unattended routes in `app-shorts/references/recording.md` ("When the Simulator tool refuses"). Name each
