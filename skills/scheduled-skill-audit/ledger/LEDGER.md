@@ -19,3 +19,4 @@
 | 1.8.0 | 2026-12-24 | Compare the hosted clock, brief and backup with the growth plan. Reopen the affected job on drift or a missed start. | Both calendars could follow a retired schedule and still pass the registration count. |
 | 1.8.1 | 2026-12-24 | Check the Code red route on both engines, including enabled one-offs. | The hosted job lacked the Mac install. |
 | 1.8.2 | 2026-12-27 | Use Code red for possible needless stops in scheduled Claude work. | Successful runs repeated an obsolete handoff. |
+| 1.9.0 | 2026-12-28 | Keep a private register across jobs and check every part hourly. | A successful job could drop a promise. |

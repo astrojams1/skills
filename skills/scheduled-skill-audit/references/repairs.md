@@ -92,6 +92,33 @@ python3.12 "$S/scripts/repairs.py" record "$task" "$through" "$status" "$proof" 
   Reuse the prior check when unchanged. Keep the block until evidence settles it. Skip repeat visits.
 - **open** needs repair now. A new alert reopens a prior verdict. A later green status never clears it.
 
+## Open work
+
+Every hourly and weekly review runs `python3.12 "$S/scripts/commitments.py" scan` after collecting repairs.
+Read the private intake and work lists even on a green pass. Use `list` for prior items and versions.
+Read errors mean partial coverage. Trace each disappeared part and restore it unless the owner has proof of closure.
+Respect privacy deletions. Never copy private content into this register.
+
+1. Match each batch to the original task, inbound requests, commitments in Sent, ledger and downstream evidence.
+   Use observation IDs for run refs, review IDs for repairs and the Claude decision log for watch refs.
+   Inspect changed owner records directly. Reuse existing proof for identical checks. A successful exit,
+   assignment, draft or status message cannot settle another deliverable.
+2. Do independent work now. Fix missing readers. Split every unfinished request, promise and handoff into
+   stable items. Use the registered task key of the actual reader as owner. Keep starts separate from send dates.
+   Preserve refusals and holds. For mirrored work (cs/), correct the owning registry on its default branch.
+   Verify replies and attachments against Sent, payments against the exact receipt and dependencies against
+   their actual answers. Never replay a live action. Resolve discrepancies before acknowledging that batch.
+3. Save a private JSON array. Each entry needs task, batch from scan, an absolute nonempty proof file path
+   in proof, outcome and items. Use an empty array only after checking for omissions. Prior items persist.
+   Each item needs id, owner, source, action, state, check and due. Use ISO times with zone. Use ready for
+   work now, prepared for checked work awaiting delivery, waiting with dependency for an outside answer.
+   Set the next check no later than the deadline. A later deadline needs rescheduled_by with its source.
+   Updating an item needs its current version. For delivered, resolved or released record the exact receipt
+   instead of dates. For an update without new intake omit batch. Keep original evidence in the private report.
+4. Run `python3.12 "$S/scripts/commitments.py" record "$file"` then scan again before the checkpoint.
+   A stale batch needs a fresh read. Reopen recurrences. Unreviewed results, missing proof, missing owners,
+   overdue work and stalled dependencies stay visible until reconciled. Report a partial check when missed.
+
 ## Hourly on Codex
 
 The existing recovery job reads new alerts and follow-ups. Use the same repair steps for those rows.

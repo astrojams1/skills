@@ -39,11 +39,13 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A successful run keeps asking someone to read a public page | The tool failure can be real. Leaving an available route untried is self-made. | Check the dated source record. Open the original with an available web reader or browser and check another first-hand source. Respect access controls. Correct the live output and ledger, record when to recheck and verify the next run. If still blocked, record the exact missing evidence and what can change it. | 2026-12-28 |
 | A run finds a bug in its own script, reports it and asks whether to fix it | Self-made: the run rules already say to fix what it finds | Fix it in the same run with a test, rehearse on a copy with live data, merge, then report. Look for worse cases of the same bug | 2026-12-28 |
 | A step is marked for a Mac session on every report, for weeks | Self-made when no scheduled Mac job carries it | Search the Mac jobs for the step. If none names it, add it to one with the check that shows it is done and the owner's approval. Then confirm in that job's next run | 2026-12-28 |
+| A reply or handoff hid other parts of a request | Self-made | Split the request at intake. Start each independent part now. Give each part a reader, next check and deadline. Close only with proof for that part. Check the original request against actual delivery. | 2026-12-28 |
 
 ## Versions
 
 | version | date | change | why |
 |---|---|---|---|
+| 1.1.6 | 2026-12-28 | Track the remaining work after a partial reply | A reply left other requests unattended |
 | 1.1.5 | 2026-12-28 | Solutions for asking before fixing a found bug and for a Mac step no job carries | The owner had to say “code red” to get both moving |
 | 1.0.13 | 2026-12-24 | Restore the Claude CLI through the signed-in account and verify the cloud read | The web list alone lacked two model settings |
 | 1.0.11 | 2026-12-23 | Solution for a platform's own promotion label | A finished video waited for an approval the owner said it didn't need |
@@ -89,3 +91,4 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 2026-12-27 | Asking again about the same sign-in stalled work. | Finish the sandbox checks independently. Report the live status once. |
 | 2026-12-28 | A missing vault entry hid an existing sign-in option. | Check the original activation receipt before asking the owner to recover a login. |
 | 2026-12-28 | A run marked everything done while the report asked for a page read. | Match each open item to evidence and try the available tools in the review. |
+| 2026-12-28 | One clock for a whole thread hid work that could start sooner. | Run independent checks for preparation, outside answers and delivery. |
