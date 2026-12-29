@@ -370,3 +370,8 @@ to the contributor. A support reply or a store rating alone cannot show whether 
 
 Check for editorial assignments after member requests. Keep preview drafts private. Separate host activity
 and responses to hosts so a quiet forum cannot pass a test for conversation between members by itself.
+
+## 1.63.1 · 2026-12-29
+
+Publish reviewed discussion questions and replies under the product name. Keep each writing profile private.
+Readers can tell what the product published and what other members wrote.
