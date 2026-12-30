@@ -1129,3 +1129,4 @@ second screenshot was not sent; the app's correction and submission do not depen
 | 2026-12-29 | 2.45.8 | `review-sweep.mjs`: `decide` sets `listing.ships` for a product candidate too, with a test. | The sweep returned before setting it, so seven apps with a merged web address read as product changes with no listing reason. |
 | 2026-12-29 | 2.45.9 | Close the daily job’s browser tabs on deferral too. | Store checks can leave a window behind. |
 | 2026-12-30 | 2.45.10 | Wait for other CI jobs before boot and check the simulator as the Mac settles. Treat a startup timeout as a failure. | One CI job overlapped a launch timeout. Retrying a busy exit after boot repeated the CPU spike. |
+| 2026-12-30 | 2.45.11 | Let activity settle before normal simulator shutdown. Keep the command result if load stays high. | Several services timed out when shutdown followed a burst of activity. |

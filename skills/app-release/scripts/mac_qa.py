@@ -76,17 +76,22 @@ def start_reason(*, before_boot=False):
     return ", ".join(sorted(jobs)) if jobs else load_reason()
 
 
-def wait_ready(probe, *, before_boot=False, after_boot=False):
+def wait_ready(probe, *, after_boot=False):
+    """Older QA scripts wrap this function and forward only after_boot."""
+    _wait_until_quiet(probe, phase="startup" if after_boot else "build")
+
+
+def _wait_until_quiet(probe, *, phase):
     # A device switch can look idle for one second while the Mac is still
     # swapping. Check the entire gap, including the time between CPU samples.
-    needed = 2 if before_boot or after_boot else 1
+    needed = 1 if phase == "build" else 2
     last_swap = None
-    until = time.monotonic() + (300 if after_boot else 120)
+    until = time.monotonic() + {"build": 120, "preflight": 120, "startup": 300, "shutdown": 30}[phase]
     previous = None
     quiet = 0
     while True:
         reason = probe()
-        if before_boot and not reason:
+        if phase == "preflight" and not reason:
             current = swapouts()
             if last_swap is not None and current != last_swap:
                 reason = "active swap between samples"
@@ -95,13 +100,16 @@ def wait_ready(probe, *, before_boot=False, after_boot=False):
         if quiet >= needed:
             return
         if reason and reason != previous:
-            report("waiting", reason=reason)
+            report("waiting", phase=phase, reason=reason)
             previous = reason
         if time.monotonic() >= until:
             reason = reason or "waiting for stable load"
             # Callers retry exit 75 automatically. A cold boot that saturated
             # the host must not trigger another cold boot on the next retry.
-            if after_boot:
+            if phase == "shutdown":
+                report("shutdown_busy", reason=reason)
+                return
+            if phase == "startup":
                 raise RuntimeError(f"simulator did not settle after boot ({reason})")
             raise Busy(reason)
         time.sleep(5)
@@ -154,6 +162,8 @@ def save_lease(path, record):
 
 @contextmanager
 def simulator(device_set, udid, run):
+    # Some callers already hold the build lock and enter this context directly.
+    _wait_until_quiet(lambda: start_reason(before_boot=True), phase="preflight")
     subprocess.run([sys.executable, MOUNT], stdout=sys.stderr, timeout=180, check=True)
     lease = POOL / "leases" / (udid + ".json")
     with exclusive(lease.with_suffix(".lock")):
@@ -177,6 +187,14 @@ def simulator(device_set, udid, run):
                 simctl(device_set, "bootstatus", udid, timeout=300)
                 wait_ready(lambda: boot_load(device_set, udid), after_boot=True)
             yield
+            # A shutdown during a burst of simulator activity left several
+            # services timing out on SIGTERM. Let normal runs drain first.
+            # Cancellation skips this step and cleanup rechecks ownership.
+            if json.loads(lease.read_text()) == record:
+                try:
+                    _wait_until_quiet(lambda: load_reason(booted=True), phase="shutdown")
+                except (OSError, ValueError, subprocess.SubprocessError) as error:
+                    report("shutdown_load_unavailable", reason=str(error))
         finally:
             # A refused boot or changed lease could mean the device belongs
             # to someone else. Never shut it down in either case.
@@ -222,8 +240,8 @@ def main(argv):
     if not SSD.is_mount():
         raise RuntimeError("SSD unavailable")
     with exclusive(LOCK):
-        wait_ready(lambda: start_reason(before_boot=bool(args.device)), before_boot=bool(args.device))
         if not args.device:
+            wait_ready(start_reason)
             return execute(args.command[1:])
         with simulator(args.set, args.device, args.run):
             return execute(args.command[1:])
