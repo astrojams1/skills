@@ -161,6 +161,7 @@ python3 "$S/mac_qa.py" --set qa --device "$UDID" --run "$RUN" -- \
 
 Use `--set default` and plain Apple xcodebuild for a default-set device. Run captures the same way.
 The wrapper owns boot, readiness, shutdown and the lease. Restore changed settings inside the command.
+It waits for other CI jobs to finish and checks that the device stays up as the Mac settles.
 Save stderr with the run's evidence. Match each reservation to its shutdown before moving on.
 
 **Capture to the simulator volume.** `simctl io <device> screenshot` cannot write to the project folders ("Operation not
@@ -170,11 +171,10 @@ permitted"). Write to `/Volumes/SharedSimulators/<name>/`, then move the file.
 `npm run build` and `npx cap sync ios` before `ios-release.mjs archive`: the web bundle is ignored by Git, so an archive
 without it still looks clean. Compare the IPA's `public/` with `dist/`.
 
-**When busy,** the wrapper reports `"macQA": "busy"` and exits 75 before starting the command.
-Do light work and retry that step when the reported condition clears. Keep all checks due.
-For a timeout or runner crash, inspect the device's crash reports and Mac load before retrying.
-Check the run's device IDs and times in `~/Library/Logs/DiagnosticReports` for watchdog or test runner crashes.
-Record recurrences and the fix in the activity ledger, even if a retry passed.
+**When busy,** retry an exit 75 only when the wrapper reports `"macQA": "busy"` and the cause clears.
+A device that stays busy after boot exits with an error. Rebooting it can repeat the CPU spike.
+Check Mac load and match the device ID and time to `~/Library/Logs/DiagnosticReports` before another attempt.
+Keep all checks due. Record any recurrence and fix in the activity ledger, even if a retry passed.
 
 ## Store data merged while a version is with Apple
 
