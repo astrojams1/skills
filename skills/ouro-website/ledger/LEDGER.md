@@ -27,3 +27,4 @@ owner's shared activity ledger; the site's history is its git log.
 - 2026-11-02: Moment to Meaning's human-support discovery is in development (no live matching or booking). The site
   says so wherever it appears; update the copy when Jinjin says it is live. Jinjin is re-recording the app's demo
   video for the latest TestFlight build; the site has no video slot yet.
+- 2026-12-29: ChatGPT could cite Füd from the App Store alone. When given the landing page and asked to find the agent guide, it found the contact form instead. A separate trial with the Markdown URL found the correct room. Check the visible route independently from the head links and confirm delivery in the desk.
