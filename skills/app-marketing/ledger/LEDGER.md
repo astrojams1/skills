@@ -395,3 +395,9 @@ record so a reader can reply to it or report it directly.
 
 Review featured answers, visitor posts and comments in the shared community service.
 Retire the scripted topics and writer assignments (James, 2026-12-29). Keep private requests with each team.
+
+## 1.66.0 · 2026-12-30
+
+Run customer searches across the live catalog during the daily Mac pass (James, 2026-12-30).
+Send verified obstacles to development. Use the private results when choosing marketing tests.
+Keep the visiting agents’ own reports separate.
