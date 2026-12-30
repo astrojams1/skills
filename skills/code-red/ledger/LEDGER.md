@@ -43,6 +43,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | A password manager is connected but the browser extension is locked | The vault’s access limits are real. Check which sign-in routes the owner has already provided. | Check the connector’s tools and its access to the exact item. If the owner supplied an authorized item share, match its site and user to the intended login. Use it only for the approved task where sign-in rules allow. Keep the link and secret out of logs. Clear any temporary clipboard copy and close the share. Check the saved result on the target site. | 2026-12-28 |
 | Linking two services opens the wrong account | Self-made if the run checks only the default browser profile. | Before requesting a login link, check the browser’s profile menu. Open the service in the relevant profile and verify both accounts there. If a sign-in offers to switch browser profiles, stay where both accounts match. Approve only the requested connection. Check the linked account on the destination and clear any stale sign-in request. | 2026-12-28 |
 | A declined author label stops all activity on an owned forum | The refusal stands. Tying every editorial feature to individual bylines was self-made. | Apply the refusal only to the label the owner declined. When he asks for individual names, use the assigned character on each question and reply. Keep the forum cast distinct from members. Check the original thread and the reply form. | 2026-12-29 |
+| A single recipient’s bounce keeps unrelated outreach on hold | The original stop was real. Extending it after the owner cleared other recipients was self-made. | Match the delivery notice to the sent copy and the failed address. Where the owner has made this exception, skip that recipient and continue other permitted mail. Clear stale holds in the task rules and tracker. Keep the failed-send rule for sender faults and unclear failures. Check the result without a test send. | 2026-12-30 |
 
 ## Versions
 
@@ -73,6 +74,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.1.8 | 2026-12-28 | Check both accounts in the same browser profile before starting recovery. | The default profile opened a different account. |
 | 1.1.9 | 2026-12-29 | Separate official forum publishing from individual author profiles. | A declined label held the entire launch. |
 | 1.1.10 | 2026-12-29 | Narrow a declined label to that wording. | The product name had replaced every character name. |
+| 1.1.11 | 2026-12-30 | Scope a confirmed recipient bounce to the affected address when authorized. | One rejected address held unrelated mail across runs. |
 
 ## Lessons
 
