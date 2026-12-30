@@ -127,6 +127,7 @@ class MacQA(unittest.TestCase):
         self.command.side_effect = SystemExit(143)
         self.assertRaises(SystemExit, qa.main, SESSION)
         self.assertEqual(self.state, "Shutdown")
+        self.assertEqual(qa.load_reason.call_count, 2)
         self.take(self.lock)
 
     def test_busy_before_boot_remains_retryable(self):
@@ -154,11 +155,14 @@ class MacQA(unittest.TestCase):
 
     def test_ci_waits_through_startup_only(self):
         def sample(**kwargs):
-            self.assertRaises(qa.Busy, self.take, self.start_lock)
+            if self.command.called:
+                self.take(self.start_lock)
+            else:
+                self.assertRaises(qa.Busy, self.take, self.start_lock)
         qa.load_reason.side_effect = sample
         self.command.side_effect = lambda args: self.take(self.start_lock)
         qa.main(SESSION)
-        self.assertEqual(qa.load_reason.call_count, 2)
+        self.assertEqual(qa.load_reason.call_count, 4)
         self.command.assert_called_once()
 
     def test_idle_cpu_when_simulator_disappears_is_a_failure(self):
@@ -179,10 +183,48 @@ class MacQA(unittest.TestCase):
         self.command.assert_not_called()
 
     def test_single_quiet_sample_during_boot_does_not_start_tests(self):
-        qa.load_reason.side_effect = [None, "active swap", None, None]
+        qa.load_reason.side_effect = [None, "active swap", None, None, None, None]
+        def check_samples(args):
+            self.assertEqual(qa.load_reason.call_count, 4)
+            return 0
+        self.command.side_effect = check_samples
         self.assertEqual(qa.main(SESSION), 0)
-        self.assertEqual(qa.load_reason.call_count, 4)
         self.command.assert_called_once()
+
+    def test_shutdown_waits_for_quiet_after_a_burst(self):
+        qa.load_reason.side_effect = [None, None, "active swap", None, "CPU idle 1%", None, None]
+        self.assertEqual(qa.main(SESSION), 0)
+        self.assertEqual(qa.load_reason.call_count, 7)
+        self.assertIn('"phase": "shutdown"', self.log.getvalue())
+        self.assertEqual(self.calls, ["boot", "bootstatus", "shutdown"])
+
+    def test_direct_session_and_existing_wait_wrapper_keep_preflight(self):
+        ready = qa.wait_ready
+
+        def wrapped(probe, *, after_boot=False):
+            return ready(probe, after_boot=after_boot)
+
+        with patch.object(qa, "wait_ready", wrapped), qa.exclusive(qa.LOCK):
+            qa.wait_ready(qa.start_reason)
+            with qa.simulator("qa", ID, "direct"):
+                self.assertEqual(qa.start_reason.call_count, 4)
+                qa.start_reason.assert_called_with(before_boot=True)
+        self.assertEqual(self.calls, ["boot", "bootstatus", "shutdown"])
+
+    def test_shutdown_under_sustained_load_preserves_result(self):
+        qa.load_reason.side_effect = [None, None, "active swap"]
+        self.command.return_value = 65
+        with patch.object(qa.time, "monotonic", side_effect=[0, 0, 0, 0, 0, 31]):
+            self.assertEqual(qa.main(SESSION), 65)
+        self.assertIn("shutdown_busy", self.log.getvalue())
+        self.assertEqual(self.state, "Shutdown")
+        self.assertFalse(json.loads(self.lease.with_suffix(".json").read_text())["active"])
+
+    def test_failed_shutdown_sample_still_restores(self):
+        qa.load_reason.side_effect = [None, None, OSError("load unavailable")]
+        self.assertEqual(qa.main(SESSION), 0)
+        self.assertIn("shutdown_load_unavailable", self.log.getvalue())
+        self.assertEqual(self.state, "Shutdown")
 
     def test_no_ssd_means_no_build(self):
         with patch.object(Path, "is_mount", return_value=False):
