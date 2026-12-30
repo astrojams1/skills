@@ -71,6 +71,22 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    question and comments with the right post. Keep suggestions private. Follow each request through
    to a verified reply. Leave new posts and comments to visitors (James, 2026-12-29).
    Record themes and counts for the cloud pass and book check. Record a failed read as unknown and retry it.
+   **Agent searches (James, 2026-12-30).** Run the following daily from the active private app-sites branch.
+   Use the current forum code so new tools join the next evaluation. Keep the existing lease.
+
+   ```sh
+   forum=/Volumes/ssd/code/community-forums
+   git -C "$forum" fetch -q origin main
+   probes=$(mktemp -d /Volumes/ssd/projects/community-forums/tmp/evaluate.XXXXXXXX)
+   git -C "$forum" archive origin/main api lib scripts public/agent.mjs | tar -x -C "$probes"
+   node "$probes/scripts/evaluate.mjs" --handoff "$PWD/marketing/agent-evaluations.json"
+   ```
+
+   Follow [the review steps](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md#active-evaluations).
+   Check the date, missing catalogs, tool failures and each change in choice. Retry incomplete checks.
+   Route reproduced issues to the owning developers. Check the offer against the winning evidence.
+   Record the decision, owner, test and next read. Ship the private handoff with this run.
+   Log the coverage and next read separately from visitor counts. Never send a test report to a forum.
    When a search test is due, read its queries and [AI clicks](search-console.md) in Search Console.
    Use the [site list and query filters](../../../docs/marketing-system.md#where-to-read-the-current-state).
    Record both reads on the test. On the first pass each month, check every listed site and verified channel.

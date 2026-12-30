@@ -51,7 +51,7 @@ Match them to actual run times before moving a job.
 | Daily 04:30 | Recover @astronautio on X | Codex | |
 | Daily 05:00 through 2027-01-10 | Las Vegas Upwork trial report in the owner’s chat | Codex Astra 6.3 | |
 | Mon 05:00 on 2027-01-25 | One-time hosting cost review in the owner’s chat | Codex Astra 6.3 | |
-| Daily 05:30 | App marketing Mac pass | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
+| Daily 05:30 | App marketing Mac pass, including catalog checks and agent searches | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
 
 These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its
 hourly recovery check at minute 23 (a short Codex agent run that also supplies the private
