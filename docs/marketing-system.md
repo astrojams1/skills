@@ -193,6 +193,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 | Date | Engine | Change | Where |
 |---|---|---|---|
 | 2026-12-30 | Codex | Test what a grandparent gets from one question. Put the invitation beside the family decision and keep optional client experiments separate. | [Füd](https://ouro.llc/fud/) and the existing private agent review |
+| 2026-12-30 | Claude | The app Mac pass opens Search Console sites by the right kind of address, and its notes give the App Store review run's real time, 01:30. | `skills/app-marketing/references/search-console.md`, `channels.md` |
 | 2026-12-30 | Codex | Test the Füd invitation with and without a feedback tool. Track responses separately from page visits. | [Agent guide](https://astrojams-community-forums.vercel.app/agents.md) and private app-sites `marketing/agent-followup.md` |
 | 2026-12-30 | Claude | Money Coaching calls its sender once in each of seven hours of the cold window from Vercel, because GitHub starts few of its scheduled runs. Limits, pace and window are unchanged. | [money-coaching#427](https://github.com/astrojams1/money-coaching/pull/427) |
 | 2026-12-30 | Codex | Check the publisher pages a search finds even when the answer links to Apple. Test a short invitation next to the family facts in the Füd press kit. Keep other pages unchanged. | [Füd press kit](https://ouro.llc/fud/press/), [runner](https://github.com/astrojams1/community-forums/blob/main/docs/evaluations.md) and the daily community review |

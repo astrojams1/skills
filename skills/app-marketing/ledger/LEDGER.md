@@ -401,3 +401,8 @@ Retire the scripted topics and writer assignments (James, 2026-12-29). Keep priv
 Run customer searches across the live catalog during the daily Mac pass (James, 2026-12-30).
 Send verified obstacles to development. Use the private results when choosing marketing tests.
 Keep the visiting agents’ own reports separate.
+
+## 1.66.1 · 2026-12-30
+
+Name which Search Console sites open by domain and which by full address. The December 30 Mac pass
+opened ouro.llc as a domain and had to load the report again. Correct the daily App Store review time to 01:30.

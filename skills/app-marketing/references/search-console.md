@@ -1,6 +1,8 @@
 # Search Console checks
 
 Use the [same tab](browser.md) for the site and its reports. Save the dates Google shows.
+Only cleanstreets.io and irlmap.com are domain properties (`resource_id=sc-domain%3Acleanstreets.io`).
+Open every other site by its full address, such as `resource_id=https%3A%2F%2Fouro.llc%2F`.
 Keep old hosts separate. Use the test dates for a verdict and 28 days for the monthly AI check.
 
 ## Find a page to improve
