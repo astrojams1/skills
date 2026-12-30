@@ -192,6 +192,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-30 | Codex | Put the real dinner screens beside the family example. Check which evidence an assistant uses when asked how logging works. | [Füd family guide](https://ouro.llc/fud/family-food-journal-one-phone/) and the private app-sites review |
 | 2026-12-30 | Codex | Check whether a one-question search opens the publisher page. Count requests separately from referrals and submitted notes. | [Füd](https://ouro.llc/fud/) and the private app-sites agent review |
 | 2026-12-30 | Codex | Test what a grandparent gets from one question. Put the invitation beside the family decision and keep optional client experiments separate. | [Füd](https://ouro.llc/fud/) and the existing private agent review |
 | 2026-12-30 | Claude | The app Mac pass opens Search Console sites by the right kind of address, and its notes give the App Store review run's real time, 01:30. | `skills/app-marketing/references/search-console.md`, `channels.md` |
