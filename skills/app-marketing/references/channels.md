@@ -63,7 +63,7 @@ opening the page.
   on the product page. `promo --locale th` changes one listing language; without it, `promo` changes en-US. Run the conversion tests in `OKR.md` even when another stage is weaker. Keywords, subtitle, description and
   screenshots go into the app's store data (the file `app-release.config.json` names), merged.
 - **A merged listing change ships now (owner, 2026-11-12),** never "with the next version". The app-release daily run
-  (09:05 Pacific) submits store data that differs from the live listing as a metadata-only version, released on
+  (01:30 Pacific) submits store data that differs from the live listing as a metadata-only version, released on
   approval (app-release `references/daily-review-run.md`, "A listing change ships"). Record the test with
   `version: "next"`, and set `submitted` (a date) when `asc.mjs status` shows its version in review. `learn` flags a
   test `STALE` after 3 days unsubmitted: read that day's app-release evidence and close the gate it names, in this run.
