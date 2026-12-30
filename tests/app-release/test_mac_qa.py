@@ -24,6 +24,7 @@ class MacQA(unittest.TestCase):
         (self.pool / "leases").mkdir()
         self.lease = self.pool / "leases" / (ID + ".lock")
         self.lock = self.pool / "heavy.lock"
+        self.start_lock = self.lock.with_name("simulator-start.lock")
         self.state = "Shutdown"
         self.calls = []
         self.mock(qa, "POOL", self.pool)
@@ -32,6 +33,7 @@ class MacQA(unittest.TestCase):
         self.mock(qa.time, "sleep")
         self.log = self.mock(sys, "stderr", io.StringIO())
         self.mock(qa, "start_reason", return_value=None)
+        self.mock(qa, "swapouts", return_value=0)
         self.mock(qa, "load_reason", return_value=None)
         self.mount = self.mock(subprocess, "run")
         self.mock(qa, "simctl", side_effect=self.simctl)
@@ -54,6 +56,8 @@ class MacQA(unittest.TestCase):
         self.assertEqual(claim["pid"], os.getpid())
         self.assertTrue(claim["active"])
         self.calls.append(op)
+        if op in ("boot", "bootstatus"):
+            self.assertRaises(qa.Busy, self.take, self.start_lock)
         if op == "boot":
             self.state = "Booted"
         if op == "shutdown":
@@ -116,6 +120,7 @@ class MacQA(unittest.TestCase):
         self.stall = True
         self.assertRaises(subprocess.TimeoutExpired, qa.main, SESSION)
         self.assertEqual(self.calls, ["boot", "bootstatus", "shutdown"])
+        self.take(self.start_lock)
         self.command.assert_not_called()
 
     def test_interrupted_test_restores(self):
@@ -124,14 +129,54 @@ class MacQA(unittest.TestCase):
         self.assertEqual(self.state, "Shutdown")
         self.take(self.lock)
 
-    def test_busy_before_or_after_boot_does_not_start_payload(self):
-        for probe, expected in [(qa.start_reason, []), (qa.load_reason, ["boot", "bootstatus", "shutdown"])]:
-            probe.return_value = "pressure"
-            with patch.object(qa.time, "monotonic", side_effect=[0, 121] if not expected else [0, 0, 301]):
-                self.assertRaises(qa.Busy, qa.main, SESSION)
-            probe.return_value = None
-            self.assertEqual(self.calls, expected)
-            self.command.assert_not_called()
+    def test_busy_before_boot_remains_retryable(self):
+        qa.start_reason.return_value = "pressure"
+        with patch.object(qa.time, "monotonic", side_effect=[0, 121]):
+            self.assertRaises(qa.Busy, qa.main, SESSION)
+        self.assertEqual(self.calls, [])
+        self.command.assert_not_called()
+
+    def test_burst_and_swap_between_idle_samples_delay_boot(self):
+        qa.start_reason.side_effect = [None, "pressure", None, None, None, None, None]
+        qa.swapouts.side_effect = [7, 7, 9, 9, 9]
+        self.assertEqual(qa.main(SESSION), 0)
+        self.assertEqual(qa.start_reason.call_count, 7)
+        self.assertEqual(self.calls.count("boot"), 1)
+        self.assertIn("active swap between samples", self.log.getvalue())
+
+    def test_worker_arriving_during_reservation_prevents_boot(self):
+        qa.start_reason.side_effect = [None, None, "CI job in progress"]
+        self.assertRaisesRegex(qa.Busy, "CI job", qa.main, SESSION)
+        self.assertEqual(self.calls, [])
+        self.assertFalse(json.loads(self.lease.with_suffix(".json").read_text())["active"])
+        self.take(self.start_lock)
+        self.command.assert_not_called()
+
+    def test_ci_waits_through_startup_only(self):
+        def sample(**kwargs):
+            self.assertRaises(qa.Busy, self.take, self.start_lock)
+        qa.load_reason.side_effect = sample
+        self.command.side_effect = lambda args: self.take(self.start_lock)
+        qa.main(SESSION)
+        self.assertEqual(qa.load_reason.call_count, 2)
+        self.command.assert_called_once()
+
+    def test_idle_cpu_when_simulator_disappears_is_a_failure(self):
+        def stopped(**kwargs):
+            self.state = "Shutdown"
+        qa.load_reason.side_effect = stopped
+        self.assertRaisesRegex(RuntimeError, "left Booted state", qa.main, SESSION)
+        self.assertEqual(self.calls, ["boot", "bootstatus"])
+        self.assertFalse(json.loads(self.lease.with_suffix(".json").read_text())["active"])
+        self.command.assert_not_called()
+
+    def test_saturated_boot_cannot_feed_retry_loop(self):
+        qa.load_reason.return_value = "CPU idle 0%"
+        with patch.object(qa.time, "monotonic", side_effect=[0, 0, 0, 301]):
+            self.assertRaisesRegex(RuntimeError, "did not settle", qa.main, SESSION)
+        self.assertEqual(self.calls, ["boot", "bootstatus", "shutdown"])
+        self.assertFalse(json.loads(self.lease.with_suffix(".json").read_text())["active"])
+        self.command.assert_not_called()
 
     def test_single_quiet_sample_during_boot_does_not_start_tests(self):
         qa.load_reason.side_effect = [None, "active swap", None, None]
@@ -159,6 +204,16 @@ class Load(unittest.TestCase):
                 self.assertEqual(bool(qa.load_reason(booted=True)), busy)
         with patch.object(qa, "read", return_value="4"):
             self.assertIn("pressure", qa.load_reason(booted=True))
+
+    def test_one_other_ci_worker_blocks_a_device_boot(self):
+        with patch.object(qa, "read", return_value="/ci/Runner.Worker"), \
+                patch.object(qa, "load_reason", return_value=None), patch.dict(os.environ, {}, clear=True):
+            self.assertIn("CI job", qa.start_reason(before_boot=True))
+            self.assertIsNone(qa.start_reason())
+            os.environ["GITHUB_ACTIONS"] = "true"
+            self.assertIsNone(qa.start_reason(before_boot=True))
+            qa.read.return_value = "Runner.Worker\nRunner.Worker"
+            self.assertIn("CI job", qa.start_reason(before_boot=True))
 
     def test_other_jobs_block_start_and_idle_listeners_do_not(self):
         for job in ["launchd_sim", "/bin/xcodebuild", "xctest", "Runner.Worker\nRunner.Worker"]:

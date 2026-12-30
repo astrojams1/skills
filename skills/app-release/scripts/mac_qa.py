@@ -65,30 +65,45 @@ def load_reason(booted=False):
         return f"CPU idle {idle}%"
 
 
-def start_reason():
+def start_reason(*, before_boot=False):
     names = [Path(line.strip()).name for line in read("/bin/ps", "-axo", "comm=").splitlines()]
     jobs = set(names) & {"launchd_sim", "xcodebuild", "xctest"}
-    if names.count("Runner.Worker") > 1:
-        jobs.add("concurrent CI jobs")
+    # One unrelated CI worker was enough to overlap an iPad start and
+    # starve its Calendar launch. A CI invocation may see its own worker.
+    allowance = 1 if not before_boot or os.environ.get("GITHUB_ACTIONS") == "true" else 0
+    if names.count("Runner.Worker") > allowance:
+        jobs.add("CI job in progress")
     return ", ".join(sorted(jobs)) if jobs else load_reason()
 
 
-def wait_ready(probe, *, after_boot=False):
-    # A cold boot peaked for 90+ seconds after bootstatus returned. A single
-    # quiet second amid those bursts is not enough to launch the UI runner.
+def wait_ready(probe, *, before_boot=False, after_boot=False):
+    # A device switch can look idle for one second while the Mac is still
+    # swapping. Check the entire gap, including the time between CPU samples.
+    needed = 2 if before_boot or after_boot else 1
+    last_swap = None
     until = time.monotonic() + (300 if after_boot else 120)
     previous = None
     quiet = 0
     while True:
         reason = probe()
+        if before_boot and not reason:
+            current = swapouts()
+            if last_swap is not None and current != last_swap:
+                reason = "active swap between samples"
+            last_swap = current
         quiet = 0 if reason else quiet + 1
-        if quiet >= (2 if after_boot else 1):
+        if quiet >= needed:
             return
         if reason and reason != previous:
             report("waiting", reason=reason)
             previous = reason
         if time.monotonic() >= until:
-            raise Busy(reason or "waiting for stable load")
+            reason = reason or "waiting for stable load"
+            # Callers retry exit 75 automatically. A cold boot that saturated
+            # the host must not trigger another cold boot on the next retry.
+            if after_boot:
+                raise RuntimeError(f"simulator did not settle after boot ({reason})")
+            raise Busy(reason)
         time.sleep(5)
 
 
@@ -105,6 +120,16 @@ def device_state(device_set, udid):
             if row["udid"] == udid and row["isAvailable"]:
                 return row["state"]
     raise ValueError(f"{udid} unavailable in {device_set}")
+
+
+def boot_load(device_set, udid):
+    # CoreSimulator can exit while no client is connected. Check the device
+    # on each sample so its disappearance cannot look like an idle Mac.
+    reason = load_reason(booted=True)
+    state = device_state(device_set, udid)
+    if state != "Booted":
+        raise RuntimeError(f"{udid} left Booted state during startup ({state})")
+    return reason
 
 
 def check_lease(path):
@@ -141,10 +166,16 @@ def simulator(device_set, udid, run):
         owned = False
         try:
             report("reserved", **record)
-            simctl(device_set, "boot", udid)
-            owned = True
-            simctl(device_set, "bootstatus", udid, timeout=300)
-            wait_ready(lambda: load_reason(booted=True), after_boot=True)
+            # The local runner hook waits here if a heavy CI suite arrives
+            # during startup. Check for one that passed before we took it.
+            with exclusive(LOCK.with_name("simulator-start.lock")):
+                reason = start_reason(before_boot=True)
+                if reason:
+                    raise Busy(reason)
+                simctl(device_set, "boot", udid)
+                owned = True
+                simctl(device_set, "bootstatus", udid, timeout=300)
+                wait_ready(lambda: boot_load(device_set, udid), after_boot=True)
             yield
         finally:
             # A refused boot or changed lease could mean the device belongs
@@ -191,7 +222,7 @@ def main(argv):
     if not SSD.is_mount():
         raise RuntimeError("SSD unavailable")
     with exclusive(LOCK):
-        wait_ready(start_reason)
+        wait_ready(lambda: start_reason(before_boot=bool(args.device)), before_boot=bool(args.device))
         if not args.device:
             return execute(args.command[1:])
         with simulator(args.set, args.device, args.run):
