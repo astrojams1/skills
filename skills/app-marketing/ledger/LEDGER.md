@@ -411,3 +411,8 @@ opened ouro.llc as a domain and had to load the report again. Correct the daily 
 
 Save the inbox start before returning its address. Parallel calls opened the tab before its own ledger began.
 Resume the same run after interruption and use its saved result after it ends.
+
+## 1.66.3 · 2026-12-31
+
+Save public reads in the run export. Reuse one file across filters and helpers. A pass fetched
+the same form twice and the same sitemap three times for different counts.
