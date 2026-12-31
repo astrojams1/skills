@@ -32,6 +32,7 @@ Match them to actual run times before moving a job.
 | --- | --- | --- | --- |
 | Mon 01:00 | [Ouro weekly lead search](https://github.com/jinj-mu/ouro-ngem-proposals/blob/main/.agents/skills/ouro-rfp-leads/references/weekly.md) | Codex Astra 6.3 | |
 | Tue–Sat 01:00 | IRA monitor recovery, only for an uncovered cloud date | Codex | |
+| Sun 01:00 | Weekly private family research | Codex Astra 6.3 | |
 | Daily 01:30 | App Store review submissions | Claude | [One build or simulator check at a time](../skills/app-release/references/daily-review-run.md#mac-builds-and-tests) |
 | Daily 02:00 | Ouro daily bid summary refresh (tracker only) | Codex Astra 6.3 | |
 | Wed, Fri 02:35 | Personal board search (private project) | Codex Astra 6.3 | |
@@ -47,6 +48,7 @@ Match them to actual run times before moving a job.
 | Sat 02:30 | [Weekly repairs for both engines](../skills/scheduled-skill-audit/references/repairs.md), including Predictions and this audit | Claude | |
 | Sat 03:45 | Uncommitted work | Claude | |
 | Sun 02:45 | Voice-check detector audit | Claude | browser |
+| Tue, Thu 03:50 | App marketing browser, directory and source follow-up | Codex Astra 6.3 | browser |
 | Sun 03:50 | [PH Clone Scout](../skills/ph-clone-scout/SKILL.md) | Codex | |
 | Daily 04:30 | Recover @astronautio on X | Codex | |
 | Daily 05:00 through 2027-01-10 | Las Vegas Upwork trial report in the owner’s chat | Codex Astra 6.3 | |

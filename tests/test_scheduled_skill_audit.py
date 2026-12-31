@@ -338,6 +338,24 @@ class TestAudit(unittest.TestCase):
         self.assertEqual(marketing.log_path(dict(job, audit_log='other.jsonl'), ['other.jsonl']), 'other.jsonl')
         self.assertFalse(list(marketing.rows('{"job":"other"}', 'future', 'brand')))
 
+    def test_vegas_slot_survives_a_late_finish_and_nearby_issue(self):
+        job = 'vegas-microworks-outreach'
+        config = dict(id=job, timezone='UTC', schedule=[dict(at='12:55', days=list(range(7)),
+                      coalesce=True, **{'pass':'midday'})], **{'from':'2026-12-01T00:00:00Z'})
+        state = {'finished': {job+'/2026-12-29.1255':'ok', job+'/2026-12-30.1255':'ok'}}
+        data = [
+            dict(at='2026-12-29T13:00Z', run='reply', source='issue 11'),
+            dict(at='2026-12-29T13:06Z', run='weekly', source='weekly report'),
+            dict(at='2026-12-30T14:03Z', run='midday', source='slot 2026-12-30.1255; row 7'),
+            dict(at='2026-12-30T14:08Z', run='midday', source='slot 2026-12-30.1255, attempt 2'),
+        ]
+        logs = list(marketing.rows('\n'.join(map(json.dumps, data)), job, 'vegas-microworks'))
+        report = marketing.measure(config, state, logs, datetime(2026,12,31,tzinfo=timezone.utc))
+        self.assertEqual(report['direct_slot_matches'], 1)
+        self.assertEqual(report['multiple_direct_logs'], ['2026-12-30.1255'])
+        self.assertEqual(report['no_close_log_match'], ['2026-12-29.1255'])
+        self.assertEqual(report['time_only_matches'], 0)
+
     def test_slots_are_not_interchangeable(self):
         config = dict(id='a', timezone='UTC', schedule=[dict(at='04:00', days=list(range(7)),
                       coalesce=True, **{'pass':'reply'})], **{'from':'2026-11-01T00:00:00Z'})

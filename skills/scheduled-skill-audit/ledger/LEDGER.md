@@ -23,3 +23,4 @@
 | 1.9.1 | 2026-12-29 | Count carried work once and flag incomplete native reads. | A batch navigation fell outside the app stages. |
 | 1.9.2 | 2026-12-29 | Read the actual phone preview beside the receipt. | A question filled the preview and hid the answer. |
 | 1.9.3 | 2026-12-29 | Check browser cleanup on both engines. | A finished job may still leave windows open. |
+| 1.9.4 | 2026-12-31 | Match Vegas outreach to the slot in its source field. Exclude issue replies and weekly reviews. | A late finish looked missing and unrelated work could fill the gap. |
