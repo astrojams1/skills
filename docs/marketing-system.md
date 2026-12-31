@@ -194,6 +194,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 | Date | Engine | Change | Where |
 |---|---|---|---|
 | 2026-12-31 | Codex | Combine anonymous visit counts between reports so individual page views can leave the database asleep. | [Visit counter](https://github.com/astrojams1/app-sites/blob/main/sites/astrojams/api/visit.js) |
+| 2026-12-31 | Claude | The nightly Mac bid job also counts OURO Bulletin orders, so the growth review can read them. It only reads. | Vegas Microworks `docs/bid-summary.md` |
 | 2026-12-31 | Claude | Install the forum packages before the daily product search check, which had stopped on a missing file. | [Mac pass](../skills/app-marketing/references/mac-pass.md#steps), app-marketing 1.66.4 |
 | 2026-12-31 | Claude | Money Coaching sends the open-in-room trial's first emails ahead of older queued mail until January 7. The trial had sent nothing three days in, so its verdict moves from January 4 to 7. Limits, pace and window are unchanged. | [Lead generation](https://github.com/astrojams1/money-coaching/blob/main/skills/lead-gen/SKILL.md#mailbox) |
 | 2026-12-31 | Codex | Reuse public files for multiple reads in the same Mac pass. | [Public reads](../skills/app-marketing/references/browser.md#public-reads), app-marketing 1.66.3 |
