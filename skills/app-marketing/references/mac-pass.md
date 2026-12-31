@@ -285,8 +285,11 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    When it is due, read `<folder>/skills/vegas-microworks-marketing/SKILL.md` from this pass's export and follow
    "A run". Give it the run id `vmw-weekly-<UTC time>`, such as `vmw-weekly-20261118T143000Z`. It reports in its own
    format, after the app pass's report.
-4. **Check the Clean Streets Instagram inbox daily.** Use the owner's signed-in browser. Open
-   [Business Suite](https://business.facebook.com/latest/inbox/instagram_direct?asset_id=107861380972628).
+4. **Check the Clean Streets Instagram inbox daily.** Set `CORE_RUN_ID` to the core run ID and `ENGINE` to `claude` or `codex`.
+   Run `python3.12 "$folder/skills/app-marketing/scripts/start_inbox.py" "$CORE_RUN_ID" "$ENGINE"`.
+   Wait for the saved start before using a browser. Keep the returned run ID for every inbox event.
+   If it says `ended`, use the saved result. On `resume`, check the last proof and existing tab first.
+   Use the returned Business Suite address in the owner's signed-in browser. Reuse the working tab.
    Confirm Clean Streets and @cleanstreets3. Read Instagram messages since the last complete check,
    including the boundary day and requests where available. Check All as well as Unread. The API
    missed replies visible here. A test thread or an empty API result cannot establish a quiet inbox.
@@ -294,6 +297,7 @@ A failure in a job never changes the app pass's result, and no job waits for Sho
    owning run the private thread reference, time and reply deadline now. Keep the existing reply rules.
    Record coverage, the last complete check and any gap in the private run ledger. Leave the last good
    time unchanged on a failed read. Resume there. Keep messages and names out of public records.
+   Finish [tab cleanup](browser.md#finish-the-browser-work) and record the inbox end before Shorts.
 
 The separate [Upwork trial report](../../../docs/marketing-system.md#what-runs-and-when) handles Vegas proposals.
 Leave it to that job so a late app pass cannot delay or repeat a proposal.
