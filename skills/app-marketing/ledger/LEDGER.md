@@ -416,3 +416,9 @@ Resume the same run after interruption and use its saved result after it ends.
 
 Save public reads in the run export. Reuse one file across filters and helpers. A pass fetched
 the same form twice and the same sitemap three times for different counts.
+
+## 1.66.4 · 2026-12-31
+
+Export the forum's whole `public` folder and install its packages before the daily evaluator runs.
+The forum's scripts had started importing `public/tools.mjs` and `htmlparser2`, so the evaluator
+stopped twice before its first search on December 31.
