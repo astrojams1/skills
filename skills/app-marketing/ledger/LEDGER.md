@@ -422,3 +422,9 @@ the same form twice and the same sitemap three times for different counts.
 Export the forum's whole `public` folder and install its packages before the daily evaluator runs.
 The forum's scripts had started importing `public/tools.mjs` and `htmlparser2`, so the evaluator
 stopped twice before its first search on December 31.
+
+## 1.66.5 · 2026-12-31
+
+Use the original choice and a separate interview to propose a message. Test it with visitors.
+Read the first downloads Apple shows for each campaign. A missing row leaves the result open.
+James asked for evidence of demand before building features on December 31.

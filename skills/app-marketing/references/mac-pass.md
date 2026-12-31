@@ -82,10 +82,14 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    git -C "$forum" archive origin/main api lib scripts public package.json package-lock.json | tar -x -C "$probes"
    (cd "$probes" && npm ci --ignore-scripts --omit=dev)
    node "$probes/scripts/evaluate.mjs" --handoff "$PWD/marketing/agent-evaluations.json"
+   node scripts/choice-report.mjs --record
    ```
 
    Follow [the review steps](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md#active-evaluations).
    Check the date, missing catalogs, tool failures and each change in choice. Retry incomplete checks.
+   Read [the test plan](https://github.com/astrojams1/app-sites/blob/main/marketing/choice-tests.md) with the score and interviews.
+   Check proposed first choices against the original answers. Flag unmet needs. Report the campaign counts Apple shows.
+   Pass the evidence to the morning cloud run. Keep withheld counts unknown.
    Route reproduced issues to the owning developers. Check the offer against the winning evidence.
    Record the decision, owner, test and next read. Ship the private handoff with this run.
    Log the coverage and next read separately from visitor counts. Never send a test report to a forum.

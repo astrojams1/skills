@@ -2,7 +2,7 @@
 name: app-marketing
 description: Grow downloads of the owner's apps without the owner. Keeps one strategy per app (Space Worms, Newsworthy, Giraffe Stretch and any app added later), works every open item for every app each day, and records everything in an append-only ledger. Judges every channel on App Store downloads and stops the ones that bring none. Runs unattended as a cloud routine three times a day (a full morning run, then a midday and a late pass for replies and deferred work, chosen by the Pacific hour); work needing 1Password (App Store changes, metrics, Shorts) runs in a daily Mac pass. Use for "marketing", "more downloads", "grow the app", "how is marketing going", a new app to promote, and both scheduled runs. Finds reporters and creators who cover each audience and works invited stories. Cold app mail stays off. Developer tools also get a Show HN posted to Hacker News. Pairs with app-shorts and youtube-growth for video, and app-release for store submissions.
 metadata:
-  version: "1.66.4"
+  version: "1.66.5"
   ledger: ledger/LEDGER.md
 ---
 
@@ -157,9 +157,10 @@ only the steps [Three cloud runs a day](#three-cloud-runs-a-day) names.
    - **The kill rule:** when `learn` stops a channel for an app, log a `finding` with the three results and move the
      effort to a channel that works or one not yet tried, in this run.
    - **Campaigns.** Run `python3 .campaigns/brief.py --summary` in app-sites. The full cloud run owns the briefs.
-   Read the Mac's private `marketing/agent-evaluations.json` and the decisions in `marketing/agent-followup.md`.
-   Follow `marketing/community.md` for stale data, development fixes and marketing tests.
-   Treat search trials as hypotheses. Keep them out of customer counts and campaign signals.
+   Read each app’s search interviews and [test results](https://github.com/astrojams1/app-sites/blob/main/marketing/choice-tests.md).
+   Run `node scripts/choice-report.mjs --record` from app-sites. Check the date. Compare each answer with the cited page.
+   Test one true claim where people will see it. Track store clicks and first downloads before proposing a build.
+   Keep simulated choices out of customer counts. Follow `marketing/community.md` for fixes and past decisions.
    Match needs to live copy and evidence. Check due results even when no new idea is due.
    Update each live app's brief and use it for work in steps 4 to 6. Tie each piece to its trial.
    Ship the private changes with the run and report the ID, gap, work done and next read.
