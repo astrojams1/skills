@@ -4,6 +4,13 @@ Check what the job still needs. Use the API or a saved result while it answers t
 On a handoff, pass on what you checked, the saved proof and the next missing fact. Check an
 uncertain write at the destination before trying it again. Keep the job's claim and action gates.
 
+## Public reads
+
+For a plain public GET, use `file=$(python3.12 "$R/public_read.py" "$url")` from the export.
+It returns a local file. Read the text and form fields there. Count all sitemap entries from the same copy.
+Keep each result when checking a list of pages. Pass the file to helpers. Use `--refresh` after a change.
+Keep credentials and private links out. Use the original client for signed requests, headers, writes and live checks.
+
 ## In Chrome
 
 Keep one connection for the work. Use a tab the run opened. Check the account, item and current
