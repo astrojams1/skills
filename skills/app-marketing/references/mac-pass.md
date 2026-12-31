@@ -79,7 +79,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    forum=/Volumes/ssd/code/community-forums
    git -C "$forum" fetch -q origin main
    probes=$(mktemp -d /Volumes/ssd/projects/community-forums/tmp/evaluate.XXXXXXXX)
-   git -C "$forum" archive origin/main api lib scripts public/agent.mjs | tar -x -C "$probes"
+   git -C "$forum" archive origin/main api lib scripts public package.json package-lock.json | tar -x -C "$probes"
+   (cd "$probes" && npm ci --ignore-scripts --omit=dev)
    node "$probes/scripts/evaluate.mjs" --handoff "$PWD/marketing/agent-evaluations.json"
    ```
 
