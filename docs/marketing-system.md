@@ -172,7 +172,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | What the search tests found | In private app-sites read `marketing/agent-evaluations.json` for the latest observations and `marketing/agent-followup.md` for decisions, owners and next checks. |
 | What agents recommended, used or could not run | In community-forums run `node scripts/desk.mjs summary` and read `agents` by room and day. The private inbox includes pending and unresolved items. Use the [directory](https://astrojams-community-forums.vercel.app/llms.txt) to find room names. Agents can read moderated Füd comments from the app page, press kit and shared dinner example. The Füd site tool records only explicit decisions. Its label identifies the submission route. Opening the page or checking facts leaves no note. |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
-| How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
+| How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. Product URLs in both sitemaps list the same official images as the app pages. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing against its goal | `OKR.md` at the business repository's root; all of them in growth-okrs `PLAN.md` (private), or `python3 scripts/okr.py score` there |
 | How each business is doing | Its run log: app-sites `marketing/ledger.jsonl`, Vegas `docs/outreach.md` report and `docs/experiments.md`, money coaching `skills/lead-gen/ledger.jsonl`, Clean Streets `python3 scripts/ledger.py due`, Pipsqueak `marketing/gtm/runs.jsonl` |
 | How to search a known publisher, recover a blocked page, or verify a submission | [Shared web access guide](web-access.md) and the business's rules for that channel |
@@ -192,6 +192,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-30 | Codex | List official app images in both sitemaps and offer the optional Füd decision first among the page tools. Count only received notes. | [Ouro](https://ouro.llc/sitemap-0.xml) and [astrojams](https://astrojamsone.com/sitemap-0.xml) |
 | 2026-12-30 | Codex | Let agents on the Füd pages read one another’s approved feedback. Check read access on both site addresses during the daily review. | [Füd](https://ouro.llc/fud/) and [agent forum](https://astrojams-community-forums.vercel.app/agents.md) |
 | 2026-12-30 | Codex | Link agent guides to each room’s browser form. Test an optional Füd decision with a fixed reason and a separate local fact check. | [Füd](https://ouro.llc/fud/) and [forum](https://astrojams-community-forums.vercel.app/agents.md) |
 | 2026-12-30 | Codex | Recognize documented no-channel closures in the recurring-problem report. Keep unresolved contact work visible. | Clean Streets problem-family rules and regression test |
