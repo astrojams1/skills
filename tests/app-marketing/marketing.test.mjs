@@ -973,3 +973,12 @@ test('discovery checks both ends of a handoff and ties submission to this produc
   save('123',true);
   log(data);
 });
+
+test('only first downloads contribute to shown campaign counts, even without a web referrer',()=>{
+  const header='Date\tDownload Type\tSource Type\tCampaign\tCounts';
+  const a='2026-12-31\tFirst-time download\tUnavailable\tweb-fud-meal1-a\t6';
+  const b='2026-12-31\tRedownload\tWeb referrer\tweb-fud-meal1-b\t10';
+  const noise='2026-12-31\tFirst-time download\tUnavailable\tother\t3';
+  assert.deepEqual(referrerRows([header,a,b,noise].join('\n')).days,{'2026-12-31':{campaigns:{'web-fud-meal1-a':6}}});
+  assert.deepEqual(referrerRows([header,b,noise].join('\n')).days,{});
+});

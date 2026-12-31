@@ -623,6 +623,11 @@ export function referrerRows(tsv, kind = 'downloads') {
   for (const row of tsvTable(tsv, `${kind} detailed`)) {
     const wanted = kind === 'downloads' ? String(row['download type']).toLowerCase().includes('first') : row.event === 'Page view';
     const type = row['source type'] || '';
+    // Campaigns can appear without a named referrer, and the same date can
+    // be revised. Keep only known site campaign shapes. Absent stays unknown.
+    if (wanted && kind === 'downloads' && /^web-[a-z0-9-]{1,26}$/.test(row.campaign || '')) {
+      bump(((out.days[row.date] ||= {}).campaigns ||= {}), row.campaign, Number(row.counts) || 0);
+    }
     if (!wanted || !/referrer/i.test(type)) continue;
     bump(((out.days[row.date] ||= {}).referrers ||= {}), `${type}: ${row['source info'] || 'unknown'}`, Number(row.counts) || 0);
   }
@@ -714,7 +719,7 @@ export function territoryShare(days, from, to, home = 'US') {
 export function reportValues(source, days) {
   if (source === 'asc-analytics') return withTerritories({ downloads: sumOf(days, 'first'), redownloads: sumOf(days, 're'), sources: totalsOf(days, 'sources') }, 'territories', totalsOf(days, 'territories'));
   if (source === 'asc-discovery') return withTerritories({ impressions: sumOf(days, 'impressions'), pageViews: sumOf(days, 'pageViews'), pageViewSources: totalsOf(days, 'pageViewSources') }, 'impressionTerritories', totalsOf(days, 'impressionTerritories'));
-  if (source === 'asc-downloads-detailed') return { downloadReferrers: totalsOf(days, 'referrers') };
+  if (source === 'asc-downloads-detailed') return withTerritories({ downloadReferrers: totalsOf(days, 'referrers') }, 'firstByCampaign', totalsOf(days, 'campaigns'));
   if (source === 'asc-discovery-detailed') return { pageViewReferrers: totalsOf(days, 'referrers') };
   return {};
 }
