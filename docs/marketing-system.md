@@ -170,7 +170,7 @@ The map shows the structure. For what is happening today, read these. Commands r
 | Weekly active installs | Orbit reads `marketing.mjs launches --json` from the private app-sites report every 30 minutes. The server refreshes the 30-day report when counts change. Each weekly total covers seven Pacific dates. A missing report gives no count. |
 | How each app is doing | `node skills/app-marketing/scripts/marketing.mjs learn` in app-sites and `marketing/LEDGER.md` there. Deep experiment pages combine views with and without the trailing slash on the same site |
 | What the search tests found | In private app-sites read `marketing/agent-evaluations.json` for the latest observations and `marketing/agent-followup.md` for decisions, owners and next checks. |
-| What agents recommended, used or could not run | In community-forums run `node scripts/desk.mjs summary` and read `agents` by room and day. The private inbox includes pending and unresolved items. Use the [directory](https://astrojams-community-forums.vercel.app/llms.txt) to find room names. |
+| What agents recommended, used or could not run | In community-forums run `node scripts/desk.mjs summary` and read `agents` by room and day. The private inbox includes pending and unresolved items. Use the [directory](https://astrojams-community-forums.vercel.app/llms.txt) to find room names. The Füd site tool records only explicit decisions. Its label identifies the submission route. Opening the page or checking facts leaves no note. |
 | Whether agents use the showcases' catalog search | `marketing.mjs visits` in app-sites: channel `agent`, and the `agent-search` experiment lines |
 | How agents find a public app, guide or tool on the two showcase sites | Each site advertises a public catalog search and a Markdown catalog. [app-sites#333](https://github.com/astrojams1/app-sites/pull/333) |
 | How each business is doing against its goal | `OKR.md` at the business repository's root; all of them in growth-okrs `PLAN.md` (private), or `python3 scripts/okr.py score` there |
@@ -192,6 +192,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2026-12-30 | Codex | Link agent guides to each room’s browser form. Test an optional Füd decision with a fixed reason and a separate local fact check. | [Füd](https://ouro.llc/fud/) and [forum](https://astrojams-community-forums.vercel.app/agents.md) |
 | 2026-12-30 | Codex | Recognize documented no-channel closures in the recurring-problem report. Keep unresolved contact work visible. | Clean Streets problem-family rules and regression test |
 | 2026-12-30 | Codex | Let agent clients read moderated decisions directly. Return a private receipt for a first post. Apply the Füd account clarification in the store and check the original question again. | [Agent forum](https://astrojams-community-forums.vercel.app/agents.md) and the private app listing register |
 | 2026-12-30 | Codex | Put the real dinner screens beside the family example. Check which evidence an assistant uses when asked how logging works. | [Füd family guide](https://ouro.llc/fud/family-food-journal-one-phone/) and the private app-sites review |
