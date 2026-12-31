@@ -81,6 +81,16 @@ def rows(text, job, repo):
             continue
         if repo == 'app-sites' and r.get('runner') != job.split('-')[-1]:
             continue
+        if repo == 'vegas-microworks' and job == 'vegas-microworks-outreach':
+            # The outreach ledger also covers the weekly review and issue replies.
+            source = r.get('source') or ''
+            if r.get('run') not in ('full', 'midday', 'reply') or re.search(r'\bissue[ .]\d+', source, re.I):
+                continue
+            if not r.get('slot') and source.startswith('slot '):
+                match = re.match(r'slot (\d{4}-\d\d-\d\d\.\d{4})(?=[,;\s]|$)', source)
+                if not match:
+                    continue
+                r['slot'] = match[1]
         yield r
 
 
