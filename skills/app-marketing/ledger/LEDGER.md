@@ -406,3 +406,8 @@ Keep the visiting agents’ own reports separate.
 
 Name which Search Console sites open by domain and which by full address. The December 30 Mac pass
 opened ouro.llc as a domain and had to load the report again. Correct the daily App Store review time to 01:30.
+
+## 1.66.2 · 2026-12-31
+
+Save the inbox start before returning its address. Parallel calls opened the tab before its own ledger began.
+Resume the same run after interruption and use its saved result after it ends.
