@@ -195,6 +195,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2027-01-01 | Claude | Monthly read: where downloads came from, through December 31, and OpenAI's current business profile steps. | [Channels](../skills/app-marketing/references/channels.md#where-the-downloads-came-from) and [Business Hub](../skills/app-marketing/references/chatgpt-business-hub.md) |
 | 2027-01-01 | Claude | The lifetime download count and the monthly history keep the days saved from Apple's one-time history after Apple stops serving it. | [App marketing 1.66.6](../skills/app-marketing/scripts/marketing.mjs) |
 | 2027-01-01 | Claude | Money Coaching sends cold mail from one call at a time. Two calls overlapped and sent 22 in 24 hours against the limit of 20. Limits, pace and window are unchanged. | [money-coaching#437](https://github.com/astrojams1/money-coaching/pull/437) |
 | 2027-01-01 | Codex | Record the blur areas for each field photo as it is read. Keep the final privacy check. | Private cleanstreets, field-updates 4.49 |
