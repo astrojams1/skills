@@ -428,3 +428,9 @@ stopped twice before its first search on December 31.
 Use the original choice and a separate interview to propose a message. Test it with visitors.
 Read the first downloads Apple shows for each campaign. A missing row leaves the result open.
 James asked for evidence of demand before building features on December 31.
+
+## 1.66.6 · 2027-01-01
+
+Apple stopped serving the one-time history for 12 of 13 apps, so the lifetime count printed 560 after 823 the day
+before. `lifetime` and `history` now add the snapshot days saved in `metrics.jsonl`. The saved copy is used only for
+days Apple no longer serves.

@@ -693,6 +693,12 @@ export function mergedDays(metrics, app, source = 'asc-analytics') {
   return days;
 }
 
+// snapshotHistory is an app's snapshot days: the ones Apple serves now over the copy metrics.jsonl keeps. Apple stops
+// serving a one-time snapshot after some weeks, and the days it held are still true.
+export function snapshotHistory(metrics, app, fetched) {
+  return { ...mergedDays(metrics, app, 'asc-snapshot'), ...(fetched || {}) };
+}
+
 const sumOf = (days, key) => Object.values(days).reduce((n, d) => n + (d[key] || 0), 0);
 function totalsOf(days, key) {
   const out = {};
@@ -1208,7 +1214,7 @@ async function cmdHistory(root, args) {
     const discMonthly = snapshot ? (await snapshotDays(api, snapshot.id, 'MONTHLY', discoverySpec)) || {} : {};
     const discovery = { ...discMonthly, ...mergedDays(metrics, p.id, 'asc-discovery'), ...discDaily };
     for (const d of Object.keys(discMonthly)) if (Object.keys(discovery).some(k => k !== d && k.slice(0, 7) === d.slice(0, 7))) delete discovery[d];
-    const h = historySummary({ ...mergedDays(metrics, p.id), ...daily }, monthly, discovery);
+    const h = historySummary({ ...mergedDays(metrics, p.id), ...snapshotHistory(metrics, p.id, daily) }, monthly, discovery);
     console.log(`${p.id}: ${h.total.first} first-time downloads in Apple's history${snapshot ? '' : ' (no snapshot request yet: run lifetime first)'}`);
     console.log(`  by source: ${topOf(h.total.sources, 8)}`);
     console.log(`  by territory: ${topOf(h.total.territories, 10)}`);
@@ -1232,12 +1238,13 @@ async function cmdLifetime(root, args) {
     let snapshot = requests.find(r => r.attributes.accessType === 'ONE_TIME_SNAPSHOT');
     if (!snapshot) snapshot = (await api('/v1/analyticsReportRequests', 'POST', { data: { type: 'analyticsReportRequests', attributes: { accessType: 'ONE_TIME_SNAPSHOT' }, relationships: { app: { data: { type: 'apps', id: p.appStoreId } } } } })).data;
     const daily = await snapshotDays(api, snapshot.id, 'DAILY'), monthly = await snapshotDays(api, snapshot.id, 'MONTHLY');
-    const ready = Boolean(daily || monthly);
+    const history = snapshotHistory(metrics, p.id, daily), saved = !daily && !monthly && Object.keys(history).length > 0;
+    const ready = Boolean(daily || monthly || saved);
     if (!ready) waiting++;
-    const life = lifetimeDownloads(daily || {}, monthly || {}, mergedDays(metrics, p.id));
+    const life = lifetimeDownloads(history, monthly || {}, mergedDays(metrics, p.id));
     total += life.downloads;
     const values = { lifetimeDownloads: life.downloads, lifetimeFrom: life.from, lifetimeThrough: life.through, lifetimeSnapshot: ready };
-    console.log(`${p.id}: ${life.downloads} first-time downloads${life.from ? ` from ${life.from} to ${life.through}` : ''}${ready ? ` (snapshot: ${life.days} days${life.monthsBeforeDays ? `, ${life.monthsBeforeDays} earlier months` : ''})` : ' (snapshot not ready: only the days the daily pulls hold)'}`);
+    console.log(`${p.id}: ${life.downloads} first-time downloads${life.from ? ` from ${life.from} to ${life.through}` : ''}${ready ? ` (${saved ? 'saved snapshot' : 'snapshot'}: ${life.days} days${life.monthsBeforeDays ? `, ${life.monthsBeforeDays} earlier months` : ''})` : ' (snapshot not ready: only the days the daily pulls hold)'}`);
     if (args.write) appendFileSync(join(dirOf(root), 'metrics.jsonl'), JSON.stringify({ at: new Date().toISOString(), app: p.id, source: 'asc-lifetime', values }) + '\n');
     // The snapshot's days, stored once, let youtube-growth judge Shorts that went public before the daily pulls began
     // (a day the snapshot covers but does not list had no downloads). Written again only when it adds days.
