@@ -195,6 +195,7 @@ to `docs/marketing-system-history.md` when this list passes about 60 lines.
 
 | Date | Engine | Change | Where |
 |---|---|---|---|
+| 2027-01-01 | Claude | The lifetime download count and the monthly history keep the days saved from Apple's one-time history after Apple stops serving it. | [App marketing 1.66.6](../skills/app-marketing/scripts/marketing.mjs) |
 | 2027-01-01 | Claude | Money Coaching sends cold mail from one call at a time. Two calls overlapped and sent 22 in 24 hours against the limit of 20. Limits, pace and window are unchanged. | [money-coaching#437](https://github.com/astrojams1/money-coaching/pull/437) |
 | 2027-01-01 | Codex | Record the blur areas for each field photo as it is read. Keep the final privacy check. | Private cleanstreets, field-updates 4.49 |
 | 2027-01-01 | Codex | Include Spam in the Clean Streets inbox sweep. Verify service inquiries against the original message and Sent. Carry unreadable messages forward. | Private cleanstreets, inbox-processor 4.43 and mail windows |

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lifetimeDownloads, historySummary, territoryShare, hnStories, hnAccountStories, hnDeadRun, hnSubmitLink, hnTitleProblems, hnVerdict, processedThrough, downloadRows, discoveryRows, referrerRows, newestPerDay, mergedDays, reportValues, downloadsMismatch, eventProblems, endProblems, itemState, leftOpenProblems, latest, parseLines, profileProblems, rank, renderBoard, shortsResults, guideResults, storeResults, killVerdict, lifted, showHnFile, runnerOf, approachResults, coverageResults, pitchSnapshot, latestPitches, queueProof, youtubeSnapshots, experimentState, experimentItems, ideaProblems, ownerOptions, learnApp, channelOf, productOf, visitTotals, visitSnapshot, latestVisits, excludedVisitProblems, experimentPages, experimentVisits } from '../../skills/app-marketing/scripts/marketing.mjs';
+import { lifetimeDownloads, snapshotHistory, historySummary, territoryShare, hnStories, hnAccountStories, hnDeadRun, hnSubmitLink, hnTitleProblems, hnVerdict, processedThrough, downloadRows, discoveryRows, referrerRows, newestPerDay, mergedDays, reportValues, downloadsMismatch, eventProblems, endProblems, itemState, leftOpenProblems, latest, parseLines, profileProblems, rank, renderBoard, shortsResults, guideResults, storeResults, killVerdict, lifted, showHnFile, runnerOf, approachResults, coverageResults, pitchSnapshot, latestPitches, queueProof, youtubeSnapshots, experimentState, experimentItems, ideaProblems, ownerOptions, learnApp, channelOf, productOf, visitTotals, visitSnapshot, latestVisits, excludedVisitProblems, experimentPages, experimentVisits } from '../../skills/app-marketing/scripts/marketing.mjs';
 import { readFileSync } from 'node:fs';
 
 const DAY = 86400000;
@@ -842,6 +842,20 @@ test('lifetime downloads count each day once and earlier months from the monthly
   // a monthly figure smaller than its known days adds nothing (never subtracts)
   assert.equal(lifetimeDownloads({ '2026-10-15': { first: 5 } }, { '2026-10-01': { first: 3 } }).downloads, 5);
   assert.deepEqual(lifetimeDownloads(), { downloads: 0, from: null, through: null, days: 0, monthsBeforeDays: 0 });
+});
+
+test('lifetime keeps the saved snapshot once Apple stops serving it', () => {
+  const metrics = [
+    { app: 'fud', source: 'asc-snapshot', days: { '2025-05-01': { first: 10 }, '2026-11-06': { first: 2 } } },
+    { app: 'lob', source: 'asc-snapshot', days: { '2025-05-01': { first: 99 } } },
+    { app: 'fud', source: 'asc-analytics', days: { '2026-11-06': { first: 2 }, '2026-12-31': { first: 1 } } },
+  ];
+  const saved = snapshotHistory(metrics, 'fud', null);
+  assert.deepEqual(saved, { '2025-05-01': { first: 10 }, '2026-11-06': { first: 2 } });
+  assert.equal(lifetimeDownloads(saved, {}, mergedDays(metrics, 'fud')).downloads, 13);
+  // A day Apple still serves wins over the saved copy.
+  assert.equal(snapshotHistory(metrics, 'fud', { '2026-11-06': { first: 3 } })['2026-11-06'].first, 3);
+  assert.deepEqual(snapshotHistory(metrics, 'pipsqueak', null), {});
 });
 
 test('launches sets store first opens beside Apple downloads per day, and judges agreement from the first report', async () => {
