@@ -86,3 +86,9 @@ Adapted from [Max Levoshin’s review](https://x.com/MaximLevoshin/status/213411
 
 Check the frames on each side of an edit and around brief actions. A fault can start and end
 between two tiles on a contact sheet. Adapted from [Blaber’s independent guide](https://x.com/4rblaber/status/2137688181273461054).
+
+## 1.10.0 · 2026-12-31
+
+Compare the moment the viewer can solve the puzzle with the moment the film gives the answer.
+Use a viewer’s choice when a series can show what it changed. Adapted from
+[Theo’s two Shorts](https://x.com/theoardley/status/2138447157740839143).

@@ -11,8 +11,9 @@
 //                                               browser tab. --token-file writes the token to a private file for the owner
 //                                               to add to 1Password, for a read-only service account
 //   node yt-api.mjs pull [--registry PATH]      analytics for every Short the registry says is due a read (or --videos a,b)
+//   node yt-api.mjs retention --episode ID      read one watch curve, timed against the local master when available
 //   node yt-api.mjs show --episode ID           what YouTube holds for an episode now: title, description, privacy, publish time
-//   node yt-api.mjs comments --video ID         newest comment threads on one video, as JSON
+//   node yt-api.mjs comments --video ID         newest threads, or --counts for all top-level counts by source
 //   node yt-api.mjs unanswered [--registry PATH]  comments on live Shorts the channel has not answered, as JSON
 //   node yt-api.mjs reply --parent ID --text T [--confirm]   reply to a top-level comment; refuses a thread already answered
 //   node yt-api.mjs comment --episode ID --text T [--confirm]   the channel's first comment on a Short (no links), recorded
@@ -121,6 +122,37 @@ export function analyticsQuery(videoIds, { start = '2020-01-01', end = new Date(
   return `https://youtubeanalytics.googleapis.com/v2/reports?${q}`;
 }
 
+// YouTube reports each hundredth of a single video by its exclusive end. A replay can push the ratio above 1.
+export function retentionQuery(videoId, end = new Date().toISOString().slice(0, 10)) {
+  if (!/^[\w-]+$/.test(videoId ?? '')) throw new Error('Retention needs one video ID');
+  const q = new URLSearchParams({ ids: 'channel==MINE', startDate: '2020-01-01', endDate: end,
+    dimensions: 'elapsedVideoTimeRatio', filters: `video==${videoId}`,
+    metrics: 'audienceWatchRatio' });
+  return `https://youtubeanalytics.googleapis.com/v2/reports?${q}`;
+}
+
+function masterSeconds({ file, sha256 }) {
+  if (!file || !existsSync(file)) return null;
+  if (sha256 && createHash('sha256').update(readFileSync(file)).digest('hex') !== sha256) return null;
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-show_entries', 'format=duration',
+    '-of', 'default=nw=1:nk=1', '-i', file], { encoding: 'utf8' });
+  const seconds = Number(probe.stdout);
+  return probe.status === 0 && Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+}
+
+export function retentionCurve(report, seconds = null) {
+  const names = report.columnHeaders?.map(h => h.name) ?? [];
+  const time = ratio => seconds > 0 ? Number((ratio * seconds).toFixed(4)) : null;
+  const points = (report.rows ?? []).map(row => {
+    const end = row[names.indexOf('elapsedVideoTimeRatio')];
+    const watchRatio = row[names.indexOf('audienceWatchRatio')];
+    if (!(Number.isFinite(end) && end > 0 && end <= 1)) throw new Error('Missing or invalid retention time');
+    if (!Number.isFinite(watchRatio) || watchRatio < 0) throw new Error('Missing or invalid watch ratio');
+    return { endRatio: end, startSec: time(Math.max(0, end - 0.01)), endSec: time(end), watchRatio };
+  }).sort((a, b) => a.endRatio - b.endRatio);
+  return { durationSec: seconds, points };
+}
+
 export function rowsToSnapshots(report, at = new Date().toISOString()) {
   const names = report.columnHeaders.map(h => h.name);
   return (report.rows ?? []).map(row => {
@@ -188,6 +220,23 @@ export function commentRequest(videoId, text) {
 
 const ownChannelId = async token => (await api(token, 'https://www.googleapis.com/youtube/v3/channels?part=id&mine=true')).items?.[0]?.id;
 const threadsUrl = query => `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&${query}`;
+
+// Count new threads, including answered ones. A pinned channel comment can be the only thread.
+export async function commentCounts(videoId, owner, getPage) {
+  if (!owner) throw new Error('Cannot separate comments without the channel ID');
+  const counts = { channel: 0, audience: 0, unknown: 0 };
+  const q = new URLSearchParams({ part: 'snippet', videoId, order: 'time', maxResults: '100',
+    fields: 'nextPageToken,items(snippet(topLevelComment(snippet(authorChannelId))))' });
+  while (true) {
+    const page = await getPage(`https://www.googleapis.com/youtube/v3/commentThreads?${q}`);
+    for (const thread of page.items ?? []) {
+      const author = thread.snippet.topLevelComment.snippet.authorChannelId?.value;
+      counts[!author ? 'unknown' : author === owner ? 'channel' : 'audience']++;
+    }
+    if (!page.nextPageToken) return counts;
+    q.set('pageToken', page.nextPageToken);
+  }
+}
 
 async function postReply(token, request) {
   const res = await fetch('https://www.googleapis.com/youtube/v3/comments?part=snippet', { method: 'POST',
@@ -462,6 +511,14 @@ if (import.meta.url === `file://${process.argv[1]}`) {
       console.log(JSON.stringify({ item: Boolean(item), ...present, works, canReply }));
     } else if (command === 'auth') {
       await authFlow({ printUrl: args.includes('--print-url'), tokenFile });
+    } else if (command === 'retention') {
+      const id = option('--episode', null);
+      const episode = JSON.parse(readFileSync(registryPath, 'utf8')).episodes.find(e => e.id === id);
+      if (!episode?.videoId) throw new Error(`No episode "${id}" on YouTube in the registry`);
+      const through = new Date().toISOString().slice(0, 10);
+      const url = retentionQuery(episode.videoId, through);
+      const report = await api(await accessToken(), url);
+      console.log(JSON.stringify({ episode: id, requestedEnd: through, ...retentionCurve(report, masterSeconds(episode)) }));
     } else if (command === 'pull') {
       const registry = JSON.parse(readFileSync(registryPath, 'utf8'));
       const ids = videos ? videos.split(',') : [...new Set(due(registry).reads.map(r => r.videoId).filter(Boolean))];
@@ -687,12 +744,17 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } else if (command === 'comments') {
       if (!video) throw new Error('--video ID is required');
       const token = await accessToken();
+      if (args.includes('--counts')) {
+        const counts = await commentCounts(video, await ownChannelId(token), url => api(token, url));
+        console.log(JSON.stringify(counts));
+        process.exit(0);
+      }
       const body = await api(token, `https://www.googleapis.com/youtube/v3/commentThreads?part=snippet&order=time&maxResults=50&videoId=${encodeURIComponent(video)}`);
       console.log(JSON.stringify(body.items.map(t => ({ id: t.id, at: t.snippet.topLevelComment.snippet.publishedAt,
         author: t.snippet.topLevelComment.snippet.authorDisplayName, text: t.snippet.topLevelComment.snippet.textOriginal,
         likes: t.snippet.topLevelComment.snippet.likeCount, replies: t.snippet.totalReplyCount })), null, 2));
     } else {
-      console.error('usage: node yt-api.mjs check|auth|pull [--videos a,b]|show --episode ID|comments --video ID|unanswered|reply --parent ID --text T [--confirm]|comment --episode ID --text T [--confirm]|upload --episode ID [--confirm]|publish --episode ID [--confirm]|update --episode ID [--not-for-kids] [--title T] [--tags "a|b"] [--description-file F] [--search-phrase P] [--confirm]|localize --episode ID --file F [--confirm]|unschedule --episode ID [--live] [--reason R] [--confirm] [--registry PATH]');
+      console.error('usage: node yt-api.mjs check|auth|pull [--videos a,b]|retention --episode ID|show --episode ID|comments --video ID [--counts]|unanswered|reply --parent ID --text T [--confirm]|comment --episode ID --text T [--confirm]|upload --episode ID [--confirm]|publish --episode ID [--confirm]|update --episode ID [--not-for-kids] [--title T] [--tags "a|b"] [--description-file F] [--search-phrase P] [--confirm]|localize --episode ID --file F [--confirm]|unschedule --episode ID [--live] [--reason R] [--confirm] [--registry PATH]');
       process.exit(2);
     }
   } catch (error) {

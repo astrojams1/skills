@@ -13,8 +13,10 @@ changes the outcome? Picture the last shot. Would someone retell this tomorrow?
 For a follow-up Short, read the [earlier results](../../youtube-growth/references/metrics.md#compare-first-reads)
 and the last experiment. Keep the question that mattered to viewers. What can they learn this time?
 A viewer’s objection, a harder case or a new result can give the story a reason to return.
-Compare openings on the board. Can a stranger see the choice in the first shot?
-Does the next shot start to answer it?
+Compare openings on the board. Try showing two people who want opposite things in one shot.
+Can a stranger see the goal right away? Which part of the answer can stay hidden?
+If a series has another episode coming, viewers could choose between two real outcomes.
+Show their pick early next time and give a first-time viewer enough to follow it.
 
 In the plan, name the earlier Short, what changed and which result would support the change.
 For a test, vary one thing across distinct stories. A striking scene can win attention while
@@ -54,7 +56,9 @@ of each asset with the plan. Reuse the IDs in the edit and the review.
 
 Cut a timed draft, `rough.mp4`, from the board or rehearsal. Watch with sound off and captions hidden.
 Can a new viewer tell who wants what and point to the instant it changes? Try the read and sound cues.
-Hold a look long enough to feel it. Lose dead time. Let the story set the length within the format.
+Try the pause while the outcome is still in doubt. Once the clue gives it away, what holds
+the viewer? For a follow-up, [check the same moment in the earlier cut](../../youtube-growth/references/metrics.md#check-a-scene).
+Let the story set the length within the format.
 Repair unclear action here, before final rendering. Keep the files with the episode and reuse them on
 retries unless the story changes. For longer films, test each sequence and the transitions between them.
 
@@ -85,7 +89,8 @@ Flag any broken action with the shot ID, frame, expected result and what you saw
 Separate faults from matters of taste. Give the fault to whoever owns that part of the work.
 After a fix, check the new export and the shots on both sides.
 
-Ask the independent viewer what happened before you explain the idea. For an explainer,
+Ask the independent viewer what happened before you explain the idea. Where did they first
+lose the thread? Use that moment to check clarity. A review score can't forecast reach. For an explainer,
 can they answer the original question in their own words after one watch? If they recall
 the steps but miss how one led to the next, show that link. Restage unclear action.
 Changing a caption won't fix a missing event. Save the source, current cut and findings
