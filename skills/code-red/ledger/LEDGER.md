@@ -44,6 +44,8 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | Linking two services opens the wrong account | Self-made if the run checks only the default browser profile. | Before requesting a login link, check the browser’s profile menu. Open the service in the relevant profile and verify both accounts there. If a sign-in offers to switch browser profiles, stay where both accounts match. Approve only the requested connection. Check the linked account on the destination and clear any stale sign-in request. | 2026-12-28 |
 | A declined author label stops all activity on an owned forum | The refusal stands. Tying every editorial feature to individual bylines was self-made. | Apply the refusal only to the label the owner declined. When he asks for individual names, use the assigned character on each question and reply. Keep the forum cast distinct from members. Check the original thread and the reply form. | 2026-12-29 |
 | A single recipient’s bounce keeps unrelated outreach on hold | The original stop was real. Extending it after the owner cleared other recipients was self-made. | Match the delivery notice to the sent copy and the failed address. Where the owner has made this exception, skip that recipient and continue other permitted mail. Clear stale holds in the task rules and tracker. Keep the failed-send rule for sender faults and unclear failures. Check the result without a test send. | 2026-12-30 |
+| An inbox sweep reports no work after a label or thread read failed in Spam | A failed read is real. Treating it as an empty folder is self-made. | Search the same dates including Spam and excluding Trash. Use an authorized reader for missing IDs. Check possible requests against Sent. Match each delivery notice to its original message and address, since one thread can contain several sends. Retry only the failed label on the individual message. Leave Spam in place. | 2027-01-01 |
+| A merge succeeds but the site stays on an older build | Access to the repo and permission to deploy can differ. | Match the production build to the exact commit and read the provider’s reason. Check the next normal eligible merge and the live page. Keep access rules intact. One successful build cannot prove every author can deploy. | 2027-01-01 |
 
 ## Versions
 
@@ -75,6 +77,7 @@ This repository is public. Describe the kind of block and its fix, never codes, 
 | 1.1.9 | 2026-12-29 | Separate official forum publishing from individual author profiles. | A declined label held the entire launch. |
 | 1.1.10 | 2026-12-29 | Narrow a declined label to that wording. | The product name had replaced every character name. |
 | 1.1.11 | 2026-12-30 | Scope a confirmed recipient bounce to the affected address when authorized. | One rejected address held unrelated mail across runs. |
+| 1.1.12 | 2027-01-01 | Check omitted mail folders and match production builds to their authors. | A quiet inbox and a successful merge both hid unfinished work. |
 
 ## Lessons
 
