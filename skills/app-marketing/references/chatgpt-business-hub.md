@@ -5,7 +5,7 @@ product feed, see how often ChatGPT mentions it and, if eligible, publish a Busi
 Every one of our businesses uses it, and this file is kept up to date (James, 2026-11-10). It covers Ouro, astrojams,
 Vegas Microworks and Clean Streets; their own instructions link here.
 
-**Last checked against OpenAI’s pages on 2026-12-01.** The feature is in beta and its rules will move. Re-read the
+**Last checked against OpenAI’s pages on 2027-01-01.** The feature is in beta and its rules will move. Re-read the
 sources below on the first run of each month, and whenever a claim, verification or agent step behaves differently
 from this file. Then correct this file in the same run and change the date.
 
@@ -35,7 +35,8 @@ openai.com and help.openai.com refuse plain fetches (403). Read them in a browse
    mentions count references to the website; local mentions count appearances of the location. Blank means
    unavailable.
 6. **Business Agent.** Eligible online services and ecommerce businesses with websites can set one up. The owner
-   previews its answers, completes the checks shown and publishes it. It sends customers to the website to act.
+   previews its answers, completes the checks shown and publishes it. **Publish automatically** puts an eligible agent
+   live three days after it is ready; turn it off during setup, or choose Cancel launch, to hold it. It sends customers to the website to act.
 
 **Adding the DNS record.** Copy the host and value shown in the current claim (on Squarespace Domains, Clean Streets'
 Name field took `openai-business-claim.www`). Check the public record with

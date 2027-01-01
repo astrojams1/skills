@@ -70,11 +70,12 @@ opening the page.
 
 ## Where the downloads came from
 
-Read 2026-11-19 with `marketing.mjs history` (every live app). Re-run it on the Mac (`history --write`) when a lesson
+Read 2027-01-01 with `marketing.mjs history` (every live app, through 2026-12-31). Re-run it on the Mac (`history --write`) when a lesson
 here is in doubt; cloud runs read the `asc-history` lines.
 
-- **App Store search is the channel that has worked:** 209 of 343 lifetime first-time downloads, then browse 63, web
-  referrers 35 and other apps 18. Füd has 278 of them.
+- **App Store search is the channel that has worked:** 594 of 832 lifetime first-time downloads, then browse 103, other
+  apps 63 and web referrers 52. In December, 393 downloads came in, against 170 in November. Füd has 320 of the total,
+  Space Worms 172 and Data Center 140.
 - **Reach decided Füd's total, not conversion.** In May 2025, with broad, heavily searched keywords (calorie counter,
   nutrition tracker, diet, GLP-1 drug names) and seven versions in six weeks, it drew 53,149 impressions and 159
   downloads. In November 2026, with family terms, it drew 432 impressions and 13 downloads: ten times the conversion
