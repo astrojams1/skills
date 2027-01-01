@@ -46,7 +46,7 @@ median. Each metric has its own count. A few viewers can swing a rate.
   Engaged views count stays and exclude loops. Public starts include replays, so dividing the two
   won’t recover the missing rate.
 - **Who stayed?** Compare seconds and percentage watched for similar lengths. If a drop is visible,
-  look at the exact beat. An average alone can’t locate it.
+  [check the scene](#check-a-scene). An average alone can’t locate it.
 - **Who acted?** Compare shares and new subscribers per thousand engaged views. Check the counts too.
   Compare the strongest opening with the strongest business result. Which question or piece of proof
   could explain the difference?
@@ -54,6 +54,31 @@ median. Each metric has its own count. A few viewers can swing a rate.
 See YouTube’s [metric definitions](https://support.google.com/youtube/answer/12220281?hl=en)
 and [Shorts discovery guide](https://support.google.com/youtube/answer/11914225?co=YOUTUBE._YTVideoType%3Dshorts&hl=en),
 checked 2026-12-28.
+
+## Check a scene
+
+When a follow-up depends on where people lost interest, run
+`node $G/yt-api.mjs retention --episode ID`. Use the ID from the first reads.
+This reads one video’s available history, including a Short since made private.
+It leaves the registry alone. The curve can cover more days than the first read.
+
+Find the clue, pause, change of subject or payoff in the posted cut. Compare equal spans
+on either side. What was the viewer still waiting to find out? Give the time and one
+possible explanation. A dip can reflect skips, exits or fewer replays.
+
+Each point covers one percent of the film up to `endRatio`.
+`watchRatio` counts plays of that part per view. Replays can push it above one.
+Seconds come from the saved master via ffprobe. If missing, use the fraction.
+If there are no points, check Studio or leave the shape unknown.
+
+For a question, `node $G/yt-api.mjs comments --video VIDEO_ID --counts` separates the
+channel’s own top-level comments from viewers’ comments and unknown authors. It includes
+answered threads. Replies sit outside the count. Check what viewers actually chose in
+Studio before calling a vote. A private video can hide its comments.
+
+See YouTube’s [time intervals](https://developers.google.com/youtube/analytics/dimensions#elapsedVideoTimeRatio),
+[watch ratios](https://developers.google.com/youtube/analytics/metrics#audienceWatchRatio)
+and [dips](https://support.google.com/youtube/answer/9314415?hl=en), checked 2026-12-31.
 
 ## Read the business result
 

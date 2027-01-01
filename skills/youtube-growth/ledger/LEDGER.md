@@ -83,3 +83,9 @@ A model can make the film, write the words, handle sound or judge someone else�
 ## 1.24.1 · 2026-12-28
 
 Use frames from the test file to score brief faults after the blind review.
+
+## 1.25.0 · 2026-12-31
+
+Read the watch curve against the finished scene. Ask for the ratio alone when other metrics
+hide it. Separate the channel's own comments from audience threads. Both checks are read-only.
+Prompted by [Theo’s case study](https://x.com/theoardley/status/2138447157740839143).
