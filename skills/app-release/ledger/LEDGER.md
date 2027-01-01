@@ -1130,3 +1130,4 @@ second screenshot was not sent; the app's correction and submission do not depen
 | 2026-12-29 | 2.45.9 | Close the daily job’s browser tabs on deferral too. | Store checks can leave a window behind. |
 | 2026-12-30 | 2.45.10 | Wait for other CI jobs before boot and check the simulator as the Mac settles. Treat a startup timeout as a failure. | One CI job overlapped a launch timeout. Retrying a busy exit after boot repeated the CPU spike. |
 | 2026-12-30 | 2.45.11 | Let activity settle before normal simulator shutdown. Keep the command result if load stays high. | Several services timed out when shutdown followed a burst of activity. |
+| 2027-01-01 | 2.45.12 | Pass `-collect-test-diagnostics never` in the simulator test commands. | A failed UI test left Xcode running `simctl diagnose` for eight minutes after the 40-second test. |

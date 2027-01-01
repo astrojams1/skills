@@ -156,8 +156,11 @@ device from the shared pool. Build for testing first. Run the checks on that dev
 python3 "$S/mac_qa.py" --set qa --device "$UDID" --run "$RUN" -- \
   node "$S/native-qa.mjs" xcodebuild --device-set /Volumes/ssd/builds/simulators/qa -- \
   test-without-building -xctestrun "$XCTESTRUN" -destination "platform=iOS Simulator,id=$UDID" \
-  -parallel-testing-enabled NO -resultBundlePath "$RESULT"
+  -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath "$RESULT"
 ```
+
+Keep `-collect-test-diagnostics never`: a failed UI test otherwise starts `simctl diagnose`, which holds the device for
+up to ten minutes. The result bundle still has the log and screenshots.
 
 Use `--set default` and plain Apple xcodebuild for a default-set device. Run captures the same way.
 The wrapper owns boot, readiness, shutdown and the lease. Restore changed settings inside the command.
