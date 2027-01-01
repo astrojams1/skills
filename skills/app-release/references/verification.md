@@ -92,7 +92,7 @@ node $S/native-qa.mjs xcodebuild --device-set /Volumes/ssd/builds/simulators/qa 
 node $S/native-qa.mjs xcodebuild --device-set /Volumes/ssd/builds/simulators/qa -- \
   test-without-building -xctestrun <tests.xctestrun> \
   -destination 'platform=iOS Simulator,id=<reserved-uuid>' \
-  -parallel-testing-enabled NO -resultBundlePath <ssd-result.xcresult>
+  -parallel-testing-enabled NO -collect-test-diagnostics never -resultBundlePath <ssd-result.xcresult>
 ```
 
 The helper checks the launcher first and passes Xcode's own per-process device-set preference; it refuses any other
