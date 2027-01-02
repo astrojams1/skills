@@ -222,13 +222,14 @@ export function statusLines(ledger, now, days) {
   return lines;
 }
 
-// activityEvent shapes one record for the shared agent activity ledger (schema v1 of its helper).
-export function activityEvent(config, gate, result, runId) {
+// activityEvent shapes one record for the shared agent activity ledger (schema v1 of its helper). A record made outside a
+// run (`alone`) is a whole run by itself, so it is written as an end: nothing else will ever close it.
+export function activityEvent(config, gate, result, runId, alone = false) {
   return {
     run_id: runId,
     skill: 'app-release',
     agent: process.env.APP_RELEASE_AGENT || 'claude',
-    event: result.state === 'done' ? 'verify' : 'action',
+    event: alone ? 'end' : result.state === 'done' ? 'verify' : 'action',
     status: result.state === 'failed' ? 'failed' : result.state === 'done' ? 'ok' : 'partial',
     targets: [config.app + ':' + gate],
     operation: 'ledger-record',
@@ -253,7 +254,7 @@ function appendActivity(config, gate, result) {
     return;
   }
   const runId = process.env.APP_RELEASE_RUN_ID || 'app-release-' + config.slug + '-' + result.updated_at.slice(0, 10);
-  const run = spawnSync('python3', [helper], { input: JSON.stringify(activityEvent(config, gate, result, runId)), encoding: 'utf8' });
+  const run = spawnSync('python3', [helper], { input: JSON.stringify(activityEvent(config, gate, result, runId, !process.env.APP_RELEASE_RUN_ID)), encoding: 'utf8' });
   if (run.status !== 0) console.error('Activity ledger append failed: ' + String(run.stderr).trim());
 }
 
