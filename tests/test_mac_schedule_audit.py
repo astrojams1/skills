@@ -88,6 +88,17 @@ class ScheduleAudit(unittest.TestCase):
             self.assertEqual(audit.codex_jobs(root, once=once), [])
             self.assertEqual(len(once), 1)
 
+    def test_a_job_that_repeats_all_day_is_listed(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, rule in (("watch", "FREQ=MINUTELY;INTERVAL=15"), ("nightly", "FREQ=DAILY;BYHOUR=2")):
+                folder = Path(tmp) / name
+                folder.mkdir()
+                (folder / "automation.toml").write_text(
+                    f'status = "ACTIVE"\ntarget_thread_id = "t"\nrrule = "{rule}"\n')
+            jobs = audit.codex_jobs(tmp)
+            self.assertEqual(audit.all_day(jobs), ["codex:watch"])
+            self.assertEqual(audit.findings(jobs), [])
+
     def test_three_starts_report_all_three_pairs(self):
         jobs = [("codex", name, [(0, 120 + i)]) for i, name in enumerate("abc")]
         self.assertEqual(len(audit.findings(jobs)), 3)
