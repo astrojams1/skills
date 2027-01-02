@@ -120,6 +120,11 @@ def codex_jobs(root=CODEX_AUTOMATIONS, *, once=None):
     return jobs
 
 
+def all_day(jobs):
+    """Active jobs with no weekly start, such as FREQ=MINUTELY. The timetable would omit them silently."""
+    return [f"{engine}:{name}" for engine, name, starts in jobs if not starts]
+
+
 def findings(jobs, window=WINDOW, gap=GAP_MINUTES):
     out = []
     starts = sorted((day, minute, f"{engine}:{name}") for engine, name, times in jobs for day, minute in times)
@@ -164,6 +169,8 @@ def main():
     for day in range(7):
         row = sorted((m, f"{e}:{n}") for e, n, times in jobs for d, m in times if d == day)
         print(f"{DAYS[day]}: " + ", ".join(f"{m // 60:02d}:{m % 60:02d} {job}" for m, job in row))
+    for name in all_day(jobs):
+        print("All day: " + name)
     for when, name in dated_jobs(tasks, datetime.datetime.now().astimezone()):
         note = " (outside overnight hours)" if not WINDOW[0] <= when.hour < WINDOW[1] else ""
         print(f"One-off: {when:%Y-%m-%d %H:%M} {name}{note}")

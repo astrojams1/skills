@@ -21,7 +21,7 @@ Exit 1 lists recurring starts outside the window or too close together. Exit 2 m
 has a missing working directory or task file. Repair that path first, then rerun the audit. A dispatch
 timestamp can be recorded even when the task was skipped. Use the permanent project directory for cleanup
 jobs. Check the report and activity ledger to confirm that work actually ran.
-The audit lists Claude deadlines and Codex rules with `COUNT=1` separately from weekly jobs.
+The audit lists Claude deadlines, Codex rules with `COUNT=1` and jobs that repeat all day separately from weekly jobs.
 For Codex the rule shows possible start times. Read the scheduled date in the app.
 Check its date before moving it. The hours under memory pressure are observations from the last seven days.
 Match them to actual run times before moving a job.
@@ -54,11 +54,12 @@ Match them to actual run times before moving a job.
 | Daily 05:00 through 2027-01-10 | Las Vegas Upwork trial report in the owner’s chat | Codex Astra 6.3 | |
 | Mon 05:00 on 2027-01-25 | One-time hosting cost review in the owner’s chat | Codex Astra 6.3 | |
 | Daily 05:30 | App marketing Mac pass, including catalog checks and agent searches | Claude, Codex Astra 6.3 for Shorts creation | video, browser |
+| Daily 16:30 until the next Vercel invoice is checked | Extra-seat check in the owner’s chat. Codex picked this time. It is outside the window, so the audit flags it | Codex Astra 6.3 | |
 
 These run all day: the Codex marketing worker (polls every 2 minutes and starts a Codex agent per claimed job), its
 hourly recovery check at minute 23 (a short Codex agent run that also supplies the private
-Newsworthy totals before the Monday and Thursday growth reviews), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute resource
-sampler and the 5-minute Codex config health check. The App marketing Mac pass keeps 05:30 because the marketing
+Newsworthy totals before the Monday and Thursday growth reviews), the Pipsqueak outreach caller at minutes 4 and 34 (it starts a GitHub workflow), the 15-minute Codex
+watch for Jinjin’s Ouro merges, the 15-minute resource sampler and the 5-minute Codex config health check. The App marketing Mac pass keeps 05:30 because the marketing
 gate's catalog holds that slot. Move it only together with the catalog
 (`/Volumes/ssd/projects/skills/marketing-orchestration/README.md`).
 
