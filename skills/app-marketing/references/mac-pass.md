@@ -65,6 +65,8 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
 1. **Measure.** `marketing.mjs public --write`, `visits --write`, `pull --write`, then `yt-api.mjs pull` and
    `shorts.mjs due`. On the first pass of each month, also `marketing.mjs history --write`, and update channels.md
    "Where the downloads came from" when it changes what that section says.
+   **Product mentions.** Follow [Google Alerts](product-alerts.md) daily for all marketed products.
+   Check new products and digest results, test every new or revised search before saving, and log coverage.
    **Community.** Read the [playbook](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md).
    In the private [forum service](https://github.com/astrojams1/community-forums), run
    `node scripts/desk.mjs inbox` and `node scripts/desk.mjs summary` daily for all products.
