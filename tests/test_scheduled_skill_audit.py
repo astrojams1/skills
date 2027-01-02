@@ -282,6 +282,24 @@ class TestAudit(unittest.TestCase):
             self.assertEqual(list(receipts.ledger([task], None)),
                              [('mac-test', rows[-1]['ts'], 'ledger-waste', True)])
 
+    def test_partial_review_is_not_a_failure_of_each_job_it_read(self):
+        receipts = script('receipts')
+        tasks = [dict(key='mac-test', name='test'), dict(key='mac-weekly-skill-improvement', name='weekly-skill-improvement'),
+                 dict(key='codex-abc', name='Weekly scheduled skill audit')]
+        keys = [t['key'] for t in tasks]
+        at = '2027-01-02T00:00:00Z'
+        rows = [dict(run_id='r', skill='scheduled-skill-audit', event='end', targets=keys, status='partial', ts=at),
+                dict(run_id='f', skill='scheduled-skill-audit', event='finding', targets=['mac-test'], status='failed', ts=at),
+                dict(run_id='j', skill='other', event='end', targets=['mac-test'], status='partial', ts=at)]
+
+        def read(part):
+            with patch.object(receipts, 'prior_reviews', return_value=[]), \
+                 patch.object(receipts, 'events', return_value=map(json.dumps, part)):
+                return {r[0]: r[2:] for r in receipts.ledger(tasks, None)}
+        self.assertEqual(read(rows[:1]), {k: ('ledger-partial', True) for k in keys[1:]})
+        self.assertEqual(read(rows[1:2]), {'mac-test': ('ledger-failed', True)})
+        self.assertEqual(read(rows[2:]), {'mac-test': ('ledger-partial', True)})
+
     def test_one_off_departure_and_browser_outcome(self):
         repairs = script('repairs')
         receipts = script('receipts')

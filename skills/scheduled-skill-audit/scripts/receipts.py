@@ -121,10 +121,16 @@ def unresolved(since):
                 yield r['key'], utc(path.stat().st_mtime), 'audit-blocked', True
 
 
+# Jobs whose own runs log under the audit skill. Any other job named on an audit's end row was only reviewed by it.
+AUDITORS = {'mac-weekly-skill-improvement', 'codex-hourly-recovery', 'Weekly scheduled skill audit',
+            'Check Claude’s scheduled runs and verify repairs'}
+
+
 def ledger(tasks, since, *, check_browser=False):
     checks = defaultdict(list)
     tests = {rid for _, notes in prior_reviews(since) for n in notes for rid in n.get('runs', [])}
     names = defaultdict(set)
+    auditors = {row['key'] for row in tasks if AUDITORS & {row['key'], row['name']}}
     for row in tasks:
         for target in (row['key'], row['name']):
             names[target].add(row['key'])
@@ -154,6 +160,8 @@ def ledger(tasks, since, *, check_browser=False):
         targets = matched or run_targets.get(rid, set())
         if r.get('event') == 'end':
             run_targets.pop(rid, None)
+            if r.get('skill') == 'scheduled-skill-audit':
+                targets = targets & auditors  # a partial review is not a failed run of each job it read
         if not targets:
             continue
         waste = any((r.get(k) or {}).get('waste', 0) for k in ('browser', 'metrics_after')
