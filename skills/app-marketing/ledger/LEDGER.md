@@ -443,3 +443,8 @@ publish itself three days after setup unless that is turned off.
 ## 1.66.8 · 2027-01-01
 
 Show 500 rows on the first load of a Search Console report. The January 1 pass read 10 rows, left, and loaded it again.
+
+## 1.67.0 · 2027-01-01
+
+Check Google Alerts during the daily Mac pass. Compare both catalogs and live profiles with the business list.
+Test each change in preview and review actual hits. Common names and catalog footers brought in unrelated pages.
