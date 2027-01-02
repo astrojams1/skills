@@ -88,6 +88,7 @@ Shorts stage** (step 9) makes Shorts after that, as its own run, so a slow or fa
    ```
 
    Follow [the review steps](https://github.com/astrojams1/app-sites/blob/main/marketing/community.md#active-evaluations).
+   Check Pickdrift orders with `node "$probes/scripts/pickdrift.mjs" queue`. Follow the [delivery steps](https://github.com/astrojams1/community-forums/blob/main/docs/pickdrift.md) for each open order. Keep private details on the Mac. Record only totals and the next check in the [launch record](https://github.com/astrojams1/app-sites/blob/main/marketing/pickdrift.md).
    Check the date, missing catalogs, tool failures and each change in choice. Retry incomplete checks.
    Read [the test plan](https://github.com/astrojams1/app-sites/blob/main/marketing/choice-tests.md) with the score and interviews.
    Check proposed first choices against the original answers. Flag unmet needs. Report the campaign counts Apple shows.

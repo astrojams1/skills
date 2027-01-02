@@ -99,3 +99,4 @@ Add a row for each claim, verification result, published change, feed or agent. 
 | 2026-11-12 | Ouro, astrojams | The claims leave every run's `left_open`: owner-only work is dropped under the owner's autonomy rule of 2026-11-12. Runs keep the sites ChatGPT cites true |
 | 2026-12-23 | astrojams | Include the Astro Jams One book page in the next profile description update. The existing apps brand and company stay the same. |
 | 2026-12-27 | astrojams | Include the IRL Map wedding card studio and guest guide in the next Astro Jams One profile description update. |
+| 2027-01-01 | Astro Jams One | Include the Pickdrift AI visibility audit and its free page check in the next site profile update. |

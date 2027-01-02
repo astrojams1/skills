@@ -448,3 +448,7 @@ Show 500 rows on the first load of a Search Console report. The January 1 pass r
 
 Check Google Alerts during the daily Mac pass. Compare both catalogs and live profiles with the business list.
 Test each change in preview and review actual hits. Common names and catalog footers brought in unrelated pages.
+
+## 1.67.1 · 2027-01-01
+
+Give Pickdrift a separate paid-order check. Keep personal details out of the marketing ledger and compare the five buyer questions with orders.
